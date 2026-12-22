@@ -1,0 +1,254 @@
+#!/usr/bin/env python3
+"""Met à jour maisons.json, les données du site.
+
+  python3 maj.py mails FICHIER...   lit des réponses Gmail (get_thread) et ajoute les maisons
+  python3 maj.py ids                affiche les annonces à vérifier, par lots de 20 (une ligne par lot)
+  python3 maj.py annonces FICHIER...  lit des réponses Imino (getEstatesByIds) : photos, prix, disponibilité
+
+Le dépôt est public : ce script ne garde ni trajet, ni budget, ni nom de personne.
+"""
+import datetime as dt, hashlib, json, os, re, subprocess, sys
+from urllib.parse import urlparse, parse_qs
+try:
+    from bs4 import BeautifulSoup
+except ImportError:
+    subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "--break-system-packages", "beautifulsoup4"])
+    from bs4 import BeautifulSoup
+
+ICI = os.path.dirname(os.path.abspath(__file__))
+DATA = os.path.join(ICI, "maisons.json")
+GARDE_JOURS, MAX_IDS = 45, 60
+UUID = r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+PRIVE = re.compile(r"trajet|plafond|budget|en pointe|\d+ ?min\b|travail|@|\bgiga\b", re.I)
+# Mots à ne jamais publier, gardés ici sous forme d'empreintes.
+SECRETS = {'65753f7027d7', '310b08b1afd5', '744bea40aeb7', '2034c7197e52'}
+
+
+def prive(s):
+    return bool(PRIVE.search(s)) or any(hashlib.sha256(w.lower().encode()).hexdigest()[:12] in SECRETS for w in re.findall(r"\w+", s))
+
+
+FICHE = ("Chauffage", "Électricité", "RC", "Précompte", "Année", "Vitrage", "Toiture", "Inondation", "Urbanisme", "Disponibilité")
+
+
+def charge():
+    if os.path.exists(DATA):
+        return json.load(open(DATA, encoding="utf-8"))
+    return {"maj": "", "mail": "", "maisons": []}
+
+
+def ecrit(d):
+    limite = (dt.date.today() - dt.timedelta(days=GARDE_JOURS)).isoformat()
+    d["maisons"] = sorted((m for m in d["maisons"] if m["vu"] >= limite), key=lambda m: (m["vu"], m["score"]), reverse=True)
+    d["maj"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    json.dump(d, open(DATA, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(len(d["maisons"]), "maisons, dernier mail", d["mail"])
+
+
+def txt(e):
+    return re.sub(r"\s+", " ", e.get_text()).strip() if e else ""
+
+
+def nombre(s):
+    m = re.search(r"\d[\d ]*(?:,\d+)?", s or "")
+    return float(m.group().replace(" ", "").replace(",", ".")) if m else None
+
+
+def entier(s):
+    n = nombre(s)
+    return int(n) if n is not None else None
+
+
+def prix(s):
+    m = re.search(r"(\d{1,3}(?: \d{3})+|\d{5,}) ?€", s or "")
+    return int(m.group(1).replace(" ", "")) if m else None
+
+
+def lien(h):
+    u = urlparse(h)
+    if u.netloc == "www.google.com" and u.path == "/url":
+        h = parse_qs(u.query).get("q", [""])[0]
+    return h if h.startswith("https://") else ""
+
+
+def public(s):
+    """Enlève les bouts de phrase qui parlent du trajet, du budget ou d'une personne."""
+    bouts = re.split(r"(?<=[;.])\s+(?=[A-ZÀ-Ý])|,\s+|\s*;\s*", s or "")
+    s = ", ".join(b.strip(" .;,") for b in bouts if b.strip(" .;,") and not prive(b))
+    return s[:1].upper() + s[1:] if s else ""
+
+
+def lire_mail(corps, jour):
+    soupe, tier, out = BeautifulSoup(corps, "html.parser"), "", []
+    for el in soupe.find_all(["div", "td"]):
+        s = txt(el)
+        if el.name == "div":
+            if re.fullmatch(r"tier [sabcd]", s, re.I):
+                tier = s[-1].upper()
+            elif re.fullmatch(r"à négocier", s, re.I):
+                tier = "N"
+            continue
+        h = el.get("height")
+        if h not in ("54", "34") or not re.fullmatch(r"\d{1,3}", s) or not tier:
+            continue
+        tete = el.find_parent("table").parent.find_parent("table")
+        cell = tete.parent
+        o = {"tier": tier, "score": int(s), "vu": jour, "fiche": {}}
+        zone = cell if h == "54" else tete
+        for a in zone.find_all("a", href=True):
+            u, n = lien(a["href"]), txt(a).lower()
+            m = re.search(r"imino\.be/\w+/publication/(" + UUID + ")", u)
+            if m:
+                o["id"] = m.group(1)
+            elif n == "agence" and "google.com/search" not in u:
+                o["agence"] = u
+        if "id" not in o:
+            continue
+        if h == "54":
+            d = tete.find("td").find_all("div")
+            o["ville"], o["adresse"] = txt(d[0]), txt(d[1]) if len(d) > 1 else ""
+            for x in [txt(c) for c in cell.find_all("div", recursive=False)]:
+                m = re.search(r"Coût total ([\d ]+)€", x)
+                if m:
+                    o["total"] = int(m.group(1).replace(" ", ""))
+                elif "€/m²" in x:
+                    o.setdefault("m2", x)
+                elif prix(x) and "prix" not in o:
+                    o["prix"] = prix(x)
+                elif re.match(r"\+ ?\S", x):
+                    o["plus"] = public(x[1:])
+                elif re.match(r"[−-] ?\S", x):
+                    o["moins"] = public(x[1:])
+            for td in cell.find_all("td"):
+                k = td.find(True, recursive=False)
+                kt = txt(k).lower() if k is not None and k.name == "div" else ""
+                reste = [txt(c) for c in td.find_all(True, recursive=False)[1:]]
+                if kt == "peb":
+                    o["peb"] = txt(td.find("td"))
+                elif kt in ("surface", "chambres") and reste:
+                    o[kt] = entier(reste[0])
+                elif kt == "gare" and reste:
+                    o["gare"], o["gareNom"] = nombre(reste[0]), reste[1] if len(reste) > 1 else ""
+                elif kt == "terrain" and reste and re.search(r"\d", reste[0]):
+                    o["terrain"] = reste[0]
+            for tr in cell.find_all("tr"):
+                c = tr.find_all("td", recursive=False)
+                if len(c) == 2 and not tr.find("table"):
+                    k = re.sub(r"^[^A-Za-zÀ-ÿ]+", "", txt(c[0]))
+                    if k in FICHE and txt(c[1]) and not prive(txt(c[1])):
+                        o["fiche"][k] = txt(c[1])
+            for sp in cell.find_all("span"):
+                m = re.match(r"(✅|❓|❌)?\s*(Jardin|Parking) ?: ?(.*)", txt(sp))
+                if m:
+                    o[m.group(2).lower()] = {"ok": m.group(1) == "✅", "t": m.group(3)}
+        else:
+            td = tete.find_all("td", recursive=True)
+            td = next((t for t in td if t.find("a", recursive=True) and "padding-left" in (t.get("style") or "")), None)
+            if td is None:
+                continue
+            d = [txt(c) for c in td.find_all("div", recursive=False)]
+            o["ville"], o["prix"] = txt(td.find("a")), prix(d[0])
+            m = re.search(r"PEB ([A-G]\+*)", d[0]); o["peb"] = m.group(1) if m else ""
+            m = re.search(r"(\d+) ch\.", d[0]); o["chambres"] = int(m.group(1)) if m else None
+            for x in d[1:]:
+                if x.startswith("Chauffage "):
+                    for p in x.split(" · "):
+                        m = re.match(r"(Chauffage|Électricité|Précompte) (.+)", p)
+                        if m:
+                            o["fiche"][m.group(1)] = m.group(2)
+                elif x.startswith("Trajet "):
+                    m = re.search(r"Gare ([\d,]+) km", x); o["gare"] = nombre(m.group(1)) if m else None
+                    for n in ("Jardin", "Parking"):
+                        m = re.search(n + r" (✅|❓|❌)([^·]*)", x)
+                        if m:
+                            o[n.lower()] = {"ok": m.group(1) == "✅", "t": m.group(2).strip() or ("confirmé" if m.group(1) == "✅" else "à vérifier")}
+                elif x and not x.startswith("Prix cible") and not re.fullmatch(r"(chercher l.agence|agence|portail)", x, re.I):
+                    p = x.split(" − ")
+                    if len(p) == 2:
+                        o["plus"], o["moins"] = public(p[0].lstrip("+ ")), public(p[1])
+                    else:
+                        o.setdefault("resume", public(x))
+        if o.get("ville") and o.get("prix"):
+            out.append({k: v for k, v in o.items() if v not in (None, "")})
+    return out
+
+
+def contenu(f):
+    d = json.load(open(f, encoding="utf-8"))
+    return d.get("result", d) if isinstance(d, dict) else d
+
+
+def mails(fichiers):
+    d = charge()
+    par = {m["id"]: m for m in d["maisons"]}
+    lus = []
+    for f in fichiers:
+        msg = contenu(f)["messages"][0]
+        if not re.match(r"Radar maison \d", msg.get("subject", "")):
+            print("ignoré :", f); continue
+        t = dt.datetime.fromisoformat(msg["date"].replace("Z", "+00:00"))
+        lus.append((t.date().isoformat(), msg["htmlBody"]))
+    for jour, corps in sorted(lus):
+        neuves = lire_mail(corps, jour)
+        print(jour, len(neuves), "maison(s)")
+        for m in neuves:
+            v = par.get(m["id"], {})
+            if v and v["vu"] > jour:
+                continue
+            m["premier"] = min(v.get("premier", jour), jour)
+            if v.get("prix") and v["prix"] > m["prix"]:
+                m["avant"] = v["prix"]
+            par[m["id"]] = {**v, **m}
+        d["mail"] = max(d["mail"], jour)
+    d["maisons"] = list(par.values())
+    ecrit(d)
+
+
+def ids():
+    l = [m["id"] for m in charge()["maisons"] if m.get("dispo") != "RETIREE"][:MAX_IDS]
+    for i in range(0, len(l), 20):
+        print(json.dumps(l[i:i + 20]))
+
+
+def annonces(fichiers):
+    """Les ids demandés sont ceux de la commande ids. Une annonce absente de la réponse est retirée."""
+    d, vus = charge(), {}
+    for f in fichiers:
+        for e in contenu(f)["estates"]:
+            vus[e["id"]] = e
+    if not vus:
+        sys.exit("aucune annonce dans la réponse, rien n'est changé")
+    demandes = [m["id"] for m in d["maisons"] if m.get("dispo") != "RETIREE"][:MAX_IDS]
+    for m in d["maisons"]:
+        e = vus.get(m["id"])
+        if e is None:
+            if m["id"] in demandes[:20 * len(fichiers)]:
+                m["dispo"] = "RETIREE"
+            continue
+        m["dispo"] = "RETIREE" if e.get("deleted") else e.get("availability") or "AVAILABLE"
+        p = (e.get("price") or {}).get("amount")
+        if p and int(p) != m["prix"]:
+            if p < m["prix"]:
+                m["avant"] = m["prix"]
+            m["prix"] = int(p)
+        photos = [x["smallUrl"] for x in e.get("pictures") or [] if str(x.get("smallUrl", "")).startswith("https://")]
+        if photos:
+            m["photos"] = photos[:30]
+        s = e.get("surface") or {}
+        if s.get("living"):
+            m.setdefault("surface", int(s["living"]))
+        a = e.get("address") or {}
+        if not m.get("adresse"):
+            m["adresse"] = a.get("fullAddress") or " ".join(str(a[k]) for k in ("street", "number", "locationDisplay") if a.get(k))
+        rc = (e.get("price") or {}).get("cadastralIncome")
+        if rc and not re.search(r"\d", m["fiche"].get("RC", "")):
+            m["fiche"]["RC"] = f"{int(rc)} € (non indexé, donnée Imino)"
+    ecrit(d)
+
+
+if __name__ == "__main__":
+    c = sys.argv[1] if len(sys.argv) > 1 else ""
+    if c == "mails": mails(sys.argv[2:])
+    elif c == "ids": ids()
+    elif c == "annonces": annonces(sys.argv[2:])
+    else: sys.exit(__doc__)

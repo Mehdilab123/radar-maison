@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Radar maison</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#2046b4">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232046b4'/><path d='M6 16 16 7l10 9v10H6z' fill='%23f6da6f'/></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1533);--ink:light-dark(#111e3b,#f2f5ff);--soft:light-dark(#4c597a,#b4bfdd);--line:light-dark(#d5dcee,#2b3a6b);--panel:light-dark(#eef2fc,#16224a);--blue:light-dark(#2046b4,#132d77);--link:light-dark(#2046b4,#a9c0ff);--yel:#f6da6f;--S:#1b7f3b;--A:#1f5faf;--B:#626262;--C:#b05f00;--D:#8e2b2b;--N:#6d28d9;--ok:light-dark(#1b7f3b,#5fd086);--ko:light-dark(#a32a2a,#ee8d8d)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Overpass,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}[hidden]{display:none!important}
+.in{max-width:1120px;margin:auto;padding:0 16px}
+header{background:var(--blue);color:#fff;padding:18px 0}
+header h1{font-size:26px;font-weight:800;line-height:1.1}header p{color:#d5def8;font-size:14px;margin-top:4px}
+.filtres{display:flex;flex-wrap:wrap;gap:8px;padding:14px 0}
+.filtres button,.filtres select{min-height:44px;padding:6px 15px;border-radius:99px;border:1px solid var(--line);background:var(--bg);font-weight:600;cursor:pointer}
+.filtres button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:transparent}
+#grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px 18px;padding-bottom:60px}
+.c{display:block;color:inherit;text-decoration:none}
+.im{position:relative;aspect-ratio:3/2;border-radius:14px;overflow:hidden;background:var(--panel)}
+.im img{width:100%;height:100%;object-fit:cover;display:block}
+.pl{display:inline-grid;place-items:center;min-width:44px;height:44px;padding:3px 8px 0;border-radius:9px;background:var(--c);color:#fff;font-weight:800;font-size:20px;line-height:1;box-shadow:inset 0 0 0 2px var(--c),inset 0 0 0 3px #fff}
+.im .pl{position:absolute;left:10px;top:10px}
+.px{background:var(--yel);color:#132d77;font-weight:800;border-radius:9px;padding:5px 11px 3px}
+.im .px{position:absolute;left:10px;bottom:10px}
+.c h2{font-size:18px;font-weight:800;margin-top:9px;line-height:1.2}.c p{color:var(--soft);font-size:14px}
+.et{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px 1px;border-radius:99px;background:var(--panel);margin:5px 6px 0 0}
+.et.ko{background:light-dark(#fbe3e0,#5a2020)}.et.op{background:light-dark(#fff0c2,#5b4710)}
+.off .im img{filter:grayscale(1);opacity:.6}
+#fiche{padding-bottom:60px}
+.retour{display:inline-flex;align-items:center;min-height:48px;color:var(--link);font-weight:600;text-decoration:none}
+.car{position:relative;margin:0 calc(50% - 50vw)}
+@media(min-width:760px){.car{margin:0}.piste{border-radius:16px}}
+.piste{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:var(--panel)}
+.piste::-webkit-scrollbar{display:none}
+.piste figure{flex:0 0 100%;margin:0;scroll-snap-align:center;scroll-snap-stop:always;height:min(68vw,560px);display:grid;place-items:center}
+.piste img{width:100%;height:100%;min-height:0;object-fit:contain}
+.piste .vide{color:var(--soft);font-size:15px}
+.car button{position:absolute;top:50%;translate:0 -50%;width:44px;height:44px;border-radius:50%;border:0;background:#132d77e0;color:#fff;cursor:pointer;display:grid;place-items:center}
+.car button svg{width:20px;height:20px}#av{left:10px}#ap{right:10px}
+#n{position:absolute;right:12px;bottom:12px;background:#132d77e0;color:#fff;font-weight:600;font-size:14px;border-radius:99px;padding:5px 12px 3px}
+.tete{display:flex;gap:14px;align-items:flex-start;margin-top:18px}.tete div{flex:1}.tete h2{font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.05;overflow-wrap:anywhere}.tete p{color:var(--soft);margin-top:4px}
+.tete .pl{min-width:62px;height:62px;font-size:29px;border-radius:12px}
+.prix{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:14px}.prix .px{font-size:24px}.prix span{color:var(--soft);font-size:14px}.prix .px{color:#132d77}
+.faits{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:14px;margin:20px 0;padding:16px 0;border-block:1px solid var(--line)}
+.faits b{display:block;font-size:19px;line-height:1.2}.faits span{color:var(--soft);font-size:14px}
+.deux{display:grid;gap:24px 40px}@media(min-width:760px){.deux{grid-template-columns:1fr 1fr}}
+.deux h3{font-size:18px;margin-bottom:6px}.deux p+p{margin-top:10px}
+dl{margin:0;display:grid;grid-template-columns:minmax(96px,auto) minmax(0,1fr);gap:7px 14px;font-size:15px}dt{color:var(--soft)}dd{margin:0;overflow-wrap:anywhere}
+.liens{margin-top:28px;font-size:15px;color:var(--soft)}.liens a{color:var(--link);display:inline-block;padding:10px 0;margin-right:18px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="in"><h1>Radar maison</h1><p id="etat" role="status">Chargement…</p></div></header>
+<main class="in">
+  <section id="liste">
+    <div class="filtres">
+      <button type="button" id="f-dispo" aria-pressed="true">Encore disponibles</button>
+      <button type="button" id="f-jour" aria-pressed="false">Dernier passage</button>
+      <button type="button" id="f-nego" aria-pressed="false">À négocier</button>
+      <select id="tri" aria-label="Trier"><option value="score">Meilleur score</option><option value="vu">Plus récentes</option><option value="prix">Prix croissant</option></select>
+    </div>
+    <div id="grille"></div>
+  </section>
+  <article id="fiche" hidden></article>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),ok=u=>/^https:\/\//.test(u||'')?esc(u):'';
+const eur=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,'\u00a0')+'\u00a0€',jour=d=>new Date(d+'T12:00').toLocaleDateString('fr-BE',{day:'numeric',month:'long'});
+const DISPO={AVAILABLE:'Disponible',OPTION:'Sous option',SOLD:'Vendue',RETIREE:'Annonce retirée'};
+let D={maisons:[],mail:''},posListe=0;
+const libre=m=>!m.dispo||m.dispo==='AVAILABLE',on=i=>$(i).getAttribute('aria-pressed')==='true';
+const etiq=m=>(libre(m)?'':`<span class="et ${m.dispo==='OPTION'?'op':'ko'}">${esc(DISPO[m.dispo]||'Indisponible')}</span>`)+(m.avant&&m.avant>m.prix?`<span class="et">Baissée de ${eur(m.avant-m.prix)}</span>`:'')+(m.tier==='N'?'<span class="et">À négocier</span>':'');
+const plaque=m=>`<span class="pl" style="--c:var(--${/^[SABCDN]$/.test(m.tier)?m.tier:'B'})" title="Score sur 100">${+m.score}</span>`;
+function liste(){
+  const t=$('tri').value,l=D.maisons.filter(m=>(!on('f-dispo')||libre(m))&&(!on('f-jour')||m.vu===D.mail)&&(on('f-nego')?m.tier==='N':true)).sort((a,b)=>(t==='prix'?a.prix-b.prix:t==='vu'?(b.vu>a.vu?1:b.vu<a.vu?-1:0):(a.tier==='N')-(b.tier==='N'))||b.score-a.score);
+  $('grille').innerHTML=l.map((m,i)=>`<a class="c${libre(m)?'':' off'}" href="#${esc(m.id)}"><div class="im">${ok(m.photos?.[0])?`<img src="${ok(m.photos[0])}" alt="" referrerpolicy="no-referrer" ${i>3?'loading="lazy"':''}>`:''}${plaque(m)}<span class="px">${eur(m.prix)}</span></div><h2>${esc(m.ville)}</h2><p>${[m.surface&&m.surface+' m²',m.chambres&&m.chambres+' ch.',m.peb&&'PEB '+m.peb,m.jardin?.ok&&'jardin',m.parking?.ok&&'parking'].filter(Boolean).map(esc).join(' · ')}</p>${etiq(m)}</a>`).join('')||'<p>Aucune maison avec ces filtres.</p>';
+}
+function fiche(m){
+  const ph=(m.photos||[]).map(ok).filter(Boolean),f=(k,v)=>v?`<div><b>${esc(v)}</b><span>${k}</span></div>`:'',av=(k,v)=>v?`<dt>${k}</dt><dd>${v.ok?'':'À vérifier : '}${esc(v.t)}</dd>`:'';
+  const carte='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((m.adresse||m.ville)+', Belgique');
+  $('fiche').innerHTML=`<a class="retour" href="#">Toutes les maisons</a>
+  <div class="car" role="group" aria-label="Photos"><div class="piste" id="piste" tabindex="0">${ph.map((u,i)=>`<figure><img src="${u}" alt="Photo ${i+1} sur ${ph.length}" referrerpolicy="no-referrer" ${i>1?'loading="lazy"':''}></figure>`).join('')||'<figure class="vide">Pas de photo pour cette maison</figure>'}</div>
+  ${ph.length>1?`<button type="button" id="av" aria-label="Photo précédente"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4 6.5 10l6 6"/></svg></button><button type="button" id="ap" aria-label="Photo suivante"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m7.500 4 6 6-6 6"/></svg></button><span id="n">1/${ph.length}</span>`:''}</div>
+  <div class="tete"><div><h2>${esc(m.ville)}</h2><p>${esc(m.adresse||'')}</p></div>${plaque(m)}</div>
+  <div class="prix"><b class="px">${eur(m.prix)}</b>${m.total?`<span>${eur(m.total)} avec les droits</span>`:''}${m.m2?`<span>${esc(m.m2)}</span>`:''}</div><div>${libre(m)&&m.dispo?'<span class="et">Disponible</span>':''}${etiq(m)}</div>
+  <div class="faits">${f('Surface',m.surface&&m.surface+' m²')}${f('Chambres',m.chambres)}${f('PEB',m.peb)}${f('Terrain',m.terrain)}${f(m.gareNom?'Gare de '+esc(m.gareNom):'Gare',m.gare!=null&&String(m.gare).replace('.',',')+' km')}</div>
+  <div class="deux"><div>${m.plus?`<h3 style="color:var(--ok)">Pour</h3><p>${esc(m.plus)}</p>`:''}${m.moins?`<h3 style="color:var(--ko);margin-top:16px">Contre</h3><p>${esc(m.moins)}</p>`:''}${m.resume?`<h3>En bref</h3><p>${esc(m.resume)}</p>`:''}</div>
+  <div><h3>Fiche technique</h3><dl>${av('Jardin',m.jardin)}${av('Parking',m.parking)}${Object.entries(m.fiche||{}).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div></div>
+  <p class="liens">${ok(m.agence)?`<a href="${ok(m.agence)}" rel="noopener">Site de l’agence</a>`:''}<a href="${esc(carte)}" rel="noopener">Voir sur la carte</a><a href="https://imino.be/fr/publication/${esc(m.id)}" rel="noopener">Annonce d’origine</a><br>Vue le ${jour(m.vu)}</p>`;
+  if(ph.length>1){
+    const p=$('piste'),i=()=>Math.round(p.scrollLeft/p.clientWidth),va=k=>p.scrollTo({left:((k+ph.length)%ph.length)*p.clientWidth,behavior:'smooth'});
+    p.onscroll=()=>{$('n').textContent=i()+1+'/'+ph.length};$('av').onclick=()=>va(i()-1);$('ap').onclick=()=>va(i()+1);
+    p.onkeydown=e=>{if(e.key==='ArrowRight'){e.preventDefault();va(i()+1)}if(e.key==='ArrowLeft'){e.preventDefault();va(i()-1)}};
+  }
+  for(const im of $('fiche').querySelectorAll('.piste img'))im.onerror=()=>{const s=document.createElement('span');s.className='vide';s.textContent='Photo indisponible';im.replaceWith(s)};
+}
+function route(){
+  const id=decodeURIComponent(location.hash.slice(1)),m=id&&D.maisons.find(x=>x.id===id),etait=!$('liste').hidden;
+  if(m){if(etait)posListe=scrollY;fiche(m);document.title=m.ville+' · Radar maison';scrollTo(0,0)}else document.title='Radar maison';
+  $('fiche').hidden=!m;$('liste').hidden=!!m;if(!m&&!etait)scrollTo(0,posListe);
+  if(id&&!m)$('etat').textContent='Cette maison n’est plus dans la liste.';
+}
+for(const i of['f-dispo','f-jour','f-nego'])$(i).onclick=()=>{$(i).setAttribute('aria-pressed',String(!on(i)));liste()};
+$('tri').onchange=liste;addEventListener('hashchange',route);
+fetch('maisons.json?t='+Math.floor(Date.now()/6e5)).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;$('etat').textContent=`${d.maisons.filter(libre).length} maisons disponibles, mises à jour le ${new Date(d.maj).toLocaleString('fr-BE',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}`;liste();route()}).catch(()=>{$('etat').textContent='Les données n’ont pas pu être chargées. Recharge la page.'});
+}
+</script>
+</body>
+</html>
