@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-23T10:00:49Z",
+ "maj": "2026-12-23T10:53:44Z",
  "mail": "2026-12-22",
  "maisons": [
   {
@@ -62,7 +62,17 @@
    ],
    "lat": 50.8974,
    "lng": 4.2293,
-   "enligne": "2026-12-22"
+   "enligne": "2026-12-22",
+   "pres": {
+    "BUS_STOP": 36,
+    "BAKERY": 95,
+    "SUPERMARKET": 893,
+    "SCHOOL": 949,
+    "PARK": 1740,
+    "TRAIN_STATION": 1783,
+    "PHARMACY": 1969,
+    "HOSPITAL": 2692
+   }
   },
   {
    "tier": "A",
@@ -129,7 +139,18 @@
    ],
    "lat": 50.9382,
    "lng": 4.0231,
-   "enligne": "2026-12-21"
+   "enligne": "2026-12-21",
+   "pres": {
+    "BUS_STOP": 14,
+    "PHARMACY": 146,
+    "PARK": 241,
+    "SCHOOL": 270,
+    "BAKERY": 298,
+    "SUPERMARKET": 419,
+    "CHILDCARE": 447,
+    "HOSPITAL": 498,
+    "TRAIN_STATION": 1121
+   }
   },
   {
    "tier": "A",
@@ -209,7 +230,17 @@
      "2026-12-22",
      310000
     ]
-   ]
+   ],
+   "pres": {
+    "SUPERMARKET": 210,
+    "BUS_STOP": 267,
+    "BAKERY": 773,
+    "SCHOOL": 891,
+    "PHARMACY": 942,
+    "TRAIN_STATION": 1099,
+    "PARK": 1182,
+    "CHILDCARE": 1619
+   }
   },
   {
    "tier": "B",
@@ -272,7 +303,18 @@
    ],
    "lat": 50.7199,
    "lng": 4.1979,
-   "enligne": "2026-12-20"
+   "enligne": "2026-12-20",
+   "pres": {
+    "BUS_STOP": 43,
+    "PARK": 113,
+    "SCHOOL": 161,
+    "PHARMACY": 383,
+    "BAKERY": 1306,
+    "SUPERMARKET": 1485,
+    "TRAIN_STATION": 1725,
+    "HOSPITAL": 2670,
+    "CHILDCARE": 2743
+   }
   },
   {
    "tier": "A",
@@ -330,7 +372,18 @@
    ],
    "lat": 50.7387,
    "lng": 4.2352,
-   "enligne": "2026-12-18"
+   "enligne": "2026-12-18",
+   "pres": {
+    "SCHOOL": 39,
+    "BUS_STOP": 50,
+    "CHILDCARE": 76,
+    "PHARMACY": 110,
+    "PARK": 141,
+    "SUPERMARKET": 183,
+    "BAKERY": 237,
+    "TRAIN_STATION": 665,
+    "HOSPITAL": 725
+   }
   },
   {
    "tier": "B",
@@ -394,7 +447,20 @@
    ],
    "lat": 50.9217,
    "lng": 4.3908,
-   "enligne": "2026-12-17"
+   "enligne": "2026-12-17",
+   "pres": {
+    "BUS_STOP": 122,
+    "PHARMACY": 572,
+    "SUPERMARKET": 605,
+    "PARK": 850,
+    "SCHOOL": 1420,
+    "TRAM_STOP": 1496,
+    "BAKERY": 1534,
+    "HOSPITAL": 1580,
+    "CHILDCARE": 1963,
+    "TRAIN_STATION": 2414,
+    "METRO_STATION": 4739
+   }
   },
   {
    "tier": "A",
@@ -457,7 +523,18 @@
    ],
    "lat": 50.8776,
    "lng": 4.0921,
-   "enligne": "2026-12-17"
+   "enligne": "2026-12-17",
+   "pres": {
+    "BAKERY": 81,
+    "CHILDCARE": 154,
+    "SCHOOL": 269,
+    "PHARMACY": 288,
+    "PARK": 312,
+    "BUS_STOP": 379,
+    "TRAIN_STATION": 589,
+    "SUPERMARKET": 709,
+    "HOSPITAL": 7801
+   }
   },
   {
    "tier": "S",
@@ -539,7 +616,18 @@
      "2026-12-15",
      297000
     ]
-   ]
+   ],
+   "pres": {
+    "BUS_STOP": 91,
+    "PARK": 200,
+    "SCHOOL": 671,
+    "SUPERMARKET": 731,
+    "TRAIN_STATION": 811,
+    "PHARMACY": 851,
+    "BAKERY": 1004,
+    "HOSPITAL": 1065,
+    "CHILDCARE": 2362
+   }
   },
   {
    "tier": "A",
@@ -607,7 +695,18 @@
    ],
    "lat": 50.75,
    "lng": 4.2644,
-   "enligne": "2026-12-16"
+   "enligne": "2026-12-16",
+   "pres": {
+    "BUS_STOP": 44,
+    "TRAIN_STATION": 199,
+    "PHARMACY": 250,
+    "SUPERMARKET": 333,
+    "SCHOOL": 347,
+    "CHILDCARE": 415,
+    "PARK": 472,
+    "BAKERY": 581,
+    "HOSPITAL": 3127
+   }
   },
   {
    "tier": "A",
@@ -713,7 +812,18 @@
    ],
    "lat": 50.7439,
    "lng": 4.2653,
-   "enligne": "2026-12-15"
+   "enligne": "2026-12-15",
+   "pres": {
+    "CHILDCARE": 53,
+    "SUPERMARKET": 218,
+    "BAKERY": 257,
+    "BUS_STOP": 272,
+    "PHARMACY": 327,
+    "PARK": 478,
+    "SCHOOL": 621,
+    "TRAIN_STATION": 865,
+    "HOSPITAL": 2920
+   }
   },
   {
    "tier": "B",
@@ -783,7 +893,18 @@
    ],
    "lat": 50.9243,
    "lng": 4.0022,
-   "enligne": "2026-12-15"
+   "enligne": "2026-12-15",
+   "pres": {
+    "BUS_STOP": 134,
+    "SCHOOL": 144,
+    "PHARMACY": 205,
+    "PARK": 411,
+    "SUPERMARKET": 461,
+    "BAKERY": 1413,
+    "HOSPITAL": 1638,
+    "CHILDCARE": 1706,
+    "TRAIN_STATION": 1828
+   }
   },
   {
    "tier": "A",
@@ -838,7 +959,20 @@
    ],
    "lat": 50.8744,
    "lng": 4.2881,
-   "enligne": "2026-12-04"
+   "enligne": "2026-12-04",
+   "pres": {
+    "SCHOOL": 136,
+    "BUS_STOP": 181,
+    "TRAIN_STATION": 233,
+    "TRAM_STOP": 245,
+    "SUPERMARKET": 355,
+    "PHARMACY": 423,
+    "PARK": 482,
+    "CHILDCARE": 1159,
+    "BAKERY": 1219,
+    "HOSPITAL": 1505,
+    "METRO_STATION": 3228
+   }
   },
   {
    "tier": "N",
@@ -898,7 +1032,17 @@
    "adresse": "Moorselbaan 264 , 9300 Aalst",
    "lat": 50.9438,
    "lng": 4.0609,
-   "enligne": "2026-12-14"
+   "enligne": "2026-12-14",
+   "pres": {
+    "BUS_STOP": 226,
+    "PARK": 292,
+    "HOSPITAL": 430,
+    "SCHOOL": 503,
+    "PHARMACY": 592,
+    "SUPERMARKET": 867,
+    "TRAIN_STATION": 1506,
+    "BAKERY": 1529
+   }
   },
   {
    "tier": "A",
@@ -973,7 +1117,18 @@
    ],
    "lat": 50.9655,
    "lng": 3.9928,
-   "enligne": "2026-12-11"
+   "enligne": "2026-12-11",
+   "pres": {
+    "BUS_STOP": 322,
+    "SCHOOL": 417,
+    "PARK": 443,
+    "BAKERY": 591,
+    "PHARMACY": 731,
+    "TRAIN_STATION": 745,
+    "SUPERMARKET": 1078,
+    "HOSPITAL": 1560,
+    "CHILDCARE": 2608
+   }
   },
   {
    "tier": "N",
@@ -1041,7 +1196,17 @@
      "2026-12-11",
      369000
     ]
-   ]
+   ],
+   "pres": {
+    "BUS_STOP": 27,
+    "TRAIN_STATION": 565,
+    "SCHOOL": 837,
+    "PARK": 983,
+    "PHARMACY": 1006,
+    "BAKERY": 1051,
+    "SUPERMARKET": 1451,
+    "HOSPITAL": 2563
+   }
   },
   {
    "tier": "A",
@@ -1106,7 +1271,18 @@
    ],
    "lat": 50.9272,
    "lng": 4.006,
-   "enligne": "2026-12-11"
+   "enligne": "2026-12-11",
+   "pres": {
+    "BUS_STOP": 314,
+    "SUPERMARKET": 354,
+    "SCHOOL": 464,
+    "PHARMACY": 475,
+    "PARK": 740,
+    "BAKERY": 1027,
+    "HOSPITAL": 1223,
+    "CHILDCARE": 1290,
+    "TRAIN_STATION": 2243
+   }
   },
   {
    "tier": "N",
@@ -1157,7 +1333,20 @@
    "adresse": "Ridderstraat 53, 1930 Zaventem",
    "lat": 50.8842,
    "lng": 4.468,
-   "enligne": "2026-12-11"
+   "enligne": "2026-12-11",
+   "pres": {
+    "PARK": 148,
+    "BAKERY": 229,
+    "BUS_STOP": 233,
+    "SUPERMARKET": 267,
+    "PHARMACY": 307,
+    "TRAIN_STATION": 359,
+    "SCHOOL": 374,
+    "CHILDCARE": 664,
+    "TRAM_STOP": 2407,
+    "HOSPITAL": 3750,
+    "METRO_STATION": 3980
+   }
   },
   {
    "tier": "A",
@@ -1263,7 +1452,18 @@
    ],
    "lat": 50.968,
    "lng": 3.9882,
-   "enligne": "2026-12-10"
+   "enligne": "2026-12-10",
+   "pres": {
+    "PARK": 76,
+    "BUS_STOP": 128,
+    "SCHOOL": 279,
+    "BAKERY": 306,
+    "TRAIN_STATION": 331,
+    "PHARMACY": 418,
+    "SUPERMARKET": 787,
+    "HOSPITAL": 1222,
+    "CHILDCARE": 2226
+   }
   },
   {
    "tier": "N",
@@ -1308,7 +1508,18 @@
    "adresse": "Sint-Martinusstraat 28 G, 1700 Dilbeek",
    "lat": 50.8628,
    "lng": 4.2148,
-   "enligne": "2026-12-11"
+   "enligne": "2026-12-11",
+   "pres": {
+    "SCHOOL": 161,
+    "BUS_STOP": 202,
+    "SUPERMARKET": 726,
+    "TRAIN_STATION": 779,
+    "PARK": 1436,
+    "PHARMACY": 1535,
+    "BAKERY": 2136,
+    "CHILDCARE": 2457,
+    "HOSPITAL": 5409
+   }
   },
   {
    "tier": "A",
@@ -1371,7 +1582,18 @@
      "2026-12-11",
      230000
     ]
-   ]
+   ],
+   "pres": {
+    "BUS_STOP": 20,
+    "SCHOOL": 931,
+    "TRAIN_STATION": 981,
+    "PARK": 1068,
+    "SUPERMARKET": 1784,
+    "PHARMACY": 1829,
+    "CHILDCARE": 2833,
+    "BAKERY": 2838,
+    "HOSPITAL": 9188
+   }
   },
   {
    "tier": "A",
@@ -1428,7 +1650,18 @@
    ],
    "lat": 50.9488,
    "lng": 4.0503,
-   "enligne": "2026-12-10"
+   "enligne": "2026-12-10",
+   "pres": {
+    "SCHOOL": 232,
+    "BUS_STOP": 353,
+    "SUPERMARKET": 412,
+    "PARK": 465,
+    "HOSPITAL": 659,
+    "PHARMACY": 768,
+    "TRAIN_STATION": 1001,
+    "BAKERY": 1275,
+    "CHILDCARE": 2691
+   }
   },
   {
    "tier": "N",
@@ -1468,7 +1701,20 @@
    "adresse": "Vorstsesteenweg 140 1601 Sint-Pieters-Leeuw",
    "lat": 50.7942,
    "lng": 4.2995,
-   "enligne": "2026-12-11"
+   "enligne": "2026-12-11",
+   "pres": {
+    "PARK": 126,
+    "BUS_STOP": 173,
+    "SCHOOL": 389,
+    "PHARMACY": 460,
+    "BAKERY": 471,
+    "TRAIN_STATION": 474,
+    "SUPERMARKET": 677,
+    "TRAM_STOP": 1345,
+    "CHILDCARE": 1715,
+    "METRO_STATION": 2552,
+    "HOSPITAL": 3192
+   }
   },
   {
    "tier": "N",
@@ -1517,7 +1763,20 @@
    "adresse": "Rue de l'Agrafe 29 1070 Anderlecht",
    "lat": 50.8411,
    "lng": 4.3133,
-   "enligne": "2026-12-11"
+   "enligne": "2026-12-11",
+   "pres": {
+    "PARK": 45,
+    "BUS_STOP": 123,
+    "METRO_STATION": 173,
+    "BAKERY": 283,
+    "PHARMACY": 327,
+    "SCHOOL": 327,
+    "SUPERMARKET": 370,
+    "HOSPITAL": 522,
+    "TRAM_STOP": 565,
+    "CHILDCARE": 620,
+    "TRAIN_STATION": 1189
+   }
   },
   {
    "tier": "A",
@@ -1574,7 +1833,18 @@
    ],
    "lat": 50.9398,
    "lng": 4.0227,
-   "enligne": "2026-12-10"
+   "enligne": "2026-12-10",
+   "pres": {
+    "SCHOOL": 120,
+    "PHARMACY": 152,
+    "BUS_STOP": 161,
+    "BAKERY": 238,
+    "PARK": 336,
+    "SUPERMARKET": 515,
+    "CHILDCARE": 538,
+    "HOSPITAL": 622,
+    "TRAIN_STATION": 954
+   }
   },
   {
    "tier": "A",
@@ -1643,7 +1913,18 @@
    ],
    "lat": 50.9354,
    "lng": 4.031,
-   "enligne": "2026-12-10"
+   "enligne": "2026-12-10",
+   "pres": {
+    "PARK": 187,
+    "SCHOOL": 214,
+    "SUPERMARKET": 259,
+    "BUS_STOP": 289,
+    "PHARMACY": 321,
+    "BAKERY": 517,
+    "HOSPITAL": 886,
+    "CHILDCARE": 932,
+    "TRAIN_STATION": 1032
+   }
   },
   {
    "tier": "B",
@@ -1707,7 +1988,17 @@
    ],
    "lat": 50.8281,
    "lng": 4.0189,
-   "enligne": "2026-12-11"
+   "enligne": "2026-12-11",
+   "pres": {
+    "PARK": 104,
+    "SCHOOL": 131,
+    "BUS_STOP": 233,
+    "PHARMACY": 361,
+    "SUPERMARKET": 418,
+    "BAKERY": 579,
+    "TRAIN_STATION": 1362,
+    "CHILDCARE": 1512
+   }
   },
   {
    "tier": "B",
@@ -1776,7 +2067,15 @@
    ],
    "lat": 50.759,
    "lng": 4.1084,
-   "enligne": "2026-12-11"
+   "enligne": "2026-12-11",
+   "pres": {
+    "BUS_STOP": 180,
+    "SCHOOL": 831,
+    "BAKERY": 1524,
+    "PHARMACY": 1699,
+    "TRAIN_STATION": 7707,
+    "HOSPITAL": 8635
+   }
   },
   {
    "tier": "C",
@@ -1823,7 +2122,17 @@
    "adresse": "Zijpstraat 22 1755 GOOIK",
    "lat": 50.7909,
    "lng": 4.1144,
-   "enligne": "2026-12-11"
+   "enligne": "2026-12-11",
+   "pres": {
+    "BUS_STOP": 326,
+    "SCHOOL": 434,
+    "PARK": 524,
+    "SUPERMARKET": 1085,
+    "PHARMACY": 1093,
+    "BAKERY": 1487,
+    "HOSPITAL": 7766,
+    "TRAIN_STATION": 8226
+   }
   },
   {
    "tier": "N",
@@ -1878,7 +2187,18 @@
    "adresse": "Lange Minnestraat 106, 9280 Lebbeke",
    "lat": 50.9863,
    "lng": 4.1469,
-   "enligne": "2026-12-10"
+   "enligne": "2026-12-10",
+   "pres": {
+    "BUS_STOP": 162,
+    "PHARMACY": 316,
+    "SCHOOL": 358,
+    "SUPERMARKET": 505,
+    "PARK": 536,
+    "TRAIN_STATION": 747,
+    "CHILDCARE": 1506,
+    "BAKERY": 1813,
+    "HOSPITAL": 5053
+   }
   },
   {
    "tier": "A",
@@ -1948,7 +2268,18 @@
    ],
    "lat": 50.9427,
    "lng": 4.0498,
-   "enligne": "2026-12-10"
+   "enligne": "2026-12-10",
+   "pres": {
+    "BUS_STOP": 120,
+    "SCHOOL": 139,
+    "PHARMACY": 257,
+    "SUPERMARKET": 296,
+    "HOSPITAL": 364,
+    "PARK": 504,
+    "TRAIN_STATION": 727,
+    "BAKERY": 806,
+    "CHILDCARE": 2366
+   }
   },
   {
    "tier": "S",
@@ -2023,7 +2354,18 @@
    ],
    "lat": 50.9129,
    "lng": 4.0308,
-   "enligne": "2026-12-10"
+   "enligne": "2026-12-10",
+   "pres": {
+    "BUS_STOP": 105,
+    "PHARMACY": 226,
+    "SCHOOL": 349,
+    "TRAIN_STATION": 840,
+    "PARK": 1086,
+    "SUPERMARKET": 1677,
+    "BAKERY": 2163,
+    "CHILDCARE": 2259,
+    "HOSPITAL": 2604
+   }
   },
   {
    "tier": "A",
@@ -2053,7 +2395,17 @@
    "adresse": "Kwadestraat-Noord 17, 9400 Ninove",
    "lat": 50.8418,
    "lng": 4.0272,
-   "enligne": "2026-12-09"
+   "enligne": "2026-12-09",
+   "pres": {
+    "BUS_STOP": 153,
+    "TRAIN_STATION": 272,
+    "SCHOOL": 299,
+    "SUPERMARKET": 383,
+    "BAKERY": 427,
+    "PHARMACY": 447,
+    "CHILDCARE": 592,
+    "PARK": 1268
+   }
   },
   {
    "tier": "A",
@@ -2080,7 +2432,18 @@
    "adresse": "Hof ter Lokerenstraat 32, 9320 Erembodegem, België",
    "lat": 50.9133,
    "lng": 4.0288,
-   "enligne": "2026-12-09"
+   "enligne": "2026-12-09",
+   "pres": {
+    "BUS_STOP": 81,
+    "PHARMACY": 248,
+    "SCHOOL": 363,
+    "TRAIN_STATION": 809,
+    "PARK": 1174,
+    "SUPERMARKET": 1619,
+    "BAKERY": 2065,
+    "CHILDCARE": 2189,
+    "HOSPITAL": 2510
+   }
   },
   {
    "tier": "A",
@@ -2121,7 +2484,20 @@
    "adresse": "Boomkwekerijstraat, 183, 1601 Sint-Pieters-Leeuw",
    "lat": 50.785,
    "lng": 4.2912,
-   "enligne": "2026-12-10"
+   "enligne": "2026-12-10",
+   "pres": {
+    "SCHOOL": 62,
+    "BUS_STOP": 144,
+    "BAKERY": 160,
+    "PHARMACY": 178,
+    "PARK": 376,
+    "TRAIN_STATION": 727,
+    "SUPERMARKET": 965,
+    "TRAM_STOP": 1863,
+    "CHILDCARE": 2676,
+    "METRO_STATION": 3487,
+    "HOSPITAL": 3645
+   }
   },
   {
    "tier": "A",
@@ -2173,7 +2549,18 @@
    "adresse": "Arbeidstraat 29, 9300 Aalst",
    "lat": 50.9372,
    "lng": 4.0324,
-   "enligne": "2026-12-09"
+   "enligne": "2026-12-09",
+   "pres": {
+    "PHARMACY": 106,
+    "SCHOOL": 111,
+    "BUS_STOP": 179,
+    "SUPERMARKET": 248,
+    "PARK": 265,
+    "BAKERY": 409,
+    "TRAIN_STATION": 817,
+    "HOSPITAL": 1018,
+    "CHILDCARE": 1039
+   }
   },
   {
    "tier": "N",
@@ -2207,7 +2594,17 @@
    "adresse": "Land van Aalststraat 1B, 9310 Moorsel",
    "lat": 50.9394,
    "lng": 4.1014,
-   "enligne": "2026-12-09"
+   "enligne": "2026-12-09",
+   "pres": {
+    "BUS_STOP": 203,
+    "BAKERY": 920,
+    "PHARMACY": 953,
+    "SUPERMARKET": 995,
+    "SCHOOL": 1136,
+    "PARK": 1562,
+    "HOSPITAL": 3308,
+    "TRAIN_STATION": 3908
+   }
   },
   {
    "tier": "A",
@@ -2255,7 +2652,17 @@
    "adresse": "1480 Tubize",
    "lat": 50.7054,
    "lng": 4.2014,
-   "enligne": "2026-12-10"
+   "enligne": "2026-12-10",
+   "pres": {
+    "BUS_STOP": 417,
+    "SUPERMARKET": 605,
+    "PHARMACY": 640,
+    "BAKERY": 901,
+    "SCHOOL": 992,
+    "PARK": 1217,
+    "HOSPITAL": 1402,
+    "TRAIN_STATION": 1546
+   }
   },
   {
    "tier": "A",
@@ -2324,7 +2731,18 @@
    "adresse": "Bolleweg 97, 9300 Aalst",
    "lat": 50.9447,
    "lng": 4.0481,
-   "enligne": "2026-12-10"
+   "enligne": "2026-12-10",
+   "pres": {
+    "BUS_STOP": 94,
+    "SCHOOL": 267,
+    "PHARMACY": 287,
+    "PARK": 327,
+    "SUPERMARKET": 348,
+    "HOSPITAL": 484,
+    "TRAIN_STATION": 635,
+    "BAKERY": 865,
+    "CHILDCARE": 2337
+   }
   },
   {
    "tier": "A",
@@ -2408,7 +2826,20 @@
      "2026-12-09",
      349000
     ]
-   ]
+   ],
+   "pres": {
+    "PARK": 305,
+    "CHILDCARE": 410,
+    "BAKERY": 447,
+    "SCHOOL": 488,
+    "BUS_STOP": 492,
+    "PHARMACY": 595,
+    "SUPERMARKET": 773,
+    "HOSPITAL": 1009,
+    "TRAM_STOP": 1399,
+    "METRO_STATION": 2049,
+    "TRAIN_STATION": 3736
+   }
   },
   {
    "tier": "A",
@@ -2462,7 +2893,18 @@
    "adresse": "Kasteelstraat 10, 9340 Lede, België",
    "lat": 50.9681,
    "lng": 3.9834,
-   "enligne": "2026-12-09"
+   "enligne": "2026-12-09",
+   "pres": {
+    "PARK": 19,
+    "BAKERY": 197,
+    "SCHOOL": 233,
+    "BUS_STOP": 290,
+    "TRAIN_STATION": 322,
+    "PHARMACY": 351,
+    "SUPERMARKET": 473,
+    "HOSPITAL": 889,
+    "CHILDCARE": 1897
+   }
   },
   {
    "tier": "N",
@@ -2493,7 +2935,18 @@
    "adresse": "Meidoornlaan 44, 9320 Aalst, België",
    "lat": 50.9155,
    "lng": 4.0261,
-   "enligne": "2026-12-09"
+   "enligne": "2026-12-09",
+   "pres": {
+    "BUS_STOP": 207,
+    "PHARMACY": 534,
+    "SCHOOL": 629,
+    "TRAIN_STATION": 983,
+    "PARK": 1243,
+    "SUPERMARKET": 1509,
+    "BAKERY": 1777,
+    "HOSPITAL": 2225,
+    "CHILDCARE": 2248
+   }
   },
   {
    "tier": "B",
@@ -2523,7 +2976,18 @@
    "adresse": "Bakkersstraat 5 Dendermonde",
    "lat": 50.996,
    "lng": 4.1347,
-   "enligne": "2026-12-09"
+   "enligne": "2026-12-09",
+   "pres": {
+    "BUS_STOP": 136,
+    "SCHOOL": 190,
+    "SUPERMARKET": 212,
+    "CHILDCARE": 268,
+    "BAKERY": 483,
+    "PHARMACY": 588,
+    "PARK": 806,
+    "TRAIN_STATION": 1031,
+    "HOSPITAL": 3715
+   }
   },
   {
    "tier": "B",
@@ -2565,7 +3029,18 @@
    "adresse": "Dworpsestraat 137 1650 BEERSEL",
    "lat": 50.7602,
    "lng": 4.2788,
-   "enligne": "2026-12-10"
+   "enligne": "2026-12-10",
+   "pres": {
+    "PARK": 165,
+    "BAKERY": 243,
+    "SCHOOL": 321,
+    "BUS_STOP": 330,
+    "TRAIN_STATION": 750,
+    "SUPERMARKET": 1190,
+    "CHILDCARE": 1253,
+    "PHARMACY": 1770,
+    "HOSPITAL": 4593
+   }
   },
   {
    "tier": "B",
@@ -2620,7 +3095,17 @@
      "2026-12-09",
      299500
     ]
-   ]
+   ],
+   "pres": {
+    "SUPERMARKET": 390,
+    "BUS_STOP": 454,
+    "SCHOOL": 624,
+    "PHARMACY": 704,
+    "BAKERY": 1852,
+    "PARK": 2626,
+    "TRAIN_STATION": 3962,
+    "HOSPITAL": 3983
+   }
   },
   {
    "tier": "C",
@@ -2668,7 +3153,17 @@
    "adresse": "Berenhoek 32, 9450 Haaltert",
    "lat": 50.873,
    "lng": 3.9571,
-   "enligne": "2026-12-10"
+   "enligne": "2026-12-10",
+   "pres": {
+    "BUS_STOP": 152,
+    "SCHOOL": 2170,
+    "PHARMACY": 2269,
+    "BAKERY": 2285,
+    "SUPERMARKET": 2292,
+    "CHILDCARE": 2580,
+    "TRAIN_STATION": 4551,
+    "HOSPITAL": 8125
+   }
   },
   {
    "tier": "S",
@@ -2735,7 +3230,18 @@
    ],
    "lat": 50.8569,
    "lng": 4.0529,
-   "enligne": "2026-12-09"
+   "enligne": "2026-12-09",
+   "pres": {
+    "TRAIN_STATION": 69,
+    "BUS_STOP": 115,
+    "SCHOOL": 270,
+    "PARK": 922,
+    "SUPERMARKET": 2117,
+    "PHARMACY": 2266,
+    "CHILDCARE": 2500,
+    "BAKERY": 2870,
+    "HOSPITAL": 9013
+   }
   },
   {
    "tier": "A",
@@ -2793,7 +3299,18 @@
    ],
    "lat": 50.9388,
    "lng": 4.0221,
-   "enligne": "2026-12-08"
+   "enligne": "2026-12-08",
+   "pres": {
+    "BUS_STOP": 87,
+    "PHARMACY": 213,
+    "SCHOOL": 239,
+    "BAKERY": 293,
+    "PARK": 321,
+    "CHILDCARE": 426,
+    "HOSPITAL": 501,
+    "SUPERMARKET": 501,
+    "TRAIN_STATION": 1076
+   }
   },
   {
    "tier": "A",
@@ -2868,7 +3385,18 @@
    ],
    "lat": 50.9425,
    "lng": 4.0295,
-   "enligne": "2026-12-08"
+   "enligne": "2026-12-08",
+   "pres": {
+    "BUS_STOP": 49,
+    "PHARMACY": 80,
+    "SCHOOL": 163,
+    "PARK": 393,
+    "BAKERY": 400,
+    "SUPERMARKET": 422,
+    "TRAIN_STATION": 697,
+    "CHILDCARE": 1097,
+    "HOSPITAL": 1156
+   }
   },
   {
    "tier": "B",
@@ -2941,7 +3469,17 @@
    ],
    "lat": 50.8411,
    "lng": 4.0289,
-   "enligne": "2026-12-08"
+   "enligne": "2026-12-08",
+   "pres": {
+    "BUS_STOP": 222,
+    "TRAIN_STATION": 261,
+    "SUPERMARKET": 325,
+    "SCHOOL": 330,
+    "PHARMACY": 448,
+    "CHILDCARE": 454,
+    "BAKERY": 516,
+    "PARK": 1243
+   }
   },
   {
    "tier": "A",
@@ -3006,7 +3544,18 @@
    ],
    "lat": 50.9434,
    "lng": 4.0496,
-   "enligne": "2026-12-08"
+   "enligne": "2026-12-08",
+   "pres": {
+    "BUS_STOP": 104,
+    "SCHOOL": 175,
+    "PHARMACY": 260,
+    "SUPERMARKET": 310,
+    "HOSPITAL": 365,
+    "PARK": 486,
+    "TRAIN_STATION": 711,
+    "BAKERY": 836,
+    "CHILDCARE": 2376
+   }
   },
   {
    "tier": "B",
@@ -3114,7 +3663,18 @@
    ],
    "lat": 50.9986,
    "lng": 4.1528,
-   "enligne": "2026-12-09"
+   "enligne": "2026-12-09",
+   "pres": {
+    "BUS_STOP": 72,
+    "SCHOOL": 311,
+    "PHARMACY": 343,
+    "TRAIN_STATION": 1040,
+    "BAKERY": 1367,
+    "PARK": 1419,
+    "SUPERMARKET": 1493,
+    "CHILDCARE": 1571,
+    "HOSPITAL": 4148
+   }
   },
   {
    "tier": "B",
@@ -3182,7 +3742,17 @@
    ],
    "lat": 50.8311,
    "lng": 4.0231,
-   "enligne": "2026-12-08"
+   "enligne": "2026-12-08",
+   "pres": {
+    "BAKERY": 148,
+    "PARK": 167,
+    "SUPERMARKET": 170,
+    "SCHOOL": 183,
+    "PHARMACY": 273,
+    "BUS_STOP": 392,
+    "TRAIN_STATION": 952,
+    "CHILDCARE": 1066
+   }
   },
   {
    "tier": "C",
@@ -3237,7 +3807,17 @@
    "adresse": "Heldergemstraat 43, 9450 Haaltert, Belgium",
    "lat": 50.8778,
    "lng": 3.9568,
-   "enligne": "2026-12-08"
+   "enligne": "2026-12-08",
+   "pres": {
+    "BUS_STOP": 24,
+    "PHARMACY": 1807,
+    "SUPERMARKET": 1884,
+    "BAKERY": 1995,
+    "SCHOOL": 2017,
+    "CHILDCARE": 2301,
+    "TRAIN_STATION": 4101,
+    "HOSPITAL": 7685
+   }
   },
   {
    "tier": "S",
@@ -3319,7 +3899,18 @@
      "2026-11-15",
      310000
     ]
-   ]
+   ],
+   "pres": {
+    "BUS_STOP": 799,
+    "SCHOOL": 837,
+    "SUPERMARKET": 974,
+    "PARK": 983,
+    "CHILDCARE": 1063,
+    "PHARMACY": 1246,
+    "BAKERY": 1253,
+    "TRAIN_STATION": 1386,
+    "HOSPITAL": 6213
+   }
   },
   {
    "tier": "S",
@@ -3383,7 +3974,18 @@
    ],
    "lat": 50.8969,
    "lng": 4.0671,
-   "enligne": "2026-10-22"
+   "enligne": "2026-10-22",
+   "pres": {
+    "SCHOOL": 74,
+    "BUS_STOP": 166,
+    "PHARMACY": 568,
+    "SUPERMARKET": 631,
+    "TRAIN_STATION": 635,
+    "BAKERY": 639,
+    "PARK": 775,
+    "CHILDCARE": 2896,
+    "HOSPITAL": 5272
+   }
   },
   {
    "tier": "A",
@@ -3446,7 +4048,18 @@
     "https://thumbs.zabun.be/28e_jZ-C-HJNp8Hw2rck46uYpu4=/600x400/filters:image-format(pjpg)/1760/ca4f789dc3221f1204a41c865078d51f6c8790a431878b38f43a297ea4348acc.jpg/Foobar"
    ],
    "lat": 50.939,
-   "lng": 4.0196
+   "lng": 4.0196,
+   "pres": {
+    "BUS_STOP": 16,
+    "PHARMACY": 177,
+    "BAKERY": 212,
+    "SCHOOL": 337,
+    "CHILDCARE": 354,
+    "PARK": 375,
+    "HOSPITAL": 468,
+    "SUPERMARKET": 588,
+    "TRAIN_STATION": 1089
+   }
   },
   {
    "tier": "N",

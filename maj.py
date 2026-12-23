@@ -29,6 +29,7 @@ def prive(s):
     return bool(PRIVE.search(s)) or any(hashlib.sha256(w.lower().encode()).hexdigest()[:12] in SECRETS for w in re.findall(r"\w+", s))
 
 
+PRES = ("BUS_STOP", "TRAM_STOP", "METRO_STATION", "TRAIN_STATION", "SUPERMARKET", "BAKERY", "PHARMACY", "SCHOOL", "CHILDCARE", "PARK", "HOSPITAL")
 FICHE = ("Chauffage", "Électricité", "RC", "Précompte", "Année", "Vitrage", "Toiture", "Inondation", "Urbanisme", "Disponibilité")
 
 
@@ -230,6 +231,9 @@ def annonces(fichiers):
         if e.get("initialFetchTime"):  # première apparition de l'annonce sur Imino
             t = dt.datetime.fromisoformat(e["initialFetchTime"].replace("Z", "+00:00"))
             m["enligne"] = t.astimezone(ZoneInfo("Europe/Brussels")).date().isoformat()
+        pres = {x["type"]: int(x["distance"]) for x in e.get("nearestPlaces") or [] if x.get("type") in PRES and x.get("distance") is not None}
+        if pres:  # distance en mètres du lieu le plus proche de chaque type
+            m["pres"] = pres
         h = [[dt.datetime.fromisoformat(x["from"].replace("Z", "+00:00")).astimezone(ZoneInfo("Europe/Brussels")).date().isoformat(), int(x["price"])]
              for x in e.get("priceHistory") or [] if x.get("price") and x.get("from")]
         if len(h) > 1:

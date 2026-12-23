@@ -109,6 +109,8 @@ label.ch{display:block;font-weight:600;font-size:15px;margin-top:14px}
 .pc li>span::first-letter,.maj::first-letter{text-transform:uppercase}
 .dem label{display:flex;gap:12px;align-items:center;min-height:48px;border-bottom:1px solid var(--line);cursor:pointer}
 input[type=checkbox]{width:22px;height:22px;accent-color:var(--email);flex:none;margin:0}.dem input:checked+span{color:var(--soft);text-decoration:line-through}
+.pres{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));column-gap:28px}.pres a,.pres div{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;padding-top:3px}.pres b{font-weight:800}
+.moi .ag{margin-top:10px;width:100%;border-color:var(--jaune-bord)}
 .men{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.1}.men small{font-size:16px;font-weight:400;color:var(--soft);letter-spacing:0}
 .cur{display:block;margin-top:14px}.cur span{display:flex;justify-content:space-between;font-size:15px}.cur b{font-weight:800}
 input[type=range]{width:100%;height:36px;accent-color:var(--email);margin:0;display:block}
