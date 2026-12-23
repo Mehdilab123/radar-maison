@@ -94,7 +94,8 @@ function bascule(id){
   return true;
 }
 const bCoeur=m=>`<button type="button" class="coeur" data-fav="${esc(m.id)}" aria-pressed="${!!moi(m.id).fav}" aria-label="Favori : ${esc(m.ville)}">${IC.coeur}</button>`;
-const photos=m=>(m.photos||[]).map(ok).filter(Boolean);
+/* Quand Imino n'a que quelques photos, celles du site de l'agence les remplacent. */
+const photos=m=>((m.photosAgence?.length||0)>(m.photos?.length||0)?m.photosAgence:m.photos||[]).map(ok).filter(Boolean);
 const img=(u,alt,tard)=>`<img src="${u}" alt="${alt}" referrerpolicy="no-referrer" ${tard?'loading="lazy"':''}>`;
 
 /* Liste */

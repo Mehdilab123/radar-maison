@@ -4,6 +4,9 @@
   python3 maj.py mails FICHIER...   lit des réponses Gmail (get_thread) et ajoute les maisons
   python3 maj.py ids                affiche les annonces à vérifier, par lots de 20 (une ligne par lot)
   python3 maj.py annonces FICHIER...  lit des réponses Imino (getEstatesByIds) : photos, prix, disponibilité
+  python3 maj.py manque             affiche les maisons avec trop peu de photos (JSON, une par ligne)
+  python3 maj.py photos ID PAGE FICHIER  ajoute les photos de la page de l'agence ; FICHIER contient leurs adresses
+                                    (un fichier vide note seulement que la page a été vue)
 
 Le dépôt est public : ce script ne garde ni trajet, ni budget, ni nom de personne.
 """
@@ -19,6 +22,7 @@ except ImportError:
 ICI = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(ICI, "maisons.json")
 GARDE_JOURS, MAX_IDS = 45, 60
+PEU, REVOIR_JOURS, MAX_MANQUE = 6, 7, 5  # moins de 6 photos : on regarde chez l'agence, au plus une fois par semaine
 UUID = r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
 PRIVE = re.compile(r"trajet|plafond|budget|en pointe|\d+ ?min\b|travail|@|\bgiga\b", re.I)
 # Mots à ne jamais publier, gardés ici sous forme d'empreintes.
@@ -228,6 +232,8 @@ def annonces(fichiers):
                 m["dispo"] = "RETIREE"
             continue
         m["dispo"] = "RETIREE" if e.get("deleted") else e.get("availability") or "AVAILABLE"
+        if e.get("providerCode"):
+            m["source"] = e["providerCode"]
         if e.get("initialFetchTime"):  # première apparition de l'annonce sur Imino
             t = dt.datetime.fromisoformat(e["initialFetchTime"].replace("Z", "+00:00"))
             m["enligne"] = t.astimezone(ZoneInfo("Europe/Brussels")).date().isoformat()
@@ -263,9 +269,45 @@ def annonces(fichiers):
     ecrit(d)
 
 
+def manque():
+    limite = (dt.date.today() - dt.timedelta(days=REVOIR_JOURS)).isoformat()
+    l = [m for m in charge()["maisons"] if m.get("dispo") != "RETIREE" and m.get("source") and len(m.get("photos", [])) < PEU
+         and len(m.get("photosAgence", [])) < PEU and m.get("photosVues", "") <= limite]
+    for m in l[:MAX_MANQUE]:
+        print(json.dumps({"id": m["id"], "site": m["source"], "page": m.get("agence", ""), "adresse": m.get("adresse", ""), "ville": m["ville"],
+                          "prix": m["prix"], "surface": m.get("surface"), "chambres": m.get("chambres")}, ensure_ascii=False))
+
+
+def base(u):
+    return ".".join((urlparse(u).hostname or "").split(".")[-2:])
+
+
+def photos_agence(id_, page, fichier):
+    """N'accepte que des images servies par le site de l'agence, ou par un hôte de photos déjà utilisé."""
+    d = charge()
+    m = next((x for x in d["maisons"] if x["id"] == id_), None)
+    if m is None or not page.startswith("https://"):
+        sys.exit("maison inconnue ou page qui n'est pas en https")
+    if m.get("source") and base("https://" + m["source"]) != base(page):
+        sys.exit(f"cette page n'est pas sur {m['source']}")
+    hotes = {base(u) for x in d["maisons"] for u in x.get("photos", [])} | {base(page)}
+    l = []
+    for u in re.findall(r"https://[^\s\"'<>()\\]+", open(fichier, encoding="utf-8").read()):
+        if u not in l and base(u) in hotes and re.search(r"\.(jpe?g|png|webp|avif)(\?|$)", u, re.I) and not re.search(r"logo|favicon|icon|avatar", u, re.I):
+            l.append(u)
+    m["photosVues"] = dt.date.today().isoformat()
+    m.setdefault("agence", page)
+    if len(l) > len(m.get("photos", [])):
+        m["photosAgence"] = l[:30]
+    print(m["ville"], len(l), "photo(s) chez l'agence,", len(m.get("photos", [])), "sur Imino")
+    ecrit(d)
+
+
 if __name__ == "__main__":
     c = sys.argv[1] if len(sys.argv) > 1 else ""
     if c == "mails": mails(sys.argv[2:])
     elif c == "ids": ids()
     elif c == "annonces": annonces(sys.argv[2:])
+    elif c == "manque": manque()
+    elif c == "photos" and len(sys.argv) == 5: photos_agence(*sys.argv[2:])
     else: sys.exit(__doc__)

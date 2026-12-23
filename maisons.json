@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-23T10:53:44Z",
+ "maj": "2026-12-23T10:58:06Z",
  "mail": "2026-12-22",
  "maisons": [
   {
@@ -72,7 +72,8 @@
     "TRAIN_STATION": 1783,
     "PHARMACY": 1969,
     "HOSPITAL": 2692
-   }
+   },
+   "source": "living-stone.be"
   },
   {
    "tier": "A",
@@ -150,7 +151,8 @@
     "CHILDCARE": 447,
     "HOSPITAL": 498,
     "TRAIN_STATION": 1121
-   }
+   },
+   "source": "era.be"
   },
   {
    "tier": "A",
@@ -240,7 +242,8 @@
     "TRAIN_STATION": 1099,
     "PARK": 1182,
     "CHILDCARE": 1619
-   }
+   },
+   "source": "immomarc.be"
   },
   {
    "tier": "B",
@@ -314,7 +317,8 @@
     "TRAIN_STATION": 1725,
     "HOSPITAL": 2670,
     "CHILDCARE": 2743
-   }
+   },
+   "source": "century21.be"
   },
   {
    "tier": "A",
@@ -383,7 +387,8 @@
     "BAKERY": 237,
     "TRAIN_STATION": 665,
     "HOSPITAL": 725
-   }
+   },
+   "source": "deimmobiliers.be"
   },
   {
    "tier": "B",
@@ -460,7 +465,8 @@
     "CHILDCARE": 1963,
     "TRAIN_STATION": 2414,
     "METRO_STATION": 4739
-   }
+   },
+   "source": "era.be"
   },
   {
    "tier": "A",
@@ -534,7 +540,8 @@
     "TRAIN_STATION": 589,
     "SUPERMARKET": 709,
     "HOSPITAL": 7801
-   }
+   },
+   "source": "immoteam.be"
   },
   {
    "tier": "S",
@@ -627,7 +634,8 @@
     "BAKERY": 1004,
     "HOSPITAL": 1065,
     "CHILDCARE": 2362
-   }
+   },
+   "source": "immotijl.be"
   },
   {
    "tier": "A",
@@ -706,7 +714,8 @@
     "PARK": 472,
     "BAKERY": 581,
     "HOSPITAL": 3127
-   }
+   },
+   "source": "edouard-realestate.be"
   },
   {
    "tier": "A",
@@ -823,7 +832,8 @@
     "SCHOOL": 621,
     "TRAIN_STATION": 865,
     "HOSPITAL": 2920
-   }
+   },
+   "source": "immosedar.be"
   },
   {
    "tier": "B",
@@ -904,7 +914,8 @@
     "HOSPITAL": 1638,
     "CHILDCARE": 1706,
     "TRAIN_STATION": 1828
-   }
+   },
+   "source": "era.be"
   },
   {
    "tier": "A",
@@ -972,7 +983,8 @@
     "BAKERY": 1219,
     "HOSPITAL": 1505,
     "METRO_STATION": 3228
-   }
+   },
+   "source": "centralimmo.be"
   },
   {
    "tier": "N",
@@ -1042,7 +1054,8 @@
     "SUPERMARKET": 867,
     "TRAIN_STATION": 1506,
     "BAKERY": 1529
-   }
+   },
+   "source": "derick.be"
   },
   {
    "tier": "A",
@@ -1128,7 +1141,8 @@
     "SUPERMARKET": 1078,
     "HOSPITAL": 1560,
     "CHILDCARE": 2608
-   }
+   },
+   "source": "verrassendvastgoed.be"
   },
   {
    "tier": "N",
@@ -1206,7 +1220,8 @@
     "BAKERY": 1051,
     "SUPERMARKET": 1451,
     "HOSPITAL": 2563
-   }
+   },
+   "source": "immotijl.be"
   },
   {
    "tier": "A",
@@ -1282,7 +1297,8 @@
     "HOSPITAL": 1223,
     "CHILDCARE": 1290,
     "TRAIN_STATION": 2243
-   }
+   },
+   "source": "immolierman.be"
   },
   {
    "tier": "N",
@@ -1346,7 +1362,8 @@
     "TRAM_STOP": 2407,
     "HOSPITAL": 3750,
     "METRO_STATION": 3980
-   }
+   },
+   "source": "liekensvastgoed.be"
   },
   {
    "tier": "A",
@@ -1463,7 +1480,8 @@
     "SUPERMARKET": 787,
     "HOSPITAL": 1222,
     "CHILDCARE": 2226
-   }
+   },
+   "source": "century21.be"
   },
   {
    "tier": "N",
@@ -1519,7 +1537,8 @@
     "BAKERY": 2136,
     "CHILDCARE": 2457,
     "HOSPITAL": 5409
-   }
+   },
+   "source": "era.be"
   },
   {
    "tier": "A",
@@ -1593,7 +1612,8 @@
     "CHILDCARE": 2833,
     "BAKERY": 2838,
     "HOSPITAL": 9188
-   }
+   },
+   "source": "immostad.com"
   },
   {
    "tier": "A",
@@ -1661,7 +1681,8 @@
     "TRAIN_STATION": 1001,
     "BAKERY": 1275,
     "CHILDCARE": 2691
-   }
+   },
+   "source": "woonservice.be"
   },
   {
    "tier": "N",
@@ -1714,7 +1735,8 @@
     "CHILDCARE": 1715,
     "METRO_STATION": 2552,
     "HOSPITAL": 3192
-   }
+   },
+   "source": "immo-anderlecht.be"
   },
   {
    "tier": "N",
@@ -1776,7 +1798,8 @@
     "TRAM_STOP": 565,
     "CHILDCARE": 620,
     "TRAIN_STATION": 1189
-   }
+   },
+   "source": "immo-anderlecht.be"
   },
   {
    "tier": "A",
@@ -1844,7 +1867,8 @@
     "CHILDCARE": 538,
     "HOSPITAL": 622,
     "TRAIN_STATION": 954
-   }
+   },
+   "source": "woonservice.be"
   },
   {
    "tier": "A",
@@ -1924,7 +1948,8 @@
     "HOSPITAL": 886,
     "CHILDCARE": 932,
     "TRAIN_STATION": 1032
-   }
+   },
+   "source": "immolierman.be"
   },
   {
    "tier": "B",
@@ -1998,7 +2023,8 @@
     "BAKERY": 579,
     "TRAIN_STATION": 1362,
     "CHILDCARE": 1512
-   }
+   },
+   "source": "century21.be"
   },
   {
    "tier": "B",
@@ -2075,7 +2101,8 @@
     "PHARMACY": 1699,
     "TRAIN_STATION": 7707,
     "HOSPITAL": 8635
-   }
+   },
+   "source": "century21.be"
   },
   {
    "tier": "C",
@@ -2132,7 +2159,8 @@
     "BAKERY": 1487,
     "HOSPITAL": 7766,
     "TRAIN_STATION": 8226
-   }
+   },
+   "source": "century21.be"
   },
   {
    "tier": "N",
@@ -2198,7 +2226,8 @@
     "CHILDCARE": 1506,
     "BAKERY": 1813,
     "HOSPITAL": 5053
-   }
+   },
+   "source": "era.be"
   },
   {
    "tier": "A",
@@ -2279,7 +2308,8 @@
     "TRAIN_STATION": 727,
     "BAKERY": 806,
     "CHILDCARE": 2366
-   }
+   },
+   "source": "era.be"
   },
   {
    "tier": "S",
@@ -2365,7 +2395,8 @@
     "BAKERY": 2163,
     "CHILDCARE": 2259,
     "HOSPITAL": 2604
-   }
+   },
+   "source": "era.be"
   },
   {
    "tier": "A",
@@ -2405,7 +2436,36 @@
     "PHARMACY": 447,
     "CHILDCARE": 592,
     "PARK": 1268
-   }
+   },
+   "source": "kompasvastgoed.be",
+   "photosVues": "2026-12-23",
+   "photosAgence": [
+    "https://kompasvastgoed.be/images/properties/4b42436f-7421-4591-896f-199412ea16ca/b1d4e504-22ca-45b5-bbc8-093305e4edb7.jpg?w=1080",
+    "https://kompasvastgoed.be/images/properties/4b42436f-7421-4591-896f-199412ea16ca/6f74f15e-31c8-48ab-b92a-c1d3603d7f2f.jpg?w=1080",
+    "https://kompasvastgoed.be/images/properties/4b42436f-7421-4591-896f-199412ea16ca/d3022acc-2228-4f53-ba69-52872fc12111.jpg?w=1080",
+    "https://kompasvastgoed.be/images/properties/4b42436f-7421-4591-896f-199412ea16ca/c2d75446-0305-4849-842e-63331f6dcea9.jpg?w=1080",
+    "https://kompasvastgoed.be/images/properties/4b42436f-7421-4591-896f-199412ea16ca/950f0815-c117-4dcf-b852-b5d18df18e0c.jpg?w=1080",
+    "https://kompasvastgoed.be/images/properties/4b42436f-7421-4591-896f-199412ea16ca/d9e0fff7-60ba-4c1e-a52f-36c8034e8d01.jpg?w=1080",
+    "https://kompasvastgoed.be/images/properties/4b42436f-7421-4591-896f-199412ea16ca/3d5504db-d3f4-43f1-a4be-dabbd17cecf1.jpg?w=1080",
+    "https://kompasvastgoed.be/images/properties/4b42436f-7421-4591-896f-199412ea16ca/77d142d2-2fc4-4bda-a3ba-748a22466423.jpg?w=1080",
+    "https://kompasvastgoed.be/images/properties/4b42436f-7421-4591-896f-199412ea16ca/48c0bedb-4cf7-4249-8a22-2dcc4a30aab1.jpg?w=1080",
+    "https://kompasvastgoed.be/images/properties/4b42436f-7421-4591-896f-199412ea16ca/6f9056e1-a13f-40e4-949d-2de230f8f221.jpg?w=1080",
+    "https://kompasvastgoed.be/images/properties/4b42436f-7421-4591-896f-199412ea16ca/7d61a948-f4ea-4f37-8737-8020824ea78b.jpg?w=1080",
+    "https://kompasvastgoed.be/images/properties/4b42436f-7421-4591-896f-199412ea16ca/d1de64a3-59b9-45b2-95b5-d0c2d2d4db60.jpg?w=1080",
+    "https://kompasvastgoed.be/images/properties/4b42436f-7421-4591-896f-199412ea16ca/791a01e7-7044-430c-947f-6a285f203ce4.jpg?w=1080",
+    "https://kompasvastgoed.be/images/properties/4b42436f-7421-4591-896f-199412ea16ca/65aab2e3-d530-4712-aaed-59ff4da6256f.jpg?w=1080",
+    "https://kompasvastgoed.be/images/properties/4b42436f-7421-4591-896f-199412ea16ca/21e52c8f-5528-4a01-981d-773b20bece0d.jpg?w=1080",
+    "https://kompasvastgoed.be/images/properties/4b42436f-7421-4591-896f-199412ea16ca/2a0b1df3-f44f-4120-aec6-3e46d1125aef.jpg?w=1080",
+    "https://kompasvastgoed.be/images/properties/4b42436f-7421-4591-896f-199412ea16ca/22a1aaef-f888-4b1f-bd22-95b2afdeccfb.jpg?w=1080",
+    "https://kompasvastgoed.be/images/properties/4b42436f-7421-4591-896f-199412ea16ca/0fe80523-427c-4735-ab6e-8ef0614b1e9d.jpg?w=1080",
+    "https://kompasvastgoed.be/images/properties/4b42436f-7421-4591-896f-199412ea16ca/224c19f3-04a5-4f4c-845e-815a3eee65d2.jpg?w=1080",
+    "https://kompasvastgoed.be/images/properties/4b42436f-7421-4591-896f-199412ea16ca/b66a083f-1b1e-4cb0-84e6-171e03e65cc8.jpg?w=1080",
+    "https://kompasvastgoed.be/images/properties/4b42436f-7421-4591-896f-199412ea16ca/673b4e37-bbb2-47dd-9edd-5d7d8432f453.jpg?w=1080",
+    "https://kompasvastgoed.be/images/properties/4b42436f-7421-4591-896f-199412ea16ca/168daa7d-34bd-4f73-8c2f-852dc3bd9a7a.jpg?w=1080",
+    "https://kompasvastgoed.be/images/properties/4b42436f-7421-4591-896f-199412ea16ca/53252541-524d-4cfb-9c75-f374208255fb.jpg?w=1080",
+    "https://kompasvastgoed.be/images/properties/4b42436f-7421-4591-896f-199412ea16ca/747e4a51-6c2a-4df1-896c-f1a7b98d5ea4.jpg?w=1080",
+    "https://kompasvastgoed.be/images/properties/4b42436f-7421-4591-896f-199412ea16ca/cd904314-c3c4-429e-a931-b9a438080693.jpg?w=1080"
+   ]
   },
   {
    "tier": "A",
@@ -2414,7 +2474,11 @@
    "fiche": {
     "Chauffage": "Gaz",
     "Électricité": "non publié, à demander",
-    "Précompte": "~735 €/an"
+    "Précompte": "~735 €/an",
+    "RC": "675 € (non indexé)",
+    "Année": "2000",
+    "Vitrage": "double vitrage",
+    "Inondation": "P A / G A (fiche agence)"
    },
    "id": "f6ca71c8-510c-3f89-8535-b2071aa10bfd",
    "ville": "Erembodegem",
@@ -2443,7 +2507,28 @@
     "BAKERY": 2065,
     "CHILDCARE": 2189,
     "HOSPITAL": 2510
-   }
+   },
+   "source": "dewinne.be",
+   "photosVues": "2026-12-23",
+   "agence": "https://dewinne.be/te-koop/gezellige-bel-etage-met-garage-tuin-en-terras",
+   "photosAgence": [
+    "https://dewinne.be/files/estate-images/81440676_da6b8dc8fe33468a80314275e2cf7136.jpg",
+    "https://dewinne.be/files/estate-images/81440974_fb0634a81f714fd5abcbe8a664925070.jpg",
+    "https://dewinne.be/files/estate-images/81440973_573f8a9d2ee342449506cb7e63010ba8.jpg",
+    "https://dewinne.be/files/estate-images/81440975_248bce1a168d4ea4a1c16f62d9f48afe.jpg",
+    "https://dewinne.be/files/estate-images/81440684_bc627b148df24ff79303fecf52c9abd1.jpg",
+    "https://dewinne.be/files/estate-images/81440686_658148b713004efbbb773ada97202883.jpg",
+    "https://dewinne.be/files/estate-images/81440685_08aa83b66c0b473c922dbc540248952f.jpg",
+    "https://dewinne.be/files/estate-images/81440690_864b69541a704d31a5b5d2241aa69a98.jpg",
+    "https://dewinne.be/files/estate-images/81440992_3b871d16502549919afc5d45ef97cbb5.jpg",
+    "https://dewinne.be/files/estate-images/81440683_5a514d8dcb2449a6985f38773516801e.jpg",
+    "https://dewinne.be/files/estate-images/81440682_6da85663e7c04ddaa839d1ed375a545e.jpg",
+    "https://dewinne.be/files/estate-images/81440681_8118902f904242c0adea902241e53633.jpg",
+    "https://dewinne.be/files/estate-images/81440679_495f8262552e4e128384a821fd6dc1fc.jpg",
+    "https://dewinne.be/files/estate-images/81440680_9438cec0ad0141959718dcf98d950ae8.jpg",
+    "https://dewinne.be/files/estate-images/81180535_95591411-64e0-40a9-9a37-9e8b9ea82484_Picture_2709.jpg"
+   ],
+   "terrain": "222 m²"
   },
   {
    "tier": "A",
@@ -2497,7 +2582,8 @@
     "CHILDCARE": 2676,
     "METRO_STATION": 3487,
     "HOSPITAL": 3645
-   }
+   },
+   "source": "weinvest.be"
   },
   {
    "tier": "A",
@@ -2560,7 +2646,8 @@
     "TRAIN_STATION": 817,
     "HOSPITAL": 1018,
     "CHILDCARE": 1039
-   }
+   },
+   "source": "immolierman.be"
   },
   {
    "tier": "N",
@@ -2604,7 +2691,38 @@
     "PARK": 1562,
     "HOSPITAL": 3308,
     "TRAIN_STATION": 3908
-   }
+   },
+   "source": "kompasvastgoed.be",
+   "photosVues": "2026-12-23",
+   "photosAgence": [
+    "https://kompasvastgoed.be/images/properties/735b79b3-6815-4909-8b00-84a338327a32/27c35e3d-d426-4743-a437-8a4993398597.jpg?w=1080",
+    "https://kompasvastgoed.be/images/properties/735b79b3-6815-4909-8b00-84a338327a32/3d4dbacb-0b60-4766-b2bf-d0716f87abc0.jpg?w=1080",
+    "https://kompasvastgoed.be/images/properties/735b79b3-6815-4909-8b00-84a338327a32/59126683-3d32-4b06-8cf5-ae840456f867.jpg?w=1080",
+    "https://kompasvastgoed.be/images/properties/735b79b3-6815-4909-8b00-84a338327a32/1dcbcc8b-4911-4419-bd8a-2fae5b6e2156.jpg?w=1080",
+    "https://kompasvastgoed.be/images/properties/735b79b3-6815-4909-8b00-84a338327a32/916a7aef-126c-470c-a38d-5fc1e6f297cc.jpg?w=1080",
+    "https://kompasvastgoed.be/images/properties/735b79b3-6815-4909-8b00-84a338327a32/6e7f9f32-17b3-4b5f-b017-6a6985a0130e.jpg?w=1080",
+    "https://kompasvastgoed.be/images/properties/735b79b3-6815-4909-8b00-84a338327a32/891eb0fd-1972-4a34-a99a-416bd2be8f16.jpg?w=1080",
+    "https://kompasvastgoed.be/images/properties/735b79b3-6815-4909-8b00-84a338327a32/b8951a8a-6913-4a98-ba59-0540e6986fda.jpg?w=1080",
+    "https://kompasvastgoed.be/images/properties/735b79b3-6815-4909-8b00-84a338327a32/342fd358-3c50-4f1b-af42-8a026d935c07.jpg?w=1080",
+    "https://kompasvastgoed.be/images/properties/735b79b3-6815-4909-8b00-84a338327a32/53a89659-451a-4142-bcb2-8f6d0605c43a.jpg?w=1080",
+    "https://kompasvastgoed.be/images/properties/735b79b3-6815-4909-8b00-84a338327a32/44e6a898-883c-4972-8a44-7a899e350e50.jpg?w=1080",
+    "https://kompasvastgoed.be/images/properties/735b79b3-6815-4909-8b00-84a338327a32/7eedf046-b8f6-414c-9fe2-2a6be0b2822b.jpg?w=1080",
+    "https://kompasvastgoed.be/images/properties/735b79b3-6815-4909-8b00-84a338327a32/bcb4f47f-f69a-40c7-acb0-078fc8ef3223.jpg?w=1080",
+    "https://kompasvastgoed.be/images/properties/735b79b3-6815-4909-8b00-84a338327a32/75ecbb37-fb3a-4506-b1d1-9157efe239b1.jpg?w=1080",
+    "https://kompasvastgoed.be/images/properties/735b79b3-6815-4909-8b00-84a338327a32/1365d0a3-61f5-4f77-b91c-a5348e9876e3.jpg?w=1080",
+    "https://kompasvastgoed.be/images/properties/735b79b3-6815-4909-8b00-84a338327a32/cae30080-f46a-4011-817e-da572c8dc7ff.jpg?w=1080",
+    "https://kompasvastgoed.be/images/properties/735b79b3-6815-4909-8b00-84a338327a32/323d452c-f2a3-4cdc-bb38-4698673b9d78.jpg?w=1080",
+    "https://kompasvastgoed.be/images/properties/735b79b3-6815-4909-8b00-84a338327a32/324d9137-ca25-4680-accf-32fb1ffddb45.jpg?w=1080",
+    "https://kompasvastgoed.be/images/properties/735b79b3-6815-4909-8b00-84a338327a32/05341136-6578-4d4b-98c9-116b6d75d6b6.jpg?w=1080",
+    "https://kompasvastgoed.be/images/properties/735b79b3-6815-4909-8b00-84a338327a32/f48170be-fe7c-4435-9a29-7e17b5d67bb6.jpg?w=1080",
+    "https://kompasvastgoed.be/images/properties/735b79b3-6815-4909-8b00-84a338327a32/0d66dcd7-72f2-4828-b021-a03c38acb1b4.jpg?w=1080",
+    "https://kompasvastgoed.be/images/properties/735b79b3-6815-4909-8b00-84a338327a32/d0153b7a-d907-42de-aa37-a9b11e17afb3.jpg?w=1080",
+    "https://kompasvastgoed.be/images/properties/735b79b3-6815-4909-8b00-84a338327a32/66545fb2-917b-4822-9a7c-efc3ca11ee21.jpg?w=1080",
+    "https://kompasvastgoed.be/images/properties/735b79b3-6815-4909-8b00-84a338327a32/d172bb08-8e05-4e4b-bf32-206aa86e22d7.jpg?w=1080",
+    "https://kompasvastgoed.be/images/properties/735b79b3-6815-4909-8b00-84a338327a32/5b62a63e-8269-4020-879f-00b1d6041d13.jpg?w=1080",
+    "https://kompasvastgoed.be/images/properties/735b79b3-6815-4909-8b00-84a338327a32/0bd55f46-d484-47c8-8700-be46325d2beb.jpg?w=1080",
+    "https://kompasvastgoed.be/images/properties/735b79b3-6815-4909-8b00-84a338327a32/7002925d-c1bf-4dfa-924e-8b7e9ad3f377.jpg?w=1080"
+   ]
   },
   {
    "tier": "A",
@@ -2662,7 +2780,8 @@
     "PARK": 1217,
     "HOSPITAL": 1402,
     "TRAIN_STATION": 1546
-   }
+   },
+   "source": "weinvest.be"
   },
   {
    "tier": "A",
@@ -2742,7 +2861,8 @@
     "TRAIN_STATION": 635,
     "BAKERY": 865,
     "CHILDCARE": 2337
-   }
+   },
+   "source": "era.be"
   },
   {
    "tier": "A",
@@ -2839,7 +2959,8 @@
     "TRAM_STOP": 1399,
     "METRO_STATION": 2049,
     "TRAIN_STATION": 3736
-   }
+   },
+   "source": "vmv-vastgoed.be"
   },
   {
    "tier": "A",
@@ -2904,13 +3025,23 @@
     "SUPERMARKET": 473,
     "HOSPITAL": 889,
     "CHILDCARE": 1897
-   }
+   },
+   "source": "imtek-realestate.be"
   },
   {
    "tier": "N",
    "score": 70,
    "vu": "2026-12-10",
-   "fiche": {},
+   "fiche": {
+    "Chauffage": "accumulateurs électriques",
+    "Électricité": "conforme",
+    "RC": "890 € (non indexé)",
+    "Année": "1986",
+    "Vitrage": "double vitrage, châssis PVC",
+    "Toiture": "récemment refaite",
+    "Inondation": "P A / G A (fiche agence)",
+    "Urbanisme": "zone d'habitat, permis de lotir, pas de droit de préemption, aucune infraction"
+   },
    "id": "66fc2829-97e3-3593-823b-d17254c91665",
    "ville": "Erembodegem",
    "prix": 385000,
@@ -2920,11 +3051,11 @@
    "gare": 1.0,
    "jardin": {
     "ok": true,
-    "t": "confirmé"
+    "t": "85 m² à l'ouest, avec terrasse, clôturé"
    },
    "parking": {
     "ok": true,
-    "t": "confirmé"
+    "t": "garage intérieur et 4 places dehors"
    },
    "premier": "2026-12-10",
    "dispo": "AVAILABLE",
@@ -2946,7 +3077,34 @@
     "BAKERY": 1777,
     "HOSPITAL": 2225,
     "CHILDCARE": 2248
-   }
+   },
+   "source": "dewinne.be",
+   "photosVues": "2026-12-23",
+   "agence": "https://dewinne.be/te-koop/charmante-half-open-gezinswoning",
+   "photosAgence": [
+    "https://dewinne.be/files/estate-images/81804443_5f66e09f94db435abdc35736da9a7f82.jpg",
+    "https://dewinne.be/files/estate-images/81804442_1348b7e28726430f89951e0d62a6a9a9.jpg",
+    "https://dewinne.be/files/estate-images/81804437_565c77d27985486bbc36f436640ab944.jpg",
+    "https://dewinne.be/files/estate-images/81804434_190f2a893f1247518dec6ed1bf50c8e2.jpg",
+    "https://dewinne.be/files/estate-images/81804432_09f8d43b31424f21b17fa47a0848e11d.jpg",
+    "https://dewinne.be/files/estate-images/81804433_267157fe652e47ed9f51210fa0eb1ad0.jpg",
+    "https://dewinne.be/files/estate-images/81804429_d94f74cedd974f2f844494a1f55ecf2d.jpg",
+    "https://dewinne.be/files/estate-images/81804430_f479e69795bb470aaa6295278b35a60f.jpg",
+    "https://dewinne.be/files/estate-images/81804436_297ebcc583e6490a9cc382d1fee82617.jpg",
+    "https://dewinne.be/files/estate-images/81804435_f96e88d64db04733aa47f4166dfc1098.jpg",
+    "https://dewinne.be/files/estate-images/81804440_8eda745610dd4bda92b458401b8ba322.jpg",
+    "https://dewinne.be/files/estate-images/81804438_9798a6df927f44f3ade49ac3c00078a0.jpg",
+    "https://dewinne.be/files/estate-images/81804439_544f0615f82c4e1a881d9af15f0e9709.jpg",
+    "https://dewinne.be/files/estate-images/81804446_26a684346f9f4f1a8a3811610245690a.jpg",
+    "https://dewinne.be/files/estate-images/81804447_af59dfaa6c9d4edf92f19d4221eafdd5.jpg",
+    "https://dewinne.be/files/estate-images/81804444_60567217198a42bfb192ae51aaed9178.jpg",
+    "https://dewinne.be/files/estate-images/81804445_637f22f8885a4fa8821592ae62f8bed4.jpg",
+    "https://dewinne.be/files/estate-images/81804449_b659c2edc13540ad827822bd548a0f55.jpg",
+    "https://dewinne.be/files/estate-images/81804441_2db491e47b504faf8c27f5b2a51beac3.jpg",
+    "https://dewinne.be/files/estate-images/81804448_f92251de35c24a98914bd426a71183f8.jpg",
+    "https://dewinne.be/files/estate-images/81804431_05afaf19fd8f4875bc47c91c59325958.jpg"
+   ],
+   "terrain": "314 m²"
   },
   {
    "tier": "B",
@@ -2987,7 +3145,31 @@
     "PARK": 806,
     "TRAIN_STATION": 1031,
     "HOSPITAL": 3715
-   }
+   },
+   "source": "sertijn.be",
+   "photosVues": "2026-12-23",
+   "photosAgence": [
+    "https://sertijn.be/wp-content/uploads/2024/07/bakkerstraat5Dendermonde44.jpg",
+    "https://sertijn.be/wp-content/uploads/2024/07/bakkerstraat5Dendermonde01.jpg",
+    "https://sertijn.be/wp-content/uploads/2024/07/bakkerstraat5Dendermonde03.jpg",
+    "https://sertijn.be/wp-content/uploads/2024/07/bakkerstraat5Dendermonde45.jpg",
+    "https://sertijn.be/wp-content/uploads/2024/07/bakkerstraat5Dendermonde39.jpg",
+    "https://sertijn.be/wp-content/uploads/2024/07/bakkerstraat5Dendermonde38.jpg",
+    "https://sertijn.be/wp-content/uploads/2024/07/bakkerstraat5Dendermonde30.jpg",
+    "https://sertijn.be/wp-content/uploads/2024/07/bakkerstraat5Dendermonde29.jpg",
+    "https://sertijn.be/wp-content/uploads/2024/07/bakkerstraat5Dendermonde22.jpg",
+    "https://sertijn.be/wp-content/uploads/2024/07/bakkerstraat5Dendermonde23.jpg",
+    "https://sertijn.be/wp-content/uploads/2024/07/bakkerstraat5Dendermonde25.jpg",
+    "https://sertijn.be/wp-content/uploads/2024/07/bakkerstraat5Dendermonde26.jpg",
+    "https://sertijn.be/wp-content/uploads/2024/07/bakkerstraat5Dendermonde27.jpg",
+    "https://sertijn.be/wp-content/uploads/2024/07/bakkerstraat5Dendermonde21.jpg",
+    "https://sertijn.be/wp-content/uploads/2024/07/bakkerstraat5Dendermonde20.jpg",
+    "https://sertijn.be/wp-content/uploads/2024/07/bakkerstraat5Dendermonde18.jpg",
+    "https://sertijn.be/wp-content/uploads/2024/07/bakkerstraat5Dendermonde13.jpg",
+    "https://sertijn.be/wp-content/uploads/2024/07/bakkerstraat5Dendermonde12.jpg",
+    "https://sertijn.be/wp-content/uploads/2024/07/bakkerstraat5Dendermonde10.jpg",
+    "https://sertijn.be/wp-content/uploads/2024/07/bakkerstraat5Dendermonde08.jpg"
+   ]
   },
   {
    "tier": "B",
@@ -3040,7 +3222,8 @@
     "CHILDCARE": 1253,
     "PHARMACY": 1770,
     "HOSPITAL": 4593
-   }
+   },
+   "source": "immoquartier.be"
   },
   {
    "tier": "B",
@@ -3105,7 +3288,8 @@
     "PARK": 2626,
     "TRAIN_STATION": 3962,
     "HOSPITAL": 3983
-   }
+   },
+   "source": "immotijl.be"
   },
   {
    "tier": "C",
@@ -3163,7 +3347,8 @@
     "CHILDCARE": 2580,
     "TRAIN_STATION": 4551,
     "HOSPITAL": 8125
-   }
+   },
+   "source": "era.be"
   },
   {
    "tier": "S",
@@ -3241,7 +3426,8 @@
     "CHILDCARE": 2500,
     "BAKERY": 2870,
     "HOSPITAL": 9013
-   }
+   },
+   "source": "immohooge.be"
   },
   {
    "tier": "A",
@@ -3310,7 +3496,8 @@
     "HOSPITAL": 501,
     "SUPERMARKET": 501,
     "TRAIN_STATION": 1076
-   }
+   },
+   "source": "immolierman.be"
   },
   {
    "tier": "A",
@@ -3396,7 +3583,8 @@
     "TRAIN_STATION": 697,
     "CHILDCARE": 1097,
     "HOSPITAL": 1156
-   }
+   },
+   "source": "vastima.be"
   },
   {
    "tier": "B",
@@ -3479,7 +3667,8 @@
     "CHILDCARE": 454,
     "BAKERY": 516,
     "PARK": 1243
-   }
+   },
+   "source": "localsvastgoed.be"
   },
   {
    "tier": "A",
@@ -3555,7 +3744,8 @@
     "TRAIN_STATION": 711,
     "BAKERY": 836,
     "CHILDCARE": 2376
-   }
+   },
+   "source": "vastima.be"
   },
   {
    "tier": "B",
@@ -3674,7 +3864,8 @@
     "SUPERMARKET": 1493,
     "CHILDCARE": 1571,
     "HOSPITAL": 4148
-   }
+   },
+   "source": "immo-optima.be"
   },
   {
    "tier": "B",
@@ -3752,7 +3943,8 @@
     "BUS_STOP": 392,
     "TRAIN_STATION": 952,
     "CHILDCARE": 1066
-   }
+   },
+   "source": "immohooge.be"
   },
   {
    "tier": "C",
@@ -3817,7 +4009,8 @@
     "CHILDCARE": 2301,
     "TRAIN_STATION": 4101,
     "HOSPITAL": 7685
-   }
+   },
+   "source": "caron-realestate.be"
   },
   {
    "tier": "S",
@@ -3910,7 +4103,8 @@
     "BAKERY": 1253,
     "TRAIN_STATION": 1386,
     "HOSPITAL": 6213
-   }
+   },
+   "source": "ds-vastgoed.be"
   },
   {
    "tier": "S",
@@ -3985,7 +4179,8 @@
     "PARK": 775,
     "CHILDCARE": 2896,
     "HOSPITAL": 5272
-   }
+   },
+   "source": "topo-immo.be"
   },
   {
    "tier": "A",
@@ -4059,7 +4254,8 @@
     "HOSPITAL": 468,
     "SUPERMARKET": 588,
     "TRAIN_STATION": 1089
-   }
+   },
+   "source": "woonservice.be"
   },
   {
    "tier": "N",
