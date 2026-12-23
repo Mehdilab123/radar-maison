@@ -9,3 +9,6 @@ Site : https://mehdilab123.github.io/radar-maison/
 Favoris, statuts, notes, crédit et lieu de travail restent dans le navigateur (`localStorage`), jamais dans ce dépôt.
 Après un changement de `style.css` ou `app.js`, augmenter le `?v=` dans `index.html`.
 Carte : [Leaflet](https://leafletjs.com) 1.9.4 (licence dans `leaflet/`), fonds © OpenStreetMap.
+
+Recherche d'adresse : [Nominatim](https://operations.osmfoundation.org/policies/nominatim/), une requête par appui sur « Chercher », jamais pendant la frappe ni en lot.
+`widget-iphone.js` : widget pour l'app Scriptable, il lit `maisons.json`.

@@ -45,7 +45,7 @@ async function transport(m){
 }
 const heure=t=>new Date(t).toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit'});
 function blocRoute(m){
-  if(!m.lat)return '';if(!W)return '';
+  if(!m.lat)return '';if(!W)return '<section class="bloc"><h2>Trajet vers le travail</h2><p class="det" style="margin:0 0 12px">Indique ton lieu de travail pour voir le temps en voiture et en transports en commun.</p><button type="button" class="b" data-regl>Ajouter mon lieu de travail</button></section>';
   const g=k=>`https://www.google.com/maps/dir/?api=1&origin=${m.lat},${m.lng}&destination=${W}&travelmode=${k}`;
   return `<section class="bloc"><h2>Trajet vers le travail</h2><div class="faits"><div><b id="r-v">${enVoiture(m)}</b><span>en voiture, hors pointe</span></div><div><b id="r-p">${enVoiture(m,POINTE)}</b><span>en voiture, heure de pointe</span></div><div><b id="r-t">…</b><span>en transports en commun</span></div></div><p class="det" id="r-d"></p><a class="lien" href="${esc(g('driving'))}" rel="noopener">Trafic en direct</a><a class="lien" href="${esc(g('transit'))}" rel="noopener">Horaires en direct</a></section>`;
 }
@@ -127,7 +127,7 @@ function filtres(){
 /* Fenêtres : le bouton retour du téléphone les ferme */
 function ouvre(d){d.showModal();d.scrollTop=0;history.pushState({f:1},'')}
 const ferme=()=>{if(document.querySelector('dialog[open]'))history.back()};
-addEventListener('popstate',()=>{const d=document.querySelector('dialog[open]');if(d){d.close();d.id==='d-photos'||rend()}});
+addEventListener('popstate',()=>{const d=document.querySelector('dialog[open]');if(d){d.close();if(change&&page==='fiche'){change=false;const m=D.maisons.find(x=>x.id===location.hash.slice(1));if(m)fiche(m)}else if(d.id!=='d-photos')rend();change=false}});
 for(const d of document.querySelectorAll('dialog')){d.addEventListener('cancel',e=>{e.preventDefault();ferme()});d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-ferme]'))ferme()})}
 
 /* Fiche */
@@ -221,12 +221,35 @@ function comparer(){
 }
 
 /* Réglages et copie vers un autre appareil */
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),DROID=/Android/.test(navigator.userAgent),SEUL=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
+/* Widget Android : un artefact privé du propriétaire, que seul son compte Claude peut ouvrir. */
+const WIDGET='https://claude.ai/artifact/5EupmGncc5WbAwEAtKQZq5';
+let change=false,scriptIos='';
+/* Une seule recherche par appui, comme le demande Nominatim. L'adresse n'est pas gardée, seulement le point choisi. */
+async function cherche(e){
+  e.preventDefault();const q=$('i-adr').value.trim(),l=$('l-adr');if(q.length<4){l.innerHTML='<li>Écris la rue, le numéro et la commune.</li>';return}
+  l.innerHTML='<li>Recherche…</li>';$('b-adr').disabled=true;
+  try{const r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=4&accept-language=fr&countrycodes=be,nl,fr,lu,de&q='+encodeURIComponent(q),REF);if(!r.ok)throw 0;const d=await r.json();
+    l.innerHTML=d.map((x,i)=>`<li><button type="button" data-i="${i}">${esc(x.display_name)}</button></li>`).join('')||'<li>Aucune adresse trouvée. Essaie avec la rue et la commune seulement.</li>';
+    for(const b of l.querySelectorAll('[data-i]'))b.onclick=()=>{const x=d[b.dataset.i];pose([+(+x.lat).toFixed(4),+(+x.lon).toFixed(4)]);change=true;voitures().then(()=>{if(!document.querySelector('dialog[open]'))rend()}).catch(()=>{});mot('Temps de trajet activés sur cet appareil');ferme()};
+  }catch{l.innerHTML='<li>La recherche n’a pas répondu. Réessaie dans un instant.</li>'}
+  $('b-adr').disabled=false;
+}
 function reglages(){
+  const app=SEUL?'<p>Radar maison est déjà installé sur cet appareil.</p>':inst?'<p>Le site s’ouvre comme une app, sans barre d’adresse.</p><button type="button" class="b plein" id="b-inst">Installer l’app</button>':IOS?'<p>Dans Safari, touche Partager, puis « Sur l’écran d’accueil ».</p>':'<p>Dans le menu de ton navigateur, choisis « Ajouter à l’écran d’accueil » ou « Installer ».</p>';
+  const droid=`<h4>Android</h4><p>Le lien ouvre le widget dans Claude. Touche ensuite « Ajouter à l’écran d’accueil ». Il ne marche qu’avec le compte Claude du propriétaire.</p><a class="b" href="${WIDGET}" rel="noopener">Ouvrir le widget Android</a>`;
+  const ios='<h4>iPhone</h4><ol><li>Installe l’app gratuite <a href="https://scriptable.app" rel="noopener">Scriptable</a>.</li><li>Copie le script ci-dessous, puis colle-le dans un nouveau script de Scriptable.</li><li>Ajoute un petit widget Scriptable à l’écran d’accueil et choisis ce script.</li></ol><button type="button" class="b" id="b-ios">Copier le script iPhone</button>';
   $('d-regl').innerHTML=`<div class="fh"><h2>Réglages</h2><button type="button" class="rond" data-ferme aria-label="Fermer">${IC.croix}</button></div>
-  <div class="reg"><h3>Trajet vers le travail</h3><p>${W?'Activé sur cet appareil. Les temps de trajet s’affichent partout.':'Pas activé ici. Ouvre ton lien privé sur cet appareil pour l’activer.'}</p>${W?'<button type="button" class="b" id="b-oubli">Oublier mon lieu de travail</button>':''}</div>
-  <div class="reg"><h3>Copier vers un autre appareil</h3><p>Crée un lien avec ton suivi, tes notes, ton crédit et ton lieu de travail. Garde-le pour toi : qui l’ouvre peut tout lire.</p><button type="button" class="b" id="b-copie">${IC.part}Créer le lien</button></div>
-  <div class="reg"><h3>Mettre sur l’écran d’accueil</h3><p>${inst?'Le site s’ouvrira comme une app, sans barre d’adresse.':'Dans le menu de ton navigateur, choisis « Ajouter à l’écran d’accueil ».'}</p>${inst?'<button type="button" class="b" id="b-inst">Installer</button>':''}</div>`;
-  if(W)$('b-oubli').onclick=()=>{W=null;V={};T={};delete F.route;ecrit('travail',W);ecrit('voiture',V);ecrit('transport',T);reglages()};
+  <div class="reg"><h3>Mon lieu de travail</h3><p>${W?'Activé sur cet appareil. Cherche une autre adresse pour en changer.':'Pour voir les temps de trajet en voiture et en transports en commun.'}</p>
+  <form id="f-adr"><label class="ch"><span class="lu">Adresse du travail</span><input type="search" id="i-adr" autocomplete="street-address" enterkeyhint="search" placeholder="Rue, numéro, commune"></label><button class="b${W?'':' plein'}" id="b-adr">Chercher</button></form><ul class="adr" id="l-adr" aria-live="polite"></ul>
+  <p class="pt">Ta recherche est envoyée à Nominatim, données © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>. Le lieu choisi reste dans ce navigateur et sert seulement à calculer les trajets.</p>${W?'<button type="button" class="b" id="b-oubli">Oublier mon lieu de travail</button>':''}</div>
+  <div class="reg"><h3>L’app sur l’écran d’accueil</h3>${app}</div>
+  <div class="reg"><h3>Le widget avec la meilleure maison</h3>${IOS?ios:DROID?droid:droid+ios}</div>
+  <div class="reg"><h3>Copier vers un autre appareil</h3><p>Crée un lien avec ton suivi, tes notes, ton crédit et ton lieu de travail. Garde-le pour toi : qui l’ouvre peut tout lire.</p><button type="button" class="b" id="b-copie">${IC.part}Créer le lien</button></div>`;
+  $('f-adr').onsubmit=cherche;
+  if(W)$('b-oubli').onclick=()=>{pose(null);delete F.route;ecrit('filtres',F);if(F.tri==='route')F.tri='score';change=true;reglages()};
+  /* Le script est chargé d'avance : Safari refuse de copier après une attente. */
+  if($('b-ios')){if(!scriptIos)fetch('widget-iphone.js').then(r=>r.ok?r.text():'').then(t=>scriptIos=t).catch(()=>{});$('b-ios').onclick=async()=>{const b=$('b-ios');try{if(!scriptIos)throw 0;await navigator.clipboard.writeText(scriptIos);b.textContent='Script copié'}catch{b.textContent='La copie a échoué, réessaie'}}}
   $('b-copie').onclick=async()=>{const u=location.origin+location.pathname+'#copie='+btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify({s:S,k:K,w:W})))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');try{if(navigator.share)await navigator.share({title:'Radar maison, mon suivi',url:u});else{await navigator.clipboard.writeText(u);$('b-copie').textContent='Lien copié'}}catch(e){if(e.name!=='AbortError')$('b-copie').textContent='Le partage a échoué, réessaie'}};
   if(inst)$('b-inst').onclick=()=>{inst.prompt();inst=null};
 }
@@ -265,7 +288,7 @@ function route(){
 document.addEventListener('click',e=>{
   const c=e.target.closest('[data-fav]');if(c){const m=D.maisons.find(x=>x.id===c.dataset.fav),v=!moi(m.id).fav;note(m.id,{fav:v},m);c.setAttribute('aria-pressed',v);mot(v?'Ajoutée à ton suivi':'Retirée des favoris');return}
   if(e.target.closest('#b-filtres')){filtres();return ouvre($('d-filtres'))}
-  if(e.target.closest('#b-regl')){reglages();return ouvre($('d-regl'))}
+  if(e.target.closest('#b-regl,[data-regl]')){reglages();return ouvre($('d-regl'))}
   const p=e.target.closest('[data-f]');if(p){F[p.dataset.f]=!F[p.dataset.f];ecrit('filtres',F);liste();return}
   if(e.target.closest('[data-raz]')){F={tri:F.tri};ecrit('filtres',F);if($('d-filtres').open)filtres();else liste()}
 });
