@@ -1,7 +1,175 @@
 {
- "maj": "2026-12-23T11:44:29Z",
- "mail": "2026-12-22",
+ "maj": "2026-12-23T14:06:44Z",
+ "mail": "2026-12-23",
  "maisons": [
+  {
+   "tier": "A",
+   "score": 75,
+   "vu": "2026-12-23",
+   "fiche": {
+    "Chauffage": "Chauffage central gaz, chaudière à condensation",
+    "Électricité": "Rapport de contrôle en cours de demande",
+    "RC": "473 € (non indexé)",
+    "Précompte": "~515 €/an (RC 473 € × coeff 2,3 × 3,97 % × centimes Aalst 944 + prov. 148,47)",
+    "Année": "Entre 1919 et 1930",
+    "Vitrage": "Double vitrage, châssis PVC et bois",
+    "Inondation": "P A / G A, hors zone inondable (fiche ERA)",
+    "Urbanisme": "Zone d'habitat, permis (bâti avant 1962), pas de droit de préemption"
+   },
+   "id": "f1df3283-5c54-33e8-aba4-7f4de71c890c",
+   "agence": "https://www.era.be/nl/node/6100425",
+   "ville": "Aalst",
+   "adresse": "Osbroekstraat 14, 9300 Aalst",
+   "prix": 250000,
+   "total": 255000,
+   "m2": "2 101 €/m² médiane 1 993 € sur 145 biens de la commune (+5,4 %)",
+   "plus": "Prête à habiter, PEB B, condensation gaz, gare d'Aalst à 1,2 km et centre à pied, coût total très bas",
+   "moins": "Pas de vrai jardin ni parking, électricité pas encore contrôlée, maison des années 1920 sur 80 m² de terrain",
+   "peb": "B",
+   "surface": 119,
+   "chambres": 3,
+   "gare": 1.2,
+   "gareNom": "Aalst",
+   "terrain": "80 m²",
+   "jardin": {
+    "ok": false,
+    "t": "pas de jardin cité, seulement une terrasse arrière sur 80 m² de terrain"
+   },
+   "parking": {
+    "ok": false,
+    "t": "rien de mentionné, rue à sens unique"
+   },
+   "premier": "2026-12-23",
+   "dispo": "AVAILABLE",
+   "eq": {
+    "sdb": 1
+   },
+   "ins": "41002",
+   "source": "era.be",
+   "enligne": "2026-12-23",
+   "pres": {
+    "PARK": 162,
+    "SCHOOL": 206,
+    "SUPERMARKET": 244,
+    "BUS_STOP": 267,
+    "PHARMACY": 286,
+    "BAKERY": 323,
+    "TRAIN_STATION": 1177,
+    "HOSPITAL": 1545,
+    "CHILDCARE": 1716
+   },
+   "photos": [
+    "https://media.imino.be/publication/thumbnail/f1df3283-5c54-33e8-aba4-7f4de71c890c/c68d6a73-15a7-4302-adb5-0ff174443ccf.jpeg",
+    "https://media.imino.be/publication/thumbnail/f1df3283-5c54-33e8-aba4-7f4de71c890c/ccbe90c6-661a-4c0f-9aa4-60a1e95cae1a.jpeg",
+    "https://www.era.be/sites/default/files/styles/media_carousel_small/public/eraforce/images/property/00PTs00000ys7WoMAIOsbroekstraat%20-%2014%20-%20%20-%209300.jpeg?itok=z1rkXEMY",
+    "https://www.era.be/sites/default/files/styles/media_carousel_small/public/eraforce/images/property/00PTs00000ysA9aMAEOsbroekstraat%20-%2014%20-%20%20-%209300.jpeg?itok=n8deaaTd",
+    "https://www.era.be/sites/default/files/styles/media_carousel_small/public/eraforce/images/property/00PTs00000yrgwNMAQOsbroekstraat%20-%2014%20-%20%20-%209300.jpeg?itok=i3ci-7Gl",
+    "https://www.era.be/sites/default/files/styles/media_carousel_small/public/eraforce/images/property/00PTs00000ywTVOMA2Osbroekstraat%20-%2014%20-%20%20-%209300.jpeg?itok=OTk_7tz5",
+    "https://www.era.be/sites/default/files/styles/media_carousel_small/public/eraforce/images/property/00PTs00000yxnOnMAIOsbroekstraat%20-%2014%20-%20%20-%209300.jpeg?itok=QGHTmEks",
+    "https://www.era.be/sites/default/files/styles/media_carousel_small/public/eraforce/images/property/00PTs00000ysFIsMAMOsbroekstraat%20-%2014%20-%20%20-%209300.jpeg?itok=01U5QXH7",
+    "https://www.era.be/sites/default/files/styles/media_carousel_small/public/eraforce/images/property/00PTs00000yxV2BMAUOsbroekstraat%20-%2014%20-%20%20-%209300.jpeg?itok=2MuRMHSG",
+    "https://www.era.be/sites/default/files/styles/media_carousel_small/public/eraforce/images/property/00PTs00000ys0joMAAOsbroekstraat%20-%2014%20-%20%20-%209300.jpeg?itok=-0JWSYTo",
+    "https://www.era.be/sites/default/files/styles/media_carousel_small/public/eraforce/images/property/00PTs00000ys7rfMAAOsbroekstraat%20-%2014%20-%20%20-%209300.jpeg?itok=-BGWPRx_",
+    "https://www.era.be/sites/default/files/styles/media_carousel_small/public/eraforce/images/property/00PTs00000ysAayMAEOsbroekstraat%20-%2014%20-%20%20-%209300.jpeg?itok=VEQNy1UZ",
+    "https://www.era.be/sites/default/files/styles/media_carousel_small/public/eraforce/images/property/00PTs00000yxpM6MAIOsbroekstraat%20-%2014%20-%20%20-%209300.jpeg?itok=TP3HzP1D",
+    "https://www.era.be/sites/default/files/styles/media_carousel_small/public/eraforce/images/property/00PTs00000ysR8jMAEOsbroekstraat%20-%2014%20-%20%20-%209300.jpeg?itok=6ImiPcW7",
+    "https://www.era.be/sites/default/files/styles/media_carousel_small/public/eraforce/images/property/00PTs00000ysCGAMA2Osbroekstraat%20-%2014%20-%20%20-%209300.jpeg?itok=QLw7Vkl6",
+    "https://www.era.be/sites/default/files/styles/media_carousel_small/public/eraforce/images/property/00PTs00000ysQ7pMAEOsbroekstraat%20-%2014%20-%20%20-%209300.jpeg?itok=EcViVhOB",
+    "https://www.era.be/sites/default/files/styles/media_carousel_small/public/eraforce/images/property/00PTs00000ys3A5MAIOsbroekstraat%20-%2014%20-%20%20-%209300.jpeg?itok=vpRmPHk5",
+    "https://www.era.be/sites/default/files/styles/media_carousel_small/public/eraforce/images/property/00PTs00000ysGwYMAUOsbroekstraat%20-%2014%20-%20%20-%209300.jpeg?itok=sh2Wjmmu",
+    "https://www.era.be/sites/default/files/styles/media_carousel_small/public/eraforce/images/property/00PTs00000yxjWgMAIOsbroekstraat%20-%2014%20-%20%20-%209300.jpeg?itok=YALPH5LR",
+    "https://www.era.be/sites/default/files/styles/media_carousel_small/public/eraforce/images/property/00PTs00000yy61ZMAQOsbroekstraat%20-%2014%20-%20%20-%209300.jpeg?itok=bcKqwUN3",
+    "https://www.era.be/sites/default/files/styles/media_carousel_small/public/eraforce/images/property/00PTs00000ys2gzMAAOsbroekstraat%20-%2014%20-%20%20-%209300.jpeg?itok=yPWme3d0"
+   ],
+   "lat": 50.9325,
+   "lng": 4.0415
+  },
+  {
+   "tier": "B",
+   "score": 74,
+   "vu": "2026-12-23",
+   "fiche": {
+    "Chauffage": "Chauffage central gaz naturel",
+    "Électricité": "Conforme (installation renouvelée)",
+    "RC": "470 € (non indexé)",
+    "Précompte": "~511 €/an (RC 470 € × coeff 2,3 × 3,97 % × centimes Halle 920 + prov. 171,75)",
+    "Vitrage": "Double vitrage PVC (2023)",
+    "Toiture": "Toiture neuve et isolée (grenier 75 m², 6 Velux)",
+    "Urbanisme": "Renseignements urbanistiques disponibles à l'agence, pas de permis de lotir",
+    "Disponibilité": "À l'acte"
+   },
+   "id": "7cf46cdb-f49e-3b06-a839-0df33c75cbad",
+   "agence": "https://www.century21.be/nl/pand/te-koop/huis/halle/r9Lrn6IBLny3j84YymtA",
+   "ville": "Halle",
+   "adresse": "Edingensesteenweg 781 1500 Halle",
+   "prix": 349000,
+   "total": 355980,
+   "m2": "1 479 €/m² médiane 2 563 € sur 26 biens de la commune (-42,3 %)",
+   "plus": "Très grande surface (236 m², grenier de 75 m² aménageable), toiture neuve isolée, châssis 2023, électricité conforme, 42 % sous la médiane au m²",
+   "moins": "2 chambres réelles (3 à 4 après travaux), risque inondation non publié",
+   "peb": "C",
+   "surface": 236,
+   "chambres": 3,
+   "gare": 1.7,
+   "gareNom": "Lembeek",
+   "terrain": "311 m²",
+   "jardin": {
+    "ok": true,
+    "t": "tuin + terras confirmés (surface et orientation non publiées)"
+   },
+   "parking": {
+    "ok": true,
+    "t": "garage 5,00 × 3,35 m avec porte automatique + place"
+   },
+   "premier": "2026-12-23",
+   "dispo": "AVAILABLE",
+   "kwh": 295,
+   "eq": {
+    "sdb": 1,
+    "cave": true
+   },
+   "dits": [
+    "Toit isolé",
+    "Buanderie",
+    "Rue calme"
+   ],
+   "ins": "23027",
+   "source": "century21.be",
+   "enligne": "2026-12-22",
+   "pres": {
+    "BUS_STOP": 43,
+    "PARK": 113,
+    "SCHOOL": 161,
+    "PHARMACY": 383,
+    "BAKERY": 1306,
+    "SUPERMARKET": 1485,
+    "TRAIN_STATION": 1725,
+    "HOSPITAL": 2670,
+    "CHILDCARE": 2743
+   },
+   "photos": [
+    "https://media.imino.be/publication/thumbnail/7cf46cdb-f49e-3b06-a839-0df33c75cbad/6be15a59-11c2-4e4b-b7ee-6bc6cf70547d.jpg",
+    "https://media.imino.be/publication/thumbnail/7cf46cdb-f49e-3b06-a839-0df33c75cbad/0783c999-a38f-497c-b3a3-3d6a4b3a6281.jpg",
+    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvcjlMcm42SUJMbnkzajg0WXltdEEvMTgxYmVkMDAtYWVhOC00ZWRkLWFmNzAtY2Q5ZDg1YThiOWVjLTIuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
+    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvcjlMcm42SUJMbnkzajg0WXltdEEvMTgxYmVkMDAtYWVhOC00ZWRkLWFmNzAtY2Q5ZDg1YThiOWVjLTMuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
+    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvcjlMcm42SUJMbnkzajg0WXltdEEvMTgxYmVkMDAtYWVhOC00ZWRkLWFmNzAtY2Q5ZDg1YThiOWVjLTQuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
+    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvcjlMcm42SUJMbnkzajg0WXltdEEvMTgxYmVkMDAtYWVhOC00ZWRkLWFmNzAtY2Q5ZDg1YThiOWVjLTUuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
+    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvcjlMcm42SUJMbnkzajg0WXltdEEvMTgxYmVkMDAtYWVhOC00ZWRkLWFmNzAtY2Q5ZDg1YThiOWVjLTYuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
+    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvcjlMcm42SUJMbnkzajg0WXltdEEvMTgxYmVkMDAtYWVhOC00ZWRkLWFmNzAtY2Q5ZDg1YThiOWVjLTcuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
+    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvcjlMcm42SUJMbnkzajg0WXltdEEvMTgxYmVkMDAtYWVhOC00ZWRkLWFmNzAtY2Q5ZDg1YThiOWVjLTguanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
+    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvcjlMcm42SUJMbnkzajg0WXltdEEvMTgxYmVkMDAtYWVhOC00ZWRkLWFmNzAtY2Q5ZDg1YThiOWVjLTkuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
+    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvcjlMcm42SUJMbnkzajg0WXltdEEvMTgxYmVkMDAtYWVhOC00ZWRkLWFmNzAtY2Q5ZDg1YThiOWVjLTEwLmpwZyIsImVkaXRzIjp7IndlYnAiOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGwsInJlc2l6ZSI6eyJ3aXRob3V0RW5sYXJnZW1lbnQiOnRydWUsIndpZHRoIjozMTAsImhlaWdodCI6MTc3fX19",
+    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvcjlMcm42SUJMbnkzajg0WXltdEEvMTgxYmVkMDAtYWVhOC00ZWRkLWFmNzAtY2Q5ZDg1YThiOWVjLTExLmpwZyIsImVkaXRzIjp7IndlYnAiOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGwsInJlc2l6ZSI6eyJ3aXRob3V0RW5sYXJnZW1lbnQiOnRydWUsIndpZHRoIjozMTAsImhlaWdodCI6MTc3fX19",
+    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvcjlMcm42SUJMbnkzajg0WXltdEEvMTgxYmVkMDAtYWVhOC00ZWRkLWFmNzAtY2Q5ZDg1YThiOWVjLTEyLmpwZyIsImVkaXRzIjp7IndlYnAiOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGwsInJlc2l6ZSI6eyJ3aXRob3V0RW5sYXJnZW1lbnQiOnRydWUsIndpZHRoIjozMTAsImhlaWdodCI6MTc3fX19",
+    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvcjlMcm42SUJMbnkzajg0WXltdEEvMTgxYmVkMDAtYWVhOC00ZWRkLWFmNzAtY2Q5ZDg1YThiOWVjLTEzLmpwZyIsImVkaXRzIjp7IndlYnAiOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGwsInJlc2l6ZSI6eyJ3aXRob3V0RW5sYXJnZW1lbnQiOnRydWUsIndpZHRoIjozMTAsImhlaWdodCI6MTc3fX19",
+    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvcjlMcm42SUJMbnkzajg0WXltdEEvMTgxYmVkMDAtYWVhOC00ZWRkLWFmNzAtY2Q5ZDg1YThiOWVjLTE0LmpwZyIsImVkaXRzIjp7IndlYnAiOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGwsInJlc2l6ZSI6eyJ3aXRob3V0RW5sYXJnZW1lbnQiOnRydWUsIndpZHRoIjozMTAsImhlaWdodCI6MTc3fX19",
+    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvcjlMcm42SUJMbnkzajg0WXltdEEvMTgxYmVkMDAtYWVhOC00ZWRkLWFmNzAtY2Q5ZDg1YThiOWVjLTE1LmpwZyIsImVkaXRzIjp7IndlYnAiOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGwsInJlc2l6ZSI6eyJ3aXRob3V0RW5sYXJnZW1lbnQiOnRydWUsIndpZHRoIjozMTAsImhlaWdodCI6MTc3fX19",
+    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvcjlMcm42SUJMbnkzajg0WXltdEEvMTgxYmVkMDAtYWVhOC00ZWRkLWFmNzAtY2Q5ZDg1YThiOWVjLTE2LmpwZyIsImVkaXRzIjp7IndlYnAiOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGwsInJlc2l6ZSI6eyJ3aXRob3V0RW5sYXJnZW1lbnQiOnRydWUsIndpZHRoIjozMTAsImhlaWdodCI6MTc3fX19",
+    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvcjlMcm42SUJMbnkzajg0WXltdEEvMTgxYmVkMDAtYWVhOC00ZWRkLWFmNzAtY2Q5ZDg1YThiOWVjLTE3LmpwZyIsImVkaXRzIjp7IndlYnAiOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGwsInJlc2l6ZSI6eyJ3aXRob3V0RW5sYXJnZW1lbnQiOnRydWUsIndpZHRoIjozMTAsImhlaWdodCI6MTc3fX19"
+   ],
+   "lat": 50.7199,
+   "lng": 4.1979
+  },
   {
    "tier": "A",
    "score": 80,
@@ -131,8 +299,9 @@
    "premier": "2026-12-22",
    "dispo": "AVAILABLE",
    "photos": [
-    "https://media.imino.be/publication/thumbnail/58063db7-c891-30b4-9f85-61b195ada823/87c4639f-8d19-4908-b730-64b7b174f03f.jpeg",
-    "https://media.imino.be/publication/thumbnail/58063db7-c891-30b4-9f85-61b195ada823/e9355eef-7c00-45e6-a993-4ea1728d144b.jpeg",
+    "https://media.imino.be/publication/thumbnail/58063db7-c891-30b4-9f85-61b195ada823/5a05d6cb-d74d-47a9-8c22-57ec12fd8c40.jpeg",
+    "https://media.imino.be/publication/thumbnail/58063db7-c891-30b4-9f85-61b195ada823/4b02f111-4955-4b5f-80f6-194840171567.jpeg",
+    "https://www.era.be/sites/default/files/styles/media_carousel_small/public/eraforce/images/property/00PTs000010ZfhNMASGentse%20Steenweg%20-%2086%20-%20%20-%209300.jpeg?itok=EPYsfb7T",
     "https://www.era.be/sites/default/files/styles/media_carousel_small/public/eraforce/images/property/00PTs000010TeS6MAKGentse%20Steenweg%20-%2086%20-%20%20-%209300.jpeg?itok=AEDWl3Yd",
     "https://www.era.be/sites/default/files/styles/media_carousel_small/public/eraforce/images/property/00PTs000010Zk15MACGentse%20Steenweg%20-%2086%20-%20%20-%209300.jpeg?itok=xBNQhvx8",
     "https://www.era.be/sites/default/files/styles/media_carousel_small/public/eraforce/images/property/00PTs000010TsuWMASGentse%20Steenweg%20-%2086%20-%20%20-%209300.jpeg?itok=1DkJHKKP",
@@ -529,7 +698,10 @@
    "ins": "23025",
    "eq": {
     "sdb": 1
-   }
+   },
+   "dits": [
+    "Véranda"
+   ]
   },
   {
    "tier": "A",
@@ -994,8 +1166,9 @@
    "premier": "2026-12-15",
    "dispo": "AVAILABLE",
    "photos": [
-    "https://media.imino.be/publication/thumbnail/b2c89ca7-0e65-3b5a-970c-1a9c9d106c5a/f11ea00e-7d26-48f9-9d72-532bae01cf17.jpeg",
-    "https://media.imino.be/publication/thumbnail/b2c89ca7-0e65-3b5a-970c-1a9c9d106c5a/400216bf-9cd4-4c64-90d8-6f85a2028c76.jpeg",
+    "https://media.imino.be/publication/thumbnail/f670d269-f954-3741-ae0a-9f48bdacc6fa/ce55962b-7ed9-45a7-8b26-5e7666324f66.jpeg",
+    "https://media.imino.be/publication/thumbnail/f670d269-f954-3741-ae0a-9f48bdacc6fa/2e851f4c-7dfa-47b6-ba45-a9bcaab78fdf.jpeg",
+    "https://www.era.be/sites/default/files/styles/media_carousel_small/public/eraforce/images/property/00PTs00000zyJ9VMAUHet%20Vestjen%20-%2018%20-%20%20-%209320.jpeg?itok=AQq0c25B",
     "https://www.era.be/sites/default/files/styles/media_carousel_small/public/eraforce/images/property/00PTs00000zyJflMAEHet%20Vestjen%20-%2018%20-%20%20-%209320.jpeg?itok=exOvpm9X",
     "https://www.era.be/sites/default/files/styles/media_carousel_small/public/eraforce/images/property/00PTs00000zy4ouMAAHet%20Vestjen%20-%2018%20-%20%20-%209320.jpeg?itok=_rrox3Ll",
     "https://www.era.be/sites/default/files/styles/media_carousel_small/public/eraforce/images/property/00PTs00000zxiLKMAYHet%20Vestjen%20-%2018%20-%20%20-%209320.jpeg?itok=6e0o7kOW",
@@ -2599,7 +2772,7 @@
     "t": "pas de garage, stationnement en rue"
    },
    "premier": "2026-12-10",
-   "dispo": "AVAILABLE",
+   "dispo": "RETIREE",
    "photos": [
     "https://media.imino.be/publication/thumbnail/71737ad1-1b69-3a97-a121-38cc773f96ac/52da06a2-e461-4c62-b327-69e1852f42c1.jpeg",
     "https://media.imino.be/publication/thumbnail/71737ad1-1b69-3a97-a121-38cc773f96ac/0622ed96-3470-46e1-9c3f-fff306d3f0bd.jpeg",
@@ -2650,7 +2823,8 @@
     "Buanderie",
     "Bureau",
     "Rue calme"
-   ]
+   ],
+   "fin": "2026-12-23"
   },
   {
    "tier": "S",
