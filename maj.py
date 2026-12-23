@@ -230,6 +230,12 @@ def annonces(fichiers):
         if e.get("initialFetchTime"):  # première apparition de l'annonce sur Imino
             t = dt.datetime.fromisoformat(e["initialFetchTime"].replace("Z", "+00:00"))
             m["enligne"] = t.astimezone(ZoneInfo("Europe/Brussels")).date().isoformat()
+        h = [[dt.datetime.fromisoformat(x["from"].replace("Z", "+00:00")).astimezone(ZoneInfo("Europe/Brussels")).date().isoformat(), int(x["price"])]
+             for x in e.get("priceHistory") or [] if x.get("price") and x.get("from")]
+        if len(h) > 1:
+            m["histo"] = sorted(h, key=lambda x: x[0])
+        else:
+            m.pop("histo", None)
         p = (e.get("price") or {}).get("amount")
         if p and int(p) != m["prix"]:
             if p < m["prix"]:
