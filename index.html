@@ -12,7 +12,7 @@
 <link rel="icon" href="icone-192.png">
 <link rel="apple-touch-icon" href="icone-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <header class="haut"><div class="in">
@@ -26,11 +26,12 @@
     <a id="l-marche" class="lien" href="#marche" hidden>Le marché par commune</a>
     <input type="search" id="q" placeholder="Commune ou rue" aria-label="Rechercher une commune ou une rue" autocomplete="off" enterkeyhint="search">
     <div class="barre" id="barre"></div>
+    <div id="res"></div>
     <div id="nouv"></div>
     <div id="une"></div>
     <div id="grille" class="grille"></div>
   </section>
-  <section id="p-carte" hidden><h1 class="lu">Carte</h1><div id="carte"></div><div id="apercu"></div></section>
+  <section id="p-carte" hidden><h1 class="lu">Carte</h1><div id="c-filtres"></div><div id="carte"></div><div id="apercu"></div></section>
   <section id="p-suivi" hidden></section>
   <section id="p-comparer" hidden></section>
   <section id="p-selection" hidden></section>
@@ -44,6 +45,6 @@
 <dialog id="d-photos" aria-label="Toutes les photos"></dialog>
 <div id="mot" role="status" aria-live="polite"></div>
 <noscript>Ce site a besoin de JavaScript pour afficher les maisons.</noscript>
-<script src="app.js?v=10"></script>
+<script src="app.js?v=11"></script>
 </body>
 </html>

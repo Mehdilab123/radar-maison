@@ -14,7 +14,7 @@ let D={maisons:[],mail:''},page='',posListe=0,pas=0,carte=null,choix;
 
 /* Tout ce qui est personnel (favoris, notes, crédit, lieu de travail) reste dans ce navigateur. Rien de cela n'est dans le dépôt. */
 const lit=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},ecrit=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
-let W=lit('travail',null),V=lit('voiture',{}),T=lit('transport',{}),S=lit('suivi',{}),F=lit('filtres',{}),C0=lit('comparer',[]),K={apport:30000,duree:25,taux:4.5,gaz:.12,elec:.34,...lit('credit',{})},R0=lit('repere',{}),P=lit('poids',null);
+let W=lit('travail',null),V=lit('voiture',{}),T=lit('transport',{}),S=lit('suivi',{}),F=lit('filtres',{}),C0=lit('comparer',[]),K={apport:30000,duree:25,taux:4.5,gaz:.12,elec:.34,...lit('credit',{})},R0=lit('repere',{}),P=lit('poids',null),E=lit('recherches',[]);
 choix=Array.isArray(C0)?C0.slice(0,3):[];
 const moi=id=>S[id]||{};
 const actif=s=>!!s&&!!(s.fav||s.st||s.note||s.vis),repere=m=>({p:m.prix,d:m.dispo||'AVAILABLE'});
@@ -147,8 +147,42 @@ const photos=m=>((m.photosAgence?.length||0)>(m.photos?.length||0)?m.photosAgenc
 const img=(u,alt,tard)=>`<img src="${u}" alt="${alt}" referrerpolicy="no-referrer" ${tard?'loading="lazy"':''}>`;
 
 /* Liste */
-const passe=m=>(F.indispo||libre(m))&&moi(m.id).st!=='ecartee'&&(!F.neuf||neuve(m))&&(!F.baisse||baisse(m))&&(!F.nego||m.tier==='N')&&(!F.sec||!/[CD]/.test(inond(m)))&&(!F.prix||m.prix<=F.prix)&&(!F.ch||m.chambres>=F.ch)&&(!F.peb||PEB.indexOf(m.peb)<=PEB.indexOf(F.peb)&&PEB.includes(m.peb))&&(!F.jardin||m.jardin?.ok)&&(!F.parking||m.parking?.ok)&&(!F.route||!W||(auto(m)&&mn(auto(m).s*POINTE)<=F.route));
-const nF=()=>['prix','ch','peb','jardin','parking','route','sec','indispo'].filter(k=>F[k]&&(k!=='route'||W)).length;
+/* Un filtre = ses clés dans F, son texte, son test. `ok` rend null quand l'annonce ne donne pas l'info : F.doute décide alors. */
+const flouJ=x=>!x||(!x.ok&&!/ni garage ni|pas de garage|garage non|commun|seulement/i.test(x.t||'')&&/vérifier|demander|aucune mention|aucun existant|rien (sur|dans|de publié)|non (mentionné|décrit)|n'apparaît pas|n'en parle|sans détail|ni décrit/i.test(x.t||''));
+const TRAVAUX=/rénover|rafraîch|refaire|travaux/i,oui=x=>x?.ok?true:flouJ(x)?null:false;
+const FIL={
+  prix:{k:['pmin','prix'],t:()=>F.pmin&&F.prix?`${eur(F.pmin)} à ${eur(F.prix)}`:F.prix?`Jusqu’à ${eur(F.prix)}`:`Dès ${eur(F.pmin)}`,ok:m=>m.prix>=(F.pmin||0)&&m.prix<=(F.prix||1e9)},
+  mois:{k:['mois'],t:()=>`Jusqu’à ${eur(F.mois)} par mois`,ok:m=>mois(m).t<=F.mois},
+  com:{k:['com'],t:()=>F.com.length>2?F.com.length+' communes':F.com.join(', '),ok:m=>F.com.includes(commune(m))},
+  route:{k:['route'],t:()=>`Trajet ${duree(F.route)} au plus`,ok:m=>auto(m)?mn(auto(m).s*POINTE)<=F.route:null},
+  ch:{k:['ch'],t:()=>`${F.ch} chambres et +`,ok:m=>m.chambres?m.chambres>=F.ch:null},
+  surf:{k:['surf'],t:()=>`${F.surf} m² et +`,ok:m=>m.surface?m.surface>=F.surf:null},
+  peb:{k:['peb'],t:()=>`PEB ${F.peb} ou mieux`,ok:m=>PEB.includes(m.peb)?PEB.indexOf(m.peb)<=PEB.indexOf(F.peb):null},
+  jardin:{k:['jardin'],t:()=>'Jardin',ok:m=>oui(m.jardin)},
+  parking:{k:['parking'],t:()=>'Parking',ok:m=>oui(m.parking)},
+  gare:{k:['gare'],t:()=>`Gare à ${F.gare} km au plus`,ok:m=>m.gare!=null?m.gare<=F.gare:null},
+  bon:{k:['bon'],t:()=>'Sans travaux annoncés',ok:m=>!TRAVAUX.test(m.moins||'')},
+  sec:{k:['sec'],t:()=>F.sec==='ab'?'Inondation A ou B':'Sans inondation C ni D',ok:m=>F.sec==='ab'?/[AB]/.test(inond(m)):!/[CD]/.test(inond(m))},
+  jours:{k:['jours'],t:()=>F.jours==='neuf'?'En ligne depuis 7 jours au plus':'En ligne depuis 30 jours ou plus',ok:m=>m.enligne?(F.jours==='neuf'?age(m)<=7:age(m)>=30):null},
+  indispo:{k:['indispo'],t:()=>'Avec les vendues et retirées',ok:()=>true},
+  neuf:{k:['neuf'],vite:1,t:()=>'Nouvelles',ok:neuve},baisse:{k:['baisse'],vite:1,t:()=>'Prix baissés',ok:m=>!!baisse(m)},nego:{k:['nego'],vite:1,t:()=>'À négocier',ok:m=>m.tier==='N'}
+};
+const actifs=()=>Object.keys(FIL).filter(c=>FIL[c].k.some(k=>F[k])&&(c!=='route'||W));
+const teste=(m,a)=>(F.indispo||libre(m))&&moi(m.id).st!=='ecartee'&&a.every(c=>FIL[c].ok(m)??!!F.doute);
+const passe=m=>teste(m,actifs());
+const nF=()=>actifs().filter(c=>!FIL[c].vite).length;
+const lot=()=>{const a=actifs();return D.maisons.filter(m=>teste(m,a)&&(page!=='liste'||!Q||trouve(m)))};
+const avec=x=>{const g=F;F={...F,...x};const l=lot();F=g;return l};
+const sans=c=>avec(Object.fromEntries(FIL[c].k.map(k=>[k,undefined])));
+/* Ne garde que des filtres connus et bien formés (filtres enregistrés, copie venue d'un autre appareil) */
+function fOk(x){const o={};if(!x||typeof x!=='object')return o;
+  for(const k of['pmin','prix','mois','route','ch','surf','gare'])if(Number.isFinite(x[k])&&x[k]>0)o[k]=x[k];
+  for(const k of['jardin','parking','bon','indispo','neuf','baisse','nego','doute'])if(x[k])o[k]=true;
+  if(PEB.includes(x.peb))o.peb=x.peb;if(x.sec)o.sec=x.sec==='ab'?'ab':'cd';if(['neuf','long'].includes(x.jours))o.jours=x.jours;
+  if(Array.isArray(x.com)&&x.com.length)o.com=x.com.filter(c=>typeof c==='string').slice(0,40).sort();
+  if(TRI[x.tri])o.tri=x.tri;return o}
+const rOk=l=>Array.isArray(l)?l.filter(x=>x&&typeof x.n==='string'&&x.n.trim()).slice(0,6).map(x=>({n:x.n.trim().slice(0,30),f:fOk(x.f)})):[];
+const memeF=(a,b)=>JSON.stringify(fOk(a))===JSON.stringify(fOk(b));
 const TRI={score:'Meilleure note',moi:'Ma note',cout:'Coût par mois',vu:'Plus récentes',prix:'Prix croissant',m2:'Prix au m²',route:'Trajet le plus court'};
 function trie(l){const t=F.tri||'score';return l.sort((a,b)=>(t==='prix'?a.prix-b.prix:t==='moi'?maNote(b)-maNote(a):t==='cout'?mois(a).t-mois(b).t:t==='m2'?(a.surface?a.prix/a.surface:1e9)-(b.surface?b.prix/b.surface:1e9):t==='route'?(auto(a)?.s??1e9)-(auto(b)?.s??1e9):t==='vu'?(b.enligne||b.premier).localeCompare(a.enligne||a.premier):(a.tier==='N')-(b.tier==='N'))||b.score-a.score)}
 function carteM(m,une){
@@ -158,19 +192,30 @@ function carteM(m,une){
 }
 function barre(){
   const x=$('barre').scrollLeft,n=nF();
-  $('barre').innerHTML=`<button type="button" class="puce${n?' actif':''}" id="b-filtres">${IC.filtre}Filtres${n?' ('+n+')':''}</button><select class="puce" id="tri" aria-label="Trier">${Object.entries(TRI).filter(([k])=>k!=='route'||W).map(([k,v])=>`<option value="${k}"${(F.tri||'score')===k?' selected':''}>${v}</option>`).join('')}</select>${F.tri==='moi'?'<button type="button" class="puce" data-poids>Régler ma note</button>':''}<button type="button" class="puce" data-f="neuf" aria-pressed="${!!F.neuf}">Nouvelles</button><button type="button" class="puce" data-f="baisse" aria-pressed="${!!F.baisse}">Prix baissés</button><button type="button" class="puce" data-f="nego" aria-pressed="${!!F.nego}">À négocier</button>`;
+  $('barre').innerHTML=`<button type="button" class="puce${n?' actif':''}" data-filtres>${IC.filtre}Filtres${n?' ('+n+')':''}</button><select class="puce" id="tri" aria-label="Trier">${Object.entries(TRI).filter(([k])=>k!=='route'||W).map(([k,v])=>`<option value="${k}"${(F.tri||'score')===k?' selected':''}>${v}</option>`).join('')}</select>${F.tri==='moi'?'<button type="button" class="puce" data-poids>Régler ma note</button>':''}${E.map((e,i)=>{const g=F;F={...e.f,neuf:true};const k=D.maisons.filter(passe).length;F=g;return `<button type="button" class="puce mien" data-rech="${i}" aria-pressed="${memeF(F,e.f)}">${esc(e.n)}${k?`<b>${k} nouvelle${k>1?'s':''}</b>`:''}</button>`}).join('')}<button type="button" class="puce" data-f="neuf" aria-pressed="${!!F.neuf}">Nouvelles</button><button type="button" class="puce" data-f="baisse" aria-pressed="${!!F.baisse}">Prix baissés</button><button type="button" class="puce" data-f="nego" aria-pressed="${!!F.nego}">À négocier</button>`;
   $('barre').scrollLeft=x;
+}
+const nMais=n=>n>1?n+' maisons':n?'1 maison':'Aucune maison';
+function resultat(n){
+  const a=actifs().filter(c=>!FIL[c].vite),t=D.maisons.filter(m=>libre(m)&&moi(m.id).st!=='ecartee').length;
+  $('res').innerHTML=actifs().length||Q?`<p role="status"><b>${nMais(n)}</b>${F.indispo?'':` sur ${t}`}</p>${a.length?`<div>${a.map(c=>`<button type="button" class="ote" data-ote="${c}" aria-label="Retirer le filtre : ${esc(FIL[c].t())}">${esc(FIL[c].t())}${IC.croix}</button>`).join('')}${a.length>1?'<button type="button" class="ote tout" data-raz>Tout effacer</button>':''}</div>`:''}`:'';
+}
+/* Quand rien ne passe : quel filtre retirer pour revoir des maisons ? */
+function vide(){
+  const l=actifs(),compte=g=>[g,avec(Object.fromEntries(g.flatMap(c=>FIL[c].k).map(k=>[k,undefined]))).length],tri=x=>x.map(compte).filter(y=>y[1]).sort((y,z)=>z[1]-y[1]).slice(0,3);
+  let a=tri(l.map(c=>[c]));if(!a.length)a=tri(l.flatMap((c,i)=>l.slice(i+1).map(e=>[c,e])));
+  return `<div class="rien" style="grid-column:1/-1"><b>Aucune maison ne passe ces filtres</b>${a.length?'Pour en revoir, retire :':Q&&!actifs().length?'Vérifie le nom de la commune ou de la rue.':'Il faut en retirer plusieurs, ou repartir de zéro.'}<div class="pistes">${a.map(([g,n])=>`<button type="button" class="b" data-ote="${g.join(' ')}">${g.map(c=>`« ${esc(FIL[c].t())} »`).join(' et ')} : ${nMais(n)}</button>`).join('')}<button type="button" class="b" data-raz>Tout effacer</button></div></div>`;
 }
 /* Recherche : sans accents, et les noms français des communes flamandes marchent aussi. */
 let Q='';const FR={alost:'aalst',hal:'halle',termonde:'dendermonde',grammont:'geraardsbergen',tubeke:'tubize',vilvorde:'vilvoorde',lennik:'lennik'};
 const plat=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const trouve=m=>{const t=plat(m.ville+' '+(m.adresse||''));return Q.split(/\s+/).every(w=>t.includes(w)||(FR[w]&&t.includes(FR[w])))};
 function liste(){
-  etalonne();barre();changements();const l=trie(D.maisons.filter(m=>passe(m)&&(!Q||trouve(m)))),nu=!nF()&&!Q&&!F.neuf&&!F.baisse&&!F.nego&&(F.tri||'score')==='score';
+  etalonne();barre();changements();const l=trie(D.maisons.filter(m=>passe(m)&&(!Q||trouve(m)))),nu=!actifs().length&&!Q&&(F.tri||'score')==='score';
   const une=nu&&l.filter(m=>m.vu===D.mail&&m.tier!=='N'&&photos(m).length)[0];
   $('une').innerHTML=une?carteM(une,true):'';
   $('grille').innerHTML=l.filter(m=>m!==une).map(m=>carteM(m)).join('');
-  if(!l.length)$('grille').innerHTML='<div class="rien" style="grid-column:1/-1"><b>Aucune maison ne passe ces filtres</b>Change la recherche, élargis le prix ou le trajet, ou repars de zéro.<br><button type="button" class="b" data-raz>Effacer les filtres</button></div>';
+  if(!l.length)$('grille').innerHTML=vide();resultat(l.length);
 }
 /* Ce qui a changé sur les maisons suivies, par rapport au repère gardé dans ce navigateur */
 function changements(){
@@ -223,19 +268,53 @@ function marche(){
   <div class="tab"><table class="mar"><thead><tr><th scope="col">Commune</th><th scope="col">Maisons</th><th scope="col">Prix médian</th><th scope="col">€/m²</th><th scope="col">Jours</th></tr></thead><tbody>${Object.entries(g).sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0])).map(([c,v])=>`<tr><th scope="row">${esc(c)}</th><td>${v.length}</td><td>${n0(mediane(v.map(m=>m.prix)))} €</td><td>${n0(mediane(v.map(m=>m.surface&&m.prix/m.surface)))}</td><td>${n0(mediane(v.filter(m=>m.enligne).map(age)))}</td></tr>`).join('')}</tbody></table></div><p class="det">Avec une ou deux maisons, une médiane ne dit pas grand-chose. Le délai de départ s’affichera après 5 maisons parties. Une annonce retirée n’est pas toujours une maison vendue.</p>`;
 }
 function filtres(){
-  const px=D.maisons.map(m=>m.prix),lo=Math.floor(Math.min(...px)/1e4)*1e4,hi=Math.ceil(Math.max(...px)/1e4)*1e4,seg=(k,o)=>`<div class="seg">${o.map(([v,t])=>`<button type="button" class="puce" data-k="${k}" data-v="${v}" aria-pressed="${String(F[k]||'')===String(v)}">${t}</button>`).join('')}</div>`;
-  $('d-filtres').innerHTML=`<div class="fh"><h2>Filtres</h2><button type="button" class="rond" data-ferme aria-label="Fermer">${IC.croix}</button></div>
-  <label class="cur"><span>Prix maximum<b id="o-prix"></b></span><input type="range" id="i-prix" min="${lo}" max="${hi}" step="5000" value="${F.prix||hi}"></label>
+  const L=D.maisons,arr=(l,p)=>[Math.floor(Math.min(...l)/p)*p,Math.ceil(Math.max(...l)/p)*p],[lo,hi]=arr(L.map(m=>m.prix),1e4),[mlo,mhi]=arr(L.map(m=>mois(m).t),50),d=$('d-filtres'),q='<i></i>',N=16;
+  const seg=(k,o)=>`<div class="seg">${o.map(([v,t])=>`<button type="button" class="puce" data-k="${k}" data-v="${v}">${t}${q}</button>`).join('')}</div>`,tog=o=>`<div class="seg">${o.map(([k,t])=>`<button type="button" class="puce" data-b="${k}">${t}${q}</button>`).join('')}</div>`;
+  const par={};for(const m of L)if(libre(m))par[commune(m)]=(par[commune(m)]||0)+1;for(const c of F.com||[])par[c]??=0;
+  const cs=Object.keys(par).sort((a,b)=>par[b]-par[a]||a.localeCompare(b)),coupeC=cs.length>10?8:cs.length;
+  d.innerHTML=`<div class="fh"><h2>Filtres</h2><button type="button" class="rond" data-ferme aria-label="Fermer">${IC.croix}</button></div>
+  <div id="f-rech"></div>
+  <div class="cur"><span>Prix<b id="o-prix"></b></span><div class="duo"><div class="hist" aria-hidden="true">${'<i></i>'.repeat(N)}</div><input type="range" id="i-pmin" aria-label="Prix minimum" min="${lo}" max="${hi}" step="5000" value="${F.pmin||lo}"><input type="range" id="i-prix" aria-label="Prix maximum" min="${lo}" max="${hi}" step="5000" value="${F.prix||hi}"></div></div>
+  <label class="cur"><span>Coût par mois au plus<b id="o-mois"></b></span><input type="range" id="i-mois" min="${mlo}" max="${mhi}" step="50" value="${F.mois||mhi}"></label><p class="det" style="margin-top:4px">Crédit, précompte et chauffage, avec ${eur(K.apport)} d’apport sur ${K.duree} ans. Réglable sur une fiche.</p>
   ${W?`<label class="cur"><span>Trajet en heure de pointe<b id="o-route"></b></span><input type="range" id="i-route" min="10" max="60" step="5" value="${F.route||60}"></label>`:''}
+  <p class="fg">Communes</p><div class="seg" id="f-com">${cs.map((c,i)=>`<button type="button" class="puce" data-co="${esc(c)}"${i>=coupeC&&!F.com?.includes(c)?' hidden':''}>${esc(c)}${q}</button>`).join('')}${cs.length>coupeC?`<button type="button" class="puce plus" id="f-plus">Toutes les communes</button>`:''}</div>
   <p class="fg">Chambres</p>${seg('ch',[['','Toutes'],[2,'2 et +'],[3,'3 et +'],[4,'4 et +']])}
-  <p class="fg">PEB au moins</p>${seg('peb',[['','Tous'],['A','A'],['B','B'],['C','C']])}
-  <p class="fg">Avec</p><div class="seg">${[['jardin','Jardin'],['parking','Parking']].map(([k,t])=>`<button type="button" class="puce" data-b="${k}" aria-pressed="${!!F[k]}">${t}</button>`).join('')}</div>
-  <p class="fg">Annonces</p><div class="seg"><button type="button" class="puce" data-b="sec" aria-pressed="${!!F.sec}">Masquer les zones inondables (C et D)</button><button type="button" class="puce" data-b="indispo" aria-pressed="${!!F.indispo}">Montrer aussi les vendues et retirées</button></div><p class="det">Le score d’inondation manque pour ${D.maisons.filter(m=>libre(m)&&!inond(m)).length} maisons : elles restent affichées.</p>
+  <p class="fg">Surface</p>${seg('surf',[['','Toutes'],[120,'120 m² et +'],[150,'150 m² et +'],[180,'180 m² et +']])}
+  <p class="fg">PEB</p>${seg('peb',[['','Tous'],['B','B ou mieux'],['C','C ou mieux'],['D','D ou mieux']])}
+  <p class="fg">Confort</p>${tog([['jardin','Jardin'],['parking','Parking'],['bon','Sans travaux annoncés']])}
+  <p class="fg">Gare</p>${seg('gare',[['','Peu importe'],[1,'1 km au plus'],[2,'2 km au plus']])}
+  <p class="fg">Inondation</p>${seg('sec',[['','Peu importe'],['cd','Sans C ni D'],['ab','Score A ou B connu']])}
+  <p class="fg">En ligne depuis</p>${seg('jours',[['','Peu importe'],['neuf','7 jours au plus'],['long','30 jours ou plus']])}
+  <p class="fg">Affichage</p>${tog([['doute','Garder aussi quand l’info manque'],['indispo','Montrer les vendues et retirées']])}<p class="det">« L’info manque » : l’annonce ne dit rien du jardin, du parking ou de la gare, par exemple.</p>
+  <div id="f-nom"></div>
   <div class="fa"><button type="button" class="b" data-raz>Effacer</button><button type="button" class="b plein" data-ferme id="o-n"></button></div>`;
-  const maj=()=>{const n=D.maisons.filter(passe).length;$('o-n').textContent=n>1?`Voir ${n} maisons`:n?'Voir 1 maison':'Aucune maison';$('o-prix').textContent=F.prix?eur(F.prix):'Tous les prix';if(W)$('o-route').textContent=F.route?duree(F.route):'Peu importe';ecrit('filtres',F)};
-  $('i-prix').oninput=e=>{F.prix=+e.target.value>=hi?0:+e.target.value;maj()};if(W)$('i-route').oninput=e=>{F.route=+e.target.value>=60?0:+e.target.value;maj()};
-  for(const b of $('d-filtres').querySelectorAll('[data-k]'))b.onclick=()=>{F[b.dataset.k]=b.dataset.k==='ch'?+b.dataset.v:b.dataset.v;for(const o of $('d-filtres').querySelectorAll(`[data-k=${b.dataset.k}]`))o.setAttribute('aria-pressed',o===b);maj()};
-  for(const b of $('d-filtres').querySelectorAll('[data-b]'))b.onclick=()=>{F[b.dataset.b]=!F[b.dataset.b];b.setAttribute('aria-pressed',F[b.dataset.b]);maj()};
+  const tous=x=>d.querySelectorAll(x),v2=(k,v)=>['ch','surf','gare'].includes(k)?+v:v,cpt=(b,n)=>{b.querySelector('i').textContent=n;b.classList.toggle('zero',!n)};
+  const bascC=c=>{const l=F.com||[];return l.includes(c)?l.filter(x=>x!==c):[...l,c]};
+  function maj(){
+    $('o-n').textContent=(n=>n?'Voir '+nMais(n):'Aucune maison')(lot().length);
+    $('o-prix').textContent=FIL.prix.k.some(k=>F[k])?FIL.prix.t():'Tous les prix';$('o-mois').textContent=F.mois?eur(F.mois):'Peu importe';if(W)$('o-route').textContent=F.route?duree(F.route):'Peu importe';
+    for(const b of tous('[data-k]')){const {k,v}=b.dataset;b.setAttribute('aria-pressed',String(F[k]||'')===v);cpt(b,avec({[k]:v2(k,v)}).length)}
+    for(const b of tous('[data-b]')){b.setAttribute('aria-pressed',!!F[b.dataset.b]);cpt(b,avec({[b.dataset.b]:true}).length)}
+    for(const b of tous('[data-co]')){b.setAttribute('aria-pressed',!!F.com?.includes(b.dataset.co));cpt(b,avec({com:[b.dataset.co]}).length)}
+    const h=Array(N).fill(0),w=(hi-lo)/N,ix=p=>Math.min(N-1,Math.floor((p-lo)/w));for(const m of sans('prix'))h[ix(m.prix)]++;const mx=Math.max(1,...h);
+    [...tous('.hist i')].forEach((e,i)=>{e.style.height=h[i]?Math.max(10,h[i]/mx*100)+'%':'0';e.className=lo+(i+1)*w>(F.pmin||lo)&&lo+i*w<(F.prix||hi)?'dans':''});
+    ecrit('filtres',F);enreg();
+  }
+  /* Filtres enregistrés */
+  function enreg(){
+    $('f-rech').innerHTML=E.length?`<p class="fg" style="margin-top:8px">Mes filtres enregistrés</p><div class="seg">${E.map((e,i)=>`<span class="rec"><button type="button" class="puce mien" data-rf="${i}" aria-pressed="${memeF(F,e.f)}">${esc(e.n)}</button><button type="button" class="rond" data-rs="${i}" aria-label="Supprimer : ${esc(e.n)}">${IC.croix}</button></span>`).join('')}</div>`:'';
+    const deja=E.some(e=>memeF(F,e.f)),n=$('f-nom');
+    if(!actifs().length||deja||E.length>=6){if(n.querySelector('button'))n.innerHTML=''}else if(!n.querySelector('button')){n.innerHTML='<button type="button" class="b ag">Enregistrer ces filtres</button>';n.firstChild.onclick=()=>{n.innerHTML=`<label class="ch">Nom de ces filtres<input type="text" maxlength="30" value="${esc(actifs().slice(0,2).map(c=>FIL[c].t()).join(', ').slice(0,30))}"></label><button type="button" class="b ag plein">Enregistrer</button>`;const i=n.querySelector('input'),ok=()=>{const nom=i.value.trim();if(!nom)return i.focus();E=[...E,{n:nom.slice(0,30),f:fOk(F)}];ecrit('recherches',E);enreg();n.innerHTML='<p class="det" role="status">Enregistré. Tu le retrouves au-dessus de la liste.</p>'};i.focus();i.select();i.onkeydown=e=>{if(e.key==='Enter')ok()};n.lastChild.onclick=ok;n.lastChild.scrollIntoView({block:'center'})}}
+    for(const b of tous('[data-rf]'))b.onclick=()=>{F={...E[b.dataset.rf].f};ecrit('filtres',F);filtres()};
+    for(const b of tous('[data-rs]'))b.onclick=()=>{const x=E[b.dataset.rs];E=E.filter(e=>e!==x);ecrit('recherches',E);enreg();const l=document.createElement('p');l.className='det';l.setAttribute('role','status');l.innerHTML=`« ${esc(x.n)} » supprimé. <button type="button" class="lien">Annuler</button>`;$('f-rech').append(l);l.lastChild.onclick=()=>{E=[...E,x];ecrit('recherches',E);enreg()}};
+  }
+  const a=$('i-pmin'),z=$('i-prix');
+  a.oninput=()=>{if(+a.value>z.value-1e4)a.value=z.value-1e4;F.pmin=+a.value<=lo?0:+a.value;maj()};z.oninput=()=>{if(+z.value<+a.value+1e4)z.value=+a.value+1e4;F.prix=+z.value>=hi?0:+z.value;maj()};
+  $('i-mois').oninput=e=>{F.mois=+e.target.value>=mhi?0:+e.target.value;maj()};if(W)$('i-route').oninput=e=>{F.route=+e.target.value>=60?0:+e.target.value;maj()};
+  for(const b of tous('[data-k]'))b.onclick=()=>{F[b.dataset.k]=v2(b.dataset.k,b.dataset.v);maj()};
+  for(const b of tous('[data-b]'))b.onclick=()=>{F[b.dataset.b]=!F[b.dataset.b];maj()};
+  for(const b of tous('[data-co]'))b.onclick=()=>{const l=bascC(b.dataset.co);F.com=l.length?l:undefined;maj()};
+  if($('f-plus'))$('f-plus').onclick=e=>{for(const b of tous('[data-co]'))b.hidden=false;e.target.remove()};
   maj();
 }
 
@@ -321,7 +400,7 @@ function fiche(m){
 }
 
 /* Carte */
-let vise='',marques={};
+let vise='',marques={},sigF='';
 const charge=(t,a)=>new Promise((r,j)=>{const e=Object.assign(document.createElement(t),a);e.onload=r;e.onerror=j;document.head.append(e)});
 async function pageCarte(){
   if(!window.L)try{await Promise.all([charge('link',{rel:'stylesheet',href:'leaflet/leaflet.css'}),charge('script',{src:'leaflet/leaflet.js'})])}catch{$('carte').innerHTML='<div class="vide">La carte n’a pas pu être chargée. Recharge la page.</div>';return}
@@ -329,11 +408,12 @@ async function pageCarte(){
   const neuf=!carte;
   if(neuf){carte=L.map('carte',{zoomSnap:.25,zoomControl:matchMedia('(min-width:760px)').matches});L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,referrerPolicy:'strict-origin-when-cross-origin',attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(carte);carte.on('click',()=>apercu(null))}
   carte.invalidateSize();for(const k in marques)marques[k].remove();marques={};
-  const l=D.maisons.filter(m=>m.lat&&(passe(m)||m.id===vise));
+  const n=nF(),sg=JSON.stringify(fOk(F)),l=D.maisons.filter(m=>m.lat&&(passe(m)||m.id===vise));
+  $('c-filtres').innerHTML=`<button type="button" class="puce${n?' actif':''}" data-filtres>${IC.filtre}Filtres${n?' ('+n+')':''}</button><span>${nMais(l.length)}</span>`;
   for(const m of l){marques[m.id]=L.marker([m.lat,m.lng],{title:m.ville+', '+eur(m.prix),zIndexOffset:m.score*20,icon:L.divIcon({className:'mk'+(moi(m.id).fav?' fav':m.score<70?' bas':''),html:Math.round(m.prix/1000)+'k',iconSize:null})}).addTo(carte).on('click',()=>apercu(m))}
   if(W)marques.travail=L.marker(W,{interactive:false,zIndexOffset:3000,icon:L.divIcon({className:'mk tr',html:'Travail',iconSize:null})}).addTo(carte);
-  const v=l.find(m=>m.id===vise);if(v){carte.setView([v.lat,v.lng],15);apercu(v)}else{if(neuf&&l.length)carte.fitBounds(l.map(m=>[m.lat,m.lng]),{padding:[30,30]});apercu(null)}
-  vise='';
+  const v=l.find(m=>m.id===vise);if(v){carte.setView([v.lat,v.lng],15);apercu(v)}else{if((neuf||sg!==sigF)&&l.length)carte.fitBounds(l.map(m=>[m.lat,m.lng]),{padding:[30,30],maxZoom:15});apercu(null)}
+  vise='';sigF=sg;
 }
 const ligne=(m,plus='')=>`<a class="lg" href="#${esc(m.id)}">${photos(m)[0]?img(photos(m)[0],'',true):'<span class="vide">Pas de photo</span>'}<div><h3>${esc(m.ville)}</h3><p><b style="color:var(--ink)">${eur(m.prix)}</b>${libre(m)?'':', '+esc((DISPO[m.dispo]||'Indisponible').toLowerCase())}</p>${plus||`<p>${esc(bref(m))}</p>`}</div></a>`;
 function apercu(m){for(const e of document.querySelectorAll('.mk.ici'))e.classList.remove('ici');$('apercu').innerHTML=m?ligne(m,`<p>${esc(bref(m))}</p>${W?`<p>${esc(enVoiture(m,POINTE))} en heure de pointe</p>`:''}`):'';if(m)marques[m.id]?.getElement()?.classList.add('ici')}
@@ -399,7 +479,7 @@ function reglages(){
   if(W)$('b-oubli').onclick=()=>{pose(null);delete F.route;ecrit('filtres',F);if(F.tri==='route')F.tri='score';change=true;reglages()};
   /* Le script est chargé d'avance : Safari refuse de copier après une attente. */
   if($('b-ios')){if(!scriptIos)fetch('widget-iphone.js').then(r=>r.ok?r.text():'').then(t=>scriptIos=t).catch(()=>{});$('b-ios').onclick=async()=>{const b=$('b-ios');try{if(!scriptIos)throw 0;await navigator.clipboard.writeText(scriptIos);b.textContent='Script copié'}catch{b.textContent='La copie a échoué, réessaie'}}}
-  $('b-copie').onclick=async()=>{const u=location.origin+location.pathname+'#copie='+btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify({s:S,k:K,w:W,p:P})))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');try{if(navigator.share)await navigator.share({title:'Radar maison, mon suivi',url:u});else{await navigator.clipboard.writeText(u);$('b-copie').textContent='Lien copié'}}catch(e){if(e.name!=='AbortError')$('b-copie').textContent='Le partage a échoué, réessaie'}};
+  $('b-copie').onclick=async()=>{const u=location.origin+location.pathname+'#copie='+btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify({s:S,k:K,w:W,p:P,e:E})))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');try{if(navigator.share)await navigator.share({title:'Radar maison, mon suivi',url:u});else{await navigator.clipboard.writeText(u);$('b-copie').textContent='Lien copié'}}catch(e){if(e.name!=='AbortError')$('b-copie').textContent='Le partage a échoué, réessaie'}};
   if(inst)$('b-inst').onclick=()=>{inst.prompt();inst=null};
 }
 let inst=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e});
@@ -409,7 +489,7 @@ function recoit(t){
   try{const d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))),s={};
     for(const [id,x] of Object.entries(d.s||{}))if(/^[0-9a-f-]{36}$/.test(id)&&x&&typeof x==='object')s[id]={fav:!!x.fav,st:STATUT[x.st]?x.st:undefined,visite:typeof x.visite==='string'?x.visite:undefined,note:typeof x.note==='string'?x.note:undefined,q:Array.isArray(x.q)?x.q.map(String):undefined,vis:visOk(x.vis),v:x.v&&{ville:String(x.v.ville),prix:+x.v.prix||0}};
     if(!confirm(`Copier ici le suivi de ${Object.keys(s).length} maison(s) ? Pour une maison déjà suivie ici, la version du lien remplace la tienne.`))return;
-    S={...S,...JSON.parse(JSON.stringify(s))};ecrit('suivi',S);if(d.p&&CRIT.every(([k])=>Number.isFinite(d.p[k]))){P=Object.fromEntries(CRIT.map(([k])=>[k,d.p[k]]));ecrit('poids',P)}for(const k of['apport','duree','taux','gaz','elec'])if(Number.isFinite(d.k?.[k]))K[k]=d.k[k];ecrit('credit',K);if(point(d.w))pose(d.w);mot('Suivi copié sur cet appareil');
+    S={...S,...JSON.parse(JSON.stringify(s))};ecrit('suivi',S);{const e=rOk(d.e);if(e.length){E=e;ecrit('recherches',E)}}if(d.p&&CRIT.every(([k])=>Number.isFinite(d.p[k]))){P=Object.fromEntries(CRIT.map(([k])=>[k,d.p[k]]));ecrit('poids',P)}for(const k of['apport','duree','taux','gaz','elec'])if(Number.isFinite(d.k?.[k]))K[k]=d.k[k];ecrit('credit',K);if(point(d.w))pose(d.w);mot('Suivi copié sur cet appareil');
   }catch{mot('Ce lien est incomplet. Recrée-le depuis l’autre appareil.')}
 }
 function pose(w){W=w;V={};T={};ecrit('travail',W);ecrit('voiture',V);ecrit('transport',T)}
@@ -438,10 +518,12 @@ function route(){
 document.addEventListener('click',e=>{
   const c=e.target.closest('[data-fav]');if(c){const m=D.maisons.find(x=>x.id===c.dataset.fav),v=!moi(m.id).fav;note(m.id,{fav:v},m);c.setAttribute('aria-pressed',v);mot(v?'Ajoutée à ton suivi':'Retirée des favoris');return}
   const k=e.target.closest('[data-comp]');if(k){bascule(k.dataset.comp);if(page==='comparer')comparer();return}
-  if(e.target.closest('#b-filtres')){filtres();return ouvre($('d-filtres'))}
+  if(e.target.closest('[data-filtres]')){filtres();return ouvre($('d-filtres'))}
   if(e.target.closest('#b-regl,[data-regl]')){reglages();return ouvre($('d-regl'))}
   if(e.target.closest('[data-poids]')){poids();return ouvre($('d-note'))}
   if(e.target.closest('[data-vu]')){for(const [id,s] of Object.entries(S)){const m=D.maisons.find(x=>x.id===id);if(actif(s))R0[id]=m?repere(m):{...R0[id],x:1}}ecrit('repere',R0);changements();return}
+  const o=e.target.closest('[data-ote]');if(o){for(const c of o.dataset.ote.split(' '))for(const k of FIL[c].k)delete F[k];ecrit('filtres',F);liste();return}
+  const y=e.target.closest('[data-rech]');if(y){const f=E[y.dataset.rech].f;F=memeF(F,f)?{tri:F.tri}:{...f};ecrit('filtres',F);liste();return}
   const p=e.target.closest('[data-f]');if(p){F[p.dataset.f]=!F[p.dataset.f];ecrit('filtres',F);liste();return}
   if(e.target.closest('[data-raz]')){F={tri:F.tri};Q='';$('q').value='';ecrit('filtres',F);if($('d-filtres').open)filtres();else liste()}
 });
