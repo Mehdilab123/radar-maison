@@ -4,17 +4,18 @@ const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=
 const I=(p)=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`,IC={
   maison:I('<path d="M4 11 12 4l8 7v9h-5.500v-6h-5v6H4z"/>'),carte:I('<path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/>'),coeur:I('<path d="M12 20S3.500 14.800 3.500 9A4.600 4.600 0 0 1 12 6.600 4.600 4.600 0 0 1 20.500 9C20.500 14.800 12 20 12 20z"/>'),
   filtre:I('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>'),gauche:I('<path d="m14.500 5-7 7 7 7"/>'),droite:I('<path d="m9.500 5 7 7-7 7"/>'),croix:I('<path d="M6 6l12 12M18 6 6 18"/>'),
-  part:I('<path d="M12 15V4M8 7.500 12 4l4 3.500M5 12v8h14v-8"/>'),regl:I('<circle cx="12" cy="12" r="3"/><path d="M10.300 3h3.400l.5 2.600 1.900 1.100 2.500-.9 1.700 2.900-2 1.800v2.200l2 1.800-1.700 2.900-2.500-.9-1.900 1.100-.5 2.600h-3.400l-.5-2.600-1.900-1.100-2.500.9-1.700-2.900 2-1.800v-2.200l-2-1.800 1.700-2.900 2.500.9 1.900-1.100z"/>'),plus:I('<path d="M12 6v12M6 12h12"/>'),moins:I('<path d="M6 12h12"/>')};
+  part:I('<path d="M12 15V4M8 7.500 12 4l4 3.500M5 12v8h14v-8"/>'),regl:I('<circle cx="12" cy="12" r="3"/><path d="M10.300 3h3.400l.5 2.600 1.900 1.100 2.500-.9 1.700 2.900-2 1.800v2.200l2 1.800-1.700 2.900-2.500-.9-1.900 1.100-.5 2.600h-3.400l-.5-2.600-1.900-1.100-2.500.9-1.700-2.900 2-1.800v-2.200l-2-1.800 1.700-2.900 2.500.9 1.900-1.100z"/>'),plus:I('<path d="M12 6v12M6 12h12"/>'),moins:I('<path d="M6 12h12"/>'),comp:I('<rect x="3.500" y="5" width="7" height="14" rx="1.500"/><rect x="13.500" y="5" width="7" height="14" rx="1.500"/>')};
 const nb=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,'\u00a0'),eur=n=>nb(n)+'\u00a0€',jour=d=>new Date(d+'T12:00').toLocaleDateString('fr-BE',{day:'numeric',month:'long'});
 const age=m=>Math.max(0,Math.round((new Date().setHours(12,0,0,0)-new Date(m.enligne+'T12:00'))/864e5)),depuis=m=>{const n=age(m);return n?n+(n>1?' jours':' jour'):'aujourd’hui'};
 const enVente=m=>m.enligne?`En vente depuis le ${jour(m.enligne)}${libre(m)?` (${depuis(m)})`:''}`:'';
 const DISPO={AVAILABLE:'Disponible',OPTION:'Sous option',SOLD:'Vendue',RETIREE:'Annonce retirée'};
 const STATUT={contacter:'À contacter',visite:'Visite prévue',visitee:'Visitée',offre:'Offre faite',ecartee:'Écartée'};
-let D={maisons:[],mail:''},page='',posListe=0,pas=0,carte=null,choix=[];
+let D={maisons:[],mail:''},page='',posListe=0,pas=0,carte=null,choix;
 
 /* Tout ce qui est personnel (favoris, notes, crédit, lieu de travail) reste dans ce navigateur. Rien de cela n'est dans le dépôt. */
 const lit=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},ecrit=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
-let W=lit('travail',null),V=lit('voiture',{}),T=lit('transport',{}),S=lit('suivi',{}),F=lit('filtres',{}),K={apport:30000,duree:25,taux:4.5,...lit('credit',{})};
+let W=lit('travail',null),V=lit('voiture',{}),T=lit('transport',{}),S=lit('suivi',{}),F=lit('filtres',{}),C0=lit('comparer',[]),K={apport:30000,duree:25,taux:4.5,...lit('credit',{})};
+choix=Array.isArray(C0)?C0.slice(0,3):[];
 const moi=id=>S[id]||{};
 function note(id,x,m){
   const s={...moi(id),...x};if(m)s.v={ville:m.ville,prix:m.prix};
@@ -81,6 +82,14 @@ function questions(m){
 const etiq=m=>(libre(m)?'':`<span class="et ${m.dispo==='OPTION'?'op':'ko'}">${esc(DISPO[m.dispo]||'Indisponible')}</span>`)+(moi(m.id).st?`<span class="et mien">${esc(STATUT[moi(m.id).st]||'')}</span>`:'')+(m.avant&&m.avant>m.prix?`<span class="et ok">Baissée de ${eur(m.avant-m.prix)}</span>`:'')+(m.tier==='N'?'<span class="et">À négocier</span>':'');
 const plaque=m=>`<span class="pl${m.score<70?' bas':''}" title="Note du radar sur 100"><span class="lu">Note </span>${+m.score}</span>`;
 const bref=m=>[m.surface&&m.surface+' m²',m.chambres&&m.chambres+' ch.',m.peb&&'PEB '+m.peb,m.jardin?.ok&&'jardin',m.parking?.ok&&'parking'].filter(Boolean).join(', ');
+const bComp=(m,c='comp')=>`<button type="button" class="${c}" data-comp="${esc(m.id)}" aria-pressed="${choix.includes(m.id)}" aria-label="Comparer ${esc(m.ville)}">${IC.comp}<span>Comparer</span></button>`;
+function bascule(id){
+  const la=choix.includes(id);if(!la&&choix.length>2){mot('3 maisons au maximum','Voir',()=>location.hash='comparer');return false}
+  choix=la?choix.filter(i=>i!==id):[...choix,id];ecrit('comparer',choix);nav();
+  for(const b of document.querySelectorAll('[data-comp]'))b.setAttribute('aria-pressed',choix.includes(b.dataset.comp));
+  if(page!=='comparer'){if(la)mot('Retirée du comparateur');else if(choix.length<2)mot('Ajoutée. Choisis encore une maison à comparer.');else mot(choix.length+' maisons à comparer','Comparer',()=>location.hash='comparer')}
+  return true;
+}
 const bCoeur=m=>`<button type="button" class="coeur" data-fav="${esc(m.id)}" aria-pressed="${!!moi(m.id).fav}" aria-label="Favori : ${esc(m.ville)}">${IC.coeur}</button>`;
 const photos=m=>(m.photos||[]).map(ok).filter(Boolean);
 const img=(u,alt,tard)=>`<img src="${u}" alt="${alt}" referrerpolicy="no-referrer" ${tard?'loading="lazy"':''}>`;
@@ -93,7 +102,7 @@ function trie(l){const t=F.tri||'score';return l.sort((a,b)=>(t==='prix'?a.prix-
 function carteM(m,une){
   const p=photos(m).slice(0,5),tr=W&&m.lat?`<p>${esc(enVoiture(m))} en voiture, ${esc(enVoiture(m,POINTE))} en pointe</p>`:'';
   const im=`<div class="im"><div class="defile">${p.map((u,i)=>`<div>${img(u,'',i>0||!une)}</div>`).join('')||'<div class="vide">Pas de photo</div>'}</div>${plaque(m)}${neuve(m)&&!une?'<span class="neuf">Nouvelle</span>':''}${p.length>1?`<div class="points">${p.map((_,i)=>`<i${i?'':' class="ici"'}></i>`).join('')}</div>`:''}${une?`<div class="dit"><p>La meilleure du dernier passage</p><h2>${esc(m.ville)}</h2><span class="eu">${eur(m.prix)}</span><p>${esc(bref(m))}</p></div>`:''}</div>`;
-  return `<div class="c${libre(m)?'':' off'}"><a href="#${esc(m.id)}">${im}${une?'':`<div class="l1"><h2>${esc(m.ville)}</h2><span class="eu">${eur(m.prix)}</span></div><p>${esc(bref(m))}</p>${tr}${m.enligne?`<p>${enVente(m)}</p>`:''}${etiq(m)}`}</a>${bCoeur(m)}</div>`;
+  return `<div class="c${libre(m)?'':' off'}"><a href="#${esc(m.id)}">${im}${une?'':`<div class="l1"><h2>${esc(m.ville)}</h2><span class="eu">${eur(m.prix)}</span></div><p>${esc(bref(m))}</p>${tr}${m.enligne?`<p>${enVente(m)}</p>`:''}${etiq(m)}`}</a>${bComp(m)}${bCoeur(m)}</div>`;
 }
 function barre(){
   const x=$('barre').scrollLeft,n=nF();
@@ -155,10 +164,10 @@ function fiche(m){
     ${m.resume?`<section class="bloc"><h2>En bref</h2><p>${esc(m.resume)}</p></section>`:''}
     ${q.length?`<section class="bloc dem"><h2>À demander à l’agence</h2>${q.map(([k,t])=>`<label><input type="checkbox" data-q="${k}"${(s.q||[]).includes(k)?' checked':''}><span>${esc(t)}</span></label>`).join('')}</section>`:''}
     <section class="bloc"><h2>Fiche technique</h2><dl>${av('Jardin',m.jardin)}${av('Parking',m.parking)}${Object.entries(m.fiche||{}).map(([k,v])=>`<div><dt>${esc(k)}</dt><dd class="maj">${esc(v)}</dd></div>`).join('')}</dl></section>
-    <p style="margin-top:16px"><a class="lien" href="${esc(carteG)}" rel="noopener">Ouvrir dans Google Maps</a>${ok(m.agence)?`<a class="lien" href="${im}" rel="noopener">Annonce Imino</a>`:''}</p>
+    <p style="margin-top:16px"><a class="lien" href="${esc(carteG)}" rel="noopener">Ouvrir dans Google Maps</a>${m.lat?'<a class="lien" href="#carte" id="f-carte">Voir sur la carte du radar</a>':''}${ok(m.agence)?`<a class="lien" href="${im}" rel="noopener">Annonce Imino</a>`:''}</p>
     <p class="cred">${m.enligne?'La date de mise en vente est celle de la première apparition sur Imino, l’annonce peut être plus ancienne ailleurs. ':''}Repérée par le radar le ${jour(m.premier||m.vu)}, vue pour la dernière fois le ${jour(m.vu)}.${W?' Transports en commun : <a href="https://transitous.org/sources/">Transitous et ses sources</a>. Voiture : <a href="https://project-osrm.org/">OSRM</a>. Données © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>. Durée en pointe : estimation, durée hors pointe × 1,5.':''} <a href="https://github.com/Mehdilab123/radar-maison">Code et contact</a></p>
   </div></div>
-  <div class="pied"><a class="b plein" href="${ok(m.agence)||im}" rel="noopener">${ok(m.agence)?'Voir chez l’agence':'Voir l’annonce'}</a>${m.lat?`<a class="b" href="#carte" id="f-carte">${IC.carte}Carte</a>`:''}</div>`;
+  <div class="pied"><a class="b plein" href="${ok(m.agence)||im}" rel="noopener">${ok(m.agence)?'Voir chez l’agence':'Voir l’annonce'}</a>${bComp(m,'b')}</div>`;
   if(ph.length>1){
     const p=$('piste'),i=()=>Math.round(p.scrollLeft/p.clientWidth),va=k=>p.scrollTo({left:((k+ph.length)%ph.length)*p.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
     p.onscroll=()=>{$('n').textContent=i()+1+' / '+ph.length};$('av').onclick=()=>va(i()-1);$('ap').onclick=()=>va(i()+1);
@@ -200,23 +209,28 @@ const quand=v=>new Date(v).toLocaleString('fr-BE',{weekday:'long',day:'numeric',
 function suivi(){
   const par=id=>D.maisons.find(m=>m.id===id),ids=Object.keys(S).filter(id=>S[id].fav||S[id].st||S[id].note),g={visite:[],offre:[],contacter:[],visitee:[],fav:[],ecartee:[]};
   for(const id of ids)(g[S[id].st]||g.fav).push(id);
-  g.visite.sort((a,b)=>(S[a].visite||'9')<(S[b].visite||'9')?-1:1);choix=choix.filter(id=>ids.includes(id)&&par(id));
+  g.visite.sort((a,b)=>(S[a].visite||'9')<(S[b].visite||'9')?-1:1);
   const lg=id=>{const m=par(id),s=S[id];if(!m)return `<li class="lig"><div class="lg"><div><h3>${esc(s.v?.ville||'Maison')}</h3><p>N’est plus dans le radar${s.v?.prix?', '+eur(s.v.prix):''}</p>${s.note?`<p class="no">${esc(s.note)}</p>`:''}</div></div><button type="button" class="rond" data-oubli="${esc(id)}" aria-label="Retirer du suivi">${IC.croix}</button></li>`;
-    return `<li class="lig">${ligne(m,(s.st==='visite'?`<p><b style="color:var(--ink)">${s.visite?esc(quand(s.visite)):'Date à fixer'}</b></p>`:'')+(s.note?`<p class="no">${esc(s.note)}</p>`:s.st==='visite'?'':`<p>${esc(bref(m))}</p>`))}<label><span class="lu">Comparer ${esc(m.ville)}</span><input type="checkbox" data-c="${esc(id)}"${choix.includes(id)?' checked':''}></label></li>`};
+    return `<li class="lig">${ligne(m,(s.st==='visite'?`<p><b style="color:var(--ink)">${s.visite?esc(quand(s.visite)):'Date à fixer'}</b></p>`:'')+(s.note?`<p class="no">${esc(s.note)}</p>`:s.st==='visite'?'':`<p>${esc(bref(m))}</p>`))}${bComp(m,'comp nu')}</li>`};
   const T1={visite:'Visites prévues',offre:'Offres faites',contacter:'À contacter',visitee:'Visitées',fav:'Favoris'};
-  $('p-suivi').innerHTML=ids.length?`<h1 class="titre">Mon suivi</h1><p class="sous">Coche 2 ou 3 maisons pour les comparer.</p>${Object.entries(T1).map(([k,t])=>g[k].length?`<section class="gr"><h2>${t}</h2><ul>${g[k].map(lg).join('')}</ul></section>`:'').join('')}${g.ecartee.length?`<details class="gr"><summary>Écartées (${g.ecartee.length})</summary><ul>${g.ecartee.map(lg).join('')}</ul></details>`:''}<div class="cmp" id="cmp"></div>`
+  $('p-suivi').innerHTML=ids.length?`<h1 class="titre">Mon suivi</h1><p class="sous">Tes favoris, tes visites et tes notes.</p>${Object.entries(T1).map(([k,t])=>g[k].length?`<section class="gr"><h2>${t}</h2><ul>${g[k].map(lg).join('')}</ul></section>`:'').join('')}${g.ecartee.length?`<details class="gr"><summary>Écartées (${g.ecartee.length})</summary><ul>${g.ecartee.map(lg).join('')}</ul></details>`:''}`
   :`<h1 class="titre">Mon suivi</h1><div class="rien"><b>Rien à suivre pour l’instant</b>Touche le cœur sur une photo, ou choisis « À contacter » dans une fiche. La maison viendra ici.<br><a class="b plein" href="#">Voir les maisons</a></div>`;
-  const bt=()=>{if($('cmp'))$('cmp').innerHTML=choix.length>1?`<a class="b plein" href="#comparer">Comparer ${choix.length} maisons</a>`:''};bt();
-  for(const c of $('p-suivi').querySelectorAll('[data-c]'))c.onchange=()=>{if(c.checked&&choix.length>2){c.checked=false;return mot('3 maisons au maximum')}choix=c.checked?[...choix,c.dataset.c]:choix.filter(i=>i!==c.dataset.c);bt()};
   for(const b of $('p-suivi').querySelectorAll('[data-oubli]'))b.onclick=()=>{const id=b.dataset.oubli,a=S[id];delete S[id];ecrit('suivi',S);nav();suivi();mot('Retirée du suivi','Annuler',()=>{S[id]=a;ecrit('suivi',S);nav();rend()})};
 }
+const bRetire=m=>`<button type="button" class="rond" data-comp="${esc(m.id)}" data-retire aria-label="Retirer ${esc(m.ville)} du comparateur">${IC.croix}</button>`;
 function comparer(){
-  const l=choix.map(id=>D.maisons.find(m=>m.id===id)).filter(Boolean);if(l.length<2){location.replace('#suivi');return}
+  const l=choix.map(id=>D.maisons.find(m=>m.id===id)).filter(Boolean);
+  if(l.length<2){
+    const top=trie(D.maisons.filter(m=>libre(m)&&m.tier!=='N'&&moi(m.id).st!=='ecartee')).sort((a,b)=>b.score-a.score).slice(0,3);
+    $('p-comparer').innerHTML=`<h1 class="titre">Comparer</h1><p class="sous">Mets 2 ou 3 maisons côte à côte : prix, mensualité, trajet, PEB, état.</p>${l.length?`<ul>${l.map(m=>`<li class="lig">${ligne(m)}${bRetire(m)}</li>`).join('')}</ul><p class="sous" style="margin-top:16px">Il en faut encore une. Touche « Comparer » sur une photo.</p>`:'<p class="sous" style="margin-top:16px">Touche « Comparer » sur une photo de la liste ou en bas d’une fiche.</p>'}<p class="act"><a class="b plein" href="#">Choisir dans la liste</a>${top.length>1?`<button type="button" class="b" id="c-top">Comparer les ${top.length} mieux notées</button>`:''}</p>`;
+    if($('c-top'))$('c-top').onclick=()=>{choix=top.map(m=>m.id);ecrit('comparer',choix);rend()};
+    return;
+  }
   /* sens : -1 le plus petit gagne, 1 le plus grand */
   const R=[['Prix',m=>eur(m.prix),m=>m.prix,-1],['Mensualité',m=>eur(mens(m)),m=>mens(m),-1],['Prix au m²',m=>m.surface?nb(m.prix/m.surface)+' €':'',m=>m.surface&&m.prix/m.surface,-1],['Note du radar',m=>m.score,m=>m.score,1],['Surface',m=>m.surface?m.surface+' m²':'',m=>m.surface,1],['Chambres',m=>m.chambres||'',m=>m.chambres,1],['PEB',m=>m.peb||'',m=>PEB.includes(m.peb)?PEB.indexOf(m.peb)+1:null,-1],
     ...(W?[['Voiture, heure de pointe',m=>enVoiture(m,POINTE),m=>auto(m)?.s,-1],['Transports en commun',m=>T[m.id]?(T[m.id].s?duree(mn(T[m.id].s)):'Aucun'):m.lat?'…':'',m=>T[m.id]?.s,-1]]:[]),
     ['En vente depuis',m=>m.enligne?depuis(m):''],['Gare',m=>m.gare!=null?String(m.gare).replace('.',',')+' km':'',m=>m.gare,-1],['Terrain',m=>m.terrain||'',m=>parseFloat(String(m.terrain||'').replace(/\s/g,''))||null,1],['Jardin',m=>m.jardin?(m.jardin.ok?'Oui':'Non confirmé'):''],['Parking',m=>m.parking?(m.parking.ok?'Oui':'Non confirmé'):''],['Électricité',m=>m.fiche?.['Électricité']],['Chauffage',m=>m.fiche?.Chauffage],['Mes notes',m=>moi(m.id).note||'Aucune']];
-  const dess=()=>{$('p-comparer').innerHTML=`<h1 class="titre">Comparer</h1><p class="sous">En vert, la meilleure valeur de chaque ligne.</p><div class="tab"><table><thead><tr>${l.map(m=>`<th scope="col"><a href="#${esc(m.id)}">${photos(m)[0]?img(photos(m)[0],'',false):''}${esc(m.ville)}</a></th>`).join('')}</tr></thead><tbody>${R.map(([t,a,v,sens])=>{const n=v?l.map(v):[],w=n.filter(x=>x!=null&&x!==''&&!isNaN(x)),b=w.length>1&&Math.min(...w)!==Math.max(...w)?(sens<0?Math.min(...w):Math.max(...w)):null;return `<tr><th colspan="${l.length}" scope="rowgroup">${t}</th></tr><tr class="v">${l.map((m,i)=>`<td><span class="${b!=null&&n[i]===b?'top':''}">${esc(a(m)||'Inconnu')}</span></td>`).join('')}</tr>`}).join('')}</tbody></table></div><p style="margin-top:20px"><a class="b" href="#suivi">Changer la sélection</a></p>`};
+  const dess=()=>{$('p-comparer').innerHTML=`<h1 class="titre">Comparer</h1><p class="sous">En vert, la meilleure valeur de chaque ligne.</p><div class="tab"><table><thead><tr>${l.map(m=>`<th scope="col"><a href="#${esc(m.id)}">${photos(m)[0]?img(photos(m)[0],'',false):''}${esc(m.ville)}</a>${bRetire(m)}</th>`).join('')}</tr></thead><tbody>${R.map(([t,a,v,sens])=>{const n=v?l.map(v):[],w=n.filter(x=>x!=null&&x!==''&&!isNaN(x)),b=w.length>1&&Math.min(...w)!==Math.max(...w)?(sens<0?Math.min(...w):Math.max(...w)):null;return `<tr><th colspan="${l.length}" scope="rowgroup">${t}</th></tr><tr class="v">${l.map((m,i)=>`<td><span class="${b!=null&&n[i]===b?'top':''}">${esc(a(m)||'Inconnu')}</span></td>`).join('')}</tr>`}).join('')}</tbody></table></div><p class="act">${l.length<3?'<a class="b" href="#">Ajouter une maison</a>':''}<button type="button" class="b" id="c-vide">Vider le comparateur</button></p>`;$('c-vide').onclick=()=>{choix=[];ecrit('comparer',choix);rend()}};
   dess();if(W)Promise.allSettled(l.filter(m=>m.lat).map(transport)).then(()=>{if(page==='comparer')dess()});
 }
 
@@ -266,8 +280,8 @@ function pose(w){W=w;V={};T={};ecrit('travail',W);ecrit('voiture',V);ecrit('tran
 
 /* Navigation */
 function nav(){
-  const n=Object.values(S).filter(s=>(s.fav||s.st||s.note)&&s.st!=='ecartee').length,a=page==='comparer'?'suivi':page;
-  $('nav').innerHTML=[['','liste','Maisons',IC.maison],['carte','carte','Carte',IC.carte],['suivi','suivi','Mon suivi',IC.coeur]].map(([h,p,t,i])=>`<a href="#${h}"${a===p?' aria-current="page"':''}>${i}<span>${t}</span>${p==='suivi'&&n?`<i>${n}</i>`:''}</a>`).join('');
+  const n=Object.values(S).filter(s=>(s.fav||s.st||s.note)&&s.st!=='ecartee').length,nc=choix.filter(id=>D.maisons.some(m=>m.id===id)).length;
+  $('nav').innerHTML=[['','liste','Maisons',IC.maison],['carte','carte','Carte',IC.carte],['suivi','suivi','Mon suivi',IC.coeur],['comparer','comparer','Comparer',IC.comp]].map(([h,p,t,i])=>`<a href="#${h}"${page===p?' aria-current="page"':''}>${i}<span>${t}</span>${p==='suivi'&&n?`<i>${n}</i>`:p==='comparer'&&nc?`<i>${nc}</i>`:''}</a>`).join('');
 }
 function rend(){if(page==='liste')liste();if(page==='carte')pageCarte();if(page==='suivi')suivi();if(page==='comparer')comparer();nav()}
 function route(){
@@ -287,6 +301,7 @@ function route(){
 }
 document.addEventListener('click',e=>{
   const c=e.target.closest('[data-fav]');if(c){const m=D.maisons.find(x=>x.id===c.dataset.fav),v=!moi(m.id).fav;note(m.id,{fav:v},m);c.setAttribute('aria-pressed',v);mot(v?'Ajoutée à ton suivi':'Retirée des favoris');return}
+  const k=e.target.closest('[data-comp]');if(k){bascule(k.dataset.comp);if(page==='comparer')comparer();return}
   if(e.target.closest('#b-filtres')){filtres();return ouvre($('d-filtres'))}
   if(e.target.closest('#b-regl,[data-regl]')){reglages();return ouvre($('d-regl'))}
   const p=e.target.closest('[data-f]');if(p){F[p.dataset.f]=!F[p.dataset.f];ecrit('filtres',F);liste();return}
@@ -297,7 +312,7 @@ document.addEventListener('scroll',e=>{const d=e.target;if(d.classList?.contains
 document.addEventListener('error',e=>{const i=e.target;if(i.tagName==='IMG'&&!i.closest('#carte')){const s=document.createElement('span');s.className='vide';s.textContent='Photo indisponible';i.replaceWith(s)}},true);
 addEventListener('hashchange',()=>{pas++;route()});
 $('b-regl').innerHTML=IC.regl;pas=1;nav();
-fetch('maisons.json?t='+Math.floor(Date.now()/6e5)).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;if(F.tri==='route'&&!W)F.tri='score';
+fetch('maisons.json?t='+Math.floor(Date.now()/6e5)).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;choix=choix.filter(id=>d.maisons.some(m=>m.id===id));if(F.tri==='route'&&!W)F.tri='score';
   const n=d.maisons.filter(m=>libre(m)&&neuve(m)).length;$('etat').textContent=`${d.maisons.filter(libre).length} maisons disponibles${n?`, dont ${n} nouvelle${n>1?'s':''}`:''}. Mis à jour le ${new Date(d.maj).toLocaleString('fr-BE',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}.`;
   route();voitures().then(()=>{if(page==='liste'&&W)liste()}).catch(()=>{});
 }).catch(()=>{$('etat').textContent='Les maisons n’ont pas pu être chargées. Recharge la page.'});
