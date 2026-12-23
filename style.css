@@ -8,7 +8,7 @@ html{scroll-padding-top:120px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Overpass,"Segoe UI",sans-serif;overflow-x:clip;padding-bottom:calc(var(--nav) + env(safe-area-inset-bottom))}
 h1,h2,h3,p,ul,figure{margin:0;padding:0}ul{list-style:none}
 button,select,input,textarea{font:inherit;color:inherit}button,select{cursor:pointer}
-a{color:var(--link)}svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+a{color:var(--link)}svg:where(:not(.leaflet-pane svg)){width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 :focus-visible{outline:3px solid var(--link);outline-offset:2px}[hidden]{display:none!important}
 .lu{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .in{max-width:1160px;margin:auto;padding-inline:16px}
