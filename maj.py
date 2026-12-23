@@ -8,6 +8,7 @@
 Le dépôt est public : ce script ne garde ni trajet, ni budget, ni nom de personne.
 """
 import datetime as dt, hashlib, json, os, re, subprocess, sys
+from zoneinfo import ZoneInfo
 from urllib.parse import urlparse, parse_qs
 try:
     from bs4 import BeautifulSoup
@@ -226,6 +227,9 @@ def annonces(fichiers):
                 m["dispo"] = "RETIREE"
             continue
         m["dispo"] = "RETIREE" if e.get("deleted") else e.get("availability") or "AVAILABLE"
+        if e.get("initialFetchTime"):  # première apparition de l'annonce sur Imino
+            t = dt.datetime.fromisoformat(e["initialFetchTime"].replace("Z", "+00:00"))
+            m["enligne"] = t.astimezone(ZoneInfo("Europe/Brussels")).date().isoformat()
         p = (e.get("price") or {}).get("amount")
         if p and int(p) != m["prix"]:
             if p < m["prix"]:

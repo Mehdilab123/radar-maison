@@ -82,6 +82,7 @@ select.puce{appearance:none;padding-right:34px;background:var(--bg) url("data:im
 .tete h1{font-size:clamp(28px,7.5vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.05;overflow-wrap:anywhere}.tete p{color:var(--soft);margin-top:5px}
 .tete .pl{min-width:66px;height:66px;font-size:31px;border-radius:11px;box-shadow:inset 0 0 0 3px var(--email),inset 0 0 0 5px #fff}.tete .pl.bas{box-shadow:inset 0 0 0 3px var(--ardoise),inset 0 0 0 5px #fff}
 .prix{margin-top:14px}.prix b{font-size:30px;font-weight:800;line-height:1.1;letter-spacing:-.01em}.prix span{color:var(--soft);font-size:15px;margin-left:10px}
+.vente{color:var(--soft);font-size:15px;margin-top:6px}
 .jauge{margin-top:18px;font-size:15px}.jauge .rail{position:relative;height:8px;border-radius:4px;background:linear-gradient(90deg,light-dark(#bfe3c8,#28573b),var(--panel) 50%,light-dark(#f4cbc5,#6b322e));margin:12px 0 8px}
 .jauge .rail::before{content:"";position:absolute;left:50%;top:-5px;height:18px;width:2px;background:var(--soft)}.jauge .rail i{position:absolute;top:50%;width:20px;height:20px;translate:-50% -50%;border-radius:50%;background:var(--email);border:3px solid var(--bg);box-shadow:0 0 0 1.5px var(--link)}
 .jauge small{display:flex;justify-content:space-between;color:var(--soft);font-size:13px}

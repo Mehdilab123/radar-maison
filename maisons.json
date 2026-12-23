@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-22T19:09:29Z",
+ "maj": "2026-12-23T03:53:09Z",
  "mail": "2026-12-22",
  "maisons": [
   {
@@ -61,7 +61,8 @@
     "https://altro.fra1.cdn.digitaloceanspaces.com/production/estate-manager/85287/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzEzODAyMDgvWml0dGVydC0xNC1Bc3NlLTMuSlBH.jpg"
    ],
    "lat": 50.8974,
-   "lng": 4.2293
+   "lng": 4.2293,
+   "enligne": "2026-12-22"
   },
   {
    "tier": "A",
@@ -127,7 +128,8 @@
     "https://www.era.be/sites/default/files/styles/media_carousel_small/public/eraforce/images/property/00PTs000010ZgLgMAKGentse%20Steenweg%20-%2086%20-%20%20-%209300.jpeg?itok=csqy16qU"
    ],
    "lat": 50.9382,
-   "lng": 4.0231
+   "lng": 4.0231,
+   "enligne": "2026-12-21"
   },
   {
    "tier": "A",
@@ -196,7 +198,8 @@
     "https://thumbs.zabun.be/USQoCvXJZ8H5x0vIkgUm4OjQkfI=/600x400/filters:image-format(pjpg)/4593/5142ee9a7039b72e8b2cec474cec34e414f25aff41080512fc7548537d7963fc.jpg/Foobar"
    ],
    "lat": 50.8403,
-   "lng": 4.0106
+   "lng": 4.0106,
+   "enligne": "2026-11-28"
   },
   {
    "tier": "B",
@@ -258,7 +261,8 @@
     "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvWkpISGtLSUIwUk5iSjhkWXdya2ovNmUyNDFlZDMtNWE3Yi00MjU1LTgzNjUtNzc3MWNmNGVjZWY1LTE3LmpwZyIsImVkaXRzIjp7IndlYnAiOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGwsInJlc2l6ZSI6eyJ3aXRob3V0RW5sYXJnZW1lbnQiOnRydWUsIndpZHRoIjozMTAsImhlaWdodCI6MTc3fX19"
    ],
    "lat": 50.7199,
-   "lng": 4.1979
+   "lng": 4.1979,
+   "enligne": "2026-12-20"
   },
   {
    "tier": "A",
@@ -315,7 +319,8 @@
     "https://skarabeewebp.cdn.360.zabun.be/filestore/087050138131075254221109242024126223181163014123"
    ],
    "lat": 50.7387,
-   "lng": 4.2352
+   "lng": 4.2352,
+   "enligne": "2026-12-18"
   },
   {
    "tier": "B",
@@ -378,7 +383,8 @@
     "https://www.era.be/sites/default/files/styles/media_carousel_small/public/eraforce/images/property/00PTs00000izT0aMAETweelindendreef%20-%2047%20-%20%20-%201850.jpeg?itok=Qjf3B3Xd"
    ],
    "lat": 50.9217,
-   "lng": 4.3908
+   "lng": 4.3908,
+   "enligne": "2026-12-17"
   },
   {
    "tier": "A",
@@ -440,7 +446,8 @@
     "https://www.immoteam.be/storage/immoteam_template_fw4_be/properties/7983281/7983281-0d548d8edeb38456aee33f71d710c0f3.jpg"
    ],
    "lat": 50.8776,
-   "lng": 4.0921
+   "lng": 4.0921,
+   "enligne": "2026-12-17"
   },
   {
    "tier": "S",
@@ -511,7 +518,8 @@
     "https://www.immotijl.be/images/property/photo/full/bel-etage-te-koop-in-aalst-10909.webp"
    ],
    "lat": 50.9499,
-   "lng": 4.0433
+   "lng": 4.0433,
+   "enligne": "2026-11-26"
   },
   {
    "tier": "A",
@@ -578,7 +586,8 @@
     "https://r2.storagewhise.eu/storage13272/Pictures/7982204/640/98618ce7ec3f4c7493dcaf2051262c36.jpg"
    ],
    "lat": 50.75,
-   "lng": 4.2644
+   "lng": 4.2644,
+   "enligne": "2026-12-16"
   },
   {
    "tier": "A",
@@ -683,7 +692,8 @@
     "https://cdn.omnicasapictures.com/data.public/206-20200910085852/0/033/E2639329320081783309_859ACXL.jpg?639329284705620000"
    ],
    "lat": 50.7439,
-   "lng": 4.2653
+   "lng": 4.2653,
+   "enligne": "2026-12-15"
   },
   {
    "tier": "B",
@@ -752,7 +762,8 @@
     "https://www.era.be/sites/default/files/styles/media_carousel_small/public/eraforce/images/property/00PTs00000zxil6MAAHet%20Vestjen%20-%2018%20-%20%20-%209320.jpeg?itok=BL93QXNi"
    ],
    "lat": 50.9243,
-   "lng": 4.0022
+   "lng": 4.0022,
+   "enligne": "2026-12-15"
   },
   {
    "tier": "A",
@@ -806,7 +817,8 @@
     "https://cdn.omnicasapictures.com/data.public/1830-20221018103406/0/020/E3639320026232214047_2509PL.jpg?639319990232150000"
    ],
    "lat": 50.8744,
-   "lng": 4.2881
+   "lng": 4.2881,
+   "enligne": "2026-12-04"
   },
   {
    "tier": "N",
@@ -865,7 +877,8 @@
    "surface": 186,
    "adresse": "Moorselbaan 264 , 9300 Aalst",
    "lat": 50.9438,
-   "lng": 4.0609
+   "lng": 4.0609,
+   "enligne": "2026-12-14"
   },
   {
    "tier": "A",
@@ -939,7 +952,8 @@
     "https://www.verrassendvastgoed.be/files/panden/property/photo/huis-te-koop-in-lede-63060-1920-1920-90.jpg"
    ],
    "lat": 50.9655,
-   "lng": 3.9928
+   "lng": 3.9928,
+   "enligne": "2026-12-11"
   },
   {
    "tier": "N",
@@ -996,7 +1010,8 @@
    "surface": 260,
    "adresse": "Gentsesteenweg 220, 9420 Erpe-Mere",
    "lat": 50.9447,
-   "lng": 3.9755
+   "lng": 3.9755,
+   "enligne": "2026-11-26"
   },
   {
    "tier": "A",
@@ -1060,7 +1075,8 @@
     "https://r2.storagewhise.eu/storage13350/Pictures/7978035/1920/a36605d05c6541ad89f4f82c1edf500e.jpg"
    ],
    "lat": 50.9272,
-   "lng": 4.006
+   "lng": 4.006,
+   "enligne": "2026-12-11"
   },
   {
    "tier": "N",
@@ -1110,7 +1126,8 @@
    "surface": 200,
    "adresse": "Ridderstraat 53, 1930 Zaventem",
    "lat": 50.8842,
-   "lng": 4.468
+   "lng": 4.468,
+   "enligne": "2026-12-11"
   },
   {
    "tier": "A",
@@ -1215,7 +1232,8 @@
     "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvZHRMYlg2SUJMbnkzajg0WVgycEgvNTZjNzg2YjUtZTJhZC00YzI0LTk0MjMtMDdlNzYzMzgxYzI1LTE3LmpwZyIsImVkaXRzIjp7IndlYnAiOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGwsInJlc2l6ZSI6eyJ3aXRob3V0RW5sYXJnZW1lbnQiOnRydWUsIndpZHRoIjozMTAsImhlaWdodCI6MTc3fX19"
    ],
    "lat": 50.968,
-   "lng": 3.9882
+   "lng": 3.9882,
+   "enligne": "2026-12-10"
   },
   {
    "tier": "N",
@@ -1259,7 +1277,8 @@
    "surface": 133,
    "adresse": "Sint-Martinusstraat 28 G, 1700 Dilbeek",
    "lat": 50.8628,
-   "lng": 4.2148
+   "lng": 4.2148,
+   "enligne": "2026-12-11"
   },
   {
    "tier": "A",
@@ -1311,7 +1330,8 @@
     "https://www.immostad.com/img/property/7bd40b5bf681d4971a242fc51aeb1a443ec0956fcad1772d1e48096dae786588.jpg?w=1536&h=%2A&q=80&fm=jpg&s=e042a1c7a503f4dfd424f9ff3edbb617"
    ],
    "lat": 50.8584,
-   "lng": 4.0673
+   "lng": 4.0673,
+   "enligne": "2026-11-20"
   },
   {
    "tier": "A",
@@ -1367,7 +1387,8 @@
     "https://thumbs.zabun.be/1N7sTHmwuMiWn8kXSMNzNQMDqRo=/600x400/filters:image-format(pjpg)/1760/0bf10cb971cbb3c02a90be110ddf615d0365a6d8818ade1b8bbd0a516653a6bb.jpg/Foobar"
    ],
    "lat": 50.9488,
-   "lng": 4.0503
+   "lng": 4.0503,
+   "enligne": "2026-12-10"
   },
   {
    "tier": "N",
@@ -1406,7 +1427,8 @@
    "surface": 110,
    "adresse": "Vorstsesteenweg 140 1601 Sint-Pieters-Leeuw",
    "lat": 50.7942,
-   "lng": 4.2995
+   "lng": 4.2995,
+   "enligne": "2026-12-11"
   },
   {
    "tier": "N",
@@ -1454,7 +1476,8 @@
    "surface": 185,
    "adresse": "Rue de l'Agrafe 29 1070 Anderlecht",
    "lat": 50.8411,
-   "lng": 4.3133
+   "lng": 4.3133,
+   "enligne": "2026-12-11"
   },
   {
    "tier": "A",
@@ -1510,7 +1533,8 @@
     "https://thumbs.zabun.be/huLjy2yHxcbbELNUZXdQ5wdRtbI=/600x400/filters:image-format(pjpg)/1760/569567d50538bfdb75d78979a5541f28d56380d8c34643276423808f73576c16.jpg/Foobar"
    ],
    "lat": 50.9398,
-   "lng": 4.0227
+   "lng": 4.0227,
+   "enligne": "2026-12-10"
   },
   {
    "tier": "A",
@@ -1578,7 +1602,8 @@
     "https://r2.storagewhise.eu/storage13350/Pictures/7972090/1920/f6b0a5a8dcef4e34b4b9743c88685b70.jpg"
    ],
    "lat": 50.9354,
-   "lng": 4.031
+   "lng": 4.031,
+   "enligne": "2026-12-10"
   },
   {
    "tier": "B",
@@ -1641,7 +1666,8 @@
     "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvb2RKZFpLSUJMbnkzajg0WUZtb1EvMGM1NTc3MDEtYzk1Zi00ZDIxLTg5OTMtNjZhYmQwYmZhMTdiLTE5LmpwZyIsImVkaXRzIjp7IndlYnAiOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGwsInJlc2l6ZSI6eyJ3aXRob3V0RW5sYXJnZW1lbnQiOnRydWUsIndpZHRoIjozMTAsImhlaWdodCI6MTc3fX19"
    ],
    "lat": 50.8281,
-   "lng": 4.0189
+   "lng": 4.0189,
+   "enligne": "2026-12-11"
   },
   {
    "tier": "B",
@@ -1709,7 +1735,8 @@
     "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvbnBGZVpLSUIwUk5iSjhkWWc3amMvZGU2NmY0OTAtODkwNi00MTA0LWJhYzktOThiZjM4MDVhMzMxLTI0LmpwZyIsImVkaXRzIjp7IndlYnAiOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGwsInJlc2l6ZSI6eyJ3aXRob3V0RW5sYXJnZW1lbnQiOnRydWUsIndpZHRoIjozMTAsImhlaWdodCI6MTc3fX19"
    ],
    "lat": 50.759,
-   "lng": 4.1084
+   "lng": 4.1084,
+   "enligne": "2026-12-11"
   },
   {
    "tier": "C",
@@ -1755,7 +1782,8 @@
    "surface": 134,
    "adresse": "Zijpstraat 22 1755 GOOIK",
    "lat": 50.7909,
-   "lng": 4.1144
+   "lng": 4.1144,
+   "enligne": "2026-12-11"
   },
   {
    "tier": "N",
@@ -1809,7 +1837,8 @@
    "surface": 289,
    "adresse": "Lange Minnestraat 106, 9280 Lebbeke",
    "lat": 50.9863,
-   "lng": 4.1469
+   "lng": 4.1469,
+   "enligne": "2026-12-10"
   },
   {
    "tier": "A",
@@ -1878,7 +1907,8 @@
     "https://www.era.be/sites/default/files/styles/media_carousel_small/public/eraforce/images/property/00PTs00000zr49IMAQSlotstraat%20-%2063%20-%20%20-%209300.jpeg?itok=3jQ4LR7v"
    ],
    "lat": 50.9427,
-   "lng": 4.0498
+   "lng": 4.0498,
+   "enligne": "2026-12-10"
   },
   {
    "tier": "S",
@@ -1952,7 +1982,8 @@
     "https://www.era.be/sites/default/files/styles/media_carousel_small/public/eraforce/images/property/00PTs00000yQLQBMA4Geraardsbergsesteenweg%20-%2040%20-%20%20-%209320.jpeg?itok=pgTKq0-C"
    ],
    "lat": 50.9129,
-   "lng": 4.0308
+   "lng": 4.0308,
+   "enligne": "2026-12-10"
   },
   {
    "tier": "A",
@@ -1981,7 +2012,8 @@
    "surface": 174,
    "adresse": "Kwadestraat-Noord 17, 9400 Ninove",
    "lat": 50.8418,
-   "lng": 4.0272
+   "lng": 4.0272,
+   "enligne": "2026-12-09"
   },
   {
    "tier": "A",
@@ -2007,7 +2039,8 @@
    "surface": 119,
    "adresse": "Hof ter Lokerenstraat 32, 9320 Erembodegem, België",
    "lat": 50.9133,
-   "lng": 4.0288
+   "lng": 4.0288,
+   "enligne": "2026-12-09"
   },
   {
    "tier": "A",
@@ -2047,7 +2080,8 @@
    "surface": 112,
    "adresse": "Boomkwekerijstraat, 183, 1601 Sint-Pieters-Leeuw",
    "lat": 50.785,
-   "lng": 4.2912
+   "lng": 4.2912,
+   "enligne": "2026-12-10"
   },
   {
    "tier": "A",
@@ -2098,7 +2132,8 @@
    "surface": 171,
    "adresse": "Arbeidstraat 29, 9300 Aalst",
    "lat": 50.9372,
-   "lng": 4.0324
+   "lng": 4.0324,
+   "enligne": "2026-12-09"
   },
   {
    "tier": "N",
@@ -2131,7 +2166,8 @@
    "surface": 198,
    "adresse": "Land van Aalststraat 1B, 9310 Moorsel",
    "lat": 50.9394,
-   "lng": 4.1014
+   "lng": 4.1014,
+   "enligne": "2026-12-09"
   },
   {
    "tier": "A",
@@ -2178,7 +2214,8 @@
    "surface": 137,
    "adresse": "1480 Tubize",
    "lat": 50.7054,
-   "lng": 4.2014
+   "lng": 4.2014,
+   "enligne": "2026-12-10"
   },
   {
    "tier": "A",
@@ -2246,7 +2283,8 @@
    "surface": 82,
    "adresse": "Bolleweg 97, 9300 Aalst",
    "lat": 50.9447,
-   "lng": 4.0481
+   "lng": 4.0481,
+   "enligne": "2026-12-10"
   },
   {
    "tier": "A",
@@ -2319,7 +2357,8 @@
    "surface": 179,
    "adresse": "Oude Mechelsestraat 155 1853 STROMBEEK-BEVER",
    "lat": 50.913,
-   "lng": 4.35
+   "lng": 4.35,
+   "enligne": "2026-11-12"
   },
   {
    "tier": "A",
@@ -2372,7 +2411,8 @@
    "surface": 140,
    "adresse": "Kasteelstraat 10, 9340 Lede, België",
    "lat": 50.9681,
-   "lng": 3.9834
+   "lng": 3.9834,
+   "enligne": "2026-12-09"
   },
   {
    "tier": "N",
@@ -2402,7 +2442,8 @@
    "surface": 160,
    "adresse": "Meidoornlaan 44, 9320 Aalst, België",
    "lat": 50.9155,
-   "lng": 4.0261
+   "lng": 4.0261,
+   "enligne": "2026-12-09"
   },
   {
    "tier": "B",
@@ -2431,7 +2472,8 @@
    "surface": 170,
    "adresse": "Bakkersstraat 5 Dendermonde",
    "lat": 50.996,
-   "lng": 4.1347
+   "lng": 4.1347,
+   "enligne": "2026-12-09"
   },
   {
    "tier": "B",
@@ -2472,7 +2514,8 @@
    "surface": 114,
    "adresse": "Dworpsestraat 137 1650 BEERSEL",
    "lat": 50.7602,
-   "lng": 4.2788
+   "lng": 4.2788,
+   "enligne": "2026-12-10"
   },
   {
    "tier": "B",
@@ -2516,7 +2559,8 @@
    "surface": 155,
    "adresse": "Meirbeekstraat 104, 9300 Aalst",
    "lat": 50.9794,
-   "lng": 4.0536
+   "lng": 4.0536,
+   "enligne": "2026-11-25"
   },
   {
    "tier": "C",
@@ -2563,7 +2607,8 @@
    "surface": 149,
    "adresse": "Berenhoek 32, 9450 Haaltert",
    "lat": 50.873,
-   "lng": 3.9571
+   "lng": 3.9571,
+   "enligne": "2026-12-10"
   },
   {
    "tier": "S",
@@ -2629,7 +2674,8 @@
     "https://immohooge.be/images/properties/04e5abe3-6a10-46f4-a177-8cbe4e5e26f6/9eaec027-376b-4837-98ec-e1ecf0f316d4.jpg?w=1080"
    ],
    "lat": 50.8569,
-   "lng": 4.0529
+   "lng": 4.0529,
+   "enligne": "2026-12-09"
   },
   {
    "tier": "A",
@@ -2686,7 +2732,8 @@
     "https://r2.storagewhise.eu/storage13350/Pictures/7974153/1920/303511e576694928a1011aec552ca507.jpg"
    ],
    "lat": 50.9388,
-   "lng": 4.0221
+   "lng": 4.0221,
+   "enligne": "2026-12-08"
   },
   {
    "tier": "A",
@@ -2733,9 +2780,9 @@
     "https://vastima.be/Files/Zabun/images/4533242/3746002266000036500_800.webp",
     "https://vastima.be/Files/Zabun/images/4533242/3746002266000036501_800.webp",
     "https://vastima.be/Files/Zabun/images/4533242/3746002266000036502_800.webp",
-    "https://vastima.be/Files/Zabun/images/4453111/3746002266000034586_800.webp",
-    "https://vastima.be/Files/Zabun/images/4530547/3746002266000036408_800.webp",
-    "https://vastima.be/Files/Zabun/images/4525558/3746002266000036080_800.webp",
+    "https://vastima.be/Files/Zabun/images/4497302/3746002266000035351_800.webp",
+    "https://vastima.be/Files/Zabun/images/4529797/3746002266000036388_800.webp",
+    "https://vastima.be/Files/Zabun/images/4528855/3746002266000036326_800.webp",
     "https://vastima.be/Files/Zabun/images/4533242/3746002266000036500_1200.webp",
     "https://vastima.be/Files/Zabun/images/4533242/3746002266000036501_1200.webp",
     "https://vastima.be/Files/Zabun/images/4533242/3746002266000036502_1200.webp",
@@ -2760,7 +2807,8 @@
     "https://vastima.be/Files/Zabun/images/4533242/3746002266000036521_1200.webp"
    ],
    "lat": 50.9425,
-   "lng": 4.0295
+   "lng": 4.0295,
+   "enligne": "2026-12-08"
   },
   {
    "tier": "B",
@@ -2832,7 +2880,8 @@
     "https://www.localsvastgoed.be/storage/localsvastgoed_template_fw4_be/properties/7942285/7942285-ac5188b0af6e1e6b3ae8eb192f5435f6.jpg"
    ],
    "lat": 50.8411,
-   "lng": 4.0289
+   "lng": 4.0289,
+   "enligne": "2026-12-08"
   },
   {
    "tier": "A",
@@ -2878,9 +2927,9 @@
     "https://vastima.be/Files/Zabun/images/4533187/3746002266000036486_800.webp",
     "https://vastima.be/Files/Zabun/images/4533187/3746002266000036487_800.webp",
     "https://vastima.be/Files/Zabun/images/4533187/3746002266000036488_800.webp",
-    "https://vastima.be/Files/Zabun/images/4529797/3746002266000036388_800.webp",
-    "https://vastima.be/Files/Zabun/images/4497302/3746002266000035351_800.webp",
-    "https://vastima.be/Files/Zabun/images/4526754/3746002266000036203_800.webp",
+    "https://vastima.be/Files/Zabun/images/4484509/3746002266000035205_800.webp",
+    "https://vastima.be/Files/Zabun/images/4533242/3746002266000036499_800.webp",
+    "https://vastima.be/Files/Zabun/images/4493052/3746002266000035308_800.webp",
     "https://vastima.be/Files/Zabun/images/4533187/3746002266000036486_1200.webp",
     "https://vastima.be/Files/Zabun/images/4533187/3746002266000036487_1200.webp",
     "https://vastima.be/Files/Zabun/images/4533187/3746002266000036488_1200.webp",
@@ -2896,7 +2945,8 @@
     "https://vastima.be/Files/Zabun/images/4533187/3746002266000036498_1200.webp"
    ],
    "lat": 50.9434,
-   "lng": 4.0496
+   "lng": 4.0496,
+   "enligne": "2026-12-08"
   },
   {
    "tier": "B",
@@ -3003,7 +3053,8 @@
     "https://www.immo-optima.be/images/property/photo/lg/huis-te-koop-in-lebbeke-26245.jpg"
    ],
    "lat": 50.9986,
-   "lng": 4.1528
+   "lng": 4.1528,
+   "enligne": "2026-12-09"
   },
   {
    "tier": "B",
@@ -3070,7 +3121,8 @@
     "https://immohooge.be/images/properties/ab121e61-5502-448b-a2cd-af91f5ec2e08/d1682ad8-8a61-42c9-aab4-4bf91bfb2a0b.jpg?w=1080"
    ],
    "lat": 50.8311,
-   "lng": 4.0231
+   "lng": 4.0231,
+   "enligne": "2026-12-08"
   },
   {
    "tier": "C",
@@ -3124,7 +3176,8 @@
    "surface": 220,
    "adresse": "Heldergemstraat 43, 9450 Haaltert, Belgium",
    "lat": 50.8778,
-   "lng": 3.9568
+   "lng": 3.9568,
+   "enligne": "2026-12-08"
   },
   {
    "tier": "S",
@@ -3195,7 +3248,8 @@
     "https://www.ds-vastgoed.be/storage/dsvastgoed_template_fw4_be/properties/7918088/7918088-94f14d595e028b46d03429b373d1fd5d.jpg"
    ],
    "lat": 51.0044,
-   "lng": 4.1953
+   "lng": 4.1953,
+   "enligne": "2026-10-29"
   },
   {
    "tier": "S",
@@ -3258,7 +3312,8 @@
     "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/49047/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzE1NDk3ODkvVGhpYm8uanBn.jpg"
    ],
    "lat": 50.8969,
-   "lng": 4.0671
+   "lng": 4.0671,
+   "enligne": "2026-10-22"
   },
   {
    "tier": "A",
@@ -3299,7 +3354,29 @@
     "ok": false,
     "t": "rien sur la fiche"
    },
-   "premier": "2026-11-23"
+   "premier": "2026-11-23",
+   "dispo": "AVAILABLE",
+   "enligne": "2026-11-22",
+   "photos": [
+    "https://media.imino.be/publication/thumbnail/eaefa0b5-dcc8-3bf1-b7ee-bded11acd385/54bf11c8-8d36-406e-bdda-a777b96e3505.jpg",
+    "https://media.imino.be/publication/thumbnail/eaefa0b5-dcc8-3bf1-b7ee-bded11acd385/6a841efe-d04e-4c7d-a725-2143aaed21f9.jpg",
+    "https://media.imino.be/publication/thumbnail/eaefa0b5-dcc8-3bf1-b7ee-bded11acd385/f2a1163f-b980-4614-a976-3a6284570fdf.jpg",
+    "https://media.imino.be/publication/thumbnail/eaefa0b5-dcc8-3bf1-b7ee-bded11acd385/2bf6ec6a-3661-4a0f-93ec-4b105ad5b5a3.jpg",
+    "https://media.imino.be/publication/thumbnail/eaefa0b5-dcc8-3bf1-b7ee-bded11acd385/340921df-d530-4474-8d95-2745d0f8f6de.jpg",
+    "https://thumbs.zabun.be/1FIVOXp6WOnVdSmxn67OQ6McdsA=/600x400/filters:image-format(pjpg)/1760/ab7fb4f6e06d62b733746ebfb8dd6d813fa8dce8e15204d3cd7b13fd33a55644.jpg/Foobar",
+    "https://thumbs.zabun.be/1QTsWJWRTMsxbgZpC19KMHUFTVY=/600x400/filters:image-format(pjpg)/1760/6ae7ca21454a292c7383c95928266aebeb90cf354ad3f5e446f924ed088d43be.jpg/Foobar",
+    "https://thumbs.zabun.be/qFn2k2iYGijCGEbtAksteE1swOI=/600x400/filters:image-format(pjpg)/1760/01c9589e8d24b5bcdf2820e970a5c37da843d1b5477bc86e9af8019be373f90f.jpg/Foobar",
+    "https://thumbs.zabun.be/4XDr108FerwLlaCft5ObkV4B7iw=/600x400/filters:image-format(pjpg)/1760/22d2bb69f02aa6c8739fc9a48bc2fc60c9859445fa1a7e5ec57a74e883ba7c5a.jpg/Foobar",
+    "https://thumbs.zabun.be/9PJCQgfOTHxe3NRxnJPSUMV7Ah0=/600x400/filters:image-format(pjpg)/1760/70003ebc3aa7629ee10bd4dd6d153c7e36f3b6aedd9e7a1478507b0240fc3a08.jpg/Foobar",
+    "https://thumbs.zabun.be/P311BuCS8r8dIJji4IDYpFDdyTg=/600x400/filters:image-format(pjpg)/1760/13b9bedb22782c591edd8951cf1cfe2b4b64c4b9effab69cbae7c4928b7c612d.jpg/Foobar",
+    "https://thumbs.zabun.be/idJtd6iNkiIc-M3O6peDdxohb2E=/600x400/filters:image-format(pjpg)/1760/932ee79187bdec7bb44ff13443a8016a63ae79e1db0b648439c40620fca58261.jpg/Foobar",
+    "https://thumbs.zabun.be/pCR6VlJfqrxwDeK1XEgkFN-L9xU=/600x400/filters:image-format(pjpg)/1760/209c1158d0287619047d06c94c36e3aa3c6497db0205051fd9dd38e521713753.jpg/Foobar",
+    "https://thumbs.zabun.be/Qz8miE1h3S8e3KZYtfIjOm2SCRk=/600x400/filters:image-format(pjpg)/1760/81a6b0c47c33f7711162cd9470eebf958c44380fb2a2b9e1ee904b8c89091d19.jpg/Foobar",
+    "https://thumbs.zabun.be/6G0JviyAzmSgSbERezrwu5mIQ3U=/600x400/filters:image-format(pjpg)/1760/0c73759b7edcf23f08415b0ec54de158874d6923d598ba18469c9d931c6ee064.jpg/Foobar",
+    "https://thumbs.zabun.be/28e_jZ-C-HJNp8Hw2rck46uYpu4=/600x400/filters:image-format(pjpg)/1760/ca4f789dc3221f1204a41c865078d51f6c8790a431878b38f43a297ea4348acc.jpg/Foobar"
+   ],
+   "lat": 50.939,
+   "lng": 4.0196
   },
   {
    "tier": "N",
@@ -3322,7 +3399,8 @@
     "ok": false,
     "t": "à vérifier"
    },
-   "premier": "2026-11-23"
+   "premier": "2026-11-23",
+   "dispo": "RETIREE"
   }
  ]
 }
