@@ -50,6 +50,8 @@ header h1{font-size:26px;font-weight:800;line-height:1.1}header p{color:#d5def8;
 .prix{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:14px}.prix .px{font-size:24px}.prix span{color:var(--soft);font-size:14px}.prix .px{color:#132d77}
 .faits{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:14px;margin:20px 0;padding:16px 0;border-block:1px solid var(--line)}
 .faits b{display:block;font-size:19px;line-height:1.2}.faits span{color:var(--soft);font-size:14px}
+.route{margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--line)}.route h3{font-size:18px}.route .faits{margin:10px 0 0;padding:0;border:0;grid-template-columns:repeat(3,minmax(0,1fr))}
+.route p{font-size:14px;color:var(--soft);margin-top:10px}.route a{color:var(--link);display:inline-block;padding:8px 0;margin-right:16px;font-size:15px}
 .deux{display:grid;gap:24px 40px}@media(min-width:760px){.deux{grid-template-columns:1fr 1fr}}
 .deux h3{font-size:18px;margin-bottom:6px}.deux p+p{margin-top:10px}
 dl{margin:0;display:grid;grid-template-columns:minmax(96px,auto) minmax(0,1fr);gap:7px 14px;font-size:15px}dt{color:var(--soft)}dd{margin:0;overflow-wrap:anywhere}
@@ -65,24 +67,58 @@ dl{margin:0;display:grid;grid-template-columns:minmax(96px,auto) minmax(0,1fr);g
       <button type="button" id="f-dispo" aria-pressed="true">Encore disponibles</button>
       <button type="button" id="f-jour" aria-pressed="false">Dernier passage</button>
       <button type="button" id="f-nego" aria-pressed="false">À négocier</button>
-      <select id="tri" aria-label="Trier"><option value="score">Meilleur score</option><option value="vu">Plus récentes</option><option value="prix">Prix croissant</option></select>
+      <select id="tri" aria-label="Trier"><option value="score">Meilleur score</option><option value="vu">Plus récentes</option><option value="prix">Prix croissant</option><option value="route" hidden disabled>Trajet le plus court</option></select>
     </div>
     <div id="grille"></div>
   </section>
   <article id="fiche" hidden></article>
 </main>
+<footer class="in" id="credits" hidden style="padding-block:0 40px;font-size:13px;color:var(--soft)">Transports en commun : <a style="color:inherit" href="https://transitous.org/sources/">Transitous et ses sources</a>. Voiture : <a style="color:inherit" href="https://project-osrm.org/">OSRM</a>. Données cartographiques © <a style="color:inherit" href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>. Durée en pointe : estimation, durée hors pointe × 1,5. <a style="color:inherit" href="https://github.com/Mehdilab123/radar-maison">Code et contact</a></footer>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),ok=u=>/^https:\/\//.test(u||'')?esc(u):'';
 const eur=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,'\u00a0')+'\u00a0€',jour=d=>new Date(d+'T12:00').toLocaleDateString('fr-BE',{day:'numeric',month:'long'});
 const DISPO={AVAILABLE:'Disponible',OPTION:'Sous option',SOLD:'Vendue',RETIREE:'Annonce retirée'};
 let D={maisons:[],mail:''},posListe=0;
+/* Trajets. La destination n'est écrite nulle part dans ce dépôt : elle arrive par un lien #travail=lat,lng et reste dans ce navigateur. */
+const lit=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},ecrit=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+let W=lit('travail',null),V=lit('voiture',{}),T=lit('transport',{});
+const REF={referrerPolicy:'strict-origin-when-cross-origin'},POINTE=1.5,mn=s=>Math.max(1,Math.round(s/60)),duree=m=>m<60?m+' min':Math.floor(m/60)+' h '+String(m%60).padStart(2,'0');
+const auto=m=>{if(!W||!m.lat)return null;if(V[m.id])return{s:V[m.id]};const p=Math.PI/180,h=Math.sin((W[0]-m.lat)*p/2)**2+Math.cos(m.lat*p)*Math.cos(W[0]*p)*Math.sin((W[1]-m.lng)*p/2)**2;return{s:(12742*Math.asin(Math.sqrt(h))*1.25/70*60+3)*60,approx:true}};
+const enVoiture=(m,k=1)=>{const a=auto(m);return a?(a.approx?'~ ':'')+duree(mn(a.s*k)):''};
+async function voitures(){
+  const l=W?D.maisons.filter(m=>m.lat&&!V[m.id]).slice(0,90):[];if(!l.length)return;
+  const r=await fetch('https://router.project-osrm.org/table/v1/driving/'+[[W[1],W[0]],...l.map(m=>[m.lng,m.lat])].map(c=>c.join(',')).join(';')+'?destinations=0&annotations=duration',REF),d=await r.json();
+  if(d.code!=='Ok')return;l.forEach((m,i)=>{const s=d.durations[i+1]?.[0];if(s!=null)V[m.id]=Math.round(s)});ecrit('voiture',V);
+}
+/* Un mardi hors vacances de Noël, arrivée à 8 h 30. */
+function mardi(){const d=new Date();do d.setDate(d.getDate()+1);while(d.getDay()!==2||(d.getMonth()===11&&d.getDate()>20)||(d.getMonth()===0&&d.getDate()<5));d.setHours(8,30,0,0);return d}
+async function transport(m){
+  const c=T[m.id];if(c&&Date.now()-c.le<2592e6)return c;
+  const r=await fetch(`https://api.transitous.org/api/v5/plan?fromPlace=${m.lat},${m.lng}&toPlace=${W}&time=${mardi().toISOString()}&arriveBy=true&numItineraries=5`,REF);if(!r.ok)throw 0;
+  const d=await r.json(),i=[...(d.itineraries||[]),...(d.direct||[])].sort((a,b)=>a.duration-b.duration)[0];
+  const x=i?{le:Date.now(),s:i.duration,dep:i.startTime,arr:i.endTime,corr:i.transfers||0,lignes:i.legs.filter(l=>l.mode!=='WALK').map(l=>[/RAIL|SUBURBAN/.test(l.mode)?'train':/SUBWAY|METRO/.test(l.mode)?'métro':/TRAM/.test(l.mode)?'tram':'bus',l.displayName||l.routeShortName||'',l.from.name,l.to.name]),pied:i.legs.filter(l=>l.mode==='WALK').reduce((a,l)=>a+l.duration,0)}:{le:Date.now(),s:null};
+  T[m.id]=x;ecrit('transport',T);return x;
+}
+const heure=t=>new Date(t).toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit'});
+function blocRoute(m){
+  if(!W||!m.lat)return '';const g=k=>`https://www.google.com/maps/dir/?api=1&origin=${m.lat},${m.lng}&destination=${W}&travelmode=${k}`;
+  return `<section class="route"><h3>Trajet vers le travail</h3><div class="faits"><div><b id="r-v">${enVoiture(m)}</b><span>Voiture, moyenne hors pointe</span></div><div><b id="r-p">${enVoiture(m,POINTE)}</b><span>Voiture, heure de pointe</span></div><div><b id="r-t">…</b><span>Transports en commun</span></div></div><p id="r-d"></p><a href="${esc(g('driving'))}" rel="noopener">Trafic en direct</a><a href="${esc(g('transit'))}" rel="noopener">Horaires en direct</a></section>`;
+}
+async function remplit(m){
+  if(!W||!m.lat)return;const ici=()=>location.hash.slice(1)===m.id&&$('r-t');
+  if(!V[m.id])voitures().then(()=>{if(ici()){$('r-v').textContent=enVoiture(m);$('r-p').textContent=enVoiture(m,POINTE)}}).catch(()=>{});
+  try{const t=await transport(m);if(!ici())return;
+    $('r-t').textContent=t.s?duree(mn(t.s)):'Aucun';
+    $('r-d').textContent=t.s?(t.lignes.length?`Départ ${heure(t.dep)}, arrivée ${heure(t.arr)} : `+t.lignes.map(l=>`${l[0]} ${l[1]} (${l[2]} à ${l[3]})`).join(', puis ')+`. ${mn(t.pied)} min à pied au total.`:'Tout le trajet se fait à pied.'):'Aucun trajet trouvé pour arriver à 8 h 30 en semaine.';
+  }catch{if(ici()){$('r-t').textContent='?';$('r-d').textContent='Les horaires n’ont pas répondu. Essaie « Horaires en direct ».'}}
+}
 const libre=m=>!m.dispo||m.dispo==='AVAILABLE',on=i=>$(i).getAttribute('aria-pressed')==='true';
 const etiq=m=>(libre(m)?'':`<span class="et ${m.dispo==='OPTION'?'op':'ko'}">${esc(DISPO[m.dispo]||'Indisponible')}</span>`)+(m.avant&&m.avant>m.prix?`<span class="et">Baissée de ${eur(m.avant-m.prix)}</span>`:'')+(m.tier==='N'?'<span class="et">À négocier</span>':'');
 const plaque=m=>`<span class="pl" style="--c:var(--${/^[SABCDN]$/.test(m.tier)?m.tier:'B'})" title="Score sur 100">${+m.score}</span>`;
 function liste(){
-  const t=$('tri').value,l=D.maisons.filter(m=>(!on('f-dispo')||libre(m))&&(!on('f-jour')||m.vu===D.mail)&&(on('f-nego')?m.tier==='N':true)).sort((a,b)=>(t==='prix'?a.prix-b.prix:t==='vu'?(b.vu>a.vu?1:b.vu<a.vu?-1:0):(a.tier==='N')-(b.tier==='N'))||b.score-a.score);
-  $('grille').innerHTML=l.map((m,i)=>`<a class="c${libre(m)?'':' off'}" href="#${esc(m.id)}"><div class="im">${ok(m.photos?.[0])?`<img src="${ok(m.photos[0])}" alt="" referrerpolicy="no-referrer" ${i>3?'loading="lazy"':''}>`:''}${plaque(m)}<span class="px">${eur(m.prix)}</span></div><h2>${esc(m.ville)}</h2><p>${[m.surface&&m.surface+' m²',m.chambres&&m.chambres+' ch.',m.peb&&'PEB '+m.peb,m.jardin?.ok&&'jardin',m.parking?.ok&&'parking'].filter(Boolean).map(esc).join(' · ')}</p>${etiq(m)}</a>`).join('')||'<p>Aucune maison avec ces filtres.</p>';
+  const t=$('tri').value,l=D.maisons.filter(m=>(!on('f-dispo')||libre(m))&&(!on('f-jour')||m.vu===D.mail)&&(on('f-nego')?m.tier==='N':true)).sort((a,b)=>(t==='prix'?a.prix-b.prix:t==='route'?(auto(a)?.s??1e9)-(auto(b)?.s??1e9):t==='vu'?(b.vu>a.vu?1:b.vu<a.vu?-1:0):(a.tier==='N')-(b.tier==='N'))||b.score-a.score);
+  $('grille').innerHTML=l.map((m,i)=>`<a class="c${libre(m)?'':' off'}" href="#${esc(m.id)}"><div class="im">${ok(m.photos?.[0])?`<img src="${ok(m.photos[0])}" alt="" referrerpolicy="no-referrer" ${i>3?'loading="lazy"':''}>`:''}${plaque(m)}<span class="px">${eur(m.prix)}</span></div><h2>${esc(m.ville)}</h2><p>${[m.surface&&m.surface+' m²',m.chambres&&m.chambres+' ch.',m.peb&&'PEB '+m.peb,m.jardin?.ok&&'jardin',m.parking?.ok&&'parking'].filter(Boolean).map(esc).join(' · ')}</p>${W&&m.lat?`<p>${esc(enVoiture(m))} en voiture, ${esc(enVoiture(m,POINTE))} en pointe</p>`:''}${etiq(m)}</a>`).join('')||'<p>Aucune maison avec ces filtres.</p>';
 }
 function fiche(m){
   const ph=(m.photos||[]).map(ok).filter(Boolean),f=(k,v)=>v?`<div><b>${esc(v)}</b><span>${k}</span></div>`:'',av=(k,v)=>v?`<dt>${k}</dt><dd>${v.ok?'':'À vérifier : '}${esc(v.t)}</dd>`:'';
@@ -93,7 +129,7 @@ function fiche(m){
   <div class="tete"><div><h2>${esc(m.ville)}</h2><p>${esc(m.adresse||'')}</p></div>${plaque(m)}</div>
   <div class="prix"><b class="px">${eur(m.prix)}</b>${m.total?`<span>${eur(m.total)} avec les droits</span>`:''}${m.m2?`<span>${esc(m.m2)}</span>`:''}</div><div>${libre(m)&&m.dispo?'<span class="et">Disponible</span>':''}${etiq(m)}</div>
   <div class="faits">${f('Surface',m.surface&&m.surface+' m²')}${f('Chambres',m.chambres)}${f('PEB',m.peb)}${f('Terrain',m.terrain)}${f(m.gareNom?'Gare de '+esc(m.gareNom):'Gare',m.gare!=null&&String(m.gare).replace('.',',')+' km')}</div>
-  <div class="deux"><div>${m.plus?`<h3 style="color:var(--ok)">Pour</h3><p>${esc(m.plus)}</p>`:''}${m.moins?`<h3 style="color:var(--ko);margin-top:16px">Contre</h3><p>${esc(m.moins)}</p>`:''}${m.resume?`<h3>En bref</h3><p>${esc(m.resume)}</p>`:''}</div>
+  ${blocRoute(m)}<div class="deux"><div>${m.plus?`<h3 style="color:var(--ok)">Pour</h3><p>${esc(m.plus)}</p>`:''}${m.moins?`<h3 style="color:var(--ko);margin-top:16px">Contre</h3><p>${esc(m.moins)}</p>`:''}${m.resume?`<h3>En bref</h3><p>${esc(m.resume)}</p>`:''}</div>
   <div><h3>Fiche technique</h3><dl>${av('Jardin',m.jardin)}${av('Parking',m.parking)}${Object.entries(m.fiche||{}).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div></div>
   <p class="liens">${ok(m.agence)?`<a href="${ok(m.agence)}" rel="noopener">Site de l’agence</a>`:''}<a href="${esc(carte)}" rel="noopener">Voir sur la carte</a><a href="https://imino.be/fr/publication/${esc(m.id)}" rel="noopener">Annonce d’origine</a><br>Vue le ${jour(m.vu)}</p>`;
   if(ph.length>1){
@@ -101,17 +137,21 @@ function fiche(m){
     p.onscroll=()=>{$('n').textContent=i()+1+'/'+ph.length};$('av').onclick=()=>va(i()-1);$('ap').onclick=()=>va(i()+1);
     p.onkeydown=e=>{if(e.key==='ArrowRight'){e.preventDefault();va(i()+1)}if(e.key==='ArrowLeft'){e.preventDefault();va(i()-1)}};
   }
+  remplit(m);
   for(const im of $('fiche').querySelectorAll('.piste img'))im.onerror=()=>{const s=document.createElement('span');s.className='vide';s.textContent='Photo indisponible';im.replaceWith(s)};
 }
 function route(){
+  const w=/^#travail=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)$/.exec(location.hash);
+  if(w||location.hash==='#travail='){W=w?[+w[1],+w[2]]:null;V={};T={};ecrit('travail',W);ecrit('voiture',V);ecrit('transport',T);history.replaceState(null,'',location.pathname);trajets()}
   const id=decodeURIComponent(location.hash.slice(1)),m=id&&D.maisons.find(x=>x.id===id),etait=!$('liste').hidden;
   if(m){if(etait)posListe=scrollY;fiche(m);document.title=m.ville+' · Radar maison';scrollTo(0,0)}else document.title='Radar maison';
   $('fiche').hidden=!m;$('liste').hidden=!!m;if(!m&&!etait)scrollTo(0,posListe);
   if(id&&!m)$('etat').textContent='Cette maison n’est plus dans la liste.';
 }
+function trajets(){const o=$('tri').querySelector('[value=route]');o.hidden=o.disabled=!W;$('credits').hidden=!W;liste();voitures().then(()=>{if(!$('liste').hidden)liste()}).catch(()=>{})}
 for(const i of['f-dispo','f-jour','f-nego'])$(i).onclick=()=>{$(i).setAttribute('aria-pressed',String(!on(i)));liste()};
 $('tri').onchange=liste;addEventListener('hashchange',route);
-fetch('maisons.json?t='+Math.floor(Date.now()/6e5)).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;$('etat').textContent=`${d.maisons.filter(libre).length} maisons disponibles, mises à jour le ${new Date(d.maj).toLocaleString('fr-BE',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}`;liste();route()}).catch(()=>{$('etat').textContent='Les données n’ont pas pu être chargées. Recharge la page.'});
+fetch('maisons.json?t='+Math.floor(Date.now()/6e5)).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;$('etat').textContent=`${d.maisons.filter(libre).length} maisons disponibles, mises à jour le ${new Date(d.maj).toLocaleString('fr-BE',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}`;route();trajets()}).catch(()=>{$('etat').textContent='Les données n’ont pas pu être chargées. Recharge la page.'});
 }
 </script>
 </body>

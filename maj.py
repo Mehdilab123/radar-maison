@@ -237,6 +237,9 @@ def annonces(fichiers):
         s = e.get("surface") or {}
         if s.get("living"):
             m.setdefault("surface", int(s["living"]))
+        l = e.get("location") or {}
+        if l.get("latitude") and l.get("longitude"):
+            m["lat"], m["lng"] = round(l["latitude"], 4), round(l["longitude"], 4)
         a = e.get("address") or {}
         if not m.get("adresse"):
             m["adresse"] = a.get("fullAddress") or " ".join(str(a[k]) for k in ("street", "number", "locationDisplay") if a.get(k))
