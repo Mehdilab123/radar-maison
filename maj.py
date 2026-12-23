@@ -4,6 +4,8 @@
   python3 maj.py mails FICHIER...   lit des réponses Gmail (get_thread) et ajoute les maisons
   python3 maj.py ids                affiche les annonces à vérifier, par lots de 20 (une ligne par lot)
   python3 maj.py annonces FICHIER...  lit des réponses Imino (getEstatesByIds) : photos, prix, disponibilité
+  python3 maj.py apparts FICHIER PRIXMAX  lit une recherche Imino d'appartements et garde les mieux notés, jusqu'à PRIXMAX
+                                    (à lancer avant ids ; tout le fichier sert à la médiane au m²)
   python3 maj.py manque             affiche les maisons avec trop peu de photos (JSON, une par ligne)
   python3 maj.py photos ID PAGE FICHIER  ajoute les photos de la page de l'agence ; FICHIER contient leurs adresses
                                     (un fichier vide note seulement que la page a été vue)
@@ -24,7 +26,7 @@ except ImportError:
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(ICI, "maisons.json")
-GARDE_JOURS, MAX_IDS = 45, 60
+GARDE_JOURS, MAX_IDS = 45, 100
 PEU, REVOIR_JOURS, MAX_MANQUE = 6, 7, 5  # moins de 6 photos : on regarde chez l'agence, au plus une fois par semaine
 UUID = r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
 PRIVE = re.compile(r"trajet|plafond|budget|en pointe|\d+ ?min\b|travail|@|\bgiga\b", re.I)
@@ -51,14 +53,14 @@ def ecrit(d):
     # Les annonces parties gardent une ligne courte, pour la page « marché ».
     for m in d["maisons"]:
         if m["vu"] < limite and m.get("enligne") and m.get("fin"):
-            d.setdefault("archives", []).append({k: m[k] for k in ("id", "ville", "ins", "prix", "surface", "enligne", "fin") if m.get(k)})
+            d.setdefault("archives", []).append({k: m[k] for k in ("id", "type", "ville", "ins", "prix", "surface", "enligne", "fin") if m.get(k)})
     d["maisons"] = sorted((m for m in d["maisons"] if m["vu"] >= limite), key=lambda m: (m["vu"], m["score"]), reverse=True)
     if "contacts" in d:
         utiles = {cle(m) for m in d["maisons"]}
         d["contacts"] = {k: c for k, c in sorted(d["contacts"].items()) if k in utiles or "." in k}
     d["maj"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     json.dump(d, open(DATA, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print(len(d["maisons"]), "maisons, dernier mail", d["mail"])
+    print(sum(not m.get("type") for m in d["maisons"]), "maisons et", sum(bool(m.get("type")) for m in d["maisons"]), "appartements, dernier mail", d["mail"])
 
 
 def txt(e):
@@ -220,8 +222,14 @@ def mails(fichiers):
     ecrit(d)
 
 
+def averifier(d):
+    """Les maisons, puis les appartements que la recherche du jour n'a pas rendus."""
+    l = [m for m in d["maisons"] if m.get("dispo") != "RETIREE" and not (m.get("type") and m["vu"] == d.get("app"))]
+    return [m["id"] for m in sorted(l, key=lambda m: bool(m.get("type")))][:MAX_IDS]
+
+
 def ids():
-    l = [m["id"] for m in charge()["maisons"] if m.get("dispo") != "RETIREE"][:MAX_IDS]
+    l = averifier(charge())
     for i in range(0, len(l), 20):
         print(json.dumps(l[i:i + 20]))
 
@@ -274,7 +282,7 @@ DITS = [
     ("Prête à habiter", r"instapklaar|instapklare|prête? à emménager|clé sur porte|move-in ready"),
     ("Vente en ligne ou par enchères", r"\bbiddit\b|openbare verkoop|online (bieding|verkoop|biedingen)|vente publique|enchères"),
 ]
-NEGATION = re.compile(r"\b(geen|niet|zonder|pas de|sans|no|not|without)\b[^.,;]{0,25}$", re.I)
+NEGATION = re.compile(r"\b(geen|niet|zonder|pas de|sans|ni|no|not|without)\b[^.,;]{0,25}$", re.I)
 
 
 def dits_annonce(e):
@@ -295,6 +303,62 @@ def dits_annonce(e):
     return o
 
 
+def fusionne(m, e):
+    """Reporte dans m ce que donne une annonce Imino."""
+    m["dispo"] = "RETIREE" if e.get("deleted") else e.get("availability") or "AVAILABLE"
+    if m["dispo"] in ("RETIREE", "SOLD"):
+        m.setdefault("fin", dt.date.today().isoformat())
+    else:
+        m.pop("fin", None)
+    reg, en = e.get("regulation") or {}, e.get("energy") or {}
+    ino = {k: reg[c] for k, c in (("p", "floodPlotScore"), ("g", "floodBuildingScore")) if reg.get(c) in ("A", "B", "C", "D")}
+    if ino:
+        m["inond"] = ino
+    if en.get("kwhPerM2PerYear"):
+        m["kwh"] = round(en["kwhPerM2PerYear"])
+    eq, dits = equipement(e), dits_annonce(e)
+    if eq:
+        m["eq"] = eq
+    if dits:
+        m["dits"] = dits
+    if e.get("insCode"):
+        m["ins"] = e["insCode"]
+    if e.get("providerCode"):
+        m["source"] = e["providerCode"]
+    if e.get("initialFetchTime"):  # première apparition de l'annonce sur Imino
+        t = dt.datetime.fromisoformat(e["initialFetchTime"].replace("Z", "+00:00"))
+        m["enligne"] = t.astimezone(ZoneInfo("Europe/Brussels")).date().isoformat()
+    pres = {x["type"]: int(x["distance"]) for x in e.get("nearestPlaces") or [] if x.get("type") in PRES and x.get("distance") is not None}
+    if pres:  # distance en mètres du lieu le plus proche de chaque type
+        m["pres"] = pres
+    h = [[dt.datetime.fromisoformat(x["from"].replace("Z", "+00:00")).astimezone(ZoneInfo("Europe/Brussels")).date().isoformat(), int(x["price"])]
+         for x in e.get("priceHistory") or [] if x.get("price") and x.get("from")]
+    if len(h) > 1:
+        m["histo"] = sorted(h, key=lambda x: x[0])
+    else:
+        m.pop("histo", None)
+    p = (e.get("price") or {}).get("amount")
+    if p and int(p) != m["prix"]:
+        if p < m["prix"]:
+            m["avant"] = m["prix"]
+        m["prix"] = int(p)
+    photos = [x["smallUrl"] for x in e.get("pictures") or [] if str(x.get("smallUrl", "")).startswith("https://")]
+    if photos:
+        m["photos"] = photos[:30]
+    s = e.get("surface") or {}
+    if s.get("living"):
+        m.setdefault("surface", int(s["living"]))
+    l = e.get("location") or {}
+    if l.get("latitude") and l.get("longitude"):
+        m["lat"], m["lng"] = round(l["latitude"], 4), round(l["longitude"], 4)
+    a = e.get("address") or {}
+    if not m.get("adresse"):
+        m["adresse"] = a.get("fullAddress") or " ".join(str(a[k]) for k in ("street", "number", "locationDisplay") if a.get(k))
+    rc = (e.get("price") or {}).get("cadastralIncome")
+    if rc and not re.search(r"\d", m["fiche"].get("RC", "")):
+        m["fiche"]["RC"] = f"{int(rc)} € (non indexé, donnée Imino)"
+
+
 def annonces(fichiers):
     """Les ids demandés sont ceux de la commande ids. Une annonce absente de la réponse est retirée."""
     d, vus = charge(), {}
@@ -303,7 +367,7 @@ def annonces(fichiers):
             vus[e["id"]] = e
     if not vus:
         sys.exit("aucune annonce dans la réponse, rien n'est changé")
-    demandes = [m["id"] for m in d["maisons"] if m.get("dispo") != "RETIREE"][:MAX_IDS]
+    demandes = averifier(d)
     for m in d["maisons"]:
         e = vus.get(m["id"])
         if e is None:
@@ -311,59 +375,237 @@ def annonces(fichiers):
                 m["dispo"] = "RETIREE"
                 m.setdefault("fin", dt.date.today().isoformat())
             continue
-        m["dispo"] = "RETIREE" if e.get("deleted") else e.get("availability") or "AVAILABLE"
-        if m["dispo"] in ("RETIREE", "SOLD"):
-            m.setdefault("fin", dt.date.today().isoformat())
-        else:
-            m.pop("fin", None)
-        reg, en = e.get("regulation") or {}, e.get("energy") or {}
-        ino = {k: reg[c] for k, c in (("p", "floodPlotScore"), ("g", "floodBuildingScore")) if reg.get(c) in ("A", "B", "C", "D")}
-        if ino:
-            m["inond"] = ino
-        if en.get("kwhPerM2PerYear"):
-            m["kwh"] = round(en["kwhPerM2PerYear"])
-        eq, dits = equipement(e), dits_annonce(e)
-        if eq:
-            m["eq"] = eq
-        if dits:
-            m["dits"] = dits
-        if e.get("insCode"):
-            m["ins"] = e["insCode"]
-        if e.get("providerCode"):
-            m["source"] = e["providerCode"]
-        if e.get("initialFetchTime"):  # première apparition de l'annonce sur Imino
-            t = dt.datetime.fromisoformat(e["initialFetchTime"].replace("Z", "+00:00"))
-            m["enligne"] = t.astimezone(ZoneInfo("Europe/Brussels")).date().isoformat()
-        pres = {x["type"]: int(x["distance"]) for x in e.get("nearestPlaces") or [] if x.get("type") in PRES and x.get("distance") is not None}
-        if pres:  # distance en mètres du lieu le plus proche de chaque type
-            m["pres"] = pres
-        h = [[dt.datetime.fromisoformat(x["from"].replace("Z", "+00:00")).astimezone(ZoneInfo("Europe/Brussels")).date().isoformat(), int(x["price"])]
-             for x in e.get("priceHistory") or [] if x.get("price") and x.get("from")]
-        if len(h) > 1:
-            m["histo"] = sorted(h, key=lambda x: x[0])
-        else:
-            m.pop("histo", None)
-        p = (e.get("price") or {}).get("amount")
-        if p and int(p) != m["prix"]:
-            if p < m["prix"]:
-                m["avant"] = m["prix"]
-            m["prix"] = int(p)
-        photos = [x["smallUrl"] for x in e.get("pictures") or [] if str(x.get("smallUrl", "")).startswith("https://")]
-        if photos:
-            m["photos"] = photos[:30]
-        s = e.get("surface") or {}
-        if s.get("living"):
-            m.setdefault("surface", int(s["living"]))
-        l = e.get("location") or {}
-        if l.get("latitude") and l.get("longitude"):
-            m["lat"], m["lng"] = round(l["latitude"], 4), round(l["longitude"], 4)
-        a = e.get("address") or {}
-        if not m.get("adresse"):
-            m["adresse"] = a.get("fullAddress") or " ".join(str(a[k]) for k in ("street", "number", "locationDisplay") if a.get(k))
-        rc = (e.get("price") or {}).get("cadastralIncome")
-        if rc and not re.search(r"\d", m["fiche"].get("RC", "")):
-            m["fiche"]["RC"] = f"{int(rc)} € (non indexé, donnée Imino)"
+        fusionne(m, e)
     ecrit(d)
+
+# ---------------------------------------------------------------- Appartements
+# Le mail ne parle que des maisons. Les appartements viennent d'une recherche Imino, et leur note est calculée ici (note_app).
+ENTRE, SORT = 60, 120  # un appartement entre dans le site s'il est parmi les 60 mieux notés, et y reste jusqu'à la 120e place
+MOTIFS = {k: re.compile(v, re.I) for k, v in {
+    "exclu": r"en viager|\bviager\b|lijfrente|nue.propriété|naakte eigendom|assistentiewoning|service.?flat|résidence.services|erkende assistentie|studentenk(ot|amer)|kot étudiant|handelsruimte|rez commercial|immeuble de rapport|opbrengst(eigendom|gebouw)",
+    "tva": r"(soumis|sujet|onderworpen|onder|sous|régime|regime|stelsel|scheme|subject|\+|21 ?%|6 ?%|excl\.?|hors)[^.]{0,30}(\bbtw\b|\bt\.?v\.?a\b|\bvat\b)|(\bbtw\b|\bt\.?v\.?a\b|\bvat\b)[^.]{0,20}(tarief|regime|stelsel|21 ?%|6 ?%|scheme)",
+    "lift": r"\blift\b|\bliften\b|ascenseur|elevator",
+    "terrasse": r"\bterras(sen|je)?\b|zonneterras|dakterras|\bterrasses?\b|\bterraces?\b",
+    "balcon": r"\bbalkon(s|netje)?\b|\bbalcons?\b|\bbalcon(y|ies)\b",
+    "jardin": r"(eigen|privé|private|privatieve|privatief)[^.]{0,20}\btuin(tje)?\b|privétuin|stadstuin|jardin (privatif|privé)|jardinet|private garden|appartement met (een )?(ruime |grote |zonnige )?tuin|avec (un )?jardin",
+    "commun": r"(gemeenschappelijke|gedeelde|gezamenlijke) (\w+ )?tuin|jardin (commun|partagé)|(shared|communal|common) garden",
+    "garage": r"\bgarages?\b|garagebox|autostaanplaats|(auto|parkeer|staan)plaats(en)?|parkeerplaats|\bparkings?\b|\bbox (fermé|de garage)|emplacement (de |pour )(parking|voiture|stationnement)|carport",
+}.items()}
+OPTION = re.compile(r"optio|supplément|\ben sus\b|en plus\b|non (compris|inclus)|bijkomend|bovenop|mogelijkheid|possibilité (d.|de)|apart (te|aan|bij)|afzonderlijk (te|aan)|extra (te|aan|kost|€)|additional|te koop voor|à acheter|acqu[ée]r|bij te kopen|aankoop|aan te kopen|à louer|te huur", re.I)
+COMPRIS = re.compile(r"(?<!niet )inbegrepen|(?<!non )inclus\b|(?<!non )compris\b|(?<!not )included", re.I)
+PRIX_G = re.compile(r"(?<![\d.,])([1-6]?\d[ .,]?\d00)(?:[.,]00)? ?(?:€|eur)|€ ?([1-6]?\d[ .,]?\d00)\b", re.I)
+RUE = re.compile(r"en rue|in de straat|op straat|voor de deur|openbare?|public|facile|aisé|vlot|gratis|facilité|fietsen|vélos?\b|bicycle|bike|buurt|quartier|nearby|omgeving|à proximité|bezoekers", re.I)
+ETAGES = [(0, r"\b(gelijkvloers|rez.de.(chaussée|jardin)|ground floor)(?! ?:)")] + [(n, r"\b(" + x + ")") for n, x in enumerate((
+    r"premier étage|eerste verdiep|first floor", r"(deuxième|second) étage|tweede verdiep|second floor", r"troisième étage|derde verdiep|third floor", r"quatrième étage|vierde verdiep|fourth floor", r"cinquième étage|vijfde verdiep|fifth floor",
+    r"sixième étage|zesde verdiep|sixth floor", r"septième étage|zevende verdiep|seventh floor", r"huitième étage|achtste verdiep|eighth floor"), 1)]
+ETAGES = [(n, re.compile(x, re.I)) for n, x in ETAGES]
+RANG = re.compile(r"\b(\d{1,2}) ?(?:er|e|è|ᵉ|ème|ième|eme|ste|de|st|nd|rd|th) (?:étage|verdiep|floor)", re.I)
+TRAVAUX_COP = re.compile(r"travaux (de|en|dans la) copropriété|travaux votés|(gestemde|goedgekeurde) werken|werken (werden |zijn )?(gestemd|goedgekeurd)|building works voted", re.I)
+MOIS = r"(?:/ ?(?:maand|mois|month|m\b)|par mois|per maand|per month|mensuel\w*|maandelijks\w*|p/m|p\.m)"
+MOT_CH = r"(?:charges?\b|syndic\w*|gemeenschappelijke \w*kosten|gemene kosten|gemeenschappelijke lasten|\blasten\b|common (?:charges|costs)|provisions? (?:pour|de) charges)"
+SOMME = r"€? ?(\d{2,3})(?:[.,]\d{1,2})? ?(?:€|eur\w*|,-)?"
+CHARGES = [re.compile(p, re.I) for p in (MOT_CH + r"[^.€\d]{0,60}" + SOMME + r"[^.\d]{0,15}" + MOIS, r"(?:mensuel\w*|maandelijks\w*)[^.€\d]{0,30}" + MOT_CH + r"[^.€\d]{0,60}" + SOMME, MOT_CH + r" (?:mensuel\w*|communes mensuelles)[^.€\d]{0,40}" + SOMME, r"\bcharges? ?(?:communes |mensuelles? )?(?::|de|=|±|\+/?-)[^.€\d]{0,12}(\d{2,3}) ?/?€")]
+
+
+def texte(e, langues=("nl", "fr", "en")):
+    import html
+    d = e.get("description") or {}
+    t = next((d[k] for k in langues if d.get(k)), "")
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " . ", t)))
+
+
+def dit(motif, t, sauf=None):
+    """Le premier passage qui affirme le motif, sans négation juste avant."""
+    for x in re.finditer(motif, t):
+        if not NEGATION.search(t[:x.start()][-30:]) and not (sauf and sauf.search(t[max(0, x.start() - 45):x.end() + 45])):
+            return x
+    return None
+
+
+def etage(e, t):
+    n = e.get("floorNumber")
+    if isinstance(n, int) and 0 <= n <= 40:
+        return n
+    # Le premier étage cité à côté du mot appartement, sinon rien : un immeuble a plusieurs étages.
+    l = [(x, n) for n, r in ETAGES for x in [r.search(t)] if x] + [(x, int(x.group(1))) for x in RANG.finditer(t)]
+    l = [(x.start(), n) for x, n in l if n <= 30 and re.search(r"appart|flat|gelegen|situé|located|bevindt|trouve", t[max(0, x.start() - 90):x.end() + 60], re.I)]
+    return min(l)[1] if l else None
+
+
+def charges(e, t):
+    c = (e.get("price") or {}).get("charges")
+    if isinstance(c, (int, float)) and 20 <= c <= 900:
+        return round(c)
+    for r in CHARGES:
+        x = r.search(t)
+        if x and 20 <= int(x.group(1)) <= 900:
+            return int(x.group(1))
+    if re.search(r"(geen|zonder) (syndic\w*|gemeenschappelijke \w*kosten|maandelijkse lasten)|(pas de|sans|aucunes?) charges? (communes?|de copropriété)", t, re.I):
+        return 0
+    return None
+
+
+def appart(e):
+    """Ce qui distingue un appartement : étage, ascenseur, extérieur, parking, charges."""
+    a, su, t = e.get("amenities") or {}, e.get("surface") or {}, texte(e)
+    o = {"etage": etage(e, t), "charges": charges(e, t)}
+    lift = re.search(MOTIFS["lift"], t)
+    o["lift"] = True if a.get("hasElevator") or dit(MOTIFS["lift"], t) else False if lift or a.get("hasElevator") is False else None
+    ter, bal, jar = dit(MOTIFS["terrasse"], t), dit(MOTIFS["balcon"], t), dit(MOTIFS["jardin"], t, MOTIFS["commun"])
+    m2t = su.get("terrace")
+    if m2t or a.get("hasTerrace") or ter:
+        o["terrasse"] = {"ok": True, "t": f"terrasse de {round(m2t)} m²" if m2t and m2t >= 1 else "terrasse"}
+    elif bal:
+        o["terrasse"] = {"ok": True, "t": "balcon"}
+    else:
+        o["terrasse"] = {"ok": False, "t": "pas de terrasse" if a.get("hasTerrace") is False else "terrasse ou balcon à demander, l'annonce n'en parle pas"}
+    if su.get("garden") or jar:
+        o["jardin"] = {"ok": True, "t": f"jardin de {round(su['garden'])} m²" if su.get("garden") else "jardin privatif"}
+    else:
+        com = re.search(MOTIFS["commun"], t)
+        o["jardin"] = {"ok": False, "t": "jardin commun" if com else "pas de jardin privatif annoncé"}
+    g = (a.get("numberOfGarages") or 0) + (a.get("numberOfOutdoorParkings") or 0)
+    tous = [x for x in re.finditer(MOTIFS["garage"], t) if not RUE.search(t[max(0, x.start() - 40):x.end() + 40])]
+    p = [x for x in tous if not NEGATION.search(t[:x.start()][-30:])]
+    autour = [t[max(0, x.start() - 90):x.end() + 90] for x in p]
+    compris = any(COMPRIS.search(z) for z in autour)
+    prix_g = next((int(re.sub(r"\D", "", y.group(1) or y.group(2))) for x in p for y in [PRIX_G.search(t[max(0, x.start() - 30):x.end() + 75])] if y), None)
+    if p and not compris and (prix_g or any(OPTION.search(z) for z in autour)):
+        oblige = any(re.search(r"obligatoire|verplicht|mandatory", z, re.I) for z in autour)
+        o["parking"] = {"ok": False, "t": ("en supplément obligatoire, " if oblige else "en supplément, ") + (f"{prix_g // 1000} {prix_g % 1000:03} €" if prix_g else "prix à demander")}
+        if prix_g: o["parking"]["eur"] = prix_g
+        if oblige: o["parking"]["oblige"] = True
+    elif tous and not p:
+        o["parking"] = {"ok": False, "t": "pas de parking"}
+    elif g or a.get("hasParking") or p:
+        o["parking"] = {"ok": True, "t": "garage" if a.get("numberOfGarages") or any(re.match("garage|box", x.group(), re.I) for x in p) else "place de parking"}
+    else:
+        o["parking"] = {"ok": False, "t": "pas de parking annoncé" if a.get("hasParking") is False else "parking à demander, l'annonce n'en parle pas"}
+    if any("déjà" not in t[max(0, x.start() - 60):x.end() + 60] for x in TRAVAUX_COP.finditer(t)): o["cop"] = True
+    return {k: v for k, v in o.items() if v is not None}
+
+
+def note_app(m, ecart):
+    """Note sur 100 : prix au m² 25, PEB 20, transports 15, extérieur 12, parking 10, taille 10, accès 8, moins les soucis."""
+    n, plus, moins = 0, [], []
+    pts = 8 if ecart is None else max(0, min(25, 10 - ecart * 50))
+    n += pts
+    if ecart is not None and ecart <= -.1: plus.append(f"{round(-ecart * 100)} % sous le prix médian au m² de la commune")
+    if ecart is not None and ecart >= .1: moins.append(f"{round(ecart * 100)} % au-dessus du prix médian au m² de la commune")
+    n += {"A": 20, "B": 16, "C": 12, "D": 6}.get(m["peb"][:1], 0)
+    if m["peb"][:1] in "AB": plus.append("PEB " + m["peb"])
+    if m["peb"][:1] == "D": moins.append("PEB D")
+    pr = m.get("pres", {})
+    tr, me = pr.get("TRAIN_STATION", 99999), min(pr.get("METRO_STATION", 99999), pr.get("TRAM_STOP", 99999) + 300)
+    n += max(15 if tr <= 600 else 12 if tr <= 1200 else 8 if tr <= 2000 else 4 if tr <= 3500 else 0, 13 if me <= 400 else 10 if me <= 800 else 0)
+    if tr <= 1000: plus.append(f"gare à {max(50, round(tr / 50) * 50)} m")
+    elif pr.get("METRO_STATION", 9999) <= 600: plus.append(f"métro à {max(50, round(pr['METRO_STATION'] / 50) * 50)} m")
+    j, x, g = m["jardin"], m["terrasse"], m["parking"]
+    n += 12 if j["ok"] else 10 if x["ok"] and x["t"] != "balcon" else 7 if x["ok"] else 0 if x["t"].startswith("pas de") else 3
+    if j["ok"]: plus.append(j["t"])
+    if x["ok"]: plus.append(x["t"])
+    if not j["ok"] and x["t"].startswith("pas de"): moins.append("ni terrasse ni balcon annoncé")
+    n += 10 if g["ok"] else 5 if "supplément" in g["t"] else 0 if g["t"].startswith("pas de") else 2
+    if g["ok"]: plus.append(g["t"])
+    elif "supplément" in g["t"]: moins.append("parking " + g["t"].replace(", ", " (", 1) + ")")
+    elif g["t"].startswith("pas de"): moins.append(g["t"])
+    s, c = m.get("surface") or 0, m.get("chambres") or 0
+    n += (5 if s >= 110 else 4 if s >= 95 else 2) + (5 if c >= 3 else 3)
+    et, li = m.get("etage"), m.get("lift")
+    n += 8 if li or et == 0 else 6 if et == 1 else 4 if et == 2 or et is None else 1
+    if li and (et or 0) > 1: plus.append("ascenseur")
+    if li is False and (et or 0) > 2: moins.append(f"{et}e étage sans ascenseur")
+    ch = m.get("charges")
+    if ch == 0: plus.append("pas de charges communes selon l'annonce")
+    if ch and ch >= 200: moins.append(f"charges de {ch} € par mois")
+    d = m.get("dits", [])
+    if "Louée actuellement" in d: n -= 6; moins.append("loué actuellement")
+    if "À rafraîchir ou rénover" in d: n -= 5; moins.append("à rafraîchir ou rénover")
+    if m.get("cop"): n -= 6; moins.append("travaux de copropriété cités dans l'annonce, montant à vérifier")
+    i = max(m.get("inond", {}).values(), default="A")
+    if i in "CD": n -= 10 if i == "D" else 5; moins.append(f"score d'inondation {i}")
+    return max(0, min(100, round(n))), plus, moins
+
+
+def apparts(fichier, prixmax):
+    import statistics
+    d, jour = charge(), dt.date.today().isoformat()
+    es = [e for e in contenu(fichier).get("estates", []) if e.get("estateType") == "APARTMENT" and (e.get("price") or {}).get("amount") and (e.get("surface") or {}).get("living") and not e.get("deleted")]
+    if len(es) < 20:
+        sys.exit("réponse trop courte, rien n'est changé")
+    m2, compte, cand, vus = {}, {}, [], set()
+    par = {m["id"]: m for m in d["maisons"]}
+    es.sort(key=lambda e: (e["id"] not in par, -len(e.get("pictures") or [])))  # entre deux annonces du même bien : celle déjà connue, puis la mieux illustrée
+    for e in es:
+        m2.setdefault(e.get("insCode"), []).append(e["price"]["amount"] / e["surface"]["living"])
+    for e in es:
+        p, s, ch, peb, t = e["price"], e["surface"]["living"], (e.get("rooms") or {}).get("numberOfBedrooms"), (e.get("energy") or {}).get("level", ""), " ".join(texte(e, (k,)) for k in ("nl", "fr", "en"))
+        a = e.get("address") or {}
+        rue = " ".join(str(a[k]) for k in ("street", "number") if a.get(k))
+        jumeau = (e.get("insCode"), int(p["amount"]), round(s))
+        non = ("prix" if p["amount"] > prixmax else "indisponible" if e.get("availability") != "AVAILABLE" else "vente particulière" if re.search(MOTIFS["exclu"], t) else "TVA" if p.get("subjectToVat") or p.get("excludingVat") or dit(MOTIFS["tva"], t) else
+               "sans position" if not e.get("location") else "surface douteuse" if p["amount"] / s < 700 or s > 400 else "doublon" if (e.get("duplicates") or {}).get("duplicated") or jumeau in vus else "sans photo" if not e.get("pictures") else "")
+        if non:
+            compte[non] = compte.get(non, 0) + 1
+            continue
+        vus.add(jumeau)
+        v = par.get(e["id"], {})
+        m = {**v, "id": e["id"], "type": "appart", "vu": jour, "premier": v.get("premier", jour), "fiche": {}, "ville": ville(e), "prix": v.get("prix", int(p["amount"])), "peb": peb, "surface": round(s)}
+        if ch: m["chambres"] = ch
+        fusionne(m, e)
+        for k in ("etage", "lift", "charges", "terrasse", "jardin", "parking", "cop"): m.pop(k, None)
+        m.update(appart(e))
+        m["adresse"] = re.sub(r"\s+", " ", f"{rue}, {a['postalCode']} {m['ville'] if (a.get('city') or 'X').isupper() else a['city']}" if rue and a.get("postalCode") else re.sub(r"^Adres: |\s*réf : .*|\s*\(\d{4}\)$", "", m.get("adresse", ""))).replace(" ,", ",").strip()
+        m["adresse"] = re.sub(r"(\d{4} .*) \(\d{4}\)$", r"\1", m["adresse"])
+        if m.get("pres", {}).get("TRAIN_STATION"): m["gare"] = round(m["pres"]["TRAIN_STATION"] / 1000, 1)
+        en, f = e.get("energy") or {}, m["fiche"]
+        rc = p.get("cadastralIncome")
+        chauf = {"GAS": "Gaz", "ELECTRIC": "Électrique", "ELECTRICITY": "Électrique", "FUEL_OIL": "Mazout", "OIL": "Mazout", "HEAT_PUMP": "Pompe à chaleur", "PELLET": "Pellets", "DISTRICT_HEATING": "Réseau de chaleur"}.get(en.get("heatingSource"))
+        for k, x in (("Chauffage", chauf), ("Électricité", {True: "Conforme selon l'annonce", False: "Non conforme selon l'annonce"}.get(en.get("hasElectricalInstallationCertificate"))),
+                     ("RC", f"{int(rc)} € (non indexé, donnée Imino)" if rc else None), ("Année", str(e["constructionYear"]) if e.get("constructionYear") else None),
+                     ("Vitrage", {"DOUBLE": "Double vitrage", "TRIPLE": "Triple vitrage", "SINGLE": "Simple vitrage"}.get(en.get("glazing"))), ("Charges", f"{m['charges']} € par mois selon l'annonce" if m.get("charges") else None)):
+            if x: f[k] = x
+        l = m2[e.get("insCode")]
+        med = statistics.median(l) if len(l) >= 8 else None
+        eu = m["prix"] / m["surface"]
+        ecart = eu / med - 1 if med else None
+        m.pop("m2", None)
+        if med:
+            fr = lambda x: f"{round(x):,}".replace(",", " ")
+            m["m2"] = f"{fr(eu)} €/m² médiane {fr(med)} € sur {len(l)} appartements semblables de la commune ({ecart * 100:+.1f} %)".replace(".", ",")
+        m["score"], plus, moins = note_app(m, ecart)
+        m["tier"] = "S" if m["score"] >= 80 else "A" if m["score"] >= 70 else "B" if m["score"] >= 60 else "C" if m["score"] >= 50 else "D"
+        m["plus"], m["moins"] = maj1(", ".join(plus)), maj1(", ".join(moins))
+        cand.append({k: x for k, x in m.items() if x not in (None, "")})
+    cand.sort(key=lambda m: (-m["score"], m["prix"]))
+    garde = [m for i, m in enumerate(cand) if i < ENTRE or (i < SORT and m["id"] in par)]
+    ici = {m["id"] for m in cand}
+    sortis = {m["id"] for m in d["maisons"] if m.get("type") and m["id"] in ici} - {m["id"] for m in garde}
+    neufs = sum(m["id"] not in par for m in garde)
+    for m in garde: par[m["id"]] = m
+    d["maisons"], d["app"] = [m for i, m in par.items() if i not in sortis], jour
+    print(len(es), "lus,", len(cand), "retenus,", len(garde), "sur le site, dont", neufs, "nouveaux. Écartés :", compte)
+    ecrit(d)
+
+
+maj1 = lambda s: s[:1].upper() + s[1:]
+
+
+COMMUNES = {
+    "21001": "Anderlecht", "21002": "Auderghem", "21003": "Berchem-Sainte-Agathe", "21004": "Bruxelles", "21005": "Etterbeek", "21006": "Evere", "21007": "Forest", "21008": "Ganshoren",
+    "21009": "Ixelles", "21010": "Jette", "21011": "Koekelberg", "21012": "Molenbeek-Saint-Jean", "21013": "Saint-Gilles", "21014": "Saint-Josse-ten-Noode", "21015": "Schaerbeek", "21016": "Uccle",
+    "21017": "Watermael-Boitsfort", "21018": "Woluwe-Saint-Lambert", "21019": "Woluwe-Saint-Pierre", "23002": "Asse", "23003": "Beersel", "23016": "Dilbeek", "23023": "Galmaarden", "23024": "Gooik",
+    "23025": "Grimbergen", "23027": "Halle", "23039": "Kapelle-op-den-Bos", "23044": "Liedekerke", "23045": "Londerzeel", "23047": "Machelen", "23050": "Meise", "23052": "Merchtem", "23060": "Opwijk",
+    "23077": "Sint-Pieters-Leeuw", "23081": "Steenokkerzeel", "23086": "Ternat", "23088": "Vilvoorde", "23094": "Zaventem", "23097": "Roosdaal", "23098": "Drogenbos", "23100": "Linkebeek",
+    "23101": "Sint-Genesius-Rode", "23102": "Wemmel", "23104": "Lennik", "23105": "Affligem", "25015": "Braine-le-Château", "25105": "Tubize", "41002": "Aalst", "41011": "Denderleeuw", "41024": "Haaltert",
+    "41034": "Lede", "41048": "Ninove", "41082": "Erpe-Mere", "42004": "Buggenhout", "42006": "Dendermonde", "42011": "Lebbeke", "51067": "Enghien"}
+
+
+def ville(e):
+    a = e.get("address") or {}
+    q = {"1020": "Laeken", "1120": "Neder-Over-Heembeek", "1130": "Haren"}.get(str(a.get("postalCode") or "")[:4]) if e.get("insCode") == "21004" else None
+    v = COMMUNES.get(e.get("insCode")) or (a.get("city") or re.sub(r"^\d{4} ", "", str(a.get("locationDisplay") or "")) or "Appartement").title()
+    return f"{v} ({q})" if q else v
 
 
 def manque():
@@ -445,6 +687,7 @@ if __name__ == "__main__":
     if c == "mails": mails(sys.argv[2:])
     elif c == "ids": ids()
     elif c == "annonces": annonces(sys.argv[2:])
+    elif c == "apparts" and len(sys.argv) == 4: apparts(sys.argv[2], int(sys.argv[3]))
     elif c == "manque": manque()
     elif c == "photos" and len(sys.argv) == 5: photos_agence(*sys.argv[2:])
     elif c == "sanscontact": sanscontact()

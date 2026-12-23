@@ -12,7 +12,7 @@
 <link rel="icon" href="icone-192.png">
 <link rel="apple-touch-icon" href="icone-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
-<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="style.css?v=15">
 </head>
 <body>
 <header class="haut"><div class="in">
@@ -25,6 +25,7 @@
     <p id="etat" role="status">Chargement…</p>
     <a id="l-marche" class="lien" href="#marche" hidden>Le marché par commune</a>
     <input type="search" id="q" placeholder="Commune ou rue" aria-label="Rechercher une commune ou une rue" autocomplete="off" enterkeyhint="search">
+    <div class="types" id="types" role="group" aria-label="Type de bien"></div>
     <div class="barre" id="barre"></div>
     <div id="res"></div>
     <div id="nouv"></div>
@@ -47,8 +48,8 @@
 <dialog id="d-photos" aria-label="Toutes les photos"></dialog>
 <dialog id="d-3d" aria-label="La maison en 3D"></dialog>
 <div id="mot" role="status" aria-live="polite"></div>
-<noscript>Ce site a besoin de JavaScript pour afficher les maisons.</noscript>
+<noscript>Ce site a besoin de JavaScript pour afficher les annonces.</noscript>
 <script src="terrain.js?v=2"></script>
-<script src="app.js?v=18"></script>
+<script src="app.js?v=19"></script>
 </body>
 </html>

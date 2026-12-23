@@ -24,6 +24,10 @@ a{color:var(--link)}svg:where(:not(.leaflet-pane svg)){width:22px;height:22px;fl
 body.en-fiche #nav{display:none}
 
 #etat{color:var(--soft);font-size:14px}
+.types{display:flex;gap:4px;margin:14px 0 0;padding:4px;border-radius:14px;background:var(--panel)}
+.types button{flex:1 1 auto;min-height:44px;padding:3px 8px 0;border:0;border-radius:10px;background:transparent;font-weight:600;font-size:15px;color:var(--soft)}
+.types span{font-weight:400;font-size:13px}.types button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px #0b153533}
+#m-types{margin:12px 0}@media(min-width:760px){.types{max-width:460px}}
 .barre{position:sticky;top:0;z-index:20;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:12px 16px;background:var(--bg)}
 .barre::-webkit-scrollbar{display:none}
 .puce{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:3px 15px 0;border-radius:99px;border:1px solid var(--line);background:var(--bg);font-weight:600;font-size:15px}
@@ -121,7 +125,7 @@ dl{margin:0}dl div{padding:10px 0;border-bottom:1px solid var(--line)}dt{color:v
 /* Carte */
 #carte{height:calc(100dvh - var(--nav) - 62px - env(safe-area-inset-bottom));margin:6px -16px 0;background:var(--panel);z-index:0;font:inherit}
 .mk{display:grid!important;place-items:center;width:auto!important;height:30px!important;border-radius:7px;background:var(--email);color:#fff;font:800 14px/1 Overpass,sans-serif;padding:3px 8px 0;border:2px solid #fff;translate:-50% -50%;box-shadow:0 1px 4px #0b153566;white-space:nowrap}
-.mk.bas{background:var(--ardoise)}.mk.fav{background:var(--jaune);color:var(--encre);border-color:var(--encre)}.mk.ici{scale:1.2;z-index:9999!important}.mk.tr{background:var(--encre)}
+.mk.app{border-radius:99px;padding-inline:10px}.mk.bas{background:var(--ardoise)}.mk.fav{background:var(--jaune);color:var(--encre);border-color:var(--encre)}.mk.ici{scale:1.2;z-index:9999!important}.mk.tr{background:var(--encre)}
 @media(prefers-color-scheme:dark){.leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.9) contrast(.85)}}
 .leaflet-control-attribution{font-size:11px!important}
 #apercu:not(:empty){position:fixed;inset:auto 12px calc(var(--nav) + 12px + env(safe-area-inset-bottom));z-index:500;max-width:440px;margin:auto}

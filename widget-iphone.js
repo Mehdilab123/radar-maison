@@ -2,7 +2,7 @@
 // Montre la meilleure maison du dernier passage. Un appui ouvre sa fiche.
 const SITE = "https://mehdilab123.github.io/radar-maison/";
 const d = await new Request(SITE + "maisons.json").loadJSON();
-const libres = d.maisons.filter(m => (!m.dispo || m.dispo === "AVAILABLE") && m.tier !== "N" && m.photos && m.photos.length);
+const libres = d.maisons.filter(m => !m.type && (!m.dispo || m.dispo === "AVAILABLE") && m.tier !== "N" && m.photos && m.photos.length);
 const jour = libres.filter(m => m.vu === d.mail);
 const m = (jour.length ? jour : libres).sort((a, b) => b.score - a.score)[0];
 

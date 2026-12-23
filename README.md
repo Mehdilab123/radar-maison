@@ -1,6 +1,6 @@
 # Radar maison
 
-Petit site de suivi de maisons à vendre. `index.html` affiche `maisons.json`, que `maj.py` met à jour.
+Petit site de suivi de maisons et d'appartements à vendre. `index.html` affiche `maisons.json`, que `maj.py` met à jour.
 Site : https://mehdilab123.github.io/radar-maison/
 
 ## Le site
@@ -22,3 +22,9 @@ Calculs faits dans `app.js`, avec leurs règles en commentaire : score d'inondat
 `terrain.js` lit, depuis le navigateur, les données ouvertes de la Flandre : adresses et cadastre (Digitaal Vlaanderen), zones inondables 2023 (VMM), bruit 2021 (Departement Omgeving). Les scores P et G ainsi lus restent indicatifs, le rapport officiel fait foi. Les frais d'achat suivent les barèmes des notaires de 2026.
 
 Les numéros et e-mails des agences (`contacts` dans `maisons.json`) sont ceux qu'elles publient sur leur propre site.
+
+## Les appartements
+
+`python3 maj.py apparts FICHIER PRIXMAX` lit une recherche Imino d'appartements, écarte les ventes en viager, les biens vendus sous TVA, les doublons et les annonces sans photo, puis garde les 60 mieux notés (un appartement déjà affiché reste jusqu'à la 120e place).
+La note sur 100 est calculée par `note_app` : prix au m² face à la médiane des appartements de la recherche dans la même commune (25), PEB (20), gare ou métro (15), jardin, terrasse ou balcon (12), parking (10), taille (10), étage et ascenseur (8), moins les soucis signalés. Elle n'est pas comparable au point près à celle des maisons, qui vient du mail.
+L'étage, l'ascenseur, les charges et le prix d'un parking en supplément sont lus dans le texte de l'agence par des règles simples : à vérifier.
