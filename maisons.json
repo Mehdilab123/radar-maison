@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-23T14:33:33Z",
+ "maj": "2026-12-23T15:01:43Z",
  "mail": "2026-12-23",
  "maisons": [
   {
@@ -5101,5 +5101,228 @@
    "premier": "2026-11-23",
    "dispo": "RETIREE"
   }
- ]
+ ],
+ "contacts": {
+  "047e55de-029e-3a2f-9871-a6149d769527": {
+   "tel": "053 41 40 25",
+   "mail": "living@era.be",
+   "vu": "2026-12-23"
+  },
+  "1608ccd5-cf1f-31c4-8f92-16468ca886ee": {
+   "tel": "054 34 34 34",
+   "mail": "hello@c21.be",
+   "vu": "2026-12-23"
+  },
+  "230fbff9-2dc6-3030-ac8d-477e823ab833": {
+   "tel": "09 242 06 60",
+   "mail": "hello@c21.be",
+   "vu": "2026-12-23"
+  },
+  "24eadeaf-196a-3669-8a7a-bff6810ebf5f": {
+   "tel": "0497 24 82 51",
+   "mail": "dilbeek@weinvest.be",
+   "vu": "2026-12-23"
+  },
+  "58063db7-c891-30b4-9f85-61b195ada823": {
+   "tel": "053 41 40 25",
+   "mail": "living@era.be",
+   "vu": "2026-12-23"
+  },
+  "5e9019eb-a7ac-320d-afc3-8757564b8135": {
+   "tel": "03 296 37 69",
+   "mail": "hello@era.be",
+   "vu": "2026-12-23"
+  },
+  "677a2244-1d4c-3807-b08f-40e853734365": {
+   "tel": "02 335 11 12",
+   "mail": "leustoye@era.be",
+   "vu": "2026-12-23"
+  },
+  "6b4bd543-9a30-30b2-9616-572894e2a02c": {
+   "tel": "09 242 06 60",
+   "mail": "hello@c21.be",
+   "vu": "2026-12-23"
+  },
+  "6ee6e19e-5a07-3b7a-8701-b58d7c9da369": {
+   "tel": "02 360 15 15",
+   "mail": "info@century21prodomo.be",
+   "vu": "2026-12-23"
+  },
+  "711de2a3-faa8-3adf-8a37-9a7abfc62484": {
+   "tel": "053 41 40 25",
+   "mail": "living@era.be",
+   "vu": "2026-12-23"
+  },
+  "7cf46cdb-f49e-3b06-a839-0df33c75cbad": {
+   "tel": "02 360 15 15",
+   "mail": "info@century21prodomo.be",
+   "vu": "2026-12-23"
+  },
+  "ab70fa15-73c2-32d2-865a-a09c4cea60ad": {
+   "tel": "02 355 42 20",
+   "mail": "tubize@weinvest.be",
+   "vu": "2026-12-23"
+  },
+  "caron-realestate.be": {
+   "tel": "0473 30 00 31",
+   "mail": "info@caron-realestate.be",
+   "vu": "2026-12-23"
+  },
+  "cdda5ba4-8f59-3886-a090-3fc52d37bb60": {
+   "vu": "2026-12-23"
+  },
+  "centralimmo.be": {
+   "tel": "0487 56 95 69",
+   "mail": "info@centralimmo.be",
+   "vu": "2026-12-23"
+  },
+  "deimmobiliers.be": {
+   "tel": "02 356 00 00",
+   "mail": "info@deimmobiliers.be",
+   "vu": "2026-12-23"
+  },
+  "derick.be": {
+   "tel": "053 70 23 67",
+   "mail": "info@derick.be",
+   "vu": "2026-12-23"
+  },
+  "dewinne.be": {
+   "tel": "053 70 01 08",
+   "mail": "immo@dewinne.be",
+   "vu": "2026-12-23"
+  },
+  "ds-vastgoed.be": {
+   "tel": "0486 88 94 44",
+   "mail": "hanne@ds-vastgoed.be",
+   "vu": "2026-12-23"
+  },
+  "edouard-realestate.be": {
+   "tel": "0472 43 58 25",
+   "mail": "edouard@edouard-realestate.be",
+   "vu": "2026-12-23"
+  },
+  "f1df3283-5c54-33e8-aba4-7f4de71c890c": {
+   "tel": "053 41 40 25",
+   "mail": "living@era.be",
+   "vu": "2026-12-23"
+  },
+  "f670d269-f954-3741-ae0a-9f48bdacc6fa": {
+   "tel": "053 41 40 25",
+   "mail": "living@era.be",
+   "vu": "2026-12-23"
+  },
+  "fe404b8c-7d92-37c3-91e7-976dcd5b6009": {
+   "vu": "2026-12-23"
+  },
+  "ff05877f-f2ea-32fc-8a32-f6313b35eb4a": {
+   "tel": "053 41 40 25",
+   "mail": "living@era.be",
+   "vu": "2026-12-23"
+  },
+  "immo-anderlecht.be": {
+   "tel": "02 219 21 21",
+   "mail": "info@century21astrid.be",
+   "vu": "2026-12-23"
+  },
+  "immo-optima.be": {
+   "tel": "0473 84 02 83",
+   "mail": "info@immo-optima.be",
+   "vu": "2026-12-23"
+  },
+  "immohooge.be": {
+   "tel": "0486 74 07 93",
+   "mail": "nicolaas@immohooge.be",
+   "vu": "2026-12-23"
+  },
+  "immolierman.be": {
+   "tel": "053 89 99 66",
+   "mail": "info@immolierman.be",
+   "vu": "2026-12-23"
+  },
+  "immomarc.be": {
+   "tel": "054 32 65 50",
+   "mail": "info@immomarc.be",
+   "vu": "2026-12-23"
+  },
+  "immoquartier.be": {
+   "tel": "02 201 80 80",
+   "mail": "info@immoquartier.be",
+   "vu": "2026-12-23"
+  },
+  "immosedar.be": {
+   "tel": "0498 56 11 18",
+   "mail": "info@immosedar.be",
+   "vu": "2026-12-23"
+  },
+  "immostad.com": {
+   "tel": "056 72 48 93",
+   "mail": "info@immostad.com",
+   "vu": "2026-12-23"
+  },
+  "immoteam.be": {
+   "tel": "0478 05 90 69",
+   "mail": "info@immoteam.be",
+   "vu": "2026-12-23"
+  },
+  "immotijl.be": {
+   "tel": "053 42 46 99",
+   "mail": "aalst@immotijl.be",
+   "vu": "2026-12-23"
+  },
+  "imtek-realestate.be": {
+   "tel": "0477 38 94 15",
+   "mail": "info@imtek-realestate.be",
+   "vu": "2026-12-23"
+  },
+  "kompasvastgoed.be": {
+   "tel": "0495 15 93 33",
+   "mail": "info@kompasvastgoed.be",
+   "vu": "2026-12-23"
+  },
+  "liekensvastgoed.be": {
+   "tel": "0473 25 98 59",
+   "mail": "joep@liekensvastgoed.be",
+   "vu": "2026-12-23"
+  },
+  "living-stone.be": {
+   "tel": "0491 90 59 01",
+   "mail": "info@living-stone.be",
+   "vu": "2026-12-23"
+  },
+  "localsvastgoed.be": {
+   "tel": "054 23 53 83",
+   "mail": "info@localsvastgoed.be",
+   "vu": "2026-12-23"
+  },
+  "sertijn.be": {
+   "tel": "0489 51 35 04",
+   "mail": "info@sertijn.be",
+   "vu": "2026-12-23"
+  },
+  "topo-immo.be": {
+   "tel": "054 33 39 33",
+   "mail": "info@topo-immo.be",
+   "vu": "2026-12-23"
+  },
+  "vastima.be": {
+   "tel": "0478 69 30 78",
+   "mail": "hallo@vastima.be",
+   "vu": "2026-12-23"
+  },
+  "verrassendvastgoed.be": {
+   "tel": "053 42 30 01",
+   "mail": "info@verrassendvastgoed.be",
+   "vu": "2026-12-23"
+  },
+  "vmv-vastgoed.be": {
+   "tel": "052 50 35 03",
+   "mail": "info@vmv-vastgoed.be",
+   "vu": "2026-12-23"
+  },
+  "woonservice.be": {
+   "tel": "053 70 00 45",
+   "mail": "info@woonservice.be",
+   "vu": "2026-12-23"
+  }
+ }
 }

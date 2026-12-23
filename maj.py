@@ -7,6 +7,9 @@
   python3 maj.py manque             affiche les maisons avec trop peu de photos (JSON, une par ligne)
   python3 maj.py photos ID PAGE FICHIER  ajoute les photos de la page de l'agence ; FICHIER contient leurs adresses
                                     (un fichier vide note seulement que la page a été vue)
+  python3 maj.py sanscontact        affiche les agences dont il manque le téléphone et l'e-mail (JSON, une par ligne)
+  python3 maj.py contact CLE PAGE TEL MAIL  garde le numéro et l'e-mail publiés sur PAGE, une page du site de l'agence
+                                    ("" si rien n'est trouvé ; CLE vient de sanscontact)
 
 Le dépôt est public : ce script ne garde ni trajet, ni budget, ni nom de personne.
 """
@@ -50,6 +53,9 @@ def ecrit(d):
         if m["vu"] < limite and m.get("enligne") and m.get("fin"):
             d.setdefault("archives", []).append({k: m[k] for k in ("id", "ville", "ins", "prix", "surface", "enligne", "fin") if m.get(k)})
     d["maisons"] = sorted((m for m in d["maisons"] if m["vu"] >= limite), key=lambda m: (m["vu"], m["score"]), reverse=True)
+    if "contacts" in d:
+        utiles = {cle(m) for m in d["maisons"]}
+        d["contacts"] = {k: c for k, c in sorted(d["contacts"].items()) if k in utiles or "." in k}
     d["maj"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     json.dump(d, open(DATA, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(len(d["maisons"]), "maisons, dernier mail", d["mail"])
@@ -394,6 +400,46 @@ def photos_agence(id_, page, fichier):
     ecrit(d)
 
 
+RESEAUX = re.compile(r"^(era|century21|weinvest|dewaele)\.")  # un même site, plusieurs bureaux : le contact dépend de la maison
+
+
+def cle(m):
+    s = m.get("source") or ""
+    return m["id"] if not s or RESEAUX.match(s) else s
+
+
+def sanscontact():
+    limite = (dt.date.today() - dt.timedelta(days=REVOIR_JOURS)).isoformat()
+    d, faits = charge(), set()
+    for m in d["maisons"]:
+        k, c = cle(m), d.get("contacts", {}).get(cle(m), {})
+        if m.get("dispo") == "RETIREE" or not m.get("source") or k in faits or (c.get("tel") and c.get("mail")) or c.get("vu", "") > limite:
+            continue
+        faits.add(k)
+        if len(faits) <= MAX_MANQUE:
+            print(json.dumps({"cle": k, "site": m["source"], "page": m.get("agence", ""), "ville": m["ville"]}, ensure_ascii=False))
+
+
+def contact(k, page, tel, mail):
+    """Un numéro belge et une adresse e-mail, rien d'autre : ni nom, ni texte libre."""
+    d = charge()
+    m = next((x for x in d["maisons"] if cle(x) == k and x.get("source")), None)
+    if m is None or not page.startswith("https://") or base(page) != base("https://" + m["source"]):
+        sys.exit("clé inconnue, ou page qui n'est pas sur le site de l'agence")
+    n = re.sub(r"\D", "", re.sub(r"^\s*(\+|00)32\s*(\(0\))?", "0", tel))
+    if tel and not re.fullmatch(r"0[1-9]\d{7,8}", n):
+        sys.exit("ce n'est pas un numéro belge")
+    if mail and not re.fullmatch(r"[\w.+-]{1,40}@[a-z0-9-]+(\.[a-z0-9-]+)+", mail, re.I):
+        sys.exit("ce n'est pas une adresse e-mail")
+    if len(n) == 10: n = f"{n[:4]} {n[4:6]} {n[6:8]} {n[8:]}"
+    elif n: n = f"{n[:2]} {n[2:5]} {n[5:7]} {n[7:]}" if n[1] in "2349" else f"{n[:3]} {n[3:5]} {n[5:7]} {n[7:]}"
+    c = d.setdefault("contacts", {}).setdefault(k, {})
+    c.update({x: y for x, y in (("tel", n), ("mail", mail.lower())) if y})
+    c["vu"] = dt.date.today().isoformat()
+    print(k, c)
+    ecrit(d)
+
+
 if __name__ == "__main__":
     c = sys.argv[1] if len(sys.argv) > 1 else ""
     if c == "mails": mails(sys.argv[2:])
@@ -401,4 +447,6 @@ if __name__ == "__main__":
     elif c == "annonces": annonces(sys.argv[2:])
     elif c == "manque": manque()
     elif c == "photos" and len(sys.argv) == 5: photos_agence(*sys.argv[2:])
+    elif c == "sanscontact": sanscontact()
+    elif c == "contact" and len(sys.argv) == 6: contact(*sys.argv[2:])
     else: sys.exit(__doc__)

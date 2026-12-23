@@ -448,14 +448,17 @@ async function vue3d(m){
 }
 /* Message à l'agence, prêt à envoyer */
 const cleA=m=>/^(era|century21|weinvest|dewaele)\./.test(m.source||'')||!m.source?m.id:m.source;
+/* Numéro et e-mail publiés par l'agence (maisons.json) ; ce que tu écris toi-même passe avant */
+const publie=m=>{const c=D?.contacts||{};let h='';try{h=new URL(m.agence).hostname.replace(/^www\./,'')}catch{}return c[m.id]||c[m.source]||c[h]||{}};
+const contact=m=>{const p=publie(m),a=A[cleA(m)]||{};return{tel:a.tel||p.tel||'',mail:a.mail||p.mail||''}};
 function message(m){
-  let l=lit('langue',region(m)==='F'?'nl':'fr');const ch={v:true,q:true},a=(m.adresse||m.ville).replace(/, ?Belg.*$/,''),ag=()=>A[cleA(m)]||{};
+  let l=lit('langue',region(m)==='F'?'nl':'fr');const ch={v:true,q:true},a=(m.adresse||m.ville).replace(/, ?Belg.*$/,''),ag=()=>contact(m),pu=publie(m);
   const texte=()=>{const q=questions(m).map(x=>x[0]).filter(k=>!(moi(m.id).q||[]).includes(k)),n=lit('nom',''),fr=l==='fr';return[fr?'Bonjour,':'Goedendag,',fr?`Je suis intéressé par la maison située ${a}, affichée à ${eur(m.prix)}.`:`Ik heb interesse in de woning ${a}, te koop voor ${eur(m.prix)}.`,ch.v&&(fr?'Est-elle toujours disponible, et quand pourrais-je la visiter ?':'Is ze nog beschikbaar, en wanneer kan ik ze bezoeken?'),ch.q&&q.length&&(fr?'J’ai aussi quelques questions :':'Ik heb ook enkele vragen:')+'\n'+q.map(k=>'- '+QU[k][fr?1:2]).join('\n'),(fr?'Merci d’avance.':'Alvast bedankt.')+'\n\n'+(fr?'Cordialement,':'Met vriendelijke groeten,')+(n?'\n'+n:'')].filter(Boolean).join('\n\n')};
   const s=moi(m.id),d=$('d-agence');
   d.innerHTML=`<div class="fh"><h2>Contacter l’agence</h2><button type="button" class="rond" data-ferme aria-label="Fermer">${IC.croix}</button></div><p class="sous">${esc(m.ville)}${m.source?', '+esc(m.source):''}</p>${s.ct?`<p class="det">Message préparé le ${jour(s.ct)}. <button type="button" class="lien" id="a-rep">J’ai reçu une réponse</button></p>`:''}
   <div class="seg"><button type="button" class="puce" data-l="nl">Néerlandais</button><button type="button" class="puce" data-l="fr">Français</button><button type="button" class="puce" data-m="v">Demander une visite</button><button type="button" class="puce" data-m="q">Poser mes questions</button></div>
   <label class="ch">Message<textarea id="a-t" rows="11"></textarea></label><label class="ch">Ton nom, pour signer<input type="text" id="a-n" autocomplete="name" maxlength="60" value="${esc(lit('nom',''))}"></label>
-  <div class="deux"><label class="ch">Téléphone de l’agence<input type="tel" id="a-p" maxlength="30" value="${esc(ag().tel||'')}"></label><label class="ch">E-mail de l’agence<input type="email" id="a-m" maxlength="80" value="${esc(ag().mail||'')}"></label></div><p class="det">Gardés sur cet appareil${cleA(m)===m.id?'':', et repris pour les autres maisons de cette agence'}.</p>
+  <div class="deux"><label class="ch">Téléphone de l’agence<input type="tel" id="a-p" maxlength="30" value="${esc(ag().tel||'')}"></label><label class="ch">E-mail de l’agence<input type="email" id="a-m" maxlength="80" value="${esc(ag().mail||'')}"></label></div><p class="det">${pu.tel||pu.mail?'Coordonnées publiées par l’agence. Tu peux les corriger, ta version reste':'Pas encore trouvées. Ce que tu ajoutes reste'} sur cet appareil${cleA(m)===m.id?'':' et sert pour ses autres maisons'}.</p>
   <div class="act" id="a-act"></div>
   <div class="fa"><button type="button" class="b" id="a-cop">Copier</button><a class="b plein" id="a-env" href="#">Envoyer par e-mail</a></div>`;
   const fait=()=>{note(m.id,{ct:new Date().toLocaleDateString('sv'),...(moi(m.id).st?{}:{st:'contacter'})},m);change=true};
@@ -464,7 +467,7 @@ function message(m){
     $('a-act').innerHTML=(tel?`<a class="b" href="tel:${tel}">Appeler</a>`:'')+(ok(m.agence)?`<a class="b" href="${ok(m.agence)}" target="_blank" rel="noopener">Page de l’agence</a>`:'')+(navigator.share?'<button type="button" class="b" id="a-sh">WhatsApp ou autre</button>':'');if($('a-sh'))$('a-sh').onclick=()=>navigator.share({text:$('a-t').value}).then(fait).catch(()=>{})};
   for(const b of d.querySelectorAll('[data-l]'))b.onclick=()=>{l=b.dataset.l;ecrit('langue',l);maj()};for(const b of d.querySelectorAll('[data-m]'))b.onclick=()=>{ch[b.dataset.m]=!ch[b.dataset.m];maj()};
   $('a-t').oninput=()=>maj(false);$('a-n').onchange=e=>{ecrit('nom',e.target.value.trim());maj()};
-  $('a-p').onchange=$('a-m').onchange=()=>{const x={tel:$('a-p').value.trim(),mail:$('a-m').value.trim()};if(x.tel||x.mail)A[cleA(m)]=x;else delete A[cleA(m)];ecrit('agences',A);maj(false)};
+  $('a-p').onchange=$('a-m').onchange=()=>{const x={};for(const[k,i]of[['tel','a-p'],['mail','a-m']]){const v=$(i).value.trim();if(v&&v!==pu[k])x[k]=v}if(x.tel||x.mail)A[cleA(m)]=x;else delete A[cleA(m)];ecrit('agences',A);maj(false)};
   $('a-cop').onclick=async()=>{try{await navigator.clipboard.writeText($('a-t').value);$('a-cop').textContent='Copié';fait()}catch{$('a-t').select()}};$('a-env').onclick=fait;
   if($('a-rep'))$('a-rep').onclick=e=>{note(m.id,{ct:''},m);change=true;e.target.parentNode.textContent='Noté, plus de rappel.'};maj();
 }
@@ -513,7 +516,7 @@ function fiche(m){
     <p style="margin-top:16px"><a class="lien" href="${esc(carteG)}" rel="noopener">Ouvrir dans Google Maps</a>${m.lat?`<a class="lien" id="f-rue" href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${(G[m.id]?.pt||[m.lat,m.lng]).join(',')}" rel="noopener">Voir la rue</a>`:''}${m.lat?'<a class="lien" href="#carte" id="f-carte">Voir sur la carte du radar</a>':''}${ok(m.agence)?`<a class="lien" href="${im}" rel="noopener">Annonce Imino</a>`:''}</p>
     <p class="cred">${m.enligne?'La date de mise en vente est celle de la première apparition sur Imino, l’annonce peut être plus ancienne ailleurs. ':''}Repérée par le radar le ${jour(m.premier||m.vu)}, vue pour la dernière fois le ${jour(m.vu)}.${W?' Transports en commun : <a href="https://transitous.org/sources/">Transitous et ses sources</a>. Voiture : <a href="https://project-osrm.org/">OSRM</a>. Données © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>. Durée en pointe : estimation, durée hors pointe × 1,5.':''} <a href="https://github.com/Mehdilab123/radar-maison">Code et contact</a></p>
   </div></div>
-  <div class="pied"><button type="button" class="b plein" data-ecrire>Contacter</button><a class="b" href="${ok(m.agence)||im}" rel="noopener">Annonce</a>${bComp(m,'b')}</div>`;
+  <div class="pied"><button type="button" class="b plein" data-ecrire>Contacter</button>${contact(m).tel?`<a class="b" href="tel:${contact(m).tel.replace(/[^\d+]/g,'')}">Appeler</a>`:''}<a class="b" href="${ok(m.agence)||im}" rel="noopener">Annonce</a>${bComp(m,'b')}</div>`;
   if(ph.length>1){
     const p=$('piste'),i=()=>Math.round(p.scrollLeft/p.clientWidth),va=k=>p.scrollTo({left:((k+ph.length)%ph.length)*p.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
     p.onscroll=()=>{$('n').textContent=i()+1+' / '+ph.length};$('av').onclick=()=>va(i()-1);$('ap').onclick=()=>va(i()+1);

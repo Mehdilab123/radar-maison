@@ -226,3 +226,4 @@ dialog{border:0;padding:0;color:var(--ink);background:var(--bg);max-width:none;m
 @media(max-height:520px){#v-bas .det{display:none}}
 #v-bas .puce{padding-inline:11px;font-size:14px}.sol td:last-child{white-space:nowrap}
 @media(max-width:350px){.sol td:last-child{white-space:normal}}
+@media(max-width:430px){.pied{gap:6px;padding-inline:12px}.pied .b{padding-inline:4px;font-size:14px;flex:1 1 auto;min-width:0}}

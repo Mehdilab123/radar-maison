@@ -18,3 +18,5 @@ Calculs faits dans `app.js`, avec leurs règles en commentaire : score d'inondat
 `relief.js` dessine la maison et ses voisins en 3D et calcule le soleil au jardin, avec le Digitaal Hoogtemodel Vlaanderen II (relevé laser de 2013 à 2015, 1 m) et la photo aérienne de Digitaal Vlaanderen.
 
 `terrain.js` lit, depuis le navigateur, les données ouvertes de la Flandre : adresses et cadastre (Digitaal Vlaanderen), zones inondables 2023 (VMM), bruit 2021 (Departement Omgeving). Les scores P et G ainsi lus restent indicatifs, le rapport officiel fait foi. Les frais d'achat suivent les barèmes des notaires de 2026.
+
+Les numéros et e-mails des agences (`contacts` dans `maisons.json`) sont ceux qu'elles publient sur leur propre site.
