@@ -211,3 +211,4 @@ dialog{border:0;padding:0;color:var(--ink);background:var(--bg);max-width:none;m
 #d-agence .det .lien,#f-rech .lien{border:0;background:none;color:var(--link);padding:0;text-decoration:underline;margin:0}
 .pied .b{padding-inline:12px;font-size:15px;white-space:nowrap}.pied{gap:8px}.pied .b svg{width:18px;height:18px}.dem [data-ecrire]{margin-top:14px}
 @media(max-width:350px){.pied .b svg{display:none}}
+@media(max-width:759px){.pied .b{flex:1 1 auto}}
