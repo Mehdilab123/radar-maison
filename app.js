@@ -147,7 +147,7 @@ const QU={
 /* L'électricité est dans la fiche, sinon dans le résumé du mail */
 const elec=m=>m.fiche?.['Électricité']||(/(électricité|installation électrique) (non |pas )?conforme/i.exec([m.moins,m.plus,m.resume].join(' ')))?.[0]||'';
 /* 'oui' si l'annonce donne une disponibilité claire, 'doute' si elle parle d'une location, sinon '' */
-const libreA=m=>{const d=m.fiche?.['Disponibilité']||'';return /locati|locataire|\bloué/i.test([m.moins,d].join(' '))?'doute':m.dits?.includes("Libre à l'acte")||(d&&!/demander|non publié|non précis|vérifier|overleg/i.test(d))?'oui':''};
+const libreA=m=>{const d=m.fiche?.['Disponibilité']||'';return /locati|locataire|\bloué/i.test([m.moins,d].join(' '))?'doute':m.dits?.includes("Libre à l'acte")||(d&&!/demander|non publié|non précis|vérifier|overleg|déterminer|convenir/i.test(d))?'oui':''};
 function questions(m){
   const f=m.fiche||{},flou=v=>!v||/demander|non publié|attente|non précis|à vérifier/i.test(v),d=t=>m.dits?.includes(t),q=[];
   if(/(non|pas) conforme/i.test(elec(m)))q.push('elec0');else if(flou(elec(m)))q.push('elec');
