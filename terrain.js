@@ -12,18 +12,20 @@ const TERRAIN=(()=>{
   const eau=async r=>{let m=0;for(const t of['pluviaal','fluviaal']){const j=await json(EAU+t+'/MapServer/0/query',{method:'POST',body:new URLSearchParams({f:'json',geometry:JSON.stringify({rings:[r],spatialReference:{wkid:3857}}),geometryType:'esriGeometryPolygon',inSR:3857,spatialRel:'esriSpatialRelIntersects',outFields:'gridcode',returnGeometry:'false'})});if(j.error)throw Error(j.error.message);for(const f of j.features||[])m=Math.max(m,f.attributes.gridcode)}return 'ABCD'[m]};
   const bruit=async p=>{const o={};for(const [k,l] of[['route','hh_weg_lden_2021_c'],['rail','hh_spoor_lden_2021_c'],['avion','hh_lucht_lden_2021_c']]){const f=await pique(BRUIT,'hh:'+l,p,20);if(f.length)o[k]=f[0].properties}return o};
   const VENTS=['nord','nord-est','est','sud-est','sud','sud-ouest','ouest','nord-ouest'];
-  async function releve(m){
+  async function releve(m,court){
     if(!m.lat||m.ins==='25105'||m.ins==='21001')return null;
     let p=merc(m.lat,m.lng),exact=false;const a=(m.adresse||'').replace(/,? *Belgi.*$/,'').replace(/^([^,]+),\s*(\d+\w*),/,'$1 $2,');
-    if(/\d+ ?\w?\b.*\b\d{4}\b/.test(a)||/\d/.test(a)){const l=(await json(GEO+'geolocation/v4/Location?'+new URLSearchParams({q:a,c:1}))).LocationResult?.[0];if(l?.Housenumber){const q=merc(l.Location.Lat_WGS84,l.Location.Lon_WGS84);if(Math.hypot(q[0]-p[0],q[1]-p[1])<1500||!m.lat){p=q;exact=true}}}
+    /* L'adresse officielle compte si sa commune ou son code postal est bien celui de l'annonce. */
+    if(/\d/.test(a))for(const x of new Set([a,a.replace(/(\d+)\s?[A-Za-z]\b/,'$1')])){const l=(await json(GEO+'geolocation/v4/Location?'+new URLSearchParams({q:x,c:1}))).LocationResult?.[0],h=l?.Housenumber&&l.Location;
+      if(h&&(a.includes(l.Zipcode)||a.toLowerCase().includes(l.Municipality.toLowerCase()))){p=merc(h.Lat_WGS84,h.Lon_WGS84);exact=true;break}}
     const o={v:1,exact,pt:ll(p)};
     if(exact){
       const [par,bat]=await Promise.all([pique(GEO+'GRB/wms','GRB_ADP',p,30),pique(GEO+'GRB/wms','GRB_GBG',p,30)]),rp=anneau(par[0]),rb=anneau(bat[0]),k=Math.cos(o.pt[0]*Math.PI/180)**2;
       if(rp){o.poly=rp.map(ll);o.aire=Math.round(Math.abs(aire(rp))*k);o.p=await eau(rp)}
       if(rb){o.bati=Math.round(Math.abs(aire(rb))*k);o.g=await eau(rb);
-        if(rp&&o.aire-o.bati>15){const A=Math.abs(aire(rp)),B=Math.abs(aire(rb)),cp=centre(rp),cb=centre(rb),v=[(cp[0]*A-cb[0]*B)/(A-B)-cb[0],(cp[1]*A-cb[1]*B)/(A-B)-cb[1]];if(Math.hypot(...v)>4)o.vers=VENTS[Math.round(Math.atan2(v[0],v[1])/Math.PI*4+8)%8]}}
+        if(rp&&o.aire-o.bati>25){const A=Math.abs(aire(rp)),B=Math.abs(aire(rb)),cp=centre(rp),cb=centre(rb),v=[(cp[0]*A-cb[0]*B)/(A-B)-cb[0],(cp[1]*A-cb[1]*B)/(A-B)-cb[1]];if(Math.hypot(...v)>4)o.vers=VENTS[Math.round(Math.atan2(v[0],v[1])/Math.PI*4+8)%8]}}
     }
-    o.bruit=await bruit(p);
+    if(!court)o.bruit=await bruit(p);
     return o;
   }
   const carreaux={photo:GEO+'OMWRGBMRVL/wmts?layer=omwrgbmrvl&style=&tilematrixset=GoogleMapsVL&Service=WMTS&Request=GetTile&Version=1.0.0&Format=image/png&TileMatrix={z}&TileCol={x}&TileRow={y}',cadastre:GEO+'GRB/wmts?layer=grb_bsk&style=&tilematrixset=GoogleMapsVL&Service=WMTS&Request=GetTile&Version=1.0.0&Format=image/png&TileMatrix={z}&TileCol={x}&TileRow={y}',eau:['pluviaal','fluviaal'].map(t=>EAU+t+'/MapServer/tile/{z}/{y}/{x}'),bruit:BRUIT};

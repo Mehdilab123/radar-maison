@@ -14,10 +14,10 @@ let D={maisons:[],mail:''},page='',posListe=0,pas=0,carte=null,choix;
 
 /* Tout ce qui est personnel (favoris, notes, crédit, lieu de travail) reste dans ce navigateur. Rien de cela n'est dans le dépôt. */
 const lit=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},ecrit=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
-let W=lit('travail',null),V=lit('voiture',{}),T=lit('transport',{}),S=lit('suivi',{}),F=lit('filtres',{}),C0=lit('comparer',[]),K={apport:30000,duree:25,taux:4.5,gaz:.12,elec:.34,...lit('credit',{})},R0=lit('repere',{}),P=lit('poids',null),E=lit('recherches',[]);
+let W=lit('travail',null),V=lit('voiture',{}),T=lit('transport',{}),S=lit('suivi',{}),F=lit('filtres',{}),C0=lit('comparer',[]),K={apport:30000,duree:25,taux:4.5,gaz:.12,elec:.34,...lit('credit',{})},R0=lit('repere',{}),P=lit('poids',null),E=lit('recherches',[]),G=lit('terrain',{}),A=lit('agences',{});
 choix=Array.isArray(C0)?C0.slice(0,3):[];
 const moi=id=>S[id]||{};
-const actif=s=>!!s&&!!(s.fav||s.st||s.note||s.vis),repere=m=>({p:m.prix,d:m.dispo||'AVAILABLE'});
+const actif=s=>!!s&&!!(s.fav||s.st||s.note||s.vis||s.ct),repere=m=>({p:m.prix,d:m.dispo||'AVAILABLE'});
 function note(id,x,m){
   const s={...moi(id),...x};if(m)s.v={ville:m.ville,prix:m.prix};
   for(const k in s)if(s[k]===''||s[k]==null||s[k]===false||(Array.isArray(s[k])&&!s[k].length))delete s[k];
@@ -61,13 +61,27 @@ async function remplit(m){
   }catch{if(ici()){$('r-t').textContent='?';$('r-d').textContent='Les horaires n’ont pas répondu. Essaie « Horaires en direct ».'}}
 }
 
-/* Crédit : mensualité constante. Sans m.total, les droits d'enregistrement ne sont pas connus. */
-const cout=m=>m.total||m.prix,emprunt=m=>Math.max(0,cout(m)-K.apport);
+/* Frais d'achat pour un seul logement, habité soi-même. Barèmes Jbis (vente) et Gbis (crédit) des notaires, montants fixes du simulateur notaire.be de 2026.
+   Flandre : 2 % si le compromis est signé avant 2027, 3 % ensuite. */
+const TR=[7500,10000,12500,15495,18595,186005,1e12],JBIS=[2.5,2.5,2,1.5,.5,.485,.3],GBIS=[1.368,1.094,.73,.547,.365,.182,.036];
+const bareme=(v,t)=>{let s=0;TR.forEach((w,i)=>{const x=Math.min(v,w);s+=x*t[i]/100;v-=x});return s};
+const region=m=>/^21/.test(m.ins||'')?'B':/^(25|5|6|8|9)/.test(m.ins||'')?'W':'F';
+/* Villes centrales et périphérie flamande de Bruxelles présentes dans la zone : réduction jusqu'à 240 000 € au lieu de 220 000 € */
+const KERN=['Aalst','Dendermonde','Asse','Beersel','Dilbeek','Grimbergen','Sint-Pieters-Leeuw','Zaventem'];
+const TAUX27=Date.now()>=+new Date('2027-01-01T00:00');
+function droits(m,avant){const p=m.prix,g=region(m);if(g==='B')return Math.max(0,p*.125-(p<=600000?25000:0));if(g==='W')return p*.03;return avant?Math.max(0,p*.02-(p<=(KERN.includes(commune(m))?240000:220000)?1867:0)):p*.03}
+const notaire=m=>1.21*(bareme(m.prix,JBIS)+257+855+309+100)+385,credit=l=>l>0?l*1.1*.013+370+1.21*(bareme(l,GBIS)+627+55+100):0;
+function budget(m,avant){const d=droits(m,avant),n=notaire(m);let l=0;for(let i=0;i<6;i++)l=Math.max(0,m.prix+d+n+credit(l)-K.apport);return{d,n,c:credit(l),l,t:m.prix+d+n+credit(l)}}
+const emprunt=m=>budget(m).l;
 const mens=m=>{const c=emprunt(m),t=K.taux/1200,n=K.duree*12;return t?c*t/(1-(1+t)**-n):c/n};
 
 /* Score d'inondation flamand : le plus mauvais des scores connus (parcelle, bâtiment, Imino ou fiche). */
 const INO={A:'aucune inondation modélisée',B:'faible risque avec le climat de 2050',C:'faible risque dès aujourd’hui',D:'risque moyen dès aujourd’hui'};
-const inond=m=>{const t=[m.fiche?.Inondation,m.moins,m.plus,m.resume].join(' '),x=/P ?([A-D]) ?\/ ?G ?([A-D])/.exec(t),y=/P\/G ([A-D])\b/.exec(t);return [m.inond?.p,m.inond?.g,x?.[1],x?.[2],y?.[1]].filter(v=>/^[A-D]$/.test(v||'')).sort().pop()||''};
+const PIRE=(...l)=>l.filter(v=>/^[A-D]$/.test(v||'')).sort().pop()||'';
+/* Le score de l'annonce d'abord, sinon celui lu sur la carte officielle (terrain.js) */
+function scores(m){const t=[m.fiche?.Inondation,m.moins,m.plus,m.resume].join(' '),x=/P ?([A-D]) ?\/ ?G ?([A-D])/.exec(t)||/P\/G ([A-D])\b/.exec(t),p=PIRE(m.inond?.p,x?.[1]),g=PIRE(m.inond?.g,x?.[2]||x?.[1]),c=G[m.id];return p||g?{p,g,src:'annonce'}:c&&(c.p||c.g)?{p:c.p,g:c.g,src:'carte'}:null}
+const inond=m=>{const x=scores(m);return x?PIRE(x.p,x.g):''};
+const loue=m=>!!m.dits?.includes('Louée actuellement')||/louée actuellement|actuellement louée|maison louée/i.test([m.moins,m.fiche?.['Disponibilité']].join(' '));
 const mediane=l=>{l=l.filter(x=>x!=null&&!isNaN(x)).sort((a,b)=>a-b);const n=l.length;return n?(n%2?l[(n-1)/2]:(l[n/2-1]+l[n/2])/2):null};
 
 /* Coût par mois. L'énergie part du PEB : kWh/m² de l'annonce, sinon le milieu de la classe flamande.
@@ -115,22 +129,65 @@ const libre=m=>!m.dispo||m.dispo==='AVAILABLE',neuve=m=>m.premier===D.mail,PEB=[
 const m2=m=>{const x=/^([\d\s]+)€\/m²,? médiane ([\d\s]+)€.*\(([+-][\d,]+)\s*%\)/.exec(m.m2||'');return x?{m:+x[1].replace(/\s/g,''),med:+x[2].replace(/\s/g,''),p:parseFloat(x[3].replace(',','.'))}:null};
 const prec=m=>{const p=m.fiche?.['Précompte']||'',d=/~\s?([\d\s]+)€\/an/.exec(p);if(d)return +d[1].replace(/\s/g,'');const k=/RC × ([\d,]+)/.exec(p),rc=/^([\d\s]+)€/.exec(m.fiche?.RC||'');return k&&rc?Math.round(rc[1].replace(/\s/g,'')*parseFloat(k[1].replace(',','.'))):null};
 const coupe=t=>{const o=[];let p=0,b='';for(let i=0;i<t.length;i++){const c=t[i];if(c==='(')p++;if(c===')')p--;if(!p&&(c===','||c===';')&&t[i+1]===' '){o.push(b);b='';i++}else b+=c}o.push(b);return o.map(x=>x.trim()).filter(Boolean)};
+/* Chaque question : pour toi, puis comme elle est posée à l'agence en français et en néerlandais. */
+const QU={
+  elec0:['Chiffrer la mise en conformité électrique','Avez-vous un devis pour la mise en conformité de l’électricité ?','Is er een raming voor het conform maken van de elektriciteit?'],
+  elec:['Demander le rapport électrique : conforme ou non ?','L’installation électrique est-elle conforme ? Puis-je recevoir le rapport ?','Is de elektriciteit conform? Mag ik het keuringsverslag ontvangen?'],
+  rc:['Demander le revenu cadastral (RC)','Quel est le revenu cadastral ?','Wat is het kadastraal inkomen?'],
+  chauf:['Quel chauffage, et de quelle année ?','Quel est le type de chauffage, et de quelle année ?','Welke verwarming is er, en van welk jaar?'],
+  toit:['Âge du toit, et est-il isolé ?','Quel âge a le toit, et est-il isolé ?','Hoe oud is het dak, en is het geïsoleerd?'],
+  vitr:['Double vitrage partout ?','Y a-t-il du double vitrage partout ?','Is er overal dubbele beglazing?'],
+  park:['Où se garer ? Garage, place ou rue ?','Où peut-on se garer : garage, place privée ou rue ?','Waar kan ik parkeren: garage, staanplaats of op straat?'],
+  jard:['Y a-t-il un jardin ou une cour ?','Y a-t-il un jardin ou une cour, et de quelle surface ?','Is er een tuin of koer, en hoe groot is die?'],
+  eau:['Y a-t-il déjà eu de l’eau ? Demander le rapport d’inondation officiel','La maison a-t-elle déjà été inondée ? Puis-je recevoir le rapport d’inondation ?','Is de woning ooit overstroomd? Mag ik het overstromingsrapport ontvangen?'],
+  scores:['Demander les scores d’inondation P et G','Quels sont les scores d’inondation P et G ?','Wat zijn de P-score en de G-score voor overstroming?'],
+  bail:['Jusqu’à quand court le bail, et le préavis est-il donné ?','Jusqu’à quand court le bail, et le préavis a-t-il été donné ?','Tot wanneer loopt het huurcontract, en is de opzeg al gegeven?'],
+  libre:['Quand la maison sera-t-elle libre ?','Quand la maison sera-t-elle libre ?','Wanneer komt de woning vrij?'],
+  offres:['Y a-t-il déjà des offres ?','Y a-t-il déjà des offres ?','Zijn er al biedingen?']};
 function questions(m){
-  const f=m.fiche||{},flou=v=>!v||/demander|non publié|attente|non précis|à vérifier/i.test(v),q=[];
-  if(/non conforme/i.test(f['Électricité']||''))q.push(['elec','Chiffrer la mise en conformité électrique']);else if(flou(f['Électricité']))q.push(['elec','Demander le rapport électrique : conforme ou non ?']);
-  if(flou(f.RC))q.push(['rc','Demander le revenu cadastral (RC)']);
-  if(flou(f.Chauffage))q.push(['chauf','Quel chauffage, et de quelle année ?']);
-  if(flou(f.Toiture))q.push(['toit','Âge du toit, et est-il isolé ?']);
-  if(flou(f.Vitrage))q.push(['vitr','Double vitrage partout ?']);
-  if(!m.parking?.ok)q.push(['park','Où se garer ? Garage, place ou rue ?']);
-  if(!m.jardin)q.push(['jard','Y a-t-il un jardin ou une cour ?']);
-  if(/[CD]/.test(inond(m)))q.push(['eau','Y a-t-il déjà eu de l’eau ? Demander le rapport d’inondation officiel']);else if(!inond(m)&&m.ins!=='25105'&&m.ins!=='21001')q.push(['scores','Demander les scores d’inondation P et G']);
-  if(f['Disponibilité']&&flou(f['Disponibilité']))q.push(['libre','Quand la maison sera-t-elle libre ?']);
-  return q;
+  const f=m.fiche||{},flou=v=>!v||/demander|non publié|attente|non précis|à vérifier/i.test(v),d=t=>m.dits?.includes(t),q=[];
+  if(/non conforme/i.test(f['Électricité']||''))q.push('elec0');else if(flou(f['Électricité']))q.push('elec');
+  if(flou(f.RC))q.push('rc');if(flou(f.Chauffage)&&!d('Pompe à chaleur')&&!d('Chaudière à condensation'))q.push('chauf');
+  if(flou(f.Toiture)&&!(d('Toit rénové')&&d('Toit isolé')))q.push('toit');if(flou(f.Vitrage))q.push('vitr');
+  if(!m.parking?.ok)q.push('park');if(!m.jardin&&!(G[m.id]?.aire-G[m.id]?.bati>25))q.push('jard');
+  if(/[CD]/.test(inond(m)))q.push('eau');else if(!inond(m)&&region(m)==='F')q.push('scores');
+  if(loue(m))q.push('bail');else if(f['Disponibilité']&&flou(f['Disponibilité']))q.push('libre');
+  q.push('offres');return q.map(k=>[k,QU[k][0]]);
+}
+/* Contrôle rapide : ce qu'on irait vérifier ailleurs */
+const DB=b=>{const x=/(\d\d)(\d\d)$/.exec(b?.category||b?.categorie||'');return x?[+x[1],`${x[1]} à ${x[2]} dB`]:[75,'75 dB ou plus']};
+const SOURCES={route:'route',rail:'train',avion:'avions'};
+const bruits=g=>g?.bruit&&Object.entries(g.bruit).map(([k,v])=>[SOURCES[k],...DB(v)]).sort((a,b)=>b[1]-a[1]);
+function controle(m){
+  const g=G[m.id],e=m.fiche?.['Électricité']||'',r=[],p=(e,k,t)=>r.push([e,k,t]),i=scores(m),n=inond(m),b=bruits(g),x=m2(m);
+  if(region(m)==='F')p(!n?'inc':n==='D'?'non':n==='C'?'voir':'ok','Inondation',!i?(g&&!g.exact?'Adresse trop floue pour lire la carte':'Score inconnu'):`${i.p&&i.g&&i.p!==i.g?`${i.p} pour le terrain, ${i.g} pour la maison`:'Score '+n} : ${INO[n]}${i.src==='carte'?'. Lu sur la carte officielle':''}`);
+  p(/non conforme/i.test(e)?'voir':/conforme/i.test(e)?'ok':'inc','Électricité',/non conforme/i.test(e)?'Non conforme, à chiffrer':/conforme/i.test(e)?'Conforme':'Pas dit dans l’annonce');
+  p(loue(m)?'voir':'ok','Occupation',loue(m)?'Louée en ce moment, demande la fin du bail':'Aucun locataire annoncé');
+  if(b)p(!b.length?'ok':b[0][1]>=65?'non':'voir','Bruit',b.length?b.map(([k,,t])=>`${k} ${t}`).join(', ')+' en moyenne':'Aucun grand axe bruyant à cette adresse');
+  if(region(m)==='F'&&PEB.includes(m.peb))p(/[EF]/.test(m.peb)?'non':'ok','Rénovation obligatoire',/[EF]/.test(m.peb)?'Oui, jusqu’au PEB D dans les 6 ans':`Non, le PEB ${m.peb} suffit`);
+  if(x)p(x.p>15?'voir':'ok','Prix au m²',`${String(Math.abs(x.p)).replace('.',',')} % ${x.p<0?'sous':'au-dessus de'} la médiane`);
+  if(m.eq?.preemption)p('voir','Droit de préemption','Une autorité peut acheter avant toi, le notaire vérifie');
+  if(m.eq?.protege)p('voir','Bâtiment protégé','Travaux soumis à autorisation');
+  return r;
+}
+const EC={ok:['ok','Bon'],voir:['op','À voir'],non:['ko','Attention'],inc:['','Inconnu']},surveiller=m=>controle(m).filter(x=>x[0]==='voir'||x[0]==='non').map(x=>x[1]);
+const blocControle=m=>`<ul class="ctrl">${controle(m).map(([e,k,t])=>`<li><span class="et ${EC[e][0]}">${EC[e][1]}</span><div><b>${k}</b><span>${esc(t)}</span></div></li>`).join('')}</ul>`;
+/* Terrain : une demande par maison, puis gardé dans ce navigateur */
+const encours={};
+async function terrain(m,court){
+  const v=G[m.id];if(v&&v.a===(m.adresse||'')&&(court||v.bruit))return v;if(region(m)!=='F'||!m.lat)return null;
+  const k=m.id+(court?'':'+');return encours[k]??=TERRAIN.releve(m,court).then(x=>{x.a=m.adresse||'';G[m.id]=x;ecrit('terrain',G);return x}).finally(()=>delete encours[k]);
+}
+/* En fond, seulement pour les maisons dont l'annonce tait le score d'inondation */
+async function fond(){
+  for(const id in G)if(!D.maisons.some(m=>m.id===id))delete G[id];
+  if(navigator.connection?.saveData)return;const l=D.maisons.filter(m=>libre(m)&&!scores(m)&&!G[m.id]&&m.lat&&region(m)==='F');let n=0,rate=0;
+  const f=async()=>{while(l.length&&rate<3){try{if((await terrain(l.shift(),true))?.p)n++}catch{rate++}}};await Promise.all([f(),f()]);
+  if(n&&page==='liste'&&!document.querySelector('dialog[open]')){const y=scrollY;liste();scrollTo(0,y)}
 }
 /* histo : [[date, prix], …] donné par Imino, du plus ancien au plus récent */
 const histo=m=>m.histo?.length>1?m.histo:null,baisse=m=>Math.max(0,(histo(m)?histo(m)[0][1]:m.avant||0)-m.prix);
-const etiq=m=>(libre(m)?'':`<span class="et ${m.dispo==='OPTION'?'op':'ko'}">${esc(DISPO[m.dispo]||'Indisponible')}</span>`)+(moi(m.id).st?`<span class="et mien">${esc(STATUT[moi(m.id).st]||'')}</span>`:'')+(/[CD]/.test(inond(m))?`<span class="et ${inond(m)==='D'?'ko':'op'}">Inondation ${inond(m)}</span>`:'')+(baisse(m)?`<span class="et ok">Baissée de ${eur(baisse(m))}</span>`:'')+(m.tier==='N'?'<span class="et">À négocier</span>':'');
+const etiq=m=>(libre(m)?'':`<span class="et ${m.dispo==='OPTION'?'op':'ko'}">${esc(DISPO[m.dispo]||'Indisponible')}</span>`)+(moi(m.id).st?`<span class="et mien">${esc(STATUT[moi(m.id).st]||'')}</span>`:'')+(/[CD]/.test(inond(m))?`<span class="et ${inond(m)==='D'?'ko':'op'}">Inondation ${inond(m)}</span>`:'')+(loue(m)?'<span class="et op">Louée</span>':'')+(baisse(m)?`<span class="et ok">Baissée de ${eur(baisse(m))}</span>`:'')+(m.tier==='N'?'<span class="et">À négocier</span>':'');
 const plaque=(m,mien)=>mien?`<span class="pl mien" title="Ma note sur 100"><span class="lu">Ma note </span>${maNote(m)}</span>`:`<span class="pl${m.score<70?' bas':''}" title="Note du radar sur 100"><span class="lu">Note </span>${+m.score}</span>`;
 const bref=m=>[m.surface&&m.surface+' m²',m.chambres&&m.chambres+' ch.',m.peb&&'PEB '+m.peb,m.jardin?.ok&&'jardin',m.parking?.ok&&'parking'].filter(Boolean).join(', ');
 const bComp=(m,c='comp')=>`<button type="button" class="${c}" data-comp="${esc(m.id)}" aria-pressed="${choix.includes(m.id)}" aria-label="Comparer ${esc(m.ville)}">${IC.comp}<span>Comparer</span></button>`;
@@ -227,8 +284,9 @@ function changements(){
     if((m.dispo||'AVAILABLE')!==r.d)o.push([id,`<b>${nom}</b> : ${esc((DISPO[m.dispo]||'Disponible').toLowerCase())}`,true]);
     if(s.st==='visite'&&s.visite&&+new Date(s.visite)>Date.now()&&+new Date(s.visite)<bientot)o.push([id,`Visite à <b>${nom}</b> ${esc(quand(s.visite))}`,true,true]);
   }
+  for(const [id,s] of Object.entries(S)){const j=s.ct?Math.floor((Date.now()-new Date(s.ct))/864e5):0,m=D.maisons.find(x=>x.id===id);if(j>=3&&m&&libre(m)&&(!s.st||s.st==='contacter'))o.push([id,`Une réponse pour <b>${esc(m.ville)}</b> ? Message préparé il y a ${j} jours`,true,true])}
   if(ajout)ecrit('repere',R0);
-  $('nouv').innerHTML=o.length?`<h2>${o.every(x=>x[3])?'Bientôt':'Du nouveau sur tes maisons'}</h2><ul>${o.map(([id,t,l])=>`<li>${l?`<a href="#${esc(id)}">${t}</a>`:t}</li>`).join('')}</ul>${o.every(x=>x[3])?'':'<button type="button" class="b" data-vu>C’est vu</button>'}`:'';
+  $('nouv').innerHTML=o.length?`<h2>${o.every(x=>x[3])?'À ne pas oublier':'Du nouveau sur tes maisons'}</h2><ul>${o.map(([id,t,l])=>`<li>${l?`<a href="#${esc(id)}">${t}</a>`:t}</li>`).join('')}</ul>${o.every(x=>x[3])?'':'<button type="button" class="b" data-vu>C’est vu</button>'}`:'';
 }
 function poids(){
   const p=P||POIDS0;$('d-note').innerHTML=`<div class="fh"><h2>Ma note</h2><button type="button" class="rond" data-ferme aria-label="Fermer">${IC.croix}</button></div><p class="sous">Donne plus de poids à ce qui compte pour toi. À 0, le critère est ignoré.</p>${CRIT.filter(([k])=>k!=='route'||W).map(([k,t])=>`<label class="cur"><span>${t}<b id="w-${k}">${+p[k]}</b></span><input type="range" min="0" max="5" step="1" value="${+p[k]}" data-w="${k}"></label>`).join('')}${W?'':'<p class="det">Ajoute ton lieu de travail dans les réglages pour compter aussi le trajet.</p>'}<div class="fa"><button type="button" class="b" id="w-raz">Par défaut</button><button type="button" class="b plein" data-ferme>Voir le classement</button></div>`;
@@ -335,6 +393,46 @@ function blocOffre(m){
   const o=offre(m);if(!o)return libre(m)?'<section class="bloc"><h2>Avant une offre</h2><p>Le prix affiché est un prix de départ : les offres commencent à ce montant. Demande à l’agence où en sont les offres déjà faites.</p></section>':'';
   return `<section class="bloc pc"><h2>Avant une offre</h2><p class="men" style="font-size:24px">${eur(o.bas)} à ${eur(o.haut)}</p><p class="det" style="margin-top:4px">Fourchette pour commencer à discuter, face aux ${eur(m.prix)} demandés.</p>${o.r.length?`<ul class="p" style="margin-top:10px">${o.r.map(t=>`<li>${IC.plus}<span>${esc(t)}</span></li>`).join('')}</ul>`:''}${o.non.length?`<ul class="m">${o.non.map(t=>`<li>${IC.moins}<span>${esc(t)}, peu de marge</span></li>`).join('')}</ul>`:''}<p class="det">Calcul fait avec des règles simples, pas une expertise. Une offre acceptée t’engage : ajoute une condition pour l’obtention du crédit, et fais-la relire par un notaire.</p></section>`;
 }
+/* Ce que l'annonce dit, en mots courts */
+function blocDits(m){
+  const e=m.eq||{},l=[...(m.dits||[])],p=t=>{if(!l.includes(t))l.push(t)},n=(v,a,b)=>v&&p(v>1?`${v} ${b}`:`1 ${a}`);
+  n(e.sdb,'salle de bain','salles de bain');n(e.wc,'WC','WC');if(e.cuisine)p('Cuisine '+e.cuisine);if(e.cave)p('Cave');if(e.solaire)p('Panneaux solaires');if(e.clim)p('Climatisation');if(e.terrasse)p(`Terrasse de ${e.terrasse} m²`);if(e.jardin)p(`Jardin de ${e.jardin} m²`);n(e.etages,'étage','étages');n(e.facades,'façade','façades');if(e.front)p(`Terrain large de ${String(e.front).replace('.',',')} m`);if(e.annee)p('Construite en '+e.annee);if(e.renove)p('Rénovée en '+e.renove);if(e.permis)p('Permis de bâtir délivré');
+  return l.length?`<section class="bloc"><h2>Dans l’annonce</h2><p class="dits">${l.map(t=>`<span class="et${/Louée|rafraîchir|enchères/.test(t)?' op':''}">${esc(t)}</span>`).join('')}</p><p class="det">Repéré automatiquement dans le texte de l’agence.</p></section>`:'';
+}
+/* Carte du terrain et relevé */
+const LEG={photo:'Photo aérienne officielle. En jaune, la parcelle.',cadastre:'Plan officiel : bâtiments en rouge, parcelles en clair.',eau:'Bleu clair : faible risque avec le climat de 2050. Bleu moyen : faible risque aujourd’hui. Bleu foncé : risque moyen aujourd’hui. Carte officielle de 2023, à la base des scores P et G.',bruit:'Bruit moyen des grands axes sur 24 h, carte de 2021. Du jaune, 55 dB, au rouge foncé, 75 dB et plus. Les petites rues n’y sont pas.'};
+async function blocTerrain(m){
+  const ici=()=>location.hash.slice(1)===m.id&&$('t-carte');let c,sol,sur=[],trace,cadre,g=G[m.id];
+  const dessine=()=>{if(!c||!g)return;trace?.remove();trace=g.poly?L.polygon(g.poly,{color:'#f6da6f',weight:3,fill:false}).addTo(c):null;if(trace&&!cadre){cadre=true;c.fitBounds(trace.getBounds(),{padding:[45,45],maxZoom:19,animate:false})}};
+  const couche=k=>{if(!c)return;for(const x of[sol,...sur])x?.remove();const T=TERRAIN.carreaux;sol=L.tileLayer(k==='cadastre'?T.cadastre:T.photo,{maxZoom:20,attribution:'© Digitaal Vlaanderen',opacity:k==='bruit'?.55:1}).addTo(c);sur=(k==='eau'?T.eau.map(u=>L.tileLayer(u,{maxZoom:20,opacity:.75,attribution:'© VMM'})):k==='bruit'?['weg','spoor','lucht'].map(l=>L.tileLayer.wms(T.bruit,{layers:`hh:hh_${l}_lden_2021_c`,format:'image/png',transparent:true,opacity:.6,maxZoom:20,attribution:'© Departement Omgeving'})):[]).map(x=>x.addTo(c));if(k==='bruit')c.setZoom(Math.min(c.getZoom(),16));$('t-leg').textContent=LEG[k];dessine()};
+  const faits=()=>{const h=[],non=g?.aire-g?.bati,b=bruits(g);if(g&&!g.exact)h.push(['Position','approximative, l’adresse exacte n’a pas été trouvée']);if(g?.aire)h.push(['Terrain au cadastre',`${nb(g.aire)} m²${m.terrain&&Math.abs(parseInt(m.terrain)-g.aire)>.15*g.aire?`, l’annonce dit ${m.terrain}`:''}`]);if(non>25)h.push(['Non bâti',`≈ ${nb(non)} m²${g.vers?`, surtout côté ${g.vers}`:''}`]);else if(g?.bati&&g.bati<=g.aire*1.1)h.push(['Non bâti','presque rien, le bâtiment couvre la parcelle']);if(b)h.push(['Bruit des grands axes',b.length?b.map(([k,,t])=>`${k} ${t}`).join(', '):'moins de 55 dB']);$('t-faits').innerHTML=h.length?`<dl>${h.map(([k,v])=>`<div><dt>${k}</dt><dd class="maj">${esc(v)}</dd></div>`).join('')}</dl>${g.aire?'<p class="det">Mesuré sur le plan cadastral. L’orientation est déduite de la place du bâtiment, à vérifier sur la photo.</p>':''}`:''};
+  $('t-leg').textContent=LEG.photo;if(g)faits();
+  for(const b of $('p-fiche').querySelectorAll('[data-couche]'))b.onclick=()=>{for(const o of $('p-fiche').querySelectorAll('[data-couche]'))o.setAttribute('aria-pressed',o===b);couche(b.dataset.couche)};
+  new IntersectionObserver(async(e,o)=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();try{await leaflet()}catch{return}if(!ici()||c)return;c=L.map('t-carte',{dragging:!matchMedia('(pointer:coarse)').matches,scrollWheelZoom:false,zoomSnap:.5}).setView(g?.pt||[m.lat,m.lng],18);if(g&&!g.exact)L.circleMarker([m.lat,m.lng],{color:'#f6da6f',weight:3,fill:false}).addTo(c);couche($('p-fiche').querySelector('[data-couche][aria-pressed=true]').dataset.couche)},{rootMargin:'300px'}).observe($('t-carte'));
+  try{g=await terrain(m)||g;if(!ici())return;$('f-ctrl').innerHTML=blocControle(m);faits();dessine();if(g?.pt&&$('f-rue'))$('f-rue').href='https://www.google.com/maps/@?api=1&map_action=pano&viewpoint='+g.pt.join()}catch{if(ici()&&!g)$('t-faits').innerHTML='<p class="det">Les cartes officielles de la Flandre n’ont pas répondu. Rouvre la fiche plus tard.</p>'}
+}
+/* Message à l'agence, prêt à envoyer */
+const cleA=m=>/^(era|century21|weinvest|dewaele)\./.test(m.source||'')||!m.source?m.id:m.source;
+function message(m){
+  let l=lit('langue',region(m)==='F'?'nl':'fr');const ch={v:true,q:true},a=(m.adresse||m.ville).replace(/, ?Belg.*$/,''),ag=()=>A[cleA(m)]||{};
+  const texte=()=>{const q=questions(m).map(x=>x[0]).filter(k=>!(moi(m.id).q||[]).includes(k)),n=lit('nom',''),fr=l==='fr';return[fr?'Bonjour,':'Goedendag,',fr?`Je suis intéressé par la maison située ${a}, affichée à ${eur(m.prix)}.`:`Ik heb interesse in de woning ${a}, te koop voor ${eur(m.prix)}.`,ch.v&&(fr?'Est-elle toujours disponible, et quand pourrais-je la visiter ?':'Is ze nog beschikbaar, en wanneer kan ik ze bezoeken?'),ch.q&&q.length&&(fr?'J’ai aussi quelques questions :':'Ik heb ook enkele vragen:')+'\n'+q.map(k=>'- '+QU[k][fr?1:2]).join('\n'),(fr?'Merci d’avance.':'Alvast bedankt.')+'\n\n'+(fr?'Cordialement,':'Met vriendelijke groeten,')+(n?'\n'+n:'')].filter(Boolean).join('\n\n')};
+  const s=moi(m.id),d=$('d-agence');
+  d.innerHTML=`<div class="fh"><h2>Contacter l’agence</h2><button type="button" class="rond" data-ferme aria-label="Fermer">${IC.croix}</button></div><p class="sous">${esc(m.ville)}${m.source?', '+esc(m.source):''}</p>${s.ct?`<p class="det">Message préparé le ${jour(s.ct)}. <button type="button" class="lien" id="a-rep">J’ai reçu une réponse</button></p>`:''}
+  <div class="seg"><button type="button" class="puce" data-l="nl">Néerlandais</button><button type="button" class="puce" data-l="fr">Français</button><button type="button" class="puce" data-m="v">Demander une visite</button><button type="button" class="puce" data-m="q">Poser mes questions</button></div>
+  <label class="ch">Message<textarea id="a-t" rows="11"></textarea></label><label class="ch">Ton nom, pour signer<input type="text" id="a-n" autocomplete="name" maxlength="60" value="${esc(lit('nom',''))}"></label>
+  <div class="deux"><label class="ch">Téléphone de l’agence<input type="tel" id="a-p" maxlength="30" value="${esc(ag().tel||'')}"></label><label class="ch">E-mail de l’agence<input type="email" id="a-m" maxlength="80" value="${esc(ag().mail||'')}"></label></div><p class="det">Gardés sur cet appareil${cleA(m)===m.id?'':', et repris pour les autres maisons de cette agence'}.</p>
+  <div class="act" id="a-act"></div>
+  <div class="fa"><button type="button" class="b" id="a-cop">Copier</button><a class="b plein" id="a-env" href="#">Envoyer par e-mail</a></div>`;
+  const fait=()=>{note(m.id,{ct:new Date().toLocaleDateString('sv'),...(moi(m.id).st?{}:{st:'contacter'})},m);change=true};
+  const maj=t=>{if(t!==false)$('a-t').value=texte();for(const b of d.querySelectorAll('[data-l]'))b.setAttribute('aria-pressed',b.dataset.l===l);for(const b of d.querySelectorAll('[data-m]'))b.setAttribute('aria-pressed',ch[b.dataset.m]);
+    const tel=(ag().tel||'').replace(/[^\d+]/g,'');$('a-env').href=`mailto:${encodeURIComponent(ag().mail||'').replace('%40','@')}?subject=${encodeURIComponent((l==='fr'?'Maison ':'Woning ')+a)}&body=${encodeURIComponent($('a-t').value)}`;
+    $('a-act').innerHTML=(tel?`<a class="b" href="tel:${tel}">Appeler</a>`:'')+(ok(m.agence)?`<a class="b" href="${ok(m.agence)}" target="_blank" rel="noopener">Page de l’agence</a>`:'')+(navigator.share?'<button type="button" class="b" id="a-sh">WhatsApp ou autre</button>':'');if($('a-sh'))$('a-sh').onclick=()=>navigator.share({text:$('a-t').value}).then(fait).catch(()=>{})};
+  for(const b of d.querySelectorAll('[data-l]'))b.onclick=()=>{l=b.dataset.l;ecrit('langue',l);maj()};for(const b of d.querySelectorAll('[data-m]'))b.onclick=()=>{ch[b.dataset.m]=!ch[b.dataset.m];maj()};
+  $('a-t').oninput=()=>maj(false);$('a-n').onchange=e=>{ecrit('nom',e.target.value.trim());maj()};
+  $('a-p').onchange=$('a-m').onchange=()=>{const x={tel:$('a-p').value.trim(),mail:$('a-m').value.trim()};if(x.tel||x.mail)A[cleA(m)]=x;else delete A[cleA(m)];ecrit('agences',A);maj(false)};
+  $('a-cop').onclick=async()=>{try{await navigator.clipboard.writeText($('a-t').value);$('a-cop').textContent='Copié';fait()}catch{$('a-t').select()}};$('a-env').onclick=fait;
+  if($('a-rep'))$('a-rep').onclick=e=>{note(m.id,{ct:''},m);change=true;e.target.parentNode.textContent='Noté, plus de rappel.'};maj();
+}
 /* Visite dans Google Agenda : une heure, avec les questions pas encore cochées. Les notes n'y vont pas. */
 function agenda(m){
   const s=moi(m.id),d=new Date(s.visite+':00Z'),f=t=>new Date(t).toISOString().slice(0,19).replace(/[-:]/g,''),q=questions(m).filter(([k])=>!(s.q||[]).includes(k)).map(([,t])=>'• '+t);
@@ -349,10 +447,10 @@ function fiche(m){
   <button type="button" class="sur" id="f-ret" aria-label="Retour">${IC.gauche}</button><button type="button" class="sur" id="f-part" aria-label="Partager">${IC.part}</button>${bCoeur(m)}
   ${ph.length>1?`<button type="button" class="sur fl" id="av" aria-label="Photo précédente">${IC.gauche}</button><button type="button" class="sur fl" id="ap" aria-label="Photo suivante">${IC.droite}</button><button type="button" id="n" data-gal="-1" aria-label="Voir toutes les photos">1 / ${ph.length}</button>`:''}</div>
   <div class="tete"><div><h1>${esc(m.ville)}</h1><p>${esc(m.adresse||'Adresse non publiée')}</p></div>${plaque(m)}</div>
-  <div class="prix"><b>${eur(m.prix)}</b>${m.total?`<span>${eur(m.total)} avec les droits</span>`:''}</div>${m.enligne?`<p class="vente">${enVente(m)}</p>`:''}${histo(m)?`<p class="vente">Prix : ${histo(m).map(([d,p],i)=>`${eur(p)} ${i?'depuis':''} le ${jour(d)}`.replace(/  /,' ')).join(', puis ')}</p>`:''}<div id="f-et">${libre(m)&&m.dispo?'<span class="et ok">Disponible</span>':''}${etiq(m)}</div>
+  <div class="prix"><b>${eur(m.prix)}</b><span>${eur(budget(m).t)} tous frais compris</span></div>${m.enligne?`<p class="vente">${enVente(m)}</p>`:''}${histo(m)?`<p class="vente">Prix : ${histo(m).map(([d,p],i)=>`${eur(p)} ${i?'depuis':''} le ${jour(d)}`.replace(/  /,' ')).join(', puis ')}</p>`:''}<div id="f-et">${libre(m)&&m.dispo?'<span class="et ok">À vendre</span>':''}${etiq(m)}</div>
   ${x?`<div class="jauge"><b>${String(Math.abs(x.p)).replace('.',',')} % ${x.p<0?'sous':'au-dessus de'} la médiane</b> de la commune, au m²<div class="rail"><i style="left:${Math.max(3,Math.min(97,50+x.p))}%"></i></div><small><span>${nb(x.m)} €/m² ici</span><span>médiane ${nb(x.med)} €/m²</span></small></div>`:''}
-  ${/[CD]/.test(inond(m))?`<div class="alerte ${inond(m)}"><b>Inondation : score ${inond(m)}, ${INO[inond(m)]}</b><p>Demande le rapport officiel à l’agence et un prix à ton assureur avant une offre.</p></div>`:''}
-  <div class="faits">${f('surface',m.surface&&m.surface+' m²')}${f(m.chambres>1?'chambres':'chambre',m.chambres)}${f('PEB',m.peb)}${f('terrain',m.terrain)}${f(m.gareNom?'gare de '+esc(m.gareNom):'gare',m.gare!=null&&String(m.gare).replace('.',',')+' km')}${f('note du radar',m.score+' / 100')}${P?f('ma note',maNote(m)+' / 100'):''}${f('inondation',inond(m)&&'Score '+inond(m))}</div>
+  <div class="faits">${f('surface',m.surface&&m.surface+' m²')}${f(m.chambres>1?'chambres':'chambre',m.chambres)}${f('PEB',m.peb)}${f('terrain',m.terrain)}${f(m.gareNom?'gare de '+esc(m.gareNom):'gare',m.gare!=null&&String(m.gare).replace('.',',')+' km')}${f('note du radar',m.score+' / 100')}${P?f('ma note',maNote(m)+' / 100'):''}</div>
+  <section class="bloc" style="margin-top:22px"><h2>Contrôle rapide</h2><div id="f-ctrl">${blocControle(m)}</div></section>
   <div class="corps"><aside>
     <section class="moi"><h2 style="font-size:21px;font-weight:800;margin-bottom:10px">Mon suivi</h2><div class="puces">${Object.entries(STATUT).map(([k,t])=>`<button type="button" class="puce" data-st="${k}" aria-pressed="${s.st===k}">${t}</button>`).join('')}</div>
     <label class="ch" id="l-vis"${s.st==='visite'?'':' hidden'}>Date et heure de la visite<input type="datetime-local" id="i-vis" value="${esc(s.visite||'')}"></label><a class="b ag" id="b-ag" target="_blank" rel="noopener" href="#"${s.st==='visite'&&s.visite?'':' hidden'}>Ajouter à Google Agenda</a>
@@ -360,6 +458,7 @@ function fiche(m){
     ${blocRoute(m)}
     <section class="bloc"><h2>Coût par mois</h2><p class="men"><span id="k-t0"></span> <small>par mois</small></p>
     <ul class="pres cout"><li><div><span>Crédit</span><b id="k-m"></b></div></li><li><div><span id="k-pn"></span><b id="k-p"></b></div></li><li><div><span>Chauffage et eau chaude, estimés</span><b id="k-e"></b></div></li></ul><p class="det" id="k-d"></p>
+    <details class="nrj" open><summary>Budget complet</summary><ul class="pres cout" id="k-b"></ul><p class="det" id="k-27"></p></details>
     <label class="cur"><span>Apport<b id="k-a"></b></span><input type="range" id="i-ap" min="0" max="200000" step="5000" value="${+K.apport}"></label>
     <label class="cur"><span>Durée<b id="k-n"></b></span><input type="range" id="i-du" min="10" max="30" step="5" value="${+K.duree}"></label>
     <label class="cur"><span>Taux fixe<b id="k-t"></b></span><input type="range" id="i-ta" min="2" max="7" step="0.05" value="${+K.taux}"></label>
@@ -371,13 +470,15 @@ function fiche(m){
     ${m.plus||m.moins?`<section class="bloc pc"><h2>Pour et contre</h2>${m.plus?`<ul class="p">${coupe(m.plus).map(t=>`<li>${IC.plus}<span>${esc(t)}</span></li>`).join('')}</ul>`:''}${m.moins?`<ul class="m">${coupe(m.moins).map(t=>`<li>${IC.moins}<span>${esc(t)}</span></li>`).join('')}</ul>`:''}</section>`:''}
     ${m.resume?`<section class="bloc"><h2>En bref</h2><p>${esc(m.resume)}</p></section>`:''}
     ${blocOffre(m)}
-    ${q.length?`<section class="bloc dem"><h2>À demander à l’agence</h2>${q.map(([k,t])=>`<label><input type="checkbox" data-q="${k}"${(s.q||[]).includes(k)?' checked':''}><span>${esc(t)}</span></label>`).join('')}</section>`:''}
+    ${q.length?`<section class="bloc dem"><h2>À demander à l’agence</h2><p class="det" style="margin:0 0 6px">Coche ce qui a sa réponse. Le reste ira dans ton message.</p>${q.map(([k,t])=>`<label><input type="checkbox" data-q="${k}"${(s.q||[]).includes(k)?' checked':''}><span>${esc(t)}</span></label>`).join('')}<button type="button" class="b ag" data-ecrire>Préparer le message</button></section>`:''}
+    ${region(m)==='F'&&m.lat?`<section class="bloc"><h2>Le terrain</h2><div id="t-carte" aria-label="Carte du terrain"></div><div class="seg">${[['photo','Photo aérienne'],['cadastre','Cadastre'],['eau','Inondation'],['bruit','Bruit']].map(([k,t])=>`<button type="button" class="puce" data-couche="${k}" aria-pressed="${k==='photo'}">${t}</button>`).join('')}</div><p class="det" id="t-leg"></p><div id="t-faits"></div></section>`:''}
     ${blocPres(m)}
+    ${blocDits(m)}
     <section class="bloc"><h2>Fiche technique</h2><dl>${av('Jardin',m.jardin)}${av('Parking',m.parking)}${Object.entries(m.fiche||{}).map(([k,v])=>`<div><dt>${esc(k)}</dt><dd class="maj">${k==='Précompte'&&!v.startsWith('~')&&prec(m)?`≈ ${eur(prec(m))} par an. `:''}${esc(v)}</dd></div>`).join('')}</dl></section>
-    <p style="margin-top:16px"><a class="lien" href="${esc(carteG)}" rel="noopener">Ouvrir dans Google Maps</a>${m.lat?'<a class="lien" href="#carte" id="f-carte">Voir sur la carte du radar</a>':''}${ok(m.agence)?`<a class="lien" href="${im}" rel="noopener">Annonce Imino</a>`:''}</p>
+    <p style="margin-top:16px"><a class="lien" href="${esc(carteG)}" rel="noopener">Ouvrir dans Google Maps</a>${m.lat?`<a class="lien" id="f-rue" href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${(G[m.id]?.pt||[m.lat,m.lng]).join(',')}" rel="noopener">Voir la rue</a>`:''}${m.lat?'<a class="lien" href="#carte" id="f-carte">Voir sur la carte du radar</a>':''}${ok(m.agence)?`<a class="lien" href="${im}" rel="noopener">Annonce Imino</a>`:''}</p>
     <p class="cred">${m.enligne?'La date de mise en vente est celle de la première apparition sur Imino, l’annonce peut être plus ancienne ailleurs. ':''}Repérée par le radar le ${jour(m.premier||m.vu)}, vue pour la dernière fois le ${jour(m.vu)}.${W?' Transports en commun : <a href="https://transitous.org/sources/">Transitous et ses sources</a>. Voiture : <a href="https://project-osrm.org/">OSRM</a>. Données © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>. Durée en pointe : estimation, durée hors pointe × 1,5.':''} <a href="https://github.com/Mehdilab123/radar-maison">Code et contact</a></p>
   </div></div>
-  <div class="pied"><a class="b plein" href="${ok(m.agence)||im}" rel="noopener">${ok(m.agence)?'Voir l’agence':'Voir l’annonce'}</a>${bComp(m,'b')}</div>`;
+  <div class="pied"><button type="button" class="b plein" data-ecrire>Contacter</button><a class="b" href="${ok(m.agence)||im}" rel="noopener">Annonce</a>${bComp(m,'b')}</div>`;
   if(ph.length>1){
     const p=$('piste'),i=()=>Math.round(p.scrollLeft/p.clientWidth),va=k=>p.scrollTo({left:((k+ph.length)%ph.length)*p.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
     p.onscroll=()=>{$('n').textContent=i()+1+' / '+ph.length};$('av').onclick=()=>va(i()-1);$('ap').onclick=()=>va(i()+1);
@@ -387,23 +488,28 @@ function fiche(m){
   $('f-ret').onclick=()=>pas>1?history.back():location.hash='';
   $('f-part').onclick=async()=>{const u=location.origin+location.pathname+'#'+m.id;try{if(navigator.share)await navigator.share({title:`${m.ville}, ${eur(m.prix)}`,url:u});else{await navigator.clipboard.writeText(u);mot('Lien copié')}}catch{}};
   if($('f-carte'))$('f-carte').onclick=()=>{vise=m.id};
-  for(const b of $('p-fiche').querySelectorAll('[data-st]'))b.onclick=()=>{const st=moi(m.id).st===b.dataset.st?'':b.dataset.st;note(m.id,{st},m);for(const o of $('p-fiche').querySelectorAll('[data-st]'))o.setAttribute('aria-pressed',o.dataset.st===st);$('l-vis').hidden=st!=='visite';ag();$('f-et').innerHTML=(libre(m)&&m.dispo?'<span class="et ok">Disponible</span>':'')+etiq(m);if(st==='ecartee')mot('Écartée : elle ne sera plus dans la liste.')};
+  for(const b of $('p-fiche').querySelectorAll('[data-st]'))b.onclick=()=>{const st=moi(m.id).st===b.dataset.st?'':b.dataset.st;note(m.id,{st},m);for(const o of $('p-fiche').querySelectorAll('[data-st]'))o.setAttribute('aria-pressed',o.dataset.st===st);$('l-vis').hidden=st!=='visite';ag();$('f-et').innerHTML=(libre(m)&&m.dispo?'<span class="et ok">À vendre</span>':'')+etiq(m);if(st==='ecartee')mot('Écartée : elle ne sera plus dans la liste.')};
   const ag=()=>{const s=moi(m.id);$('b-ag').hidden=!(s.st==='visite'&&s.visite);if(!$('b-ag').hidden)$('b-ag').href=agenda(m)};ag();$('b-ag').onclick=ag;
   $('i-vis').onchange=e=>{note(m.id,{visite:e.target.value},m);ag()};$('i-note').oninput=e=>note(m.id,{note:e.target.value},m);
   for(const c of $('p-fiche').querySelectorAll('[data-q]'))c.onchange=()=>{const l=new Set(moi(m.id).q||[]);c.checked?l.add(c.dataset.q):l.delete(c.dataset.q);note(m.id,{q:[...l]},m)};
   const ct=n=>(n*100).toFixed(1).replace('.0','').replace('.',',')+' cents',calc=()=>{const e=emprunt(m),qt=Math.round(e/m.prix*100),x=mois(m);$('k-t0').textContent='≈ '+eur(x.t);$('k-m').textContent=eur(x.c);$('k-pn').textContent=x.estime?'Précompte, moyenne du radar':'Précompte';$('k-p').textContent=eur(x.p);$('k-e').textContent=x.e==null?'Inconnu':eur(x.e);
     $('k-a').textContent=eur(K.apport);$('k-n').textContent=K.duree+' ans';$('k-t').textContent=K.taux.toFixed(2).replace('.',',')+' %';$('k-g').textContent=ct(K.gaz);$('k-l').textContent=ct(K.elec);
-    $('k-d').textContent=`Pour ${eur(e)} empruntés, soit ${qt} % du prix. ${m.total?'Droits compris, frais de notaire en plus.':'Droits et frais de notaire en plus.'}${qt>90?' Au-delà de 90 %, les banques demandent en général un taux plus élevé.':''} Assurances et électricité du ménage non comptées.`;ecrit('credit',K)};
+    const b=budget(m),a=budget(m,true);
+    $('k-b').innerHTML=[['Prix demandé',m.prix],['Droits d’enregistrement'+(region(m)==='B'?'':' (3 %)'),b.d],['Notaire et acte d’achat',b.n],['Acte de crédit',b.c],['Total',b.t],['Ton apport',-Math.min(K.apport,b.t)],['À emprunter',b.l]].map(([k,v])=>`<li${/Total|emprunter/.test(k)?' class="fort"':''}><div><span>${k}</span><b>${v<0?'− '+eur(-v):eur(v)}</b></div></li>`).join('');
+    $('k-27').textContent=(region(m)==='F'&&!TAUX27?`Avec un compromis signé avant le 1er janvier 2027, les droits seraient à 2 % : ${eur(b.d-a.d)} de moins. `:'')+'Vaut pour un seul logement, où tu habites. Pas compris : expertise de la banque, assurances, travaux, déménagement.';
+    $('k-d').textContent=`Pour ${eur(e)} empruntés, soit ${qt} % du prix.${qt>90?' Au-delà de 90 %, les banques demandent en général un taux plus élevé.':''} Assurances et électricité du ménage non comptées.`;ecrit('credit',K)};
   for(const [i,k] of[['i-ap','apport'],['i-du','duree'],['i-ta','taux'],['i-ga','gaz'],['i-el','elec']])$(i).oninput=e=>{K[k]=+e.target.value;calc()};calc();
   $('b-vis').onclick=()=>{visite(m);ouvre($('d-visite'))};
-  remplit(m);
+  for(const b of $('p-fiche').querySelectorAll('[data-ecrire]'))b.onclick=()=>{message(m);ouvre($('d-agence'))};
+  remplit(m);if($('t-carte'))blocTerrain(m);
 }
 
 /* Carte */
 let vise='',marques={},sigF='';
 const charge=(t,a)=>new Promise((r,j)=>{const e=Object.assign(document.createElement(t),a);e.onload=r;e.onerror=j;document.head.append(e)});
+let lf;const leaflet=()=>window.L?Promise.resolve():lf??=Promise.all([charge('link',{rel:'stylesheet',href:'leaflet/leaflet.css'}),charge('script',{src:'leaflet/leaflet.js'})]).catch(e=>{lf=null;throw e});
 async function pageCarte(){
-  if(!window.L)try{await Promise.all([charge('link',{rel:'stylesheet',href:'leaflet/leaflet.css'}),charge('script',{src:'leaflet/leaflet.js'})])}catch{$('carte').innerHTML='<div class="vide">La carte n’a pas pu être chargée. Recharge la page.</div>';return}
+  try{await leaflet()}catch{$('carte').innerHTML='<div class="vide">La carte n’a pas pu être chargée. Recharge la page.</div>';return}
   if(page!=='carte')return;
   const neuf=!carte;
   if(neuf){carte=L.map('carte',{zoomSnap:.25,zoomControl:matchMedia('(min-width:760px)').matches});L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,referrerPolicy:'strict-origin-when-cross-origin',attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(carte);carte.on('click',()=>apercu(null))}
@@ -418,6 +524,8 @@ async function pageCarte(){
 const ligne=(m,plus='')=>`<a class="lg" href="#${esc(m.id)}">${photos(m)[0]?img(photos(m)[0],'',true):'<span class="vide">Pas de photo</span>'}<div><h3>${esc(m.ville)}</h3><p><b style="color:var(--ink)">${eur(m.prix)}</b>${libre(m)?'':', '+esc((DISPO[m.dispo]||'Indisponible').toLowerCase())}</p>${plus||`<p>${esc(bref(m))}</p>`}</div></a>`;
 function apercu(m){for(const e of document.querySelectorAll('.mk.ici'))e.classList.remove('ici');$('apercu').innerHTML=m?ligne(m,`<p>${esc(bref(m))}</p>${W?`<p>${esc(enVoiture(m,POINTE))} en heure de pointe</p>`:''}`):'';if(m)marques[m.id]?.getElement()?.classList.add('ici')}
 
+/* Itinéraire quand plusieurs visites tombent le même jour, dans l'ordre des heures */
+function tournees(l){const j={};for(const m of l.sort((a,b)=>S[a.id].visite<S[b.id].visite?-1:1))(j[S[m.id].visite.slice(0,10)]??=[]).push(m);return Object.entries(j).filter(([,v])=>v.length>1).map(([d,v])=>{const a=v.map(m=>m.adresse||`${m.lat},${m.lng}`),u='https://www.google.com/maps/dir/?'+new URLSearchParams({api:1,destination:a.at(-1),waypoints:a.slice(0,-1).join('|'),travelmode:'driving'});return `<p class="act" style="margin-top:10px"><a class="b" href="${esc(u)}" target="_blank" rel="noopener">Itinéraire du ${new Date(d+'T12:00').toLocaleDateString('fr-BE',{weekday:'long',day:'numeric',month:'long'})}, ${v.length} visites</a></p>`}).join('')}
 /* Mon suivi */
 const quand=v=>new Date(v).toLocaleString('fr-BE',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
 function suivi(){
@@ -427,7 +535,7 @@ function suivi(){
   const lg=id=>{const m=par(id),s=S[id];if(!m)return `<li class="lig"><div class="lg"><div><h3>${esc(s.v?.ville||'Maison')}</h3><p>N’est plus dans le radar${s.v?.prix?', '+eur(s.v.prix):''}</p>${s.note?`<p class="no">${esc(s.note)}</p>`:''}</div></div><button type="button" class="rond" data-oubli="${esc(id)}" aria-label="Retirer du suivi">${IC.croix}</button></li>`;
     return `<li class="lig">${ligne(m,(s.st==='visite'?`<p><b style="color:var(--ink)">${s.visite?esc(quand(s.visite)):'Date à fixer'}</b></p>`:'')+(s.vis?`<p class="no">${esc(bilan(m))}</p>`:'')+(s.note?`<p class="no">${esc(s.note)}</p>`:s.vis||s.st==='visite'?'':`<p>${esc(bref(m))}</p>`))}${bComp(m,'comp nu')}</li>`};
   const T1={visite:'Visites prévues',offre:'Offres faites',contacter:'À contacter',visitee:'Visitées',fav:'Favoris'};
-  $('p-suivi').innerHTML=ids.length?`<h1 class="titre">Mon suivi</h1><p class="sous">Tes favoris, tes visites et tes notes.</p>${ids.some(id=>S[id].st!=='ecartee'&&par(id))?'<p class="act" style="margin-top:10px"><button type="button" class="b" id="su-part">'+IC.part+'Partager ces maisons</button></p>':''}${Object.entries(T1).map(([k,t])=>g[k].length?`<section class="gr"><h2>${t}</h2><ul>${g[k].map(lg).join('')}</ul></section>`:'').join('')}${g.ecartee.length?`<details class="gr"><summary>Écartées (${g.ecartee.length})</summary><ul>${g.ecartee.map(lg).join('')}</ul></details>`:''}`
+  $('p-suivi').innerHTML=ids.length?`<h1 class="titre">Mon suivi</h1><p class="sous">Tes favoris, tes visites et tes notes.</p>${ids.some(id=>S[id].st!=='ecartee'&&par(id))?'<p class="act" style="margin-top:10px"><button type="button" class="b" id="su-part">'+IC.part+'Partager ces maisons</button></p>':''}${tournees(ids.map(par).filter(m=>m&&S[m.id].st==='visite'&&S[m.id].visite&&+new Date(S[m.id].visite)>Date.now()-6*36e5))}${Object.entries(T1).map(([k,t])=>g[k].length?`<section class="gr"><h2>${t}</h2><ul>${g[k].map(lg).join('')}</ul></section>`:'').join('')}${g.ecartee.length?`<details class="gr"><summary>Écartées (${g.ecartee.length})</summary><ul>${g.ecartee.map(lg).join('')}</ul></details>`:''}`
   :`<h1 class="titre">Mon suivi</h1><div class="rien"><b>Rien à suivre pour l’instant</b>Touche le cœur sur une photo, ou choisis « À contacter » dans une fiche. La maison viendra ici.<br><a class="b plein" href="#">Voir les maisons</a></div>`;
   if($('su-part'))$('su-part').onclick=()=>partage(ids.filter(id=>S[id].st!=='ecartee'&&par(id)).slice(0,12),'Des maisons à regarder');
   for(const b of $('p-suivi').querySelectorAll('[data-oubli]'))b.onclick=()=>{const id=b.dataset.oubli,a=S[id];delete S[id];ecrit('suivi',S);nav();suivi();mot('Retirée du suivi','Annuler',()=>{S[id]=a;ecrit('suivi',S);nav();rend()})};
@@ -442,7 +550,7 @@ function comparer(){
     return;
   }
   /* sens : -1 le plus petit gagne, 1 le plus grand */
-  const R=[['Prix',m=>eur(m.prix),m=>m.prix,-1],['Avec les droits',m=>m.total?eur(m.total):'',m=>m.total,-1],['Mensualité du crédit',m=>eur(mens(m)),m=>mens(m),-1],['Coût par mois estimé',m=>'≈ '+eur(mois(m).t),m=>mois(m).t,-1],['Précompte par an',m=>prec(m)?'≈ '+eur(prec(m)):'',m=>prec(m),-1],['Prix au m²',m=>m.surface?nb(m.prix/m.surface)+' €':'',m=>m.surface&&m.prix/m.surface,-1],['Note du radar',m=>m.score,m=>m.score,1],...(P?[['Ma note',m=>maNote(m),m=>maNote(m),1]]:[]),['Inondation',m=>inond(m)&&'Score '+inond(m),m=>inond(m)?'ABCD'.indexOf(inond(m)):null,-1],['Surface',m=>m.surface?m.surface+' m²':'',m=>m.surface,1],['Chambres',m=>m.chambres||'',m=>m.chambres,1],['PEB',m=>m.peb||'',m=>PEB.includes(m.peb)?PEB.indexOf(m.peb)+1:null,-1],
+  const R=[['Prix',m=>eur(m.prix),m=>m.prix,-1],['Tous frais compris',m=>eur(budget(m).t),m=>budget(m).t,-1],['Mensualité du crédit',m=>eur(mens(m)),m=>mens(m),-1],['Coût par mois estimé',m=>'≈ '+eur(mois(m).t),m=>mois(m).t,-1],['Précompte par an',m=>prec(m)?'≈ '+eur(prec(m)):'',m=>prec(m),-1],['Prix au m²',m=>m.surface?nb(m.prix/m.surface)+' €':'',m=>m.surface&&m.prix/m.surface,-1],['Note du radar',m=>m.score,m=>m.score,1],...(P?[['Ma note',m=>maNote(m),m=>maNote(m),1]]:[]),['À surveiller',m=>surveiller(m).join(', ')||'Rien de signalé',m=>surveiller(m).length,-1],['Inondation',m=>inond(m)&&'Score '+inond(m),m=>inond(m)?'ABCD'.indexOf(inond(m)):null,-1],['Surface',m=>m.surface?m.surface+' m²':'',m=>m.surface,1],['Chambres',m=>m.chambres||'',m=>m.chambres,1],['PEB',m=>m.peb||'',m=>PEB.includes(m.peb)?PEB.indexOf(m.peb)+1:null,-1],
     ...(W?[['Voiture, heure de pointe',m=>enVoiture(m,POINTE),m=>auto(m)?.s,-1],['Transports en commun',m=>T[m.id]?(T[m.id].s?duree(mn(T[m.id].s)):'Aucun'):m.lat?'…':'',m=>T[m.id]?.s,-1]]:[]),
     ['Disponibilité',m=>DISPO[m.dispo]||'Disponible'],['En vente depuis',m=>m.enligne?depuis(m):''],['Baisse de prix',m=>baisse(m)?eur(baisse(m)):'Aucune',m=>baisse(m),1],['Gare',m=>m.gare!=null?String(m.gare).replace('.',',')+' km':'',m=>m.gare,-1],...['BUS_STOP','SUPERMARKET','SCHOOL'].map(k=>[PRES.find(p=>p[0]===k)[1],m=>m.pres?.[k]!=null?loin(m.pres[k]):'',m=>m.pres?.[k],-1]),['Terrain',m=>m.terrain||'',m=>parseFloat(String(m.terrain||'').replace(/\s/g,''))||null,1],['Jardin',m=>m.jardin?(m.jardin.ok?'Oui':'Non confirmé'):''],['Parking',m=>m.parking?(m.parking.ok?'Oui':'Non confirmé'):''],['Électricité',m=>m.fiche?.['Électricité']],['Chauffage',m=>m.fiche?.Chauffage],['Ma visite',m=>moi(m.id).vis?bilan(m):'Pas encore'],['Mes notes',m=>moi(m.id).note||'Aucune']];
   const dess=()=>{$('p-comparer').innerHTML=`<h1 class="titre">Comparer</h1><p class="sous">En vert, la meilleure valeur de chaque ligne.</p><div class="tab"><table><thead><tr>${l.map(m=>`<th scope="col"><a href="#${esc(m.id)}">${photos(m)[0]?img(photos(m)[0],'',false):''}${esc(m.ville)}</a>${bRetire(m)}</th>`).join('')}</tr></thead><tbody>${R.map(([t,a,v,sens])=>{const n=v?l.map(v):[],w=n.filter(x=>x!=null&&x!==''&&!isNaN(x)),b=w.length>1&&Math.min(...w)!==Math.max(...w)?(sens<0?Math.min(...w):Math.max(...w)):null;return `<tr><th colspan="${l.length}" scope="rowgroup">${t}</th></tr><tr class="v">${l.map((m,i)=>`<td><span class="${b!=null&&n[i]===b?'top':''}">${esc(a(m)||'Inconnu')}</span></td>`).join('')}</tr>`}).join('')}</tbody></table></div><p class="act">${l.length<3?'<a class="b" href="#">Ajouter une maison</a>':''}<button type="button" class="b" id="c-part">${IC.part}Partager</button><button type="button" class="b" id="c-vide">Vider le comparateur</button></p>`;$('c-part').onclick=()=>partage(l.map(m=>m.id),'Des maisons à comparer');$('c-vide').onclick=()=>{choix=[];ecrit('comparer',choix);rend()}};
@@ -479,7 +587,7 @@ function reglages(){
   if(W)$('b-oubli').onclick=()=>{pose(null);delete F.route;ecrit('filtres',F);if(F.tri==='route')F.tri='score';change=true;reglages()};
   /* Le script est chargé d'avance : Safari refuse de copier après une attente. */
   if($('b-ios')){if(!scriptIos)fetch('widget-iphone.js').then(r=>r.ok?r.text():'').then(t=>scriptIos=t).catch(()=>{});$('b-ios').onclick=async()=>{const b=$('b-ios');try{if(!scriptIos)throw 0;await navigator.clipboard.writeText(scriptIos);b.textContent='Script copié'}catch{b.textContent='La copie a échoué, réessaie'}}}
-  $('b-copie').onclick=async()=>{const u=location.origin+location.pathname+'#copie='+btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify({s:S,k:K,w:W,p:P,e:E})))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');try{if(navigator.share)await navigator.share({title:'Radar maison, mon suivi',url:u});else{await navigator.clipboard.writeText(u);$('b-copie').textContent='Lien copié'}}catch(e){if(e.name!=='AbortError')$('b-copie').textContent='Le partage a échoué, réessaie'}};
+  $('b-copie').onclick=async()=>{const u=location.origin+location.pathname+'#copie='+btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify({s:S,k:K,w:W,p:P,e:E,a:A,n:lit('nom','')})))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');try{if(navigator.share)await navigator.share({title:'Radar maison, mon suivi',url:u});else{await navigator.clipboard.writeText(u);$('b-copie').textContent='Lien copié'}}catch(e){if(e.name!=='AbortError')$('b-copie').textContent='Le partage a échoué, réessaie'}};
   if(inst)$('b-inst').onclick=()=>{inst.prompt();inst=null};
 }
 let inst=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e});
@@ -487,9 +595,9 @@ const point=w=>Array.isArray(w)&&w.length===2&&w.every(Number.isFinite)?w:null;
 const visOk=x=>{if(!x||typeof x!=='object')return;const o={};if([1,2,3,4,5].includes(x.n))o.n=x.n;const c=Object.entries(x.c||{}).filter(([k,v])=>NOMV[k]&&[1,2,3].includes(v)),p=Object.entries(x.p||{}).filter(([k,v])=>PIECES.some(q=>q[0]===k)&&typeof v==='string');if(c.length)o.c=Object.fromEntries(c);if(p.length)o.p=Object.fromEntries(p);return Object.keys(o).length?o:undefined};
 function recoit(t){
   try{const d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))),s={};
-    for(const [id,x] of Object.entries(d.s||{}))if(/^[0-9a-f-]{36}$/.test(id)&&x&&typeof x==='object')s[id]={fav:!!x.fav,st:STATUT[x.st]?x.st:undefined,visite:typeof x.visite==='string'?x.visite:undefined,note:typeof x.note==='string'?x.note:undefined,q:Array.isArray(x.q)?x.q.map(String):undefined,vis:visOk(x.vis),v:x.v&&{ville:String(x.v.ville),prix:+x.v.prix||0}};
+    for(const [id,x] of Object.entries(d.s||{}))if(/^[0-9a-f-]{36}$/.test(id)&&x&&typeof x==='object')s[id]={fav:!!x.fav,st:STATUT[x.st]?x.st:undefined,visite:typeof x.visite==='string'?x.visite:undefined,note:typeof x.note==='string'?x.note:undefined,q:Array.isArray(x.q)?x.q.map(String):undefined,vis:visOk(x.vis),ct:/^\d{4}-\d\d-\d\d$/.test(x.ct)?x.ct:undefined,v:x.v&&{ville:String(x.v.ville),prix:+x.v.prix||0}};
     if(!confirm(`Copier ici le suivi de ${Object.keys(s).length} maison(s) ? Pour une maison déjà suivie ici, la version du lien remplace la tienne.`))return;
-    S={...S,...JSON.parse(JSON.stringify(s))};ecrit('suivi',S);{const e=rOk(d.e);if(e.length){E=e;ecrit('recherches',E)}}if(d.p&&CRIT.every(([k])=>Number.isFinite(d.p[k]))){P=Object.fromEntries(CRIT.map(([k])=>[k,d.p[k]]));ecrit('poids',P)}for(const k of['apport','duree','taux','gaz','elec'])if(Number.isFinite(d.k?.[k]))K[k]=d.k[k];ecrit('credit',K);if(point(d.w))pose(d.w);mot('Suivi copié sur cet appareil');
+    S={...S,...JSON.parse(JSON.stringify(s))};ecrit('suivi',S);{for(const [k,x] of Object.entries(d.a||{}))if(/^[\w.-]{3,60}$/.test(k)&&x&&typeof x==='object')A[k]={tel:String(x.tel||'').slice(0,30),mail:String(x.mail||'').slice(0,80)};ecrit('agences',A);if(typeof d.n==='string'&&d.n)ecrit('nom',d.n.slice(0,60));const e=rOk(d.e);if(e.length){E=e;ecrit('recherches',E)}}if(d.p&&CRIT.every(([k])=>Number.isFinite(d.p[k]))){P=Object.fromEntries(CRIT.map(([k])=>[k,d.p[k]]));ecrit('poids',P)}for(const k of['apport','duree','taux','gaz','elec'])if(Number.isFinite(d.k?.[k]))K[k]=d.k[k];ecrit('credit',K);if(point(d.w))pose(d.w);mot('Suivi copié sur cet appareil');
   }catch{mot('Ce lien est incomplet. Recrée-le depuis l’autre appareil.')}
 }
 function pose(w){W=w;V={};T={};ecrit('travail',W);ecrit('voiture',V);ecrit('transport',T)}
@@ -535,6 +643,6 @@ addEventListener('hashchange',()=>{pas++;route()});
 $('b-regl').innerHTML=IC.regl;pas=1;nav();
 fetch('maisons.json?t='+Math.floor(Date.now()/6e5)).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;choix=choix.filter(id=>d.maisons.some(m=>m.id===id));if(F.tri==='route'&&!W)F.tri='score';
   const n=d.maisons.filter(m=>libre(m)&&neuve(m)).length;$('etat').textContent=`${d.maisons.filter(libre).length} maisons disponibles${n?`, dont ${n} nouvelle${n>1?'s':''}`:''}.  Mis à jour le ${new Date(d.maj).toLocaleString('fr-BE',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}.`;
-  $('l-marche').hidden=false;route();voitures().then(()=>{if(page==='liste'&&W)liste()}).catch(()=>{});
+  $('l-marche').hidden=false;route();fond();voitures().then(()=>{if(page==='liste'&&W)liste()}).catch(()=>{});
 }).catch(()=>{$('etat').textContent='Les maisons n’ont pas pu être chargées. Recharge la page.'});
 }

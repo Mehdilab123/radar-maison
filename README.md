@@ -14,3 +14,5 @@ Recherche d'adresse : [Nominatim](https://operations.osmfoundation.org/policies/
 `widget-iphone.js` : widget pour l'app Scriptable, il lit `maisons.json`.
 
 Calculs faits dans `app.js`, avec leurs règles en commentaire : score d'inondation (le plus mauvais des scores connus), coût par mois (70 % de la consommation du PEB), repère d'offre, « ma note », marché. Ce sont des repères, pas des expertises.
+
+`terrain.js` lit, depuis le navigateur, les données ouvertes de la Flandre : adresses et cadastre (Digitaal Vlaanderen), zones inondables 2023 (VMM), bruit 2021 (Departement Omgeving). Les scores P et G ainsi lus restent indicatifs, le rapport officiel fait foi. Les frais d'achat suivent les barèmes des notaires de 2026.
