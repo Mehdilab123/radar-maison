@@ -2,3 +2,10 @@
 
 Petit site de suivi de maisons à vendre. `index.html` affiche `maisons.json`, que `maj.py` met à jour.
 Site : https://mehdilab123.github.io/radar-maison/
+
+## Le site
+
+`index.html`, `style.css` et `app.js`, sans étape de construction. Pages : liste, carte, suivi, comparaison, fiche.
+Favoris, statuts, notes, crédit et lieu de travail restent dans le navigateur (`localStorage`), jamais dans ce dépôt.
+Après un changement de `style.css` ou `app.js`, augmenter le `?v=` dans `index.html`.
+Carte : [Leaflet](https://leafletjs.com) 1.9.4 (licence dans `leaflet/`), fonds © OpenStreetMap.
