@@ -76,7 +76,7 @@ function questions(m){
   if(f['Disponibilité']&&flou(f['Disponibilité']))q.push(['libre','Quand la maison sera-t-elle libre ?']);
   return q;
 }
-const etiq=m=>(libre(m)?'':`<span class="et ${m.dispo==='OPTION'?'op':'ko'}">${esc(DISPO[m.dispo]||'Indisponible')}</span>`)+(moi(m.id).st?`<span class="et mien">${esc(STATUT[moi(m.id).st]||'')}</span>`:'')+(m.avant&&m.avant>m.prix?`<span class="et ok">Baissée de ${eur(m.avant-m.prix)}</span>`:'')+(m.tier==='N'?'<span class="et">Au-dessus du prix visé, à négocier</span>':'');
+const etiq=m=>(libre(m)?'':`<span class="et ${m.dispo==='OPTION'?'op':'ko'}">${esc(DISPO[m.dispo]||'Indisponible')}</span>`)+(moi(m.id).st?`<span class="et mien">${esc(STATUT[moi(m.id).st]||'')}</span>`:'')+(m.avant&&m.avant>m.prix?`<span class="et ok">Baissée de ${eur(m.avant-m.prix)}</span>`:'')+(m.tier==='N'?'<span class="et">À négocier</span>':'');
 const plaque=m=>`<span class="pl${m.score<70?' bas':''}" title="Note du radar sur 100"><span class="lu">Note </span>${+m.score}</span>`;
 const bref=m=>[m.surface&&m.surface+' m²',m.chambres&&m.chambres+' ch.',m.peb&&'PEB '+m.peb,m.jardin?.ok&&'jardin',m.parking?.ok&&'parking'].filter(Boolean).join(', ');
 const bCoeur=m=>`<button type="button" class="coeur" data-fav="${esc(m.id)}" aria-pressed="${!!moi(m.id).fav}" aria-label="Favori : ${esc(m.ville)}">${IC.coeur}</button>`;
