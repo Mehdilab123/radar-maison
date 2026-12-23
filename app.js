@@ -146,6 +146,8 @@ const QU={
   offres:['Y a-t-il déjà des offres ?','Y a-t-il déjà des offres ?','Zijn er al biedingen?']};
 /* L'électricité est dans la fiche, sinon dans le résumé du mail */
 const elec=m=>m.fiche?.['Électricité']||(/(électricité|installation électrique) (non |pas )?conforme/i.exec([m.moins,m.plus,m.resume].join(' ')))?.[0]||'';
+/* 'oui' si l'annonce donne une disponibilité claire, 'doute' si elle parle d'une location, sinon '' */
+const libreA=m=>{const d=m.fiche?.['Disponibilité']||'';return /locati|locataire|\bloué/i.test([m.moins,d].join(' '))?'doute':m.dits?.includes("Libre à l'acte")||(d&&!/demander|non publié|non précis|vérifier|overleg/i.test(d))?'oui':''};
 function questions(m){
   const f=m.fiche||{},flou=v=>!v||/demander|non publié|attente|non précis|à vérifier/i.test(v),d=t=>m.dits?.includes(t),q=[];
   if(/(non|pas) conforme/i.test(elec(m)))q.push('elec0');else if(flou(elec(m)))q.push('elec');
@@ -153,7 +155,7 @@ function questions(m){
   if(flou(f.Toiture)&&!(d('Toit rénové')&&d('Toit isolé')))q.push('toit');if(flou(f.Vitrage))q.push('vitr');
   if(!m.parking?.ok)q.push('park');if(!m.jardin&&!(G[m.id]?.aire-G[m.id]?.bati>25))q.push('jard');
   if(/[CD]/.test(inond(m)))q.push('eau');else if(!inond(m)&&region(m)==='F')q.push('scores');
-  if(loue(m))q.push('bail');else if(f['Disponibilité']&&flou(f['Disponibilité']))q.push('libre');
+  if(loue(m))q.push('bail');else if(libreA(m)!=='oui')q.push('libre');
   q.push('offres');return q.map(k=>[k,QU[k][0]]);
 }
 /* Contrôle rapide : ce qu'on irait vérifier ailleurs */
@@ -164,7 +166,7 @@ function controle(m){
   const g=G[m.id],e=elec(m),r=[],p=(e,k,t)=>r.push([e,k,t]),i=scores(m),n=inond(m),b=bruits(g),x=m2(m);
   if(region(m)==='F')p(!n?'inc':n==='D'?'non':n==='C'?'voir':'ok','Inondation',!i?(g&&!g.exact?'Adresse trop floue pour lire la carte':'Score inconnu'):`${i.p&&i.g&&i.p!==i.g?`${i.p} pour le terrain, ${i.g} pour la maison`:'Score '+n} : ${INO[n]}${i.src==='carte'?'. Lu sur la carte officielle':''}`);
   p(/(non|pas) conforme/i.test(e)?'voir':/conforme/i.test(e)?'ok':'inc','Électricité',/(non|pas) conforme/i.test(e)?'Non conforme, à chiffrer':/conforme/i.test(e)?'Conforme':'Pas dit dans l’annonce');
-  p(loue(m)?'voir':'ok','Occupation',loue(m)?'Louée en ce moment, demande la fin du bail':'Aucun locataire annoncé');
+  const di=m.fiche?.['Disponibilité'],cl=libreA(m);p(loue(m)||cl==='doute'?'voir':cl?'ok':'inc','Occupation',loue(m)?'Louée en ce moment, demande la fin du bail':cl==='doute'?'L’annonce parle d’une location, vérifie qu’elle est libre':cl?(di||'Libre à l’acte'):'Aucun locataire annoncé, à confirmer');
   if(b)p(!b.length?'ok':b[0][1]>=65?'non':'voir','Bruit',b.length?b.map(([k,,t])=>`${k} ${t}`).join(', ')+' en moyenne':'Aucun grand axe bruyant à cette adresse');
   if(region(m)==='F'&&PEB.includes(m.peb))p(/[EF]/.test(m.peb)?'non':'ok','Rénovation obligatoire',/[EF]/.test(m.peb)?'Oui, jusqu’au PEB D dans les 6 ans':`Non, le PEB ${m.peb} suffit`);
   if(x)p(x.p>15?'voir':'ok','Prix au m²',`${String(Math.abs(x.p)).replace('.',',')} % ${x.p<0?'sous':'au-dessus de'} la médiane`);
