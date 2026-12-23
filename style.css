@@ -212,3 +212,17 @@ dialog{border:0;padding:0;color:var(--ink);background:var(--bg);max-width:none;m
 .pied .b{padding-inline:12px;font-size:15px;white-space:nowrap}.pied{gap:8px}.pied .b svg{width:18px;height:18px}.dem [data-ecrire]{margin-top:14px}
 @media(max-width:350px){.pied .b svg{display:none}}
 @media(max-width:759px){.pied .b{flex:1 1 auto}}
+
+/* Soleil et vue 3D */
+.sol{width:100%;border-collapse:collapse;line-height:1.35}.sol th,.sol td{text-align:left;padding:10px 10px 8px 0;border-bottom:1px solid var(--line);font-weight:400;vertical-align:top}.sol thead th{color:var(--soft);font-size:14px;padding-top:0}.sol td:nth-child(2){font-weight:800;white-space:nowrap}
+#d-3d{inset:0;width:100%;height:100dvh;overflow:hidden}#d-3d[open]{display:flex;flex-direction:column}
+#v-c{flex:1;min-height:0;width:100%;display:block;touch-action:none;cursor:grab;background:#ccdeef}#v-c:active{cursor:grabbing}#v-c:focus-visible{outline-offset:-4px}
+#d-3d>.rond{position:absolute;top:12px;background:#fff;color:var(--encre);z-index:2;box-shadow:0 1px 6px #0b153533}#d-3d>[data-ferme]{right:12px}#v-n{left:12px}
+#v-vues{position:absolute;top:12px;left:68px;right:68px;display:flex;justify-content:center;gap:8px}#v-vues .puce{background:#fff;color:var(--encre);border-color:#fff;padding-inline:12px;box-shadow:0 1px 6px #0b153533}
+#v-att{position:absolute;inset:40% 24px auto;text-align:center;color:#14203f;font-weight:600}
+#v-bas{padding:12px 16px calc(10px + env(safe-area-inset-bottom));max-width:720px;width:100%;margin:0 auto}#v-bas .det{margin-top:8px;font-size:13px;line-height:1.35}#v-bas .seg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}
+.v-l{display:flex;align-items:baseline;gap:12px}.v-l output{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums;min-width:3.1ch}.v-l span{color:var(--soft)}
+.v-g{display:flex;align-items:center;gap:12px;margin:2px 0 4px}.v-g input{flex:1;min-width:0;height:44px;accent-color:var(--email)}.v-g .rond{flex:none;border:1px solid var(--line)}
+@media(max-height:520px){#v-bas .det{display:none}}
+#v-bas .puce{padding-inline:11px;font-size:14px}.sol td:last-child{white-space:nowrap}
+@media(max-width:350px){.sol td:last-child{white-space:normal}}

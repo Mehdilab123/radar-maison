@@ -169,6 +169,7 @@ function controle(m){
   const di=m.fiche?.['Disponibilité'],cl=libreA(m);p(loue(m)||cl==='doute'?'voir':cl?'ok':'inc','Occupation',loue(m)?'Louée en ce moment, demande la fin du bail':cl==='doute'?'L’annonce parle d’une location, vérifie qu’elle est libre':cl?(di||'Libre à l’acte'):'Aucun locataire annoncé, à confirmer');
   if(b)p(!b.length?'ok':b[0][1]>=65?'non':'voir','Bruit',b.length?b.map(([k,,t])=>`${k} ${t}`).join(', ')+' en moyenne':'Aucun grand axe bruyant à cette adresse');
   if(region(m)==='F'&&PEB.includes(m.peb))p(/[EF]/.test(m.peb)?'non':'ok','Rénovation obligatoire',/[EF]/.test(m.peb)?'Oui, jusqu’au PEB D dans les 6 ans':`Non, le PEB ${m.peb} suffit`);
+  if(g?.sol?.j)p(g.sol.j[0][0]<3.5?'voir':'ok','Soleil au jardin',`≈ ${hs(g.sol.j[0][0])} en juin, ≈ ${hs(g.sol.j[1][0])} en mars, par beau temps`);
   if(x)p(x.p>15?'voir':'ok','Prix au m²',`${String(Math.abs(x.p)).replace('.',',')} % ${x.p<0?'sous':'au-dessus de'} la médiane`);
   if(m.eq?.preemption)p('voir','Droit de préemption','Une autorité peut acheter avant toi, le notaire vérifie');
   if(m.eq?.protege)p('voir','Bâtiment protégé','Travaux soumis à autorisation');
@@ -176,15 +177,16 @@ function controle(m){
 }
 const EC={ok:['ok','Bon'],voir:['op','À voir'],non:['ko','Attention'],inc:['','Inconnu']},surveiller=m=>controle(m).filter(x=>x[0]==='voir'||x[0]==='non').map(x=>x[1]);
 const blocControle=m=>`<ul class="ctrl">${controle(m).map(([e,k,t])=>`<li><span class="et ${EC[e][0]}">${EC[e][1]}</span><div><b>${k}</b><span>${esc(t)}</span></div></li>`).join('')}</ul>`;
+const hs=h=>h<.5?'moins de 30 min':`${Math.floor(h)||''}${h>=1?' h':''}${h%1?h<1?'30 min':' 30':''}`;
 /* Terrain : une demande par maison, puis gardé dans ce navigateur */
 const encours={};
 async function terrain(m,court){
-  const v=G[m.id];if(v&&v.a===(m.adresse||'')&&(court||v.bruit))return v;if(region(m)!=='F'||!m.lat)return null;
+  const v=G[m.id];if(v?.v>1&&v.a===(m.adresse||'')&&(court||v.bruit))return v;if(region(m)!=='F'||!m.lat)return null;
   const k=m.id+(court?'':'+');return encours[k]??=TERRAIN.releve(m,court).then(x=>{x.a=m.adresse||'';G[m.id]=x;ecrit('terrain',G);return x}).finally(()=>delete encours[k]);
 }
 /* En fond, seulement pour les maisons dont l'annonce tait le score d'inondation */
 async function fond(){
-  for(const id in G)if(!D.maisons.some(m=>m.id===id))delete G[id];
+  for(const id in G)if(!(G[id].v>1)||!D.maisons.some(m=>m.id===id))delete G[id];
   if(navigator.connection?.saveData)return;const l=D.maisons.filter(m=>libre(m)&&!scores(m)&&!G[m.id]&&m.lat&&region(m)==='F');let n=0,rate=0;
   const f=async()=>{while(l.length&&rate<3){try{if((await terrain(l.shift(),true))?.p)n++}catch{rate++}}};await Promise.all([f(),f()]);
   if(n&&page==='liste'&&!document.querySelector('dialog[open]')){const y=scrollY;liste();scrollTo(0,y)}
@@ -383,7 +385,7 @@ function filtres(){
 /* Fenêtres : le bouton retour du téléphone les ferme */
 function ouvre(d){d.showModal();d.scrollTop=0;history.pushState({f:1},'')}
 const ferme=()=>{if(document.querySelector('dialog[open]'))history.back()};
-addEventListener('popstate',()=>{const d=document.querySelector('dialog[open]');if(d){d.close();if(change&&page==='fiche'){change=false;const m=D.maisons.find(x=>x.id===location.hash.slice(1));if(m)fiche(m)}else if(d.id!=='d-photos')rend();change=false}});
+addEventListener('popstate',()=>{const d=document.querySelector('dialog[open]');if(d){d.close();if(change&&page==='fiche'){change=false;const m=D.maisons.find(x=>x.id===location.hash.slice(1));if(m)fiche(m)}else if(d.id!=='d-photos'&&d.id!=='d-3d')rend();change=false}});
 for(const d of document.querySelectorAll('dialog')){d.addEventListener('cancel',e=>{e.preventDefault();ferme()});d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-ferme]'))ferme()})}
 
 /* Lieux proches : [type Imino, nom, recherche Google Maps, distance au-delà de laquelle on ne l'affiche pas] */
@@ -414,6 +416,35 @@ async function blocTerrain(m){
   for(const b of $('p-fiche').querySelectorAll('[data-couche]'))b.onclick=()=>{for(const o of $('p-fiche').querySelectorAll('[data-couche]'))o.setAttribute('aria-pressed',o===b);couche(b.dataset.couche)};
   new IntersectionObserver(async(e,o)=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();try{await leaflet()}catch{return}if(!ici()||c)return;c=L.map('t-carte',{dragging:!matchMedia('(pointer:coarse)').matches,scrollWheelZoom:false,zoomSnap:.5}).setView(g?.pt||[m.lat,m.lng],18);if(g&&!g.exact)L.circleMarker([m.lat,m.lng],{color:'#f6da6f',weight:3,fill:false}).addTo(c);couche($('p-fiche').querySelector('[data-couche][aria-pressed=true]').dataset.couche)},{rootMargin:'300px'}).observe($('t-carte'));
   try{g=await terrain(m)||g;if(!ici())return;$('f-ctrl').innerHTML=blocControle(m);faits();dessine();if(g?.pt&&$('f-rue'))$('f-rue').href='https://www.google.com/maps/@?api=1&map_action=pano&viewpoint='+g.pt.join()}catch{if(ici()&&!g)$('t-faits').innerHTML='<p class="det">Les cartes officielles de la Flandre n’ont pas répondu. Rouvre la fiche plus tard.</p>'}
+}
+/* Soleil et vue 3D : relief.js n'est chargé que pour une fiche */
+let rl;const relief=()=>rl??=charge('script',{src:'relief.js?v=1'}).catch(e=>{rl=null;throw e});
+const hm=t=>`${Math.floor(t/60)}:${String(Math.round(t%60)).padStart(2,'0')}`;
+function blocSoleil(m){
+  const ici=()=>location.hash.slice(1)===m.id&&$('t-sol'),dit=t=>{if(ici())$('t-sol').innerHTML=`<p class="det">${t}</p>`};
+  const montre=x=>{if(!ici())return;$('t-sol').innerHTML=(x.j?`<table class="sol"><thead><tr><th>Par beau temps</th><th>Soleil direct</th><th>Surtout</th></tr></thead><tbody>${[['Fin juin'],['Fin mars et fin septembre'],['Fin décembre']].map(([t],i)=>{const [h,a,b]=x.j[i];return `<tr><th>${t}</th><td>${h<.5?'presque rien':'≈ '+hs(h)}</td><td>${a&&b>a?`${hm(a)} à ${hm(b)}`:'jamais plus de la moitié'}</td></tr>`}).join('')}</tbody></table>`:'<p>Le relevé ne montre presque pas d’espace ouvert sur cette parcelle, donc rien à mesurer.</p>')+`<button type="button" class="b plein" id="t-3d" style="margin-top:14px">Voir la maison en 3D</button><p class="det">${x.j?`Moyenne sur les ≈ ${nb(x.m2)} m² ouverts de la parcelle${x.m2<40?', cour ou avant compris':''}. `:''}Calculé avec les hauteurs mesurées par la Flandre entre 2013 et 2015 : une annexe ou un arbre plus récent n’y est pas, et les arbres comptent sans leurs feuilles.</p>`;$('t-3d').onclick=()=>vue3d(m)};
+  if(G[m.id]?.v>1&&G[m.id].sol)return montre(G[m.id].sol);
+  new IntersectionObserver(async(e,o)=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();
+    try{const g=await terrain(m);if(!g?.exact||!g.l72||!g.poly)return dit('Il faut l’adresse exacte pour ce calcul, et l’annonce ne la donne pas ou le cadastre ne la connaît pas.');await relief();const x=RELIEF.bilan(await RELIEF.donnees(g));G[m.id].sol=x;ecrit('terrain',G);montre(x);if(ici())$('f-ctrl').innerHTML=blocControle(m)}catch{dit('Le relevé des hauteurs n’a pas répondu. Rouvre la fiche plus tard.')}
+  },{rootMargin:'500px'}).observe($('b-sol'));
+}
+async function vue3d(m){
+  const d=$('d-3d'),g=G[m.id],an=new Date(),J=[['21 juin',[an.getFullYear(),5,21]],['21 mars',[an.getFullYear(),2,21]],['21 déc.',[an.getFullYear(),11,21]],['Aujourd’hui',[an.getFullYear(),an.getMonth(),an.getDate()]]];let jr=J[0][1],t=960,v,x,mort=false,anim=0;
+  d.innerHTML=`<canvas id="v-c" tabindex="0" role="img" aria-label="Modèle 3D de la maison et de ses voisins"></canvas><p id="v-att" role="status">Chargement du relief…</p><button type="button" class="rond" data-ferme aria-label="Fermer">${IC.croix}</button><button type="button" class="rond" id="v-n" aria-label="Mettre le nord en haut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l4 9H8z" fill="currentColor"/><path d="M8 12l4 9 4-9"/></svg></button><div id="v-vues"><button type="button" class="puce" data-v="face">Recentrer</button><button type="button" class="puce" data-v="dessus">Vue de dessus</button></div>
+  <div id="v-bas"><div class="v-l"><output id="v-h"></output><span id="v-j"></span></div><div class="v-g"><button type="button" class="rond" id="v-p" aria-label="Faire défiler la journée"></button><input type="range" id="v-t" step="5" aria-label="Heure"></div><div class="seg">${J.map(([k],i)=>`<button type="button" class="puce" data-j="${i}" aria-pressed="${!i}">${k}</button>`).join('')}</div><p class="det">Un doigt pour tourner, deux pour zoomer et déplacer. En jaune, la parcelle. Hauteurs de 2013 à 2015, photo aérienne récente.</p></div>`;
+  ouvre(d);d.addEventListener('close',()=>{mort=true;cancelAnimationFrame(anim);v?.ferme();d.innerHTML=''},{once:true});
+  const lecture=on=>{$('v-p').innerHTML=on?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 5v14M15.500 5v14"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>';$('v-p').setAttribute('aria-pressed',on)};lecture(false);
+  const S=k=>RELIEF.soleil(jr,k,x.la,x.lo),bornes=()=>{let a=0,b=0;for(let k=240;k<1380;k+=5)if(S(k)[2]>.01){a||=k;b=k}$('v-t').min=a;$('v-t').max=b;t=Math.max(a,Math.min(b,t))};
+  const maj=()=>{const s=S(t),b=x.jardin.length>=12;v.soleil(s);$('v-t').value=t;$('v-h').textContent=hm(t);$('v-j').textContent=b?`${Math.round(RELIEF.part(x,s)*100)} % du jardin au soleil`:'Pas de jardin relevé'};
+  const arret=()=>{cancelAnimationFrame(anim);anim=0;lecture(false)};
+  try{
+    await relief();x=await RELIEF.donnees(g);if(mort)return;
+    const ciel=s=>{const k=Math.max(0,Math.min(1,s[2]/.25));return[[.42,.8],[.44,.87],[.56,.94]].map(([a,b])=>a+(b-a)*k)};
+    v=await RELIEF.ouvre($('v-c'),x,ciel);if(mort)return v.ferme();$('v-att').remove();v.boussole(a=>{$('v-n').firstElementChild.style.rotate=`${a-Math.PI}rad`});if(!v.photo)mot('La photo aérienne n’a pas répondu : voici le relief seul.');
+    bornes();maj();$('v-t').oninput=e=>{arret();t=+e.target.value;maj()};$('v-n').onclick=()=>v.nord();for(const b of d.querySelectorAll('[data-v]'))b.onclick=()=>v[b.dataset.v]();
+    for(const b of d.querySelectorAll('[data-j]'))b.onclick=()=>{jr=J[b.dataset.j][1];for(const o of d.querySelectorAll('[data-j]'))o.setAttribute('aria-pressed',o===b);bornes();maj()};
+    $('v-p').onclick=()=>{if(anim)return arret();lecture(true);const a=+$('v-t').min,b=+$('v-t').max;if(t>=b-10)t=a;let q=performance.now();const pas=n=>{t+=(n-q)*(b-a)/9000;q=n;if(t>=b){t=b;maj();return arret()}maj();anim=requestAnimationFrame(pas)};anim=requestAnimationFrame(pas)};
+  }catch(e){if(!mort)$('v-att').textContent=e.message==='webgl'?'Ce navigateur ne sait pas afficher la 3D.':'La vue 3D n’a pas pu se charger. Réessaie plus tard.'}
 }
 /* Message à l'agence, prêt à envoyer */
 const cleA=m=>/^(era|century21|weinvest|dewaele)\./.test(m.source||'')||!m.source?m.id:m.source;
@@ -475,7 +506,7 @@ function fiche(m){
     ${m.resume?`<section class="bloc"><h2>En bref</h2><p>${esc(m.resume)}</p></section>`:''}
     ${blocOffre(m)}
     ${q.length?`<section class="bloc dem"><h2>À demander à l’agence</h2><p class="det" style="margin:0 0 6px">Coche ce qui a sa réponse. Le reste ira dans ton message.</p>${q.map(([k,t])=>`<label><input type="checkbox" data-q="${k}"${(s.q||[]).includes(k)?' checked':''}><span>${esc(t)}</span></label>`).join('')}<button type="button" class="b ag" data-ecrire>Préparer le message</button></section>`:''}
-    ${region(m)==='F'&&m.lat?`<section class="bloc"><h2>Le terrain</h2><div id="t-carte" aria-label="Carte du terrain"></div><div class="seg">${[['photo','Photo aérienne'],['cadastre','Cadastre'],['eau','Inondation'],['bruit','Bruit']].map(([k,t])=>`<button type="button" class="puce" data-couche="${k}" aria-pressed="${k==='photo'}">${t}</button>`).join('')}</div><p class="det" id="t-leg"></p><div id="t-faits"></div></section>`:''}
+    ${region(m)==='F'&&m.lat?`<section class="bloc"><h2>Le terrain</h2><div id="t-carte" aria-label="Carte du terrain"></div><div class="seg">${[['photo','Photo aérienne'],['cadastre','Cadastre'],['eau','Inondation'],['bruit','Bruit']].map(([k,t])=>`<button type="button" class="puce" data-couche="${k}" aria-pressed="${k==='photo'}">${t}</button>`).join('')}</div><p class="det" id="t-leg"></p><div id="t-faits"></div></section><section class="bloc" id="b-sol"><h2>Le soleil au jardin</h2><div id="t-sol"><p class="det">Calcul en cours…</p></div></section>`:''}
     ${blocPres(m)}
     ${blocDits(m)}
     <section class="bloc"><h2>Fiche technique</h2><dl>${av('Jardin',m.jardin)}${av('Parking',m.parking)}${Object.entries(m.fiche||{}).map(([k,v])=>`<div><dt>${esc(k)}</dt><dd class="maj">${k==='Précompte'&&!v.startsWith('~')&&prec(m)?`≈ ${eur(prec(m))} par an. `:''}${esc(v)}</dd></div>`).join('')}</dl></section>
@@ -505,7 +536,7 @@ function fiche(m){
   for(const [i,k] of[['i-ap','apport'],['i-du','duree'],['i-ta','taux'],['i-ga','gaz'],['i-el','elec']])$(i).oninput=e=>{K[k]=+e.target.value;calc()};calc();
   $('b-vis').onclick=()=>{visite(m);ouvre($('d-visite'))};
   for(const b of $('p-fiche').querySelectorAll('[data-ecrire]'))b.onclick=()=>{message(m);ouvre($('d-agence'))};
-  remplit(m);if($('t-carte'))blocTerrain(m);
+  remplit(m);if($('t-carte')){blocTerrain(m);blocSoleil(m)}
 }
 
 /* Carte */
@@ -554,7 +585,7 @@ function comparer(){
     return;
   }
   /* sens : -1 le plus petit gagne, 1 le plus grand */
-  const R=[['Prix',m=>eur(m.prix),m=>m.prix,-1],['Tous frais compris',m=>eur(budget(m).t),m=>budget(m).t,-1],['Mensualité du crédit',m=>eur(mens(m)),m=>mens(m),-1],['Coût par mois estimé',m=>'≈ '+eur(mois(m).t),m=>mois(m).t,-1],['Précompte par an',m=>prec(m)?'≈ '+eur(prec(m)):'',m=>prec(m),-1],['Prix au m²',m=>m.surface?nb(m.prix/m.surface)+' €':'',m=>m.surface&&m.prix/m.surface,-1],['Note du radar',m=>m.score,m=>m.score,1],...(P?[['Ma note',m=>maNote(m),m=>maNote(m),1]]:[]),['À surveiller',m=>surveiller(m).join(', ')||'Rien de signalé',m=>surveiller(m).length,-1],['Inondation',m=>inond(m)&&'Score '+inond(m),m=>inond(m)?'ABCD'.indexOf(inond(m)):null,-1],['Surface',m=>m.surface?m.surface+' m²':'',m=>m.surface,1],['Chambres',m=>m.chambres||'',m=>m.chambres,1],['PEB',m=>m.peb||'',m=>PEB.includes(m.peb)?PEB.indexOf(m.peb)+1:null,-1],
+  const R=[['Prix',m=>eur(m.prix),m=>m.prix,-1],['Tous frais compris',m=>eur(budget(m).t),m=>budget(m).t,-1],['Mensualité du crédit',m=>eur(mens(m)),m=>mens(m),-1],['Coût par mois estimé',m=>'≈ '+eur(mois(m).t),m=>mois(m).t,-1],['Soleil au jardin, juin',m=>G[m.id]?.sol?.j?'≈ '+hs(G[m.id].sol.j[0][0]):'',m=>G[m.id]?.sol?.j?.[0][0]||null,1],['Précompte par an',m=>prec(m)?'≈ '+eur(prec(m)):'',m=>prec(m),-1],['Prix au m²',m=>m.surface?nb(m.prix/m.surface)+' €':'',m=>m.surface&&m.prix/m.surface,-1],['Note du radar',m=>m.score,m=>m.score,1],...(P?[['Ma note',m=>maNote(m),m=>maNote(m),1]]:[]),['À surveiller',m=>surveiller(m).join(', ')||'Rien de signalé',m=>surveiller(m).length,-1],['Inondation',m=>inond(m)&&'Score '+inond(m),m=>inond(m)?'ABCD'.indexOf(inond(m)):null,-1],['Surface',m=>m.surface?m.surface+' m²':'',m=>m.surface,1],['Chambres',m=>m.chambres||'',m=>m.chambres,1],['PEB',m=>m.peb||'',m=>PEB.includes(m.peb)?PEB.indexOf(m.peb)+1:null,-1],
     ...(W?[['Voiture, heure de pointe',m=>enVoiture(m,POINTE),m=>auto(m)?.s,-1],['Transports en commun',m=>T[m.id]?(T[m.id].s?duree(mn(T[m.id].s)):'Aucun'):m.lat?'…':'',m=>T[m.id]?.s,-1]]:[]),
     ['Disponibilité',m=>DISPO[m.dispo]||'Disponible'],['En vente depuis',m=>m.enligne?depuis(m):''],['Baisse de prix',m=>baisse(m)?eur(baisse(m)):'Aucune',m=>baisse(m),1],['Gare',m=>m.gare!=null?String(m.gare).replace('.',',')+' km':'',m=>m.gare,-1],...['BUS_STOP','SUPERMARKET','SCHOOL'].map(k=>[PRES.find(p=>p[0]===k)[1],m=>m.pres?.[k]!=null?loin(m.pres[k]):'',m=>m.pres?.[k],-1]),['Terrain',m=>m.terrain||'',m=>parseFloat(String(m.terrain||'').replace(/\s/g,''))||null,1],['Jardin',m=>m.jardin?(m.jardin.ok?'Oui':'Non confirmé'):''],['Parking',m=>m.parking?(m.parking.ok?'Oui':'Non confirmé'):''],['Électricité',m=>m.fiche?.['Électricité']],['Chauffage',m=>m.fiche?.Chauffage],['Ma visite',m=>moi(m.id).vis?bilan(m):'Pas encore'],['Mes notes',m=>moi(m.id).note||'Aucune']];
   const dess=()=>{$('p-comparer').innerHTML=`<h1 class="titre">Comparer</h1><p class="sous">En vert, la meilleure valeur de chaque ligne.</p><div class="tab"><table><thead><tr>${l.map(m=>`<th scope="col"><a href="#${esc(m.id)}">${photos(m)[0]?img(photos(m)[0],'',false):''}${esc(m.ville)}</a>${bRetire(m)}</th>`).join('')}</tr></thead><tbody>${R.map(([t,a,v,sens])=>{const n=v?l.map(v):[],w=n.filter(x=>x!=null&&x!==''&&!isNaN(x)),b=w.length>1&&Math.min(...w)!==Math.max(...w)?(sens<0?Math.min(...w):Math.max(...w)):null;return `<tr><th colspan="${l.length}" scope="rowgroup">${t}</th></tr><tr class="v">${l.map((m,i)=>`<td><span class="${b!=null&&n[i]===b?'top':''}">${esc(a(m)||'Inconnu')}</span></td>`).join('')}</tr>`}).join('')}</tbody></table></div><p class="act">${l.length<3?'<a class="b" href="#">Ajouter une maison</a>':''}<button type="button" class="b" id="c-part">${IC.part}Partager</button><button type="button" class="b" id="c-vide">Vider le comparateur</button></p>`;$('c-part').onclick=()=>partage(l.map(m=>m.id),'Des maisons à comparer');$('c-vide').onclick=()=>{choix=[];ecrit('comparer',choix);rend()}};
