@@ -238,3 +238,8 @@ dialog{border:0;padding:0;color:var(--ink);background:var(--bg);max-width:none;m
 .un{display:flex;align-items:center;gap:8px;margin-top:5px}.un i{font-style:normal;font-weight:400;color:var(--soft)}#d-profil .un input{margin:0;min-width:0;border-color:var(--line)}#d-profil .un input[aria-invalid=true]{border-color:#c2371f}
 .res{background:var(--panel);border-radius:14px;padding:14px 16px;margin-top:14px}.res .faits{margin:0;padding:0;border:0}.res .faits b{font-size:19px}.res .det{margin-top:12px}
 .aid{font-size:17px;font-weight:800;margin:20px 0 0}#f-prof>p:first-child{color:var(--soft)}#f-prof .ag{margin-top:14px}
+
+#d-compte h3{font-size:19px;font-weight:800;margin:26px 0 8px;padding-top:18px;border-top:1px solid var(--line)}#d-compte .det{margin-top:10px}
+.alerte{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--jaune-fond);border:1px solid var(--jaune-bord)}
+.memb{margin-top:8px}.memb li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.lienc{overflow-wrap:anywhere;user-select:all;color:var(--ink)}.coche{display:flex;gap:10px;align-items:flex-start;margin:12px 0}.coche input{width:22px;height:22px;flex:none;margin:2px 0 0;accent-color:var(--email)}

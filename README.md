@@ -6,14 +6,14 @@ Site : https://mehdilab123.github.io/radar-maison/
 ## Le site
 
 `index.html`, `style.css` et `app.js`, sans étape de construction. Pages : liste, carte, suivi, comparaison, fiche.
-Favoris, statuts, notes, crédit et lieu de travail restent dans le navigateur (`localStorage`), jamais dans ce dépôt.
+Favoris, statuts, notes, crédit et lieu de travail restent dans le navigateur (`localStorage`), jamais dans ce dépôt. Avec un compte (facultatif), ils sont aussi synchronisés dans une base privée.
 Après un changement de `style.css` ou `app.js`, augmenter le `?v=` dans `index.html`.
 Carte : [Leaflet](https://leafletjs.com) 1.9.4 (licence dans `leaflet/`), fonds © OpenStreetMap.
 
 Recherche d'adresse : [Nominatim](https://operations.osmfoundation.org/policies/nominatim/), une requête par appui sur « Chercher », jamais pendant la frappe ni en lot.
 `widget-iphone.js` : widget pour l'app Scriptable, il lit `maisons.json`.
 
-Profil d'acheteur (début de `app.js`) : gardé dans le navigateur. Droits d'enregistrement selon la situation, budget possible, aides. Les montants (`BAR`) sont à revoir chaque janvier. Sources : notaire.be, be.brussels, wallonie.be, Banque nationale (NBB_2019_27), Vlaams Woningfonds, Mijn VerbouwPremie, SWCS, fonds.brussels.
+Profil d'acheteur (début de `app.js`) : gardé dans le navigateur, et dans le compte s'il y en a un. Droits d'enregistrement selon la situation, budget possible, aides. Les montants (`BAR`) sont à revoir chaque janvier. Sources : notaire.be, be.brussels, wallonie.be, Banque nationale (NBB_2019_27), Vlaams Woningfonds, Mijn VerbouwPremie, SWCS, fonds.brussels.
 
 Calculs faits dans `app.js`, avec leurs règles en commentaire : score d'inondation (le plus mauvais des scores connus), coût par mois (70 % de la consommation du PEB), repère d'offre, « ma note », marché. Ce sont des repères, pas des expertises.
 
@@ -28,3 +28,10 @@ Les numéros et e-mails des agences (`contacts` dans `maisons.json`) sont ceux q
 `python3 maj.py apparts FICHIER PRIXMAX` lit une recherche Imino d'appartements, écarte les ventes en viager, les biens vendus sous TVA, les doublons et les annonces sans photo, puis garde les 60 mieux notés (un appartement déjà affiché reste jusqu'à la 120e place).
 La note sur 100 est calculée par `note_app` : prix au m² face à la médiane des appartements de la recherche dans la même commune (25), PEB (20), gare ou métro (15), jardin, terrasse ou balcon (12), parking (10), taille (10), étage et ascenseur (8), moins les soucis signalés. Elle n'est pas comparable au point près à celle des maisons, qui vient du mail.
 L'étage, l'ascenseur, les charges et le prix d'un parking en supplément sont lus dans le texte de l'agence par des règles simples : à vérifier.
+
+## Compte et liste commune
+
+`nuage.js` (chargé seulement si on ouvre « Mon compte » ou si on est déjà connecté) utilise Firebase, formule gratuite Spark : connexion Google et Cloud Firestore en Belgique (europe-west1).
+Chaque personne a un document privé (`users`) et une liste de suivi (`listes`). Une invitation à usage unique, valable 7 jours, fait entrer quelqu'un dans la liste ; le profil, les revenus et le lieu de travail ne sont jamais partagés.
+La fusion se fait champ par champ avec l'état de la dernière synchronisation, donc deux personnes peuvent modifier le même bien, même hors ligne.
+La clé `apiKey` de `nuage.js` est un identifiant public, pas un secret : l'accès est décidé par `firestore.rules`, à recopier dans la console Firebase après chaque changement.

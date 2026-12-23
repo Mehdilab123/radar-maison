@@ -131,7 +131,7 @@ function profil(){
   const d=$('d-profil'),seg=(k,t,aide)=>`<div role="group" aria-label="${t}"><p class="fg">${t}</p>${aide?`<p class="det" style="margin-top:0">${aide}</p>`:''}<div class="seg">${SEGU[k].map(([v,n])=>`<button type="button" class="puce" data-u="${k}" data-v="${v}">${n}</button>`).join('')}</div></div>`;
   const num=(k,t,un,aide)=>`<label class="ch">${t}<span class="un"><input type="text" inputmode="numeric" maxlength="8" data-n="${k}" value="${U?.[k]??''}" autocomplete="off"><i>${un}</i></span>${aide?`<small>${aide}</small>`:''}</label>`;
   d.innerHTML=`<div class="fh"><h2>Mon profil</h2><button type="button" class="rond" data-ferme aria-label="Fermer">${IC.croix}</button></div>
-  <p class="sous">Tout est facultatif, et tout reste sur cet appareil. À deux, réponds pour vous deux.</p>
+  <p class="sous">Tout est facultatif, et ${C.ok?'les autres utilisateurs ne le voient pas':'tout reste sur cet appareil'}. À deux, réponds pour vous deux.</p>
   <div id="u-res" aria-live="polite"></div>
   <h3>Ton achat</h3>
   ${seg('but','Pour quoi faire ?')}
@@ -176,8 +176,9 @@ function profil(){
   const c=change;maj();change=c;
 }
 
-/* Tout ce qui est personnel (favoris, notes, crédit, lieu de travail) reste dans ce navigateur. Rien de cela n'est dans le dépôt. */
-const lit=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},ecrit=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
+/* Tout ce qui est personnel (favoris, notes, crédit, lieu de travail) est gardé dans ce navigateur et, seulement avec un compte, dans la base (nuage.js). Rien de cela n'est dans le dépôt. */
+let nuage=null,C={};const SYNC=['suivi','profil','credit','travail','poids','recherches','agences','nom','langue','comparer'];
+const lit=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},ecrit=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));if(SYNC.includes(k))nuage?.change();return true}catch{return false}};
 let W=lit('travail',null),V=lit('voiture',{}),T=lit('transport',{}),S=lit('suivi',{}),F=lit('filtres',{}),C0=lit('comparer',[]),K={apport:30000,duree:25,taux:4.5,gaz:.12,elec:.34,...lit('credit',{})},R0=lit('repere',{}),P=lit('poids',null),E=lit('recherches',[]),G=lit('terrain',{}),A=lit('agences',{}),U=uOk(lit('profil',null));
 choix=Array.isArray(C0)?C0.slice(0,3):[];
 const moi=id=>S[id]||{};
@@ -576,6 +577,66 @@ function filtres(){
   maj();
 }
 
+/* Compte et liste commune : l'écran. La synchronisation est dans nuage.js, chargé seulement si besoin. */
+const de=n=>(/^[aeiouyàâéèêîôû]/i.test(n)?'d’':'de ')+esc(n);
+const commun=()=>C.ok&&Object.keys(C.membres||{}).length>1,autresM=()=>Object.entries(C.membres||{}).filter(([k])=>k!==C.uid).map(([,n])=>n),etL=l=>l.length>1?l.slice(0,-1).join(', ')+' et '+l.at(-1):l[0]||'';
+const ouGarde=()=>!C.ok?'Visible sur cet appareil uniquement.':commun()?`Partagé avec ${etL(autresM())}.`:'Enregistré dans ton compte, pas partagé.';
+const quiM=id=>{const p=commun()&&nuage?.par(id);return p?`Modifié par ${p.nom}, le ${new Date(p.le).toLocaleString('fr-BE',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}.`:''};
+let nuP=null,invite=null;
+function chargeNuage(){return nuP??=import('./nuage.js?v=1').then(async m=>{nuage=m;await m.demarre({lis:k=>k==='suivi'?S:lit(k,null),pose:poseNuage,mot,vue:()=>{const cl=()=>JSON.stringify([C.ok,C.liste,C.membres]),a=cl();C=m.vue();if(a!==cl()){if($('d-compte').open)compte();recharge()}else if($('co-etat'))$('co-etat').textContent=ETATS[C.etat]||''}});C=m.vue();return m}).catch(e=>{nuP=null;throw e})}
+/* Ce qui arrive de la base passe par les mêmes contrôles que le reste. */
+function poseNuage(k,v,ids){
+  if(k==='suivi'){S=v&&typeof v==='object'?v:{};for(const id of ids||[]){const m=D.maisons.find(x=>x.id===id);if(!actif(S[id]))delete R0[id];else if(m&&!R0[id])R0[id]=repere(m)}ecritL('repere',R0)}
+  else if(k==='profil')U=v=uOk(v);
+  else if(k==='credit'){for(const c of['apport','duree','taux','gaz','elec'])if(Number.isFinite(v?.[c]))K[c]=v[c]}
+  else if(k==='travail'){W=v=point(v);V={};T={};ecritL('voiture',V);ecritL('transport',T);if(W)voitures().then(()=>recharge()).catch(()=>{})}
+  else if(k==='poids')P=v=v&&CRIT.every(([c])=>Number.isFinite(v[c]))?v:null;
+  else if(k==='recherches')E=v=rOk(v);
+  else if(k==='agences')A=v=v&&typeof v==='object'?v:{};
+  else if(k==='comparer')choix=v=Array.isArray(v)?v.filter(x=>typeof x==='string').slice(0,3):[];
+  ecritL(k,k==='suivi'?S:v);recharge(k==='suivi'?ids:null);
+}
+const ecritL=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+/* Redessine la page sans déranger quelqu'un qui écrit ou qui a une fenêtre ouverte. */
+let tRech;function recharge(ids){clearTimeout(tRech);tRech=setTimeout(()=>{
+  if(!D.maisons.length)return;const id=location.hash.slice(1);if(document.querySelector('dialog[open]')){change=true;nav();return}
+  if(/TEXTAREA|INPUT/.test(document.activeElement?.tagName)&&document.activeElement.type!=='range'){nav();document.activeElement.addEventListener('blur',()=>recharge(ids),{once:true});return}
+  const y=scrollY;if(page==='fiche'){const m=D.maisons.find(x=>x.id===id);if(m&&(!ids||ids.includes(id)))fiche(m);nav()}else rend();scrollTo(0,y)},150)}
+const deuxFois=(b,t,f)=>{b.onclick=()=>{if(b.dataset.sur)return f(b);b.dataset.sur=1;b.textContent=t;setTimeout(()=>{if(b.isConnected){delete b.dataset.sur;compte()}},6000)}};
+const ETATS={charge:'Connexion à ton compte…',envoi:'Enregistrement…',ok:'Tout est synchronisé.',hors:'Hors ligne. Tes changements partiront au retour du réseau.',refus:'Un changement a été refusé par la base. Recharge la page.',erreur:'La base ne répond pas. Tes changements restent sur cet appareil et partiront plus tard.',quota:'La limite gratuite du jour est atteinte. Tes changements restent sur cet appareil et partiront demain.'};
+function compte(info){
+  const d=$('d-compte'),h=x=>`<div class="fh"><h2>Mon compte</h2><button type="button" class="rond" data-ferme aria-label="Fermer">${IC.croix}</button></div>${x}`,er=info?`<p class="alerte" role="alert">${esc(info)}</p>`:'';
+  const vie='<p class="det">Avec un compte, ton suivi, tes notes, ton profil (revenus compris) et ton lieu de travail sont enregistrés dans une base Google Firebase située en Belgique. Les autres utilisateurs ne voient jamais ton profil ni ton lieu de travail. La personne qui gère ce site peut, techniquement, accéder à la base. Tu peux tout supprimer ici, à tout moment.</p>';
+  if(!nuage){d.innerHTML=h(`<p class="sous">${info?'':'Chargement…'}</p>${er}${info?'<div class="fa"><button type="button" class="b plein" id="co-re">Réessayer</button></div>':''}`);if(info)$('co-re').onclick=()=>{compte();prepare()};else prepare();return}
+  if(!C.ok){
+    d.innerHTML=h(`<p class="sous">${invite?'Connecte-toi pour ouvrir ton invitation.':'Retrouve ton suivi sur tous tes appareils, et partage une liste avec quelqu’un.'}</p>${er}<p class="act" style="margin:18px 0"><button type="button" class="b plein" id="co-in">Continuer avec Google</button></p>${vie}<p class="det">Ce que tu suis déjà sur cet appareil sera ajouté à ton compte.</p>`);
+    $('co-in').onclick=async e=>{e.target.disabled=true;const x=await nuage.entre();if(x||!C.ok)compte(x)};return}
+  const au=Object.entries(C.membres).filter(([k])=>k!==C.uid),n=Object.values(S).filter(actif).length;
+  d.innerHTML=h(`<p class="sous">${esc(C.nom)}, ${esc(C.mail)}</p><p class="det" role="status" id="co-etat">${ETATS[C.etat]||''}</p>${er}<div id="co-inv"></div>
+  <h3>Liste commune</h3><p>${!au.length?'Invite quelqu’un : vous verrez les mêmes favoris, statuts, visites et notes, en direct.':C.mien?`Tu partages ta liste avec ${esc(etL(au.map(x=>x[1])))}.`:`Tu es dans la liste ${de(C.membres[C.liste]||'quelqu’un d’autre')}${au.length>1?`, avec ${esc(etL(au.filter(([k])=>k!==C.liste).map(x=>x[1])))}`:''}.`}</p>
+  ${C.mien&&au.length?`<ul class="memb">${au.map(([k,x])=>`<li><span>${esc(x)}</span><button type="button" class="b" data-retm="${esc(k)}">Retirer</button></li>`).join('')}</ul>`:''}
+  <p class="act" style="margin-top:12px">${C.mien?`<button type="button" class="b plein" id="co-lien">${IC.part}Inviter quelqu’un</button>`:'<button type="button" class="b" id="co-quit">Quitter cette liste</button>'}</p><p class="det" id="co-dit">${C.mien?'Le lien marche une seule fois, pendant 7 jours. Ton profil, tes revenus et ton lieu de travail ne sont jamais partagés.':'Si tu quittes, tu retrouves ta propre liste. Les biens de la liste commune y restent.'}</p>
+  <h3>Ce compte</h3><p class="act"><button type="button" class="b" id="co-out">Me déconnecter</button><button type="button" class="b" id="co-supp">Supprimer mon compte</button></p><p class="det">Se déconnecter retire tes données de cet appareil, elles restent dans ton compte.</p>${vie}`);
+  const essai=async(b,f,rate)=>{b.disabled=true;try{await f()}catch{compte(rate)}};
+  if($('co-lien'))$('co-lien').onclick=e=>essai(e.currentTarget,async()=>{const u=location.origin+location.pathname+'#rejoindre='+await nuage.invitation();compte();$('co-dit').innerHTML=`Lien prêt, valable une fois pendant 7 jours :<br><span class="lienc">${esc(u)}</span>`;const b=$('co-lien');b.textContent=navigator.share?'Envoyer le lien':'Copier le lien';b.onclick=async()=>{try{if(navigator.share)await navigator.share({title:'Rejoins ma liste Radar maison',url:u});else{await navigator.clipboard.writeText(u);b.textContent='Lien copié'}}catch{}}},'Le lien n’a pas pu être créé. Vérifie ton réseau, puis réessaie.');
+  for(const b of d.querySelectorAll('[data-retm]'))deuxFois(b,'Confirmer',b=>essai(b,()=>nuage.retire(b.dataset.retm),'Le retrait a échoué. Réessaie.'));
+  if($('co-quit'))deuxFois($('co-quit'),'Confirmer : quitter la liste',b=>essai(b,()=>nuage.quitte(),'Impossible de quitter la liste pour l’instant. Réessaie.'));
+  $('co-out').onclick=e=>essai(e.currentTarget,async()=>{if(await nuage.sort())return;compte('Des changements n’ont pas encore pu partir. Te déconnecter maintenant les perdrait.');deuxFois($('co-out'),'Confirmer : perdre ces changements',()=>nuage.sort(true))},'La déconnexion a échoué. Réessaie.');
+  deuxFois($('co-supp'),'Confirmer : tout supprimer',b=>essai(b,()=>nuage.supprime(),'La suppression a échoué. Reconnecte-toi, puis réessaie.'));
+  if(invite)accueil();
+}
+async function prepare(){try{await chargeNuage();if($('d-compte').open)compte()}catch{if($('d-compte').open)compte('Le module de connexion n’a pas pu se charger. Vérifie ton réseau ou ton bloqueur de publicité.')}}
+/* Une invitation reçue : #rejoindre=code */
+async function accueil(){
+  const z=$('co-inv'),code=invite;let i;try{i=await nuage.lisInvitation(code)}catch{z.innerHTML='<p class="alerte" role="alert">L’invitation n’a pas pu être lue. Vérifie ton réseau et rouvre le lien.</p>';return}
+  if(!z.isConnected||invite!==code)return;
+  if(!i||i.mien||i.deja){invite=null;z.innerHTML=`<p class="alerte" role="alert">${!i?'Cette invitation a déjà servi ou a expiré. Demande un nouveau lien.':i.mien?'C’est ta propre invitation. Envoie-la à la personne à inviter.':'Tu es déjà dans cette liste.'}</p>`;return}
+  const n=Object.values(S).filter(actif).length;
+  z.innerHTML=`<div class="res"><p><b>${esc(i.nom)}</b> t’invite dans sa liste. Vous verrez les mêmes favoris, statuts, visites et notes.</p>${n?`<label class="coche"><input type="checkbox" id="co-avec"><span>Y ajouter aussi ${n>1?`mes ${n} biens suivis`:'le bien que je suis'}, avec mes notes</span></label>`:''}<p class="act"><button type="button" class="b plein" id="co-oui">Rejoindre la liste</button><button type="button" class="b" id="co-non">Non merci</button></p></div>`;
+  $('co-non').onclick=()=>{invite=null;z.innerHTML=''};
+  $('co-oui').onclick=async e=>{e.target.disabled=true;try{invite=null;await nuage.rejoins(code,i,!!$('co-avec')?.checked);change=true;compte();mot('Tu suis maintenant la même liste que '+i.nom)}catch(x){console.debug("rejoindre",x);compte('Impossible de rejoindre cette liste. Le lien a peut-être déjà servi : demandes-en un nouveau.')}};
+}
+
 /* Fenêtres : le bouton retour du téléphone les ferme */
 function ouvre(d){d.showModal();d.scrollTop=0;history.pushState({f:1},'')}
 const ferme=()=>{if(document.querySelector('dialog[open]'))history.back()};
@@ -685,9 +746,9 @@ function fiche(m){
   <section class="bloc" style="margin-top:22px"><h2>Contrôle rapide</h2><div id="f-ctrl">${blocControle(m)}</div></section>
   ${blocProfil(m)}
   <div class="corps"><aside>
-    <section class="moi"><h2 style="font-size:21px;font-weight:800;margin-bottom:10px">Mon suivi</h2><div class="puces">${Object.entries(STATUT).map(([k,t])=>`<button type="button" class="puce" data-st="${k}" aria-pressed="${s.st===k}">${t}</button>`).join('')}</div>
+    <section class="moi"><h2 style="font-size:21px;font-weight:800;margin-bottom:10px">${commun()?'Notre suivi':'Mon suivi'}</h2><div class="puces">${Object.entries(STATUT).map(([k,t])=>`<button type="button" class="puce" data-st="${k}" aria-pressed="${s.st===k}">${t}</button>`).join('')}</div>
     <label class="ch" id="l-vis"${s.st==='visite'?'':' hidden'}>Date et heure de la visite<input type="datetime-local" id="i-vis" value="${esc(s.visite||'')}"></label><a class="b ag" id="b-ag" target="_blank" rel="noopener" href="#"${s.st==='visite'&&s.visite?'':' hidden'}>Ajouter à Google Agenda</a>
-    <label class="ch">Notes<textarea id="i-note" rows="3" placeholder="Impressions, travaux, questions…">${esc(s.note||'')}</textarea></label>${s.vis?`<p class="bil">${esc(bilan(m))}</p>`:''}<button type="button" class="b ag" id="b-vis">${s.vis?'Reprendre la visite':'Mode visite'}</button><small>Visible sur cet appareil uniquement.</small></section>
+    <label class="ch">Notes<textarea id="i-note" rows="3" placeholder="Impressions, travaux, questions…">${esc(s.note||'')}</textarea></label>${s.vis?`<p class="bil">${esc(bilan(m))}</p>`:''}<button type="button" class="b ag" id="b-vis">${s.vis?'Reprendre la visite':'Mode visite'}</button><small>${esc([quiM(m.id),ouGarde()].filter(Boolean).join(' '))}</small></section>
     ${blocRoute(m)}
     <section class="bloc"><h2>Coût par mois</h2><p class="men"><span id="k-t0"></span> <small>par mois</small></p>
     <ul class="pres cout"><li><div><span>Crédit</span><b id="k-m"></b></div></li><li><div><span id="k-pn"></span><b id="k-p"></b></div></li><li><div><span>Chauffage et eau chaude, estimés</span><b id="k-e"></b></div></li>${flat(m)?`<li><div><span>${m.charges!=null?'Charges communes':'Charges communes, médiane du radar'}</span><b id="k-c"></b></div></li>`:''}</ul>${flat(m)?'<p class="det">Les charges comprennent parfois le chauffage : il serait alors compté deux fois ici. Demande le détail.</p>':''}<p class="det" id="k-d"></p>
@@ -769,8 +830,8 @@ function suivi(){
   const lg=id=>{const m=par(id),s=S[id];if(!m)return `<li class="lig"><div class="lg"><div><h3>${esc(s.v?.ville||'Un bien')}</h3><p>N’est plus dans le radar${s.v?.prix?', '+eur(s.v.prix):''}</p>${s.note?`<p class="no">${esc(s.note)}</p>`:''}</div></div><button type="button" class="rond" data-oubli="${esc(id)}" aria-label="Retirer du suivi">${IC.croix}</button></li>`;
     return `<li class="lig">${ligne(m,(s.st==='visite'?`<p><b style="color:var(--ink)">${s.visite?esc(quand(s.visite)):'Date à fixer'}</b></p>`:'')+(s.vis?`<p class="no">${esc(bilan(m))}</p>`:'')+(s.note?`<p class="no">${esc(s.note)}</p>`:s.vis||s.st==='visite'?'':`<p>${esc(bref(m))}</p>`))}${bComp(m,'comp nu')}</li>`};
   const T1={visite:'Visites prévues',offre:'Offres faites',contacter:'À contacter',visitee:'Visitées',fav:'Favoris'};
-  $('p-suivi').innerHTML=ids.length?`<h1 class="titre">Mon suivi</h1><p class="sous">Tes favoris, tes visites et tes notes.</p>${ids.some(id=>S[id].st!=='ecartee'&&par(id))?'<p class="act" style="margin-top:10px"><button type="button" class="b" id="su-part">'+IC.part+'Partager cette sélection</button></p>':''}${tournees(ids.map(par).filter(m=>m&&S[m.id].st==='visite'&&S[m.id].visite&&+new Date(S[m.id].visite)>Date.now()-6*36e5))}${Object.entries(T1).map(([k,t])=>g[k].length?`<section class="gr"><h2>${t}</h2><ul>${g[k].map(lg).join('')}</ul></section>`:'').join('')}${g.ecartee.length?`<details class="gr"><summary>Écartées (${g.ecartee.length})</summary><ul>${g.ecartee.map(lg).join('')}</ul></details>`:''}`
-  :`<h1 class="titre">Mon suivi</h1><div class="rien"><b>Rien à suivre pour l’instant</b>Touche le cœur sur une photo, ou choisis « À contacter » dans une fiche. Le bien viendra ici.<br><a class="b plein" href="#">Voir la liste</a></div>`;
+  $('p-suivi').innerHTML=ids.length?`<h1 class="titre">${commun()?'Notre suivi':'Mon suivi'}</h1><p class="sous">${commun()?`Partagé avec ${esc(etL(autresM()))}.`:'Tes favoris, tes visites et tes notes.'}${C.ok&&commun()?'':` <button type="button" class="lien" data-compte>${C.ok?'Partager cette liste':'Synchroniser ou partager'}</button>`}</p>${ids.some(id=>S[id].st!=='ecartee'&&par(id))?'<p class="act" style="margin-top:10px"><button type="button" class="b" id="su-part">'+IC.part+'Partager cette sélection</button></p>':''}${tournees(ids.map(par).filter(m=>m&&S[m.id].st==='visite'&&S[m.id].visite&&+new Date(S[m.id].visite)>Date.now()-6*36e5))}${Object.entries(T1).map(([k,t])=>g[k].length?`<section class="gr"><h2>${t}</h2><ul>${g[k].map(lg).join('')}</ul></section>`:'').join('')}${g.ecartee.length?`<details class="gr"><summary>Écartées (${g.ecartee.length})</summary><ul>${g.ecartee.map(lg).join('')}</ul></details>`:''}`
+  :`<h1 class="titre">Mon suivi</h1><div class="rien"><b>Rien à suivre pour l’instant</b>Touche le cœur sur une photo, ou choisis « À contacter » dans une fiche. Le bien viendra ici.<br><a class="b plein" href="#">Voir la liste</a>${C.ok?'':'<p style="margin-top:16px"><button type="button" class="lien" data-compte>J’ai déjà un compte</button></p>'}</div>`;
   if($('su-part'))$('su-part').onclick=()=>partage(ids.filter(id=>S[id].st!=='ecartee'&&par(id)).slice(0,12),'Des biens à regarder');
   for(const b of $('p-suivi').querySelectorAll('[data-oubli]'))b.onclick=()=>{const id=b.dataset.oubli,a=S[id];delete S[id];ecrit('suivi',S);nav();suivi();mot('Retiré du suivi','Annuler',()=>{S[id]=a;ecrit('suivi',S);nav();rend()})};
 }
@@ -811,13 +872,14 @@ function reglages(){
   const droid=`<h4>Android</h4><p>Le lien ouvre le widget dans Claude. Touche ensuite « Ajouter à l’écran d’accueil ». Il ne marche qu’avec le compte Claude du propriétaire.</p><a class="b" href="${WIDGET}" rel="noopener">Ouvrir le widget Android</a>`;
   const ios='<h4>iPhone</h4><ol><li>Installe l’app gratuite <a href="https://scriptable.app" rel="noopener">Scriptable</a>.</li><li>Copie le script ci-dessous, puis colle-le dans un nouveau script de Scriptable.</li><li>Ajoute un petit widget Scriptable à l’écran d’accueil et choisis ce script.</li></ol><button type="button" class="b" id="b-ios">Copier le script iPhone</button>';
   $('d-regl').innerHTML=`<div class="fh"><h2>Réglages</h2><button type="button" class="rond" data-ferme aria-label="Fermer">${IC.croix}</button></div>
+  <div class="reg"><h3>Mon compte</h3><p>${C.ok?`Connecté : ${esc(C.nom)}. ${commun()?`Liste commune avec ${esc(etL(autresM()))}.`:'Ton suivi se retrouve sur tous tes appareils.'}`:'Pour retrouver ton suivi sur tous tes appareils et partager une liste à plusieurs.'}</p><button type="button" class="b${C.ok?'':' plein'}" data-compte>${C.ok?'Gérer mon compte':'Me connecter'}</button></div>
   <div class="reg"><h3>Mon profil</h3><p>${U?'Rempli. Il adapte les droits, le budget, les aides et les alertes de chaque fiche.':'Premier achat, logement à vendre, revenus, besoins : les frais, le budget et les aides se calculent pour toi.'}</p><button type="button" class="b${U?'':' plein'}" data-profil>${U?'Modifier mon profil':'Remplir mon profil'}</button></div>
-  <div class="reg"><h3>Mon lieu de travail</h3><p>${W?'Activé sur cet appareil. Cherche une autre adresse pour en changer.':'Pour voir les temps de trajet en voiture et en transports en commun.'}</p>
+  <div class="reg"><h3>Mon lieu de travail</h3><p>${W?'Activé. Cherche une autre adresse pour en changer.':'Pour voir les temps de trajet en voiture et en transports en commun.'}</p>
   <form id="f-adr"><label class="ch"><span class="lu">Adresse du travail</span><input type="search" id="i-adr" autocomplete="street-address" enterkeyhint="search" placeholder="Rue, numéro, commune"></label><button class="b${W?'':' plein'}" id="b-adr">Chercher</button></form><ul class="adr" id="l-adr" aria-live="polite"></ul>
-  <p class="pt">Ta recherche est envoyée à Nominatim, données © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>. Le lieu choisi reste dans ce navigateur et sert seulement à calculer les trajets.</p>${W?'<button type="button" class="b" id="b-oubli">Oublier mon lieu de travail</button>':''}</div>
+  <p class="pt">Ta recherche est envoyée à Nominatim, données © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>. Le lieu choisi ${C.ok?'est gardé dans ton compte':'reste dans ce navigateur'} et sert seulement à calculer les trajets.</p>${W?'<button type="button" class="b" id="b-oubli">Oublier mon lieu de travail</button>':''}</div>
   <div class="reg"><h3>L’app sur l’écran d’accueil</h3>${app}</div>
   <div class="reg"><h3>Le widget avec la meilleure maison</h3>${IOS?ios:DROID?droid:droid+ios}</div>
-  <div class="reg"><h3>Copier vers un autre appareil</h3><p>Crée un lien avec ton suivi, tes notes, ton crédit, ton profil avec tes revenus et ton lieu de travail. Garde-le pour toi : qui l’ouvre peut tout lire.</p><button type="button" class="b" id="b-copie">${IC.part}Créer le lien</button></div>`;
+  <div class="reg"><h3>Copier sans compte vers un autre appareil</h3><p>Crée un lien avec ton suivi, tes notes, ton crédit, ton profil avec tes revenus et ton lieu de travail. Garde-le pour toi : qui l’ouvre peut tout lire.</p><button type="button" class="b" id="b-copie">${IC.part}Créer le lien</button></div>`;
   $('f-adr').onsubmit=cherche;
   if(W)$('b-oubli').onclick=()=>{pose(null);delete F.route;ecrit('filtres',F);if(F.tri==='route')F.tri='score';change=true;reglages()};
   /* Le script est chargé d'avance : Safari refuse de copier après une attente. */
@@ -846,6 +908,7 @@ function rend(){if(page==='liste')liste();if(page==='carte')pageCarte();if(page=
 function route(){
   const h=location.hash,w=/^#travail=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)$/.exec(h);let act=false;
   if(w||h==='#travail='){pose(w?[+w[1],+w[2]]:null);act=true;if(w)mot('Temps de trajet activés sur cet appareil')}
+  const rj=/^#rejoindre=([a-z2-7]{20,40})$/.exec(h);if(rj){invite=rj[1];history.replaceState(null,'',location.pathname);setTimeout(()=>{if(!document.querySelector('dialog[open]'))ouvre($('d-compte'));compte()},50)}
   if(h.startsWith('#copie=')){recoit(h.slice(7));act=true}
   if(act){history.replaceState(null,'',location.pathname);voitures().then(rend).catch(()=>{})}
   let id=location.hash.slice(1);try{id=decodeURIComponent(id)}catch{}
@@ -863,6 +926,7 @@ document.addEventListener('click',e=>{
   const k=e.target.closest('[data-comp]');if(k){bascule(k.dataset.comp);if(page==='comparer')comparer();return}
   if(e.target.closest('[data-filtres]')){filtres();return ouvre($('d-filtres'))}
   if(e.target.closest('#b-regl,[data-regl]')){reglages();return ouvre($('d-regl'))}
+  if(e.target.closest('[data-compte]')){const o=document.querySelector('dialog[open]'),d=$('d-compte');compte();if(!o)return ouvre(d);o.close();d.showModal();d.scrollTop=0;return}
   if(e.target.closest('[data-profil]')){const o=document.querySelector('dialog[open]'),d=$('d-profil');profil();if(!o)return ouvre(d);o.close();d.showModal();d.scrollTop=0;return}
   if(e.target.closest('[data-poids]')){poids();return ouvre($('d-note'))}
   if(e.target.closest('[data-vu]')){for(const [id,s] of Object.entries(S)){const m=D.maisons.find(x=>x.id===id);if(actif(s))R0[id]=m?repere(m):{...R0[id],x:1}}ecrit('repere',R0);changements();return}
@@ -880,6 +944,6 @@ addEventListener('hashchange',()=>{pas++;route()});
 $('b-regl').innerHTML=IC.regl;pas=1;nav();
 fetch('maisons.json?t='+Math.floor(Date.now()/6e5)).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;choix=choix.filter(id=>d.maisons.some(m=>m.id===id));if(F.tri==='route'&&!W)F.tri='score';
   const n=d.maisons.filter(m=>libre(m)&&neuve(m)).length,nl=d.maisons.filter(libre),na=nl.filter(flat).length;$('etat').textContent=`${nl.length-na} maisons${na?` et ${na} appartements`:''} disponibles${n?`, dont ${n} nouveauté${n>1?'s':''}`:''}.  Mis à jour le ${new Date(d.maj).toLocaleString('fr-BE',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}.`;
-  $('l-marche').hidden=false;route();fond();voitures().then(()=>{if(page==='liste'&&W)liste()}).catch(()=>{});
+  $('l-marche').hidden=false;route();fond();if(lit('nuage',null)||C.ok)chargeNuage().catch(()=>{});voitures().then(()=>{if(page==='liste'&&W)liste()}).catch(()=>{});
 }).catch(()=>{$('etat').textContent='Les annonces n’ont pas pu être chargées. Recharge la page.'});
 }

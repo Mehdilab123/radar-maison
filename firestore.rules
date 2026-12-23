@@ -1,0 +1,70 @@
+rules_version = '2';
+/* Règles de la base Firestore. À recopier dans la console Firebase après chaque changement.
+   users/{uid}            : privé, lu et écrit par son seul propriétaire (profil, crédit, lieu de travail…)
+   listes/{uid}           : la liste de suivi de cette personne et ses membres
+   listes/{uid}/suivi/{…} : un bien suivi, lu et écrit par les membres de la liste
+   invitations/{code}     : lien d'invitation, valable 7 jours et une seule fois */
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function connecte() { return request.auth != null; }
+    function moi() { return request.auth.uid; }
+
+    match /users/{uid} {
+      allow read, delete: if connecte() && moi() == uid;
+      allow create, update: if connecte() && moi() == uid
+        && request.resource.data.keys().hasOnly(['liste', 'profil', 'credit', 'travail', 'poids', 'recherches', 'agences', 'nom', 'langue', 'comparer']);
+    }
+
+    match /listes/{liste} {
+      function avant() { return resource.data.membres; }
+      function apres() { return request.resource.data.membres; }
+      function touche(l) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(l); }
+      function nomOk() { return apres()[moi()] is string && apres()[moi()].size() <= 40; }
+      function invite(code) { return get(/databases/$(database)/documents/invitations/$(code)).data; }
+      /* Le propriétaire retire quelqu'un ou change son propre nom. */
+      function gere() {
+        return moi() == liste && touche(['membres']) && nomOk()
+          && apres().diff(avant()).addedKeys().size() == 0
+          && apres().diff(avant()).changedKeys().hasOnly([moi()]);
+      }
+      /* Un membre s'en va. */
+      function part() {
+        return moi() != liste && moi() in avant() && !(moi() in apres()) && touche(['membres'])
+          && apres().diff(avant()).affectedKeys().hasOnly([moi()]);
+      }
+      /* Quelqu'un entre avec une invitation valable, supprimée dans la même écriture. */
+      function rejoint() {
+        return !(moi() in avant()) && touche(['membres', 'code']) && nomOk() && apres().size() <= 10
+          && apres().diff(avant()).affectedKeys().hasOnly([moi()])
+          && request.resource.data.code is string
+          && invite(request.resource.data.code).liste == liste
+          && invite(request.resource.data.code).fin > request.time
+          && !existsAfter(/databases/$(database)/documents/invitations/$(request.resource.data.code));
+      }
+      allow get: if connecte() && (moi() == liste || moi() in resource.data.membres);
+      allow create: if connecte() && moi() == liste && request.resource.data.keys().hasOnly(['membres'])
+        && apres().keys().hasOnly([moi()]) && nomOk();
+      allow update: if connecte() && (gere() || part() || rejoint());
+      allow delete: if connecte() && moi() == liste;
+
+      match /suivi/{annonce} {
+        function membre() { return connecte() && moi() in get(/databases/$(database)/documents/listes/$(liste)).data.membres; }
+        allow read, delete: if membre();
+        allow create, update: if membre() && annonce.matches('^[0-9a-f-]{36}$')
+          && request.resource.data.keys().hasOnly(['fav', 'st', 'visite', 'note', 'q', 'vis', 'ct', 'v', 'par', 'le'])
+          && request.resource.data.par == moi() && request.resource.data.le == request.time
+          && request.resource.data.get('note', '') is string && request.resource.data.get('note', '').size() <= 5000;
+      }
+    }
+
+    match /invitations/{code} {
+      allow get, delete: if connecte();
+      allow create: if connecte() && code.size() >= 20
+        && request.resource.data.keys().hasOnly(['liste', 'nom', 'fin'])
+        && request.resource.data.liste == moi()
+        && request.resource.data.nom is string && request.resource.data.nom.size() <= 40
+        && request.resource.data.fin is timestamp
+        && request.resource.data.fin < request.time + duration.value(8, 'd');
+    }
+  }
+}
