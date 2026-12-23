@@ -45,6 +45,10 @@ def charge():
 
 def ecrit(d):
     limite = (dt.date.today() - dt.timedelta(days=GARDE_JOURS)).isoformat()
+    # Les annonces parties gardent une ligne courte, pour la page « marché ».
+    for m in d["maisons"]:
+        if m["vu"] < limite and m.get("enligne") and m.get("fin"):
+            d.setdefault("archives", []).append({k: m[k] for k in ("id", "ville", "ins", "prix", "surface", "enligne", "fin") if m.get(k)})
     d["maisons"] = sorted((m for m in d["maisons"] if m["vu"] >= limite), key=lambda m: (m["vu"], m["score"]), reverse=True)
     d["maj"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     json.dump(d, open(DATA, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
@@ -230,8 +234,21 @@ def annonces(fichiers):
         if e is None:
             if m["id"] in demandes[:20 * len(fichiers)]:
                 m["dispo"] = "RETIREE"
+                m.setdefault("fin", dt.date.today().isoformat())
             continue
         m["dispo"] = "RETIREE" if e.get("deleted") else e.get("availability") or "AVAILABLE"
+        if m["dispo"] in ("RETIREE", "SOLD"):
+            m.setdefault("fin", dt.date.today().isoformat())
+        else:
+            m.pop("fin", None)
+        reg, en = e.get("regulation") or {}, e.get("energy") or {}
+        ino = {k: reg[c] for k, c in (("p", "floodPlotScore"), ("g", "floodBuildingScore")) if reg.get(c) in ("A", "B", "C", "D")}
+        if ino:
+            m["inond"] = ino
+        if en.get("kwhPerM2PerYear"):
+            m["kwh"] = round(en["kwhPerM2PerYear"])
+        if e.get("insCode"):
+            m["ins"] = e["insCode"]
         if e.get("providerCode"):
             m["source"] = e["providerCode"]
         if e.get("initialFetchTime"):  # première apparition de l'annonce sur Imino

@@ -12,3 +12,5 @@ Carte : [Leaflet](https://leafletjs.com) 1.9.4 (licence dans `leaflet/`), fonds 
 
 Recherche d'adresse : [Nominatim](https://operations.osmfoundation.org/policies/nominatim/), une requête par appui sur « Chercher », jamais pendant la frappe ni en lot.
 `widget-iphone.js` : widget pour l'app Scriptable, il lit `maisons.json`.
+
+Calculs faits dans `app.js`, avec leurs règles en commentaire : score d'inondation (le plus mauvais des scores connus), coût par mois (70 % de la consommation du PEB), repère d'offre, « ma note », marché. Ce sont des repères, pas des expertises.

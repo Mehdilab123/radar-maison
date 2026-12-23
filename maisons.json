@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-23T10:58:06Z",
+ "maj": "2026-12-23T11:14:37Z",
  "mail": "2026-12-22",
  "maisons": [
   {
@@ -73,7 +73,13 @@
     "PHARMACY": 1969,
     "HOSPITAL": 2692
    },
-   "source": "living-stone.be"
+   "source": "living-stone.be",
+   "inond": {
+    "p": "A",
+    "g": "A"
+   },
+   "kwh": 232,
+   "ins": "23002"
   },
   {
    "tier": "A",
@@ -152,7 +158,8 @@
     "HOSPITAL": 498,
     "TRAIN_STATION": 1121
    },
-   "source": "era.be"
+   "source": "era.be",
+   "ins": "41002"
   },
   {
    "tier": "A",
@@ -243,7 +250,9 @@
     "PARK": 1182,
     "CHILDCARE": 1619
    },
-   "source": "immomarc.be"
+   "source": "immomarc.be",
+   "kwh": 257,
+   "ins": "41048"
   },
   {
    "tier": "B",
@@ -318,7 +327,9 @@
     "HOSPITAL": 2670,
     "CHILDCARE": 2743
    },
-   "source": "century21.be"
+   "source": "century21.be",
+   "kwh": 295,
+   "ins": "23027"
   },
   {
    "tier": "A",
@@ -388,7 +399,13 @@
     "TRAIN_STATION": 665,
     "HOSPITAL": 725
    },
-   "source": "deimmobiliers.be"
+   "source": "deimmobiliers.be",
+   "inond": {
+    "p": "A",
+    "g": "A"
+   },
+   "kwh": 359,
+   "ins": "23027"
   },
   {
    "tier": "B",
@@ -466,7 +483,8 @@
     "TRAIN_STATION": 2414,
     "METRO_STATION": 4739
    },
-   "source": "era.be"
+   "source": "era.be",
+   "ins": "23025"
   },
   {
    "tier": "A",
@@ -541,7 +559,8 @@
     "SUPERMARKET": 709,
     "HOSPITAL": 7801
    },
-   "source": "immoteam.be"
+   "source": "immoteam.be",
+   "ins": "23044"
   },
   {
    "tier": "S",
@@ -635,7 +654,13 @@
     "HOSPITAL": 1065,
     "CHILDCARE": 2362
    },
-   "source": "immotijl.be"
+   "source": "immotijl.be",
+   "inond": {
+    "p": "A",
+    "g": "A"
+   },
+   "kwh": 288,
+   "ins": "41002"
   },
   {
    "tier": "A",
@@ -715,7 +740,8 @@
     "BAKERY": 581,
     "HOSPITAL": 3127
    },
-   "source": "edouard-realestate.be"
+   "source": "edouard-realestate.be",
+   "ins": "23003"
   },
   {
    "tier": "A",
@@ -833,7 +859,13 @@
     "TRAIN_STATION": 865,
     "HOSPITAL": 2920
    },
-   "source": "immosedar.be"
+   "source": "immosedar.be",
+   "inond": {
+    "p": "B",
+    "g": "A"
+   },
+   "kwh": 393,
+   "ins": "23027"
   },
   {
    "tier": "B",
@@ -915,7 +947,8 @@
     "CHILDCARE": 1706,
     "TRAIN_STATION": 1828
    },
-   "source": "era.be"
+   "source": "era.be",
+   "ins": "41002"
   },
   {
    "tier": "A",
@@ -984,7 +1017,8 @@
     "HOSPITAL": 1505,
     "METRO_STATION": 3228
    },
-   "source": "centralimmo.be"
+   "source": "centralimmo.be",
+   "ins": "23002"
   },
   {
    "tier": "N",
@@ -1055,7 +1089,9 @@
     "TRAIN_STATION": 1506,
     "BAKERY": 1529
    },
-   "source": "derick.be"
+   "source": "derick.be",
+   "kwh": 236,
+   "ins": "41002"
   },
   {
    "tier": "A",
@@ -1142,7 +1178,13 @@
     "HOSPITAL": 1560,
     "CHILDCARE": 2608
    },
-   "source": "verrassendvastgoed.be"
+   "source": "verrassendvastgoed.be",
+   "inond": {
+    "p": "A",
+    "g": "A"
+   },
+   "kwh": 108,
+   "ins": "41034"
   },
   {
    "tier": "N",
@@ -1221,7 +1263,13 @@
     "SUPERMARKET": 1451,
     "HOSPITAL": 2563
    },
-   "source": "immotijl.be"
+   "source": "immotijl.be",
+   "inond": {
+    "p": "C",
+    "g": "B"
+   },
+   "kwh": 217,
+   "ins": "41082"
   },
   {
    "tier": "A",
@@ -1298,7 +1346,13 @@
     "CHILDCARE": 1290,
     "TRAIN_STATION": 2243
    },
-   "source": "immolierman.be"
+   "source": "immolierman.be",
+   "inond": {
+    "p": "A",
+    "g": "A"
+   },
+   "kwh": 328,
+   "ins": "41002"
   },
   {
    "tier": "N",
@@ -1363,7 +1417,9 @@
     "HOSPITAL": 3750,
     "METRO_STATION": 3980
    },
-   "source": "liekensvastgoed.be"
+   "source": "liekensvastgoed.be",
+   "kwh": 189,
+   "ins": "23094"
   },
   {
    "tier": "A",
@@ -1481,7 +1537,9 @@
     "HOSPITAL": 1222,
     "CHILDCARE": 2226
    },
-   "source": "century21.be"
+   "source": "century21.be",
+   "kwh": 351,
+   "ins": "41034"
   },
   {
    "tier": "N",
@@ -1538,7 +1596,8 @@
     "CHILDCARE": 2457,
     "HOSPITAL": 5409
    },
-   "source": "era.be"
+   "source": "era.be",
+   "ins": "23016"
   },
   {
    "tier": "A",
@@ -1613,7 +1672,13 @@
     "BAKERY": 2838,
     "HOSPITAL": 9188
    },
-   "source": "immostad.com"
+   "source": "immostad.com",
+   "inond": {
+    "p": "D",
+    "g": "D"
+   },
+   "kwh": 249,
+   "ins": "23044"
   },
   {
    "tier": "A",
@@ -1682,7 +1747,9 @@
     "BAKERY": 1275,
     "CHILDCARE": 2691
    },
-   "source": "woonservice.be"
+   "source": "woonservice.be",
+   "kwh": 228,
+   "ins": "41002"
   },
   {
    "tier": "N",
@@ -1736,7 +1803,9 @@
     "METRO_STATION": 2552,
     "HOSPITAL": 3192
    },
-   "source": "immo-anderlecht.be"
+   "source": "immo-anderlecht.be",
+   "kwh": 206,
+   "ins": "23077"
   },
   {
    "tier": "N",
@@ -1799,7 +1868,9 @@
     "CHILDCARE": 620,
     "TRAIN_STATION": 1189
    },
-   "source": "immo-anderlecht.be"
+   "source": "immo-anderlecht.be",
+   "kwh": 201,
+   "ins": "21001"
   },
   {
    "tier": "A",
@@ -1868,7 +1939,9 @@
     "HOSPITAL": 622,
     "TRAIN_STATION": 954
    },
-   "source": "woonservice.be"
+   "source": "woonservice.be",
+   "kwh": 259,
+   "ins": "41002"
   },
   {
    "tier": "A",
@@ -1949,7 +2022,13 @@
     "CHILDCARE": 932,
     "TRAIN_STATION": 1032
    },
-   "source": "immolierman.be"
+   "source": "immolierman.be",
+   "inond": {
+    "p": "A",
+    "g": "A"
+   },
+   "kwh": 154,
+   "ins": "41002"
   },
   {
    "tier": "B",
@@ -2024,7 +2103,9 @@
     "TRAIN_STATION": 1362,
     "CHILDCARE": 1512
    },
-   "source": "century21.be"
+   "source": "century21.be",
+   "kwh": 171,
+   "ins": "41048"
   },
   {
    "tier": "B",
@@ -2102,7 +2183,9 @@
     "TRAIN_STATION": 7707,
     "HOSPITAL": 8635
    },
-   "source": "century21.be"
+   "source": "century21.be",
+   "kwh": 217,
+   "ins": "23024"
   },
   {
    "tier": "C",
@@ -2160,7 +2243,9 @@
     "HOSPITAL": 7766,
     "TRAIN_STATION": 8226
    },
-   "source": "century21.be"
+   "source": "century21.be",
+   "kwh": 328,
+   "ins": "23024"
   },
   {
    "tier": "N",
@@ -2227,7 +2312,8 @@
     "BAKERY": 1813,
     "HOSPITAL": 5053
    },
-   "source": "era.be"
+   "source": "era.be",
+   "ins": "42011"
   },
   {
    "tier": "A",
@@ -2309,7 +2395,8 @@
     "BAKERY": 806,
     "CHILDCARE": 2366
    },
-   "source": "era.be"
+   "source": "era.be",
+   "ins": "41002"
   },
   {
    "tier": "S",
@@ -2396,7 +2483,8 @@
     "CHILDCARE": 2259,
     "HOSPITAL": 2604
    },
-   "source": "era.be"
+   "source": "era.be",
+   "ins": "41002"
   },
   {
    "tier": "A",
@@ -2465,7 +2553,8 @@
     "https://kompasvastgoed.be/images/properties/4b42436f-7421-4591-896f-199412ea16ca/53252541-524d-4cfb-9c75-f374208255fb.jpg?w=1080",
     "https://kompasvastgoed.be/images/properties/4b42436f-7421-4591-896f-199412ea16ca/747e4a51-6c2a-4df1-896c-f1a7b98d5ea4.jpg?w=1080",
     "https://kompasvastgoed.be/images/properties/4b42436f-7421-4591-896f-199412ea16ca/cd904314-c3c4-429e-a931-b9a438080693.jpg?w=1080"
-   ]
+   ],
+   "ins": "41048"
   },
   {
    "tier": "A",
@@ -2528,7 +2617,9 @@
     "https://dewinne.be/files/estate-images/81440680_9438cec0ad0141959718dcf98d950ae8.jpg",
     "https://dewinne.be/files/estate-images/81180535_95591411-64e0-40a9-9a37-9e8b9ea82484_Picture_2709.jpg"
    ],
-   "terrain": "222 m²"
+   "terrain": "222 m²",
+   "kwh": 235,
+   "ins": "41002"
   },
   {
    "tier": "A",
@@ -2583,7 +2674,8 @@
     "METRO_STATION": 3487,
     "HOSPITAL": 3645
    },
-   "source": "weinvest.be"
+   "source": "weinvest.be",
+   "ins": "23077"
   },
   {
    "tier": "A",
@@ -2647,7 +2739,13 @@
     "HOSPITAL": 1018,
     "CHILDCARE": 1039
    },
-   "source": "immolierman.be"
+   "source": "immolierman.be",
+   "inond": {
+    "p": "A",
+    "g": "A"
+   },
+   "kwh": 278,
+   "ins": "41002"
   },
   {
    "tier": "N",
@@ -2722,7 +2820,8 @@
     "https://kompasvastgoed.be/images/properties/735b79b3-6815-4909-8b00-84a338327a32/5b62a63e-8269-4020-879f-00b1d6041d13.jpg?w=1080",
     "https://kompasvastgoed.be/images/properties/735b79b3-6815-4909-8b00-84a338327a32/0bd55f46-d484-47c8-8700-be46325d2beb.jpg?w=1080",
     "https://kompasvastgoed.be/images/properties/735b79b3-6815-4909-8b00-84a338327a32/7002925d-c1bf-4dfa-924e-8b7e9ad3f377.jpg?w=1080"
-   ]
+   ],
+   "ins": "41002"
   },
   {
    "tier": "A",
@@ -2781,7 +2880,8 @@
     "HOSPITAL": 1402,
     "TRAIN_STATION": 1546
    },
-   "source": "weinvest.be"
+   "source": "weinvest.be",
+   "ins": "25105"
   },
   {
    "tier": "A",
@@ -2862,7 +2962,8 @@
     "BAKERY": 865,
     "CHILDCARE": 2337
    },
-   "source": "era.be"
+   "source": "era.be",
+   "ins": "41002"
   },
   {
    "tier": "A",
@@ -2960,7 +3061,8 @@
     "METRO_STATION": 2049,
     "TRAIN_STATION": 3736
    },
-   "source": "vmv-vastgoed.be"
+   "source": "vmv-vastgoed.be",
+   "ins": "23025"
   },
   {
    "tier": "A",
@@ -3026,7 +3128,8 @@
     "HOSPITAL": 889,
     "CHILDCARE": 1897
    },
-   "source": "imtek-realestate.be"
+   "source": "imtek-realestate.be",
+   "ins": "41034"
   },
   {
    "tier": "N",
@@ -3104,7 +3207,9 @@
     "https://dewinne.be/files/estate-images/81804448_f92251de35c24a98914bd426a71183f8.jpg",
     "https://dewinne.be/files/estate-images/81804431_05afaf19fd8f4875bc47c91c59325958.jpg"
    ],
-   "terrain": "314 m²"
+   "terrain": "314 m²",
+   "kwh": 364,
+   "ins": "41002"
   },
   {
    "tier": "B",
@@ -3169,7 +3274,13 @@
     "https://sertijn.be/wp-content/uploads/2024/07/bakkerstraat5Dendermonde12.jpg",
     "https://sertijn.be/wp-content/uploads/2024/07/bakkerstraat5Dendermonde10.jpg",
     "https://sertijn.be/wp-content/uploads/2024/07/bakkerstraat5Dendermonde08.jpg"
-   ]
+   ],
+   "inond": {
+    "p": "D",
+    "g": "D"
+   },
+   "kwh": 397,
+   "ins": "42011"
   },
   {
    "tier": "B",
@@ -3223,7 +3334,8 @@
     "PHARMACY": 1770,
     "HOSPITAL": 4593
    },
-   "source": "immoquartier.be"
+   "source": "immoquartier.be",
+   "ins": "23003"
   },
   {
    "tier": "B",
@@ -3289,7 +3401,13 @@
     "TRAIN_STATION": 3962,
     "HOSPITAL": 3983
    },
-   "source": "immotijl.be"
+   "source": "immotijl.be",
+   "inond": {
+    "p": "B",
+    "g": "B"
+   },
+   "kwh": 378,
+   "ins": "41002"
   },
   {
    "tier": "C",
@@ -3348,7 +3466,8 @@
     "TRAIN_STATION": 4551,
     "HOSPITAL": 8125
    },
-   "source": "era.be"
+   "source": "era.be",
+   "ins": "41024"
   },
   {
    "tier": "S",
@@ -3427,7 +3546,12 @@
     "BAKERY": 2870,
     "HOSPITAL": 9013
    },
-   "source": "immohooge.be"
+   "source": "immohooge.be",
+   "inond": {
+    "p": "B",
+    "g": "B"
+   },
+   "ins": "41048"
   },
   {
    "tier": "A",
@@ -3497,7 +3621,13 @@
     "SUPERMARKET": 501,
     "TRAIN_STATION": 1076
    },
-   "source": "immolierman.be"
+   "source": "immolierman.be",
+   "inond": {
+    "p": "A",
+    "g": "A"
+   },
+   "kwh": 193,
+   "ins": "41002"
   },
   {
    "tier": "A",
@@ -3584,7 +3714,9 @@
     "CHILDCARE": 1097,
     "HOSPITAL": 1156
    },
-   "source": "vastima.be"
+   "source": "vastima.be",
+   "kwh": 186,
+   "ins": "41002"
   },
   {
    "tier": "B",
@@ -3668,7 +3800,12 @@
     "BAKERY": 516,
     "PARK": 1243
    },
-   "source": "localsvastgoed.be"
+   "source": "localsvastgoed.be",
+   "inond": {
+    "p": "A",
+    "g": "A"
+   },
+   "ins": "41048"
   },
   {
    "tier": "A",
@@ -3745,7 +3882,9 @@
     "BAKERY": 836,
     "CHILDCARE": 2376
    },
-   "source": "vastima.be"
+   "source": "vastima.be",
+   "kwh": 234,
+   "ins": "41002"
   },
   {
    "tier": "B",
@@ -3865,7 +4004,13 @@
     "CHILDCARE": 1571,
     "HOSPITAL": 4148
    },
-   "source": "immo-optima.be"
+   "source": "immo-optima.be",
+   "inond": {
+    "p": "B",
+    "g": "B"
+   },
+   "kwh": 274,
+   "ins": "42011"
   },
   {
    "tier": "B",
@@ -3944,7 +4089,12 @@
     "TRAIN_STATION": 952,
     "CHILDCARE": 1066
    },
-   "source": "immohooge.be"
+   "source": "immohooge.be",
+   "inond": {
+    "p": "C",
+    "g": "C"
+   },
+   "ins": "41048"
   },
   {
    "tier": "C",
@@ -4010,7 +4160,8 @@
     "TRAIN_STATION": 4101,
     "HOSPITAL": 7685
    },
-   "source": "caron-realestate.be"
+   "source": "caron-realestate.be",
+   "ins": "41024"
   },
   {
    "tier": "S",
@@ -4104,7 +4255,12 @@
     "TRAIN_STATION": 1386,
     "HOSPITAL": 6213
    },
-   "source": "ds-vastgoed.be"
+   "source": "ds-vastgoed.be",
+   "inond": {
+    "p": "A",
+    "g": "A"
+   },
+   "ins": "42004"
   },
   {
    "tier": "S",
@@ -4180,7 +4336,9 @@
     "CHILDCARE": 2896,
     "HOSPITAL": 5272
    },
-   "source": "topo-immo.be"
+   "source": "topo-immo.be",
+   "kwh": 196,
+   "ins": "41011"
   },
   {
    "tier": "A",
@@ -4255,7 +4413,9 @@
     "SUPERMARKET": 588,
     "TRAIN_STATION": 1089
    },
-   "source": "woonservice.be"
+   "source": "woonservice.be",
+   "kwh": 168,
+   "ins": "41002"
   },
   {
    "tier": "N",
