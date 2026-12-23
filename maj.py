@@ -220,6 +220,75 @@ def ids():
         print(json.dumps(l[i:i + 20]))
 
 
+CUISINE = {"EQUIPPED": "équipée", "SUPER_EQUIPPED": "très équipée", "HYPER_EQUIPPED": "très équipée", "SEMI_EQUIPPED": "semi-équipée", "NOT_EQUIPPED": "non équipée", "INSTALLED": "installée"}
+
+
+def equipement(e):
+    """Les champs de l'annonce que le mail ne reprend pas, en mots courts."""
+    a, p, su, re_ = e.get("amenities") or {}, e.get("rooms") or {}, e.get("surface") or {}, e.get("regulation") or {}
+    o = {}
+    for k, v in (("sdb", p.get("numberOfBathrooms") or p.get("numberOfWashrooms")), ("wc", p.get("numberOfToilets")), ("etages", e.get("numberOfFloors")),
+                 ("facades", e.get("numberOfFrontages")), ("annee", e.get("constructionYear")), ("renove", e.get("renovationYear")),
+                 ("terrasse", su.get("terrace")), ("jardin", su.get("garden")), ("front", su.get("plotFront"))):
+        if isinstance(v, (int, float)) and v > 0:
+            o[k] = round(v, 1) if k == "front" else round(v)
+    if CUISINE.get(a.get("kitchenType")):
+        o["cuisine"] = CUISINE[a["kitchenType"]]
+    for k, v in (("cave", a.get("hasCellar")), ("solaire", a.get("hasSolarPanels")), ("clim", a.get("hasAirConditioning")),
+                 ("permis", re_.get("buildingPermit")), ("preemption", re_.get("preemptionRight")), ("protege", re_.get("protectedHeritage"))):
+        if v is True:
+            o[k] = True
+    return o
+
+
+# Ce que le texte de l'annonce affirme, en néerlandais, français ou anglais. Seul le constat est gardé, jamais le texte de l'agence.
+DITS = [
+    ("Libre à l'acte", r"vrij bij (de )?akte|beschikbaar bij akte|libre à l.acte|available (at|upon) deed|onmiddellijk (vrij|beschikbaar)|libre immédiatement"),
+    ("Louée actuellement", r"momenteel verhuurd|thans verhuurd|is verhuurd|actuellement louée?|currently (rented|let)"),
+    ("Toit rénové", r"(vernieuwd|nieuw|gerenoveerd|recent)e? dak\b|dak (werd|is|volledig)? ?(recent )?(vernieuwd|gerenoveerd)|toiture (neuve|rénovée|refaite)|new roof"),
+    ("Toit isolé", r"dakisolatie|geïsoleerd dak|dak (is |werd )?geïsoleerd|isolatie (van het |in het )?dak|toiture isolée|toit isolé|roof insulation|insulated roof"),
+    ("Façade isolée", r"gevelisolatie|geïsoleerde gevel|spouwmuurisolatie|isolation (de )?(la )?façade|façade isolée"),
+    ("Chaudière à condensation", r"condensatieketel|condenserende|chaudière (gaz )?à condensation|condensing boiler"),
+    ("Chaudière récente", r"(nieuwe|recente|vernieuwde) (gas|verwarmings|condensatie|cv.?)?-?ketel|chaudière (récente|neuve)|new boiler"),
+    ("Pompe à chaleur", r"warmtepomp|pompe à chaleur|heat pump"),
+    ("Panneaux solaires", r"zonnepane|zonneboiler|panneaux (solaires|photovoltaïques)|solar panel"),
+    ("Borne de recharge", r"laadpaal|laadpunt|borne de recharge|charging (point|station)"),
+    ("Citerne d'eau de pluie", r"regenwaterput|regenput|citerne d.eau|rainwater"),
+    ("Adoucisseur d'eau", r"waterverzachter|adoucisseur"),
+    ("Volets", r"rolluik|\bvolets?\b|roller shutter"),
+    ("Alarme", r"alarmsysteem|alarminstallatie|système d.alarme|alarm system"),
+    ("Grenier aménageable", r"zolder[^.]{0,60}(in te richten|mogelijkheid|inricht|potentieel|omgevormd|uitbreid)|grenier aménageable|convertible attic"),
+    ("Buanderie", r"wasplaats|wasruimte|buanderie|laundry room"),
+    ("Bureau", r"\b(thuis)?bureau(ruimte)?\b|home office"),
+    ("Véranda", r"\bveranda\b|véranda"),
+    ("Accès par l'arrière", r"achterom|toegang (langs|via) (de )?achter|achteruitgang|accès (par |à )l.arrière|rear access"),
+    ("Rue calme", r"(rustige|verkeersluwe) (straat|buurt|ligging|woonwijk|omgeving|wijk)|rustig gelegen|rue calme|quartier calme|quiet (street|area|neighbou?rhood)"),
+    ("À rafraîchir ou rénover", r"te renoveren|op te frissen|opfrissing|renovatieproject|te moderniseren|renoveren naar|à rénover|à rafraîchir|to renovate|in need of renovation"),
+    ("Entièrement rénovée", r"(volledig|totaal|grondig|instapklare?)[^.]{0,15}gerenoveerd|entièrement rénovée|fully renovated"),
+    ("Prête à habiter", r"instapklaar|instapklare|prête? à emménager|clé sur porte|move-in ready"),
+    ("Vente en ligne ou par enchères", r"\bbiddit\b|openbare verkoop|online (bieding|verkoop|biedingen)|vente publique|enchères"),
+]
+NEGATION = re.compile(r"\b(geen|niet|zonder|pas de|sans|no|not|without)\b[^.,;]{0,25}$", re.I)
+
+
+def dits_annonce(e):
+    import html
+    d = e.get("description") or {}
+    t = next((d[k] for k in ("nl", "fr", "en") if d.get(k)), "")
+    t = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", t)))
+    o = []
+    for nom, motif in DITS:
+        for x in re.finditer(motif, t, re.I):
+            if not NEGATION.search(t[:x.start()][-40:]):
+                o.append(nom)
+                break
+    if "Chaudière à condensation" in o and "Chaudière récente" in o:
+        o.remove("Chaudière à condensation")
+    if "Entièrement rénovée" in o and "À rafraîchir ou rénover" in o:
+        o.remove("Entièrement rénovée")
+    return o
+
+
 def annonces(fichiers):
     """Les ids demandés sont ceux de la commande ids. Une annonce absente de la réponse est retirée."""
     d, vus = charge(), {}
@@ -247,6 +316,11 @@ def annonces(fichiers):
             m["inond"] = ino
         if en.get("kwhPerM2PerYear"):
             m["kwh"] = round(en["kwhPerM2PerYear"])
+        eq, dits = equipement(e), dits_annonce(e)
+        if eq:
+            m["eq"] = eq
+        if dits:
+            m["dits"] = dits
         if e.get("insCode"):
             m["ins"] = e["insCode"]
         if e.get("providerCode"):

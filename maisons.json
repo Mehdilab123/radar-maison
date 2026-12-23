@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-23T11:14:37Z",
+ "maj": "2026-12-23T11:44:29Z",
  "mail": "2026-12-22",
  "maisons": [
   {
@@ -79,7 +79,17 @@
     "g": "A"
    },
    "kwh": 232,
-   "ins": "23002"
+   "ins": "23002",
+   "eq": {
+    "sdb": 1,
+    "facades": 2,
+    "annee": 1933,
+    "renove": 2004
+   },
+   "dits": [
+    "Toit isolé",
+    "Bureau"
+   ]
   },
   {
    "tier": "A",
@@ -159,7 +169,13 @@
     "TRAIN_STATION": 1121
    },
    "source": "era.be",
-   "ins": "41002"
+   "ins": "41002",
+   "eq": {
+    "sdb": 1
+   },
+   "dits": [
+    "Volets"
+   ]
   },
   {
    "tier": "A",
@@ -252,7 +268,11 @@
    },
    "source": "immomarc.be",
    "kwh": 257,
-   "ins": "41048"
+   "ins": "41048",
+   "dits": [
+    "Panneaux solaires",
+    "Prête à habiter"
+   ]
   },
   {
    "tier": "B",
@@ -329,7 +349,16 @@
    },
    "source": "century21.be",
    "kwh": 295,
-   "ins": "23027"
+   "ins": "23027",
+   "eq": {
+    "sdb": 1,
+    "cave": true
+   },
+   "dits": [
+    "Toit isolé",
+    "Buanderie",
+    "Rue calme"
+   ]
   },
   {
    "tier": "A",
@@ -405,7 +434,20 @@
     "g": "A"
    },
    "kwh": 359,
-   "ins": "23027"
+   "ins": "23027",
+   "eq": {
+    "sdb": 1,
+    "wc": 1,
+    "etages": 2,
+    "annee": 1930,
+    "renove": 1998,
+    "cave": true,
+    "permis": true
+   },
+   "dits": [
+    "Louée actuellement",
+    "Buanderie"
+   ]
   },
   {
    "tier": "B",
@@ -484,7 +526,10 @@
     "METRO_STATION": 4739
    },
    "source": "era.be",
-   "ins": "23025"
+   "ins": "23025",
+   "eq": {
+    "sdb": 1
+   }
   },
   {
    "tier": "A",
@@ -560,7 +605,18 @@
     "HOSPITAL": 7801
    },
    "source": "immoteam.be",
-   "ins": "23044"
+   "ins": "23044",
+   "eq": {
+    "sdb": 1,
+    "wc": 1,
+    "facades": 2,
+    "renove": 2026,
+    "cuisine": "équipée",
+    "permis": true
+   },
+   "dits": [
+    "Entièrement rénovée"
+   ]
   },
   {
    "tier": "S",
@@ -660,7 +716,17 @@
     "g": "A"
    },
    "kwh": 288,
-   "ins": "41002"
+   "ins": "41002",
+   "eq": {
+    "sdb": 1,
+    "wc": 2,
+    "annee": 1961,
+    "permis": true
+   },
+   "dits": [
+    "Bureau",
+    "À rafraîchir ou rénover"
+   ]
   },
   {
    "tier": "A",
@@ -741,7 +807,19 @@
     "HOSPITAL": 3127
    },
    "source": "edouard-realestate.be",
-   "ins": "23003"
+   "ins": "23003",
+   "eq": {
+    "sdb": 2,
+    "wc": 3,
+    "etages": 2,
+    "annee": 1969,
+    "jardin": 20,
+    "cave": true
+   },
+   "dits": [
+    "Louée actuellement",
+    "Toit rénové"
+   ]
   },
   {
    "tier": "A",
@@ -865,7 +943,15 @@
     "g": "A"
    },
    "kwh": 393,
-   "ins": "23027"
+   "ins": "23027",
+   "eq": {
+    "sdb": 1,
+    "annee": 1930
+   },
+   "dits": [
+    "Rue calme",
+    "À rafraîchir ou rénover"
+   ]
   },
   {
    "tier": "B",
@@ -948,7 +1034,14 @@
     "TRAIN_STATION": 1828
    },
    "source": "era.be",
-   "ins": "41002"
+   "ins": "41002",
+   "eq": {
+    "sdb": 1
+   },
+   "dits": [
+    "Louée actuellement",
+    "Pompe à chaleur"
+   ]
   },
   {
    "tier": "A",
@@ -1018,7 +1111,10 @@
     "METRO_STATION": 3228
    },
    "source": "centralimmo.be",
-   "ins": "23002"
+   "ins": "23002",
+   "eq": {
+    "sdb": 1
+   }
   },
   {
    "tier": "N",
@@ -1091,7 +1187,15 @@
    },
    "source": "derick.be",
    "kwh": 236,
-   "ins": "41002"
+   "ins": "41002",
+   "eq": {
+    "sdb": 1
+   },
+   "dits": [
+    "Volets",
+    "Grenier aménageable",
+    "Buanderie"
+   ]
   },
   {
    "tier": "A",
@@ -1184,7 +1288,22 @@
     "g": "A"
    },
    "kwh": 108,
-   "ins": "41034"
+   "ins": "41034",
+   "eq": {
+    "sdb": 9,
+    "wc": 2,
+    "facades": 2,
+    "renove": 2013,
+    "terrasse": 22,
+    "cuisine": "équipée",
+    "cave": true
+   },
+   "dits": [
+    "Louée actuellement",
+    "Rue calme",
+    "Entièrement rénovée",
+    "Prête à habiter"
+   ]
   },
   {
    "tier": "N",
@@ -1269,7 +1388,18 @@
     "g": "B"
    },
    "kwh": 217,
-   "ins": "41082"
+   "ins": "41082",
+   "eq": {
+    "sdb": 2,
+    "wc": 2,
+    "annee": 1935,
+    "cave": true,
+    "solaire": true
+   },
+   "dits": [
+    "Grenier aménageable",
+    "Véranda"
+   ]
   },
   {
    "tier": "A",
@@ -1352,7 +1482,21 @@
     "g": "A"
    },
    "kwh": 328,
-   "ins": "41002"
+   "ins": "41002",
+   "eq": {
+    "sdb": 1,
+    "wc": 2,
+    "etages": 3,
+    "annee": 1967,
+    "cuisine": "équipée",
+    "permis": true,
+    "preemption": true
+   },
+   "dits": [
+    "Grenier aménageable",
+    "Buanderie",
+    "Véranda"
+   ]
   },
   {
    "tier": "N",
@@ -1419,7 +1563,13 @@
    },
    "source": "liekensvastgoed.be",
    "kwh": 189,
-   "ins": "23094"
+   "ins": "23094",
+   "eq": {
+    "sdb": 1,
+    "wc": 2,
+    "etages": 4,
+    "facades": 2
+   }
   },
   {
    "tier": "A",
@@ -1539,7 +1689,16 @@
    },
    "source": "century21.be",
    "kwh": 351,
-   "ins": "41034"
+   "ins": "41034",
+   "eq": {
+    "annee": 1918,
+    "cave": true
+   },
+   "dits": [
+    "Toit rénové",
+    "Buanderie",
+    "Rue calme"
+   ]
   },
   {
    "tier": "N",
@@ -1597,7 +1756,10 @@
     "HOSPITAL": 5409
    },
    "source": "era.be",
-   "ins": "23016"
+   "ins": "23016",
+   "eq": {
+    "sdb": 1
+   }
   },
   {
    "tier": "A",
@@ -1678,7 +1840,13 @@
     "g": "D"
    },
    "kwh": 249,
-   "ins": "23044"
+   "ins": "23044",
+   "eq": {
+    "sdb": 1,
+    "annee": 1959,
+    "cave": true,
+    "permis": true
+   }
   },
   {
    "tier": "A",
@@ -1749,7 +1917,17 @@
    },
    "source": "woonservice.be",
    "kwh": 228,
-   "ins": "41002"
+   "ins": "41002",
+   "eq": {
+    "sdb": 1,
+    "facades": 2
+   },
+   "dits": [
+    "Pompe à chaleur",
+    "Grenier aménageable",
+    "Bureau",
+    "Prête à habiter"
+   ]
   },
   {
    "tier": "N",
@@ -1805,7 +1983,15 @@
    },
    "source": "immo-anderlecht.be",
    "kwh": 206,
-   "ins": "23077"
+   "ins": "23077",
+   "eq": {
+    "sdb": 1,
+    "cuisine": "semi-équipée"
+   },
+   "dits": [
+    "Buanderie",
+    "Bureau"
+   ]
   },
   {
    "tier": "N",
@@ -1870,7 +2056,14 @@
    },
    "source": "immo-anderlecht.be",
    "kwh": 201,
-   "ins": "21001"
+   "ins": "21001",
+   "eq": {
+    "sdb": 2,
+    "cuisine": "équipée"
+   },
+   "dits": [
+    "Panneaux solaires"
+   ]
   },
   {
    "tier": "A",
@@ -1941,7 +2134,17 @@
    },
    "source": "woonservice.be",
    "kwh": 259,
-   "ins": "41002"
+   "ins": "41002",
+   "eq": {
+    "sdb": 1,
+    "facades": 2
+   },
+   "dits": [
+    "Bureau",
+    "Véranda",
+    "Rue calme",
+    "Prête à habiter"
+   ]
   },
   {
    "tier": "A",
@@ -2028,7 +2231,19 @@
     "g": "A"
    },
    "kwh": 154,
-   "ins": "41002"
+   "ins": "41002",
+   "eq": {
+    "sdb": 1,
+    "wc": 2,
+    "annee": 1959,
+    "cuisine": "équipée",
+    "cave": true,
+    "solaire": true
+   },
+   "dits": [
+    "Panneaux solaires",
+    "Prête à habiter"
+   ]
   },
   {
    "tier": "B",
@@ -2105,7 +2320,18 @@
    },
    "source": "century21.be",
    "kwh": 171,
-   "ins": "41048"
+   "ins": "41048",
+   "eq": {
+    "sdb": 2,
+    "facades": 2,
+    "annee": 1958,
+    "jardin": 97,
+    "cave": true
+   },
+   "dits": [
+    "Rue calme",
+    "Prête à habiter"
+   ]
   },
   {
    "tier": "B",
@@ -2185,7 +2411,15 @@
    },
    "source": "century21.be",
    "kwh": 217,
-   "ins": "23024"
+   "ins": "23024",
+   "eq": {
+    "sdb": 2,
+    "annee": 1918,
+    "cave": true
+   },
+   "dits": [
+    "À rafraîchir ou rénover"
+   ]
   },
   {
    "tier": "C",
@@ -2245,7 +2479,15 @@
    },
    "source": "century21.be",
    "kwh": 328,
-   "ins": "23024"
+   "ins": "23024",
+   "eq": {
+    "sdb": 1,
+    "annee": 1940
+   },
+   "dits": [
+    "Louée actuellement",
+    "À rafraîchir ou rénover"
+   ]
   },
   {
    "tier": "N",
@@ -2313,7 +2555,10 @@
     "HOSPITAL": 5053
    },
    "source": "era.be",
-   "ins": "42011"
+   "ins": "42011",
+   "eq": {
+    "sdb": 1
+   }
   },
   {
    "tier": "A",
@@ -2396,7 +2641,16 @@
     "CHILDCARE": 2366
    },
    "source": "era.be",
-   "ins": "41002"
+   "ins": "41002",
+   "eq": {
+    "sdb": 1
+   },
+   "dits": [
+    "Toit isolé",
+    "Buanderie",
+    "Bureau",
+    "Rue calme"
+   ]
   },
   {
    "tier": "S",
@@ -2484,7 +2738,10 @@
     "HOSPITAL": 2604
    },
    "source": "era.be",
-   "ins": "41002"
+   "ins": "41002",
+   "eq": {
+    "sdb": 1
+   }
   },
   {
    "tier": "A",
@@ -2554,7 +2811,10 @@
     "https://kompasvastgoed.be/images/properties/4b42436f-7421-4591-896f-199412ea16ca/747e4a51-6c2a-4df1-896c-f1a7b98d5ea4.jpg?w=1080",
     "https://kompasvastgoed.be/images/properties/4b42436f-7421-4591-896f-199412ea16ca/cd904314-c3c4-429e-a931-b9a438080693.jpg?w=1080"
    ],
-   "ins": "41048"
+   "ins": "41048",
+   "eq": {
+    "sdb": 2
+   }
   },
   {
    "tier": "A",
@@ -2619,7 +2879,15 @@
    ],
    "terrain": "222 m²",
    "kwh": 235,
-   "ins": "41002"
+   "ins": "41002",
+   "eq": {
+    "sdb": 1,
+    "annee": 2000
+   },
+   "dits": [
+    "Buanderie",
+    "Bureau"
+   ]
   },
   {
    "tier": "A",
@@ -2675,7 +2943,14 @@
     "HOSPITAL": 3645
    },
    "source": "weinvest.be",
-   "ins": "23077"
+   "ins": "23077",
+   "eq": {
+    "annee": 1957
+   },
+   "dits": [
+    "Entièrement rénovée",
+    "Prête à habiter"
+   ]
   },
   {
    "tier": "A",
@@ -2745,7 +3020,19 @@
     "g": "A"
    },
    "kwh": 278,
-   "ins": "41002"
+   "ins": "41002",
+   "eq": {
+    "sdb": 1,
+    "wc": 2,
+    "etages": 2,
+    "annee": 1924,
+    "cave": true,
+    "clim": true,
+    "permis": true
+   },
+   "dits": [
+    "Bureau"
+   ]
   },
   {
    "tier": "N",
@@ -2821,7 +3108,13 @@
     "https://kompasvastgoed.be/images/properties/735b79b3-6815-4909-8b00-84a338327a32/0bd55f46-d484-47c8-8700-be46325d2beb.jpg?w=1080",
     "https://kompasvastgoed.be/images/properties/735b79b3-6815-4909-8b00-84a338327a32/7002925d-c1bf-4dfa-924e-8b7e9ad3f377.jpg?w=1080"
    ],
-   "ins": "41002"
+   "ins": "41002",
+   "eq": {
+    "sdb": 1
+   },
+   "dits": [
+    "Bureau"
+   ]
   },
   {
    "tier": "A",
@@ -2881,7 +3174,16 @@
     "TRAIN_STATION": 1546
    },
    "source": "weinvest.be",
-   "ins": "25105"
+   "ins": "25105",
+   "eq": {
+    "annee": 1920
+   },
+   "dits": [
+    "Buanderie",
+    "Bureau",
+    "Véranda",
+    "Rue calme"
+   ]
   },
   {
    "tier": "A",
@@ -2963,7 +3265,14 @@
     "CHILDCARE": 2337
    },
    "source": "era.be",
-   "ins": "41002"
+   "ins": "41002",
+   "eq": {
+    "sdb": 1
+   },
+   "dits": [
+    "Chaudière à condensation",
+    "Prête à habiter"
+   ]
   },
   {
    "tier": "A",
@@ -3062,7 +3371,14 @@
     "TRAIN_STATION": 3736
    },
    "source": "vmv-vastgoed.be",
-   "ins": "23025"
+   "ins": "23025",
+   "eq": {
+    "sdb": 1
+   },
+   "dits": [
+    "Rue calme",
+    "Prête à habiter"
+   ]
   },
   {
    "tier": "A",
@@ -3129,7 +3445,10 @@
     "CHILDCARE": 1897
    },
    "source": "imtek-realestate.be",
-   "ins": "41034"
+   "ins": "41034",
+   "dits": [
+    "Entièrement rénovée"
+   ]
   },
   {
    "tier": "N",
@@ -3209,7 +3528,19 @@
    ],
    "terrain": "314 m²",
    "kwh": 364,
-   "ins": "41002"
+   "ins": "41002",
+   "eq": {
+    "sdb": 1,
+    "annee": 1986
+   },
+   "dits": [
+    "Toit rénové",
+    "Volets",
+    "Buanderie",
+    "Bureau",
+    "Rue calme",
+    "À rafraîchir ou rénover"
+   ]
   },
   {
    "tier": "B",
@@ -3280,7 +3611,19 @@
     "g": "D"
    },
    "kwh": 397,
-   "ins": "42011"
+   "ins": "42011",
+   "eq": {
+    "sdb": 1,
+    "wc": 2,
+    "etages": 2,
+    "facades": 3,
+    "annee": 1960,
+    "cuisine": "équipée"
+   },
+   "dits": [
+    "Véranda",
+    "Rue calme"
+   ]
   },
   {
    "tier": "B",
@@ -3335,7 +3678,17 @@
     "HOSPITAL": 4593
    },
    "source": "immoquartier.be",
-   "ins": "23003"
+   "ins": "23003",
+   "eq": {
+    "sdb": 1
+   },
+   "dits": [
+    "Panneaux solaires",
+    "Adoucisseur d'eau",
+    "Alarme",
+    "Bureau",
+    "Prête à habiter"
+   ]
   },
   {
    "tier": "B",
@@ -3407,7 +3760,16 @@
     "g": "B"
    },
    "kwh": 378,
-   "ins": "41002"
+   "ins": "41002",
+   "eq": {
+    "sdb": 1,
+    "wc": 2,
+    "cuisine": "équipée"
+   },
+   "dits": [
+    "Buanderie",
+    "Prête à habiter"
+   ]
   },
   {
    "tier": "C",
@@ -3467,7 +3829,15 @@
     "HOSPITAL": 8125
    },
    "source": "era.be",
-   "ins": "41024"
+   "ins": "41024",
+   "eq": {
+    "sdb": 1
+   },
+   "dits": [
+    "Pompe à chaleur",
+    "Panneaux solaires",
+    "Bureau"
+   ]
   },
   {
    "tier": "S",
@@ -3551,7 +3921,21 @@
     "p": "B",
     "g": "B"
    },
-   "ins": "41048"
+   "ins": "41048",
+   "eq": {
+    "sdb": 2,
+    "annee": 1974,
+    "terrasse": 30,
+    "jardin": 160,
+    "front": 7.5,
+    "permis": true,
+    "preemption": true
+   },
+   "dits": [
+    "Grenier aménageable",
+    "À rafraîchir ou rénover",
+    "Prête à habiter"
+   ]
   },
   {
    "tier": "A",
@@ -3627,7 +4011,16 @@
     "g": "A"
    },
    "kwh": 193,
-   "ins": "41002"
+   "ins": "41002",
+   "eq": {
+    "sdb": 1,
+    "wc": 1,
+    "etages": 2,
+    "solaire": true
+   },
+   "dits": [
+    "Panneaux solaires"
+   ]
   },
   {
    "tier": "A",
@@ -3716,7 +4109,18 @@
    },
    "source": "vastima.be",
    "kwh": 186,
-   "ins": "41002"
+   "ins": "41002",
+   "eq": {
+    "sdb": 1,
+    "wc": 1,
+    "facades": 2,
+    "cave": true,
+    "permis": true
+   },
+   "dits": [
+    "Bureau",
+    "Prête à habiter"
+   ]
   },
   {
    "tier": "B",
@@ -3805,7 +4209,18 @@
     "p": "A",
     "g": "A"
    },
-   "ins": "41048"
+   "ins": "41048",
+   "eq": {
+    "sdb": 1,
+    "facades": 3,
+    "annee": 1967,
+    "cuisine": "équipée",
+    "permis": true
+   },
+   "dits": [
+    "Véranda",
+    "Prête à habiter"
+   ]
   },
   {
    "tier": "A",
@@ -3884,7 +4299,14 @@
    },
    "source": "vastima.be",
    "kwh": 234,
-   "ins": "41002"
+   "ins": "41002",
+   "eq": {
+    "sdb": 1,
+    "permis": true
+   },
+   "dits": [
+    "Bureau"
+   ]
   },
   {
    "tier": "B",
@@ -4010,7 +4432,18 @@
     "g": "B"
    },
    "kwh": 274,
-   "ins": "42011"
+   "ins": "42011",
+   "eq": {
+    "sdb": 1,
+    "facades": 2,
+    "annee": 1811,
+    "renove": 2023,
+    "terrasse": 24,
+    "cuisine": "équipée"
+   },
+   "dits": [
+    "Prête à habiter"
+   ]
   },
   {
    "tier": "B",
@@ -4094,7 +4527,18 @@
     "p": "C",
     "g": "C"
    },
-   "ins": "41048"
+   "ins": "41048",
+   "eq": {
+    "sdb": 1,
+    "annee": 1940,
+    "terrasse": 5,
+    "front": 4.0,
+    "permis": true,
+    "protege": true
+   },
+   "dits": [
+    "Prête à habiter"
+   ]
   },
   {
    "tier": "C",
@@ -4161,7 +4605,14 @@
     "HOSPITAL": 7685
    },
    "source": "caron-realestate.be",
-   "ins": "41024"
+   "ins": "41024",
+   "eq": {
+    "sdb": 3,
+    "annee": 1980
+   },
+   "dits": [
+    "Buanderie"
+   ]
   },
   {
    "tier": "S",
@@ -4260,7 +4711,26 @@
     "p": "A",
     "g": "A"
    },
-   "ins": "42004"
+   "ins": "42004",
+   "eq": {
+    "sdb": 1,
+    "wc": 2,
+    "facades": 2,
+    "annee": 1986,
+    "solaire": true,
+    "clim": true,
+    "permis": true,
+    "preemption": true
+   },
+   "dits": [
+    "Toit isolé",
+    "Chaudière à condensation",
+    "Pompe à chaleur",
+    "Panneaux solaires",
+    "Volets",
+    "Buanderie",
+    "À rafraîchir ou rénover"
+   ]
   },
   {
    "tier": "S",
@@ -4338,7 +4808,16 @@
    },
    "source": "topo-immo.be",
    "kwh": 196,
-   "ins": "41011"
+   "ins": "41011",
+   "eq": {
+    "sdb": 1,
+    "facades": 2,
+    "annee": 1960,
+    "front": 7.0
+   },
+   "dits": [
+    "Prête à habiter"
+   ]
   },
   {
    "tier": "A",
@@ -4415,7 +4894,14 @@
    },
    "source": "woonservice.be",
    "kwh": 168,
-   "ins": "41002"
+   "ins": "41002",
+   "eq": {
+    "sdb": 1,
+    "facades": 2
+   },
+   "dits": [
+    "À rafraîchir ou rénover"
+   ]
   },
   {
    "tier": "N",
