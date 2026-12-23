@@ -149,7 +149,7 @@ for(const d of document.querySelectorAll('dialog')){d.addEventListener('cancel',
 
 /* Lieux proches : [type Imino, nom, recherche Google Maps, distance au-delà de laquelle on ne l'affiche pas] */
 const PRES=[['BUS_STOP','Arrêt de bus','arrêt de bus'],['TRAM_STOP','Arrêt de tram','arrêt de tram',2000],['METRO_STATION','Métro','station de métro',2000],['TRAIN_STATION','Gare','gare'],['SUPERMARKET','Supermarché','supermarché'],['BAKERY','Boulangerie','boulangerie'],['PHARMACY','Pharmacie','pharmacie'],['SCHOOL','École','école'],['CHILDCARE','Crèche','crèche'],['PARK','Parc','parc'],['HOSPITAL','Hôpital','hôpital']];
-const loin=d=>d<1000?Math.max(10,Math.round(d/10)*10)+' m':(d/1000).toFixed(1).replace('.',',')+' km';
+const loin=d=>d<995?Math.max(10,Math.round(d/10)*10)+' m':(d/1000).toFixed(1).replace('.',',')+' km';
 function blocPres(m){
   const l=PRES.filter(([k,,,max])=>m.pres?.[k]!=null&&!(k==='TRAIN_STATION'&&m.gare!=null)&&(!max||m.pres[k]<=max));
   return l.length?`<section class="bloc"><h2>À proximité</h2><ul class="pres">${l.map(([k,t,q])=>{const c=`<span>${t}</span><b>${loin(m.pres[k])}</b>`;return `<li>${m.lat?`<a href="https://www.google.com/maps/search/${encodeURIComponent(q)}/@${m.lat},${m.lng},16z" rel="noopener">${c}</a>`:`<div>${c}</div>`}</li>`}).join('')}</ul><p class="det">Le plus proche de chaque type, d’après Imino. Touche une ligne pour le voir sur Google Maps.</p></section>`:'';
