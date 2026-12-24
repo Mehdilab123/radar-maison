@@ -5,9 +5,9 @@ Site : https://mehdilab123.github.io/radar-maison/
 
 ## Le site
 
-`index.html`, `style.css`, `assur.js` et `app.js`, sans étape de construction. Pages : liste, carte, suivi, comparaison, marché, assurances, fiche.
+`index.html`, `style.css`, `photos.js`, `assur.js` et `app.js`, sans étape de construction. Pages : liste, carte, suivi, comparaison, marché, assurances, fiche.
 Favoris, statuts, notes, crédit et lieu de travail restent dans le navigateur (`localStorage`), jamais dans ce dépôt. Avec un compte (facultatif), ils sont aussi synchronisés dans une base privée.
-Après un changement de `style.css`, `assur.js` ou `app.js`, augmenter le `?v=` dans `index.html`.
+Après un changement de `style.css`, `photos.js`, `assur.js` ou `app.js`, augmenter le `?v=` dans `index.html`.
 Carte : [Leaflet](https://leafletjs.com) 1.9.4 (licence dans `leaflet/`), fonds © OpenStreetMap.
 
 Recherche d'adresse : [Nominatim](https://operations.osmfoundation.org/policies/nominatim/), une requête par appui sur « Chercher », jamais pendant la frappe ni en lot.
@@ -23,6 +23,14 @@ Calculs faits dans `app.js`, avec leurs règles en commentaire : score d'inondat
 
 Les numéros et e-mails des agences (`contacts` dans `maisons.json`) sont ceux qu'elles publient sur leur propre site.
 
+## Les infos du profil
+
+`INFOS` (`app.js`) liste ce dont les calculs ont besoin, du plus utile au moins utile. Ce qui manque est demandé directement sur la fiche, quatre cases à la fois, et le calcul se refait aussitôt. Sans réponse, le site prend des valeurs courantes et les affiche comme hypothèses.
+
+## Les photos
+
+`photos.js` : pincer, double toucher, molette ou boutons pour zoomer (jusqu'à 6 fois), glisser pour changer, glisser vers le bas pour fermer, miniatures et vue d'ensemble. `grande` donne l'adresse en grand format quand le serveur de l'agence la publie ; sinon la photo d'origine reste.
+
 ## Les assurances
 
 `assur.js` contient les règles, les prix et les sources, sans accès à la page. `faitsA` (`app.js`) traduit une annonce en faits simples, puis `ASSUR` donne :
@@ -31,7 +39,7 @@ Les numéros et e-mails des agences (`contacts` dans `maisons.json`) sont ceux q
 - `risques` et `niveau` : ce qui peut bloquer, à régler ou inconnu. Sert au contrôle rapide, au filtre et au comparateur.
 - `couvertures`, `etapes`, `PIEGES`, `lettre` : guide, liste à cocher et demande de devis en français ou en néerlandais.
 
-Les réglages et les devis (`assur` dans `credit`) sont privés. Les cases cochées vont dans le suivi, donc dans la liste commune.
+L'âge, le tabac, la part assurée et le contenu viennent du profil ; les options et les devis sont dans `assur` (clé `credit`). Tout cela est privé. Les cases cochées vont dans le suivi, donc dans la liste commune.
 Prix et règles vérifiés le 24 décembre 2026 (`LE`), à revoir chaque janvier.
 
 ## Les appartements

@@ -38,7 +38,7 @@ const T={m2:{2:1650,3:1850,4:2050},bat:[1.2,2.2],bail:[.6,1.05],cont:[1.5,3],con
 const DEF={age:35,cont:30000};
 const rond=(v,p=10)=>Math.round(v/p)*p;
 
-/* o : {age, age2, nb, fum (0, 1 ou 2 fumeurs), q (part de chacun, à deux : 50 ou 100), cont, rc, pj, duree} ; l : montant emprunté ; dv : devis retenus {inc, srd} par an */
+/* o : {age, age2, nb, fum et fum2 (1 : fume), q (part de chacun, à deux : 50 ou 100), cont, rc, pj, duree} ; l : montant emprunté ; dv : devis retenus {inc, srd} par an */
 function cout(x,o,l,dv={}){
   const val=x.app||!x.m2?null:rond(x.m2*(T.m2[x.fac]||T.m2[2])*(x.prot?1.25:1),1000),cont=o.cont??DEF.cont,L=[],bail=x.but==='louer';
   let b,h;
@@ -46,7 +46,7 @@ function cout(x,o,l,dv={}){
   else{const r=bail?T.bail:T.bat,v=val||240000,e=T.eau[x.ino]||1;[b,h]=[v*r[0]/1000,v*r[1]/1000*e];if(!bail){b+=cont*T.cont[0]/1000;h+=cont*T.cont[1]/1000}}
   L.push(['inc',x.app?bail?'Ta part, en plus de la police de l’immeuble':'Contenu, en plus de la police de l’immeuble':bail?'Incendie, propriétaire bailleur':'Incendie, eau, tempête, catastrophes',rond(b),rond(h)]);
   if(l>0){
-    const p=(a,f)=>l/1000*T.age**(Math.min(65,Math.max(20,a))-30)*(o.duree||25)/25*(f?T.fume:1),deux=o.nb===2,q=deux?(o.q||50)/100:1,k=(p(o.age||DEF.age,o.fum>0)+(deux?p(o.age2||o.age||DEF.age,o.fum>1):0))*q;
+    const p=(a,f)=>l/1000*T.age**(Math.min(65,Math.max(20,a))-30)*(o.duree||25)/25*(f?T.fume:1),deux=o.nb===2,q=deux?(o.q||50)/100:1,k=(p(o.age||DEF.age,o.fum)+(deux?p(o.age2||o.age||DEF.age,o.fum2):0))*q;
     L.push(['srd',`Solde restant dû${deux?`, ${o.q||50} % chacun`:''}`,rond(k*T.srd[0]),rond(k*T.srd[1])]);
   }
   if(o.rc)L.push(['rc','RC familiale',...T.rc[o.nb===2||o.dep?2:1]]);
@@ -129,7 +129,7 @@ const PIEGES=[
 
 /* Demande de devis à un courtier. quoi : hab, srd ou tout. Rien n'est envoyé par le site. */
 function lettre(x,o,c,l,fr,quoi,nom){
-  const L=[],add=(f,n)=>L.push(fr?f:n),eu=v=>v.toLocaleString(fr?'fr-BE':'nl-BE').replace(/[\u202f.]/g,' ')+' €',A=x.app,li=(f,n,v)=>v&&add(`- ${f} : ${Array.isArray(v)?v[0]:v}`,`- ${n}: ${Array.isArray(v)?v[1]:v}`);
+  const L=[],add=(f,n)=>L.push(fr?f:n),eu=v=>v.toLocaleString(fr?'fr-BE':'nl-BE').replace(/[\u202f.]/g,' ')+' €',A=x.app,li=(f,n,v)=>v&&(!Array.isArray(v)||v[0])&&add(`- ${f} : ${Array.isArray(v)?v[0]:v}`,`- ${n}: ${Array.isArray(v)?v[1]:v}`);
   add('Bonjour,','Goedendag,');L.push('');
   add(`Je compte acheter ${A?'un appartement':'une maison'} et je cherche ${quoi==='srd'?'une assurance solde restant dû':quoi==='hab'?'une assurance habitation':'une assurance habitation et une assurance solde restant dû'}. Pouvez-vous me faire une offre ?`,`Ik wil ${A?'een appartement':'een woning'} kopen en zoek ${quoi==='srd'?'een schuldsaldoverzekering':quoi==='hab'?'een woningverzekering':'een woningverzekering en een schuldsaldoverzekering'}. Kunt u mij een offerte bezorgen?`);
   if(quoi!=='srd'){
@@ -154,11 +154,11 @@ function lettre(x,o,c,l,fr,quoi,nom){
     if(o.rc||o.pj)q(`Quel est le prix avec ${[o.rc&&'la RC familiale',o.pj&&'la protection juridique'].filter(Boolean).join(' et ')} ?`,`Wat is de prijs met ${[o.rc&&'de familiale verzekering',o.pj&&'rechtsbijstand'].filter(Boolean).join(' en ')}?`);
   }
   if(quoi!=='hab'){
-    const deux=o.nb===2,fu=n=>[n?'fumeur':'non-fumeur',n?'roker':'niet-roker'];
+    const deux=o.nb===2,fu=n=>n==null?['','']:[n?'fumeur':'non-fumeur',n?'roker':'niet-roker'];
     L.push('');add('Le crédit','Het krediet');
     li('Montant','Bedrag',l>0?'≈ '+eu(rond(l,1000)):['à confirmer','te bevestigen']);li('Durée','Looptijd',[`${o.duree} ans`,`${o.duree} jaar`]);li('Taux fixe','Vaste rentevoet',o.taux&&o.taux.toFixed(2).replace('.',',')+' %');
     const pers=(a,f)=>[[a&&a+' ans',fu(f)[0]].filter(Boolean).join(', '),[a&&a+' jaar',fu(f)[1]].filter(Boolean).join(', ')];
-    if(deux){li('Personne 1','Persoon 1',pers(o.age,o.fum>0));li('Personne 2','Persoon 2',pers(o.age2||0,o.fum>1));li('Part assurée','Verzekerd deel',[`${o.q||50} % chacun`,`elk ${o.q||50} %`])}else{li('Emprunteur','Ontlener',pers(o.age,o.fum>0));li('Part assurée','Verzekerd deel','100 %')}
+    if(deux){li('Personne 1','Persoon 1',pers(o.age,o.fum));li('Personne 2','Persoon 2',pers(o.age2,o.fum2));li('Part assurée','Verzekerd deel',[`${o.q||50} % chacun`,`elk ${o.q||50} %`])}else{li('Emprunteur','Ontlener',pers(o.age,o.fum));li('Part assurée','Verzekerd deel','100 %')}
     add('- Merci de donner la prime annuelle et la prime unique','- Graag de jaarpremie en de eenmalige premie');
   }
   L.push('');add('Merci d’avance.','Alvast bedankt.');L.push('');add('Cordialement,','Met vriendelijke groeten,');if(nom)L.push(nom);

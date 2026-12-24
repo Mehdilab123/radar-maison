@@ -29,14 +29,16 @@ const SEGU={
   bureau:[[1,'Une pièce en plus pour un bureau']],
   jardin:[['must','Indispensable'],['plus','Un plus'],['sans','Pas besoin']],
   voit:[['sans','Pas de voiture'],['rue','Une voiture, la rue suffit'],['place','Il me faut une place privée'],['elec','Voiture électrique, avec borne']],
-  travaux:[['aucun','Aucun'],['petits','Rafraîchir'],['gros','Rénover en profondeur']]};
-const NUMU={age:[18,99],dep:[0,9],petits:[0,9],net:[1,99999],impo:[1,999999],dettes:[0,20000],loyer:[0,20000],part:[20,50]};
+  travaux:[['aucun','Aucun'],['petits','Rafraîchir'],['gros','Rénover en profondeur']],
+  fum:[[0,'Non'],[1,'Oui']],fum2:[[0,'Non'],[1,'Oui']],q:[[50,'50 %'],[75,'75 %'],[100,'100 %']]};
+const NUMU={age:[18,99],age2:[18,99],cont:[0,500000],elecm:[0,2000],dep:[0,9],petits:[0,9],net:[1,99999],impo:[1,999999],dettes:[0,20000],loyer:[0,20000],part:[20,50]};
 function uOk(x){
   if(!x||typeof x!=='object')return null;const o={};
   for(const k in SEGU)if(SEGU[k].some(([v])=>v===x[k]))o[k]=x[k];
   for(const k in NUMU)if(Number.isFinite(x[k])&&x[k]>=NUMU[k][0]&&x[k]<=NUMU[k][1])o[k]=Math.round(x[k]);
   return Object.keys(o).length?o:null;
 }
+const ageMax=()=>Math.max(U?.age||0,U?.nb===2&&U.age2||0);
 const habite=()=>!U?.but||U.but==='habiter';
 /* Taux réduit : y habiter, et ne pas garder un autre logement en pleine propriété. Une part, l'usufruit ou la nue-propriété ne bloque pas (Flandre, Bruxelles et Wallonie). */
 const reduit=()=>habite()&&U?.bien!=='garde';
@@ -77,7 +79,7 @@ function aides(m){
       if(!['A+','A','B'].includes(m.peb)){const k=categorie();p(k>2?'ok':'voir','Prime et prêt pour rénover',k>2?`Catégorie ${k} : la prime rembourse ${k===4?50:35} % des factures dans certaines limites, et le prêt Mijn VerbouwLening va jusqu’à 60 000 € ${k===4?'sans intérêt':'à 0,5 %'}`:k===2?'Catégorie 2 : prime seulement pour une pompe à chaleur, mais prêt jusqu’à 60 000 € à 1,5 %':'Catégorie 1 : prime seulement pour une pompe à chaleur, pas de prêt','https://www.mijnverbouwpremie.be')}
     }
   }
-  if(g==='W'&&U.impo){const s=BAR.swcs,x=U.impo-s.dep*d,fin=U.age?U.age+K.duree:0,non=[x>s.rev&&`revenus au-dessus de ${eur(s.rev)}`,m.prix>s.prix[1]&&`prix au-dessus de ${eur(s.prix[1])}`,d>2&&'le Fonds du Logement de Wallonie s’occupe des familles de 3 enfants ou plus',fin>=76&&'crédit à rembourser avant 76 ans',!sansBien&&!vend&&'il ne faut pas avoir d’autre bien'].filter(Boolean).join(', ');p(non?'non':vend||m.prix>s.prix[0]?'voir':'ok','Prêt social wallon (Accesspack)',non?non[0].toUpperCase()+non.slice(1):`Revenus sous le plafond de ${eur(s.rev)}${m.prix>s.prix[0]?`, mais au-dessus de ${eur(s.prix[0])} il faut une commune à forte pression immobilière`:''}${vend?','+av:''}`,'https://www.swcs.be/solutions/acheter')}
+  if(g==='W'&&U.impo){const s=BAR.swcs,x=U.impo-s.dep*d,fin=U.age?ageMax()+K.duree:0,non=[x>s.rev&&`revenus au-dessus de ${eur(s.rev)}`,m.prix>s.prix[1]&&`prix au-dessus de ${eur(s.prix[1])}`,d>2&&'le Fonds du Logement de Wallonie s’occupe des familles de 3 enfants ou plus',fin>=76&&'crédit à rembourser avant 76 ans',!sansBien&&!vend&&'il ne faut pas avoir d’autre bien'].filter(Boolean).join(', ');p(non?'non':vend||m.prix>s.prix[0]?'voir':'ok','Prêt social wallon (Accesspack)',non?non[0].toUpperCase()+non.slice(1):`Revenus sous le plafond de ${eur(s.rev)}${m.prix>s.prix[0]?`, mais au-dessus de ${eur(s.prix[0])} il faut une commune à forte pression immobilière`:''}${vend?','+av:''}`,'https://www.swcs.be/solutions/acheter')}
   if(g==='B'){
     if(U.impo){const rev=BAR.fdl(TAUX27)[seul?0:1]+5000*d,non=U.impo>rev||(!sansBien&&!vend);p(non?'non':vend?'voir':'ok','Prêt du Fonds du Logement',U.impo>rev?`Revenu imposable au-dessus de ${eur(rev)}`:non?'Il ne faut pas être propriétaire d’un autre bien':`Revenu sous le plafond de ${eur(rev)}${vend?','+av:''}`,'https://fonds.brussels/fr/credits/credit-hypothecaire')}
     if(U.travaux==='gros'&&/[C-G]/.test(m.peb||''))p('voir','Réduction de droits pour rénover','25 000 € de moins à taxer, soit 3 125 €, par classe de PEB gagnée. Au moins deux classes, dans les 5 ans','https://be.brussels/fr/impots-financement/impots-et-taxes/fiscalite-immobiliere/droits-denregistrement/abattement-sur-les-droits-de-vente');
@@ -93,8 +95,8 @@ function avis(m){
   p(reduit()?'ok':'non','Droits d’enregistrement',reduit()?`${eur(b.d)}, tarif réduit${U.bien==='vend'?`. Il faut vendre ton logement actuel dans les ${REVENTE[g]}`:''}. Condition : ${RESTER[g]}`:`${eur(b.d)} au taux plein, car ${pourquoi()}`);
   p(q<=q1?'ok':q<=q2?'voir':'non','Apport',b.l<=0?'Ton apport couvre tout':q<=q1?`${pc(q)} du prix à emprunter, sous les ${q1} % que les banques demandent en général`:q<=q2?`${pc(q)} du prix à emprunter. Possible${U.bien==='non'&&habite()?', surtout pour un premier achat':''}, mais pas dans toutes les banques. Avec ${eur(b.l-m.prix*q1/100)} de plus, tu passes sous ${q1}\u00a0%`:`${pc(q)} du prix à emprunter : il manque environ ${eur(b.l-m.prix*q2/100)}`);
   if(U.net){const t=(x.c+(U.dettes||0))/U.net*100,s=U.part||33;p(t<=s+.5?'ok':t<=s+7?'voir':'non','Mensualité',`${eur(x.c)} de crédit${U.dettes?` et ${eur(U.dettes)} d’autres crédits`:''}, soit ${pc(t)} de ton revenu net. Il reste ${eur(Math.max(0,U.net-(U.dettes||0)-x.t))} après chauffage, précompte${flat(m)?', charges':''}${K.assur.non?'':' et assurances'}`)}
-  if(U.loyer&&habite()){const e=x.t-U.loyer;p(e<=0?'ok':'info','Face à ton loyer',Math.abs(e)<15?'À peu près le même coût par mois':`≈ ${eur(Math.abs(e))} de ${e>0?'plus':'moins'} par mois, énergie${K.assur.non?' et précompte compris':', précompte et assurances compris'}`)}
-  if(U.age&&b.l>0){const f=U.age+K.duree;p(f>=67?'voir':'ok','Fin du crédit',`À ${f} ans${f>=67?'. Certaines banques fixent un âge limite, demande avant':''}`)}
+  if(U.loyer&&habite()){const e=x.t-x.m-U.loyer;p(e<=0?'ok':'info','Face à ton loyer',Math.abs(e)<15?'À peu près le même coût par mois':`≈ ${eur(Math.abs(e))} de ${e>0?'plus':'moins'} par mois, énergie${K.assur.non?' et précompte compris':', précompte et assurances compris'}`)}
+  if(U.age&&b.l>0){const f=ageMax()+K.duree;p(f>=67?'voir':'ok','Fin du crédit',`À ${f} ans${f>=67?'. Certaines banques fixent un âge limite, demande avant':''}`)}
   if(U.travaux){const o=g==='F'&&/[EF]/.test(m.peb||''),a=TRAVAUX.test(m.moins||'');p(U.travaux==='gros'?'ok':o?'non':a?(U.travaux==='aucun'?'non':'voir'):'ok','Travaux',o?`PEB ${m.peb} à amener au D dans les 6 ans`:a?'L’annonce ou le radar parle de travaux':'Pas de travaux annoncés')}
   const l=[],o=(v,t)=>l.push([v,t]),n=besoinCh();
   if(n)o(m.chambres?m.chambres>=n:null,`${n} chambre${n>1?'s':''}${U.bureau?', bureau compris':''}`);
@@ -107,12 +109,13 @@ function avis(m){
 }
 const EA={ok:['ok','Possible'],voir:['op','À vérifier'],non:['','Non']};
 const lignesEt=(l,E)=>`<ul class="ctrl">${l.map(([e,k,t,u])=>`<li><span class="et ${E[e][0]}">${E[e][1]}</span><div><b>${u?`<a href="${u}" target="_blank" rel="noopener">${k}</a>`:k}</b><span>${esc(t)}</span></div></li>`).join('')}</ul>`;
+const cents=n=>(n*100).toFixed(1).replace('.0','').replace('.',',')+' cents';
 function contenuProfil(m){
-  if(!U)return '<p>Premier achat, à deux, avec un logement à vendre ? Les droits d’enregistrement, le crédit et les aides en dépendent.</p><button type="button" class="b ag" data-profil>Remplir mon profil</button>';
+  if(!U)return '<p>Premier achat, à deux, avec un logement à vendre ? Les droits d’enregistrement, le crédit, les assurances et les aides en dépendent.</p>';
   const a=aides(m);
   return lignesEt(avis(m),EC)+(a.length?`<h3 class="aid">Aides possibles</h3>${lignesEt(a,EA)}<p class="det">Avec les montants de 2026. Seul l’organisme décide : vérifie chez lui avant de compter dessus.</p>`:'')+(reduit()&&!U.impo?'<p class="det">Ajoute ton revenu imposable dans ton profil pour voir les prêts sociaux et les primes.</p>':'')+'<button type="button" class="b ag" data-profil>Modifier mon profil</button>';
 }
-const blocProfil=m=>`<section class="bloc"><h2>Avec ton profil</h2><div id="f-prof">${contenuProfil(m)}</div></section>`;
+const blocProfil=m=>`<section class="bloc"><h2>Avec ton profil</h2><div id="f-manque"></div><div id="f-prof">${contenuProfil(m)}</div></section>`;
 
 /* Filtres de la liste tirés du profil. « doute » garde les maisons dont l'annonce ne dit rien. */
 function filtreProfil(){const f=filtreBesoins();if(!f.prix)return f;const g={...f};delete g.prix;return combien(f)||!combien(g)?f:g}
@@ -127,18 +130,44 @@ const avecF=(f,g)=>{const a=F;F=f;const r=g();F=a;return r};
 /* Me présenter dans le message à l'agence, seulement si on le demande */
 const presente=fr=>[habite()&&(U.bien==='non'?(fr?'Je cherche mon premier logement, pour y habiter.':'Ik zoek mijn eerste woning, om er zelf te wonen.'):(fr?'Je cherche un logement pour y habiter.':'Ik zoek een woning om er zelf te wonen.')),U.accord==='oui'?(fr?'J’ai un accord de principe de ma banque.':'Ik heb een principeakkoord van mijn bank.'):U.accord==='simu'&&(fr?'Ma simulation de crédit est faite.':'Mijn kredietsimulatie is klaar.')].filter(Boolean).join(' ');
 
+/* Les cases du profil, les mêmes dans la fenêtre « Mon profil » et sur une fiche */
+const segU=(k,t,aide)=>`<div role="group" aria-label="${t}"><p class="fg">${t}</p>${aide?`<p class="det" style="margin-top:0">${aide}</p>`:''}<div class="seg">${SEGU[k].map(([v,n])=>`<button type="button" class="puce" data-u="${k}" data-v="${v}" aria-pressed="${U?.[k]===v}">${n}</button>`).join('')}</div></div>`;
+const numU=(k,t,un,aide)=>`<label class="ch">${t}<span class="un"><input type="text" inputmode="numeric" maxlength="8" data-n="${k}" value="${U?.[k]??''}" autocomplete="off"><i>${un}</i></span>${aide?`<small>${aide}</small>`:''}</label>`;
+/* maj(fini) : fini est faux pendant la frappe */
+function lieU(d,maj){
+  for(const b of d.querySelectorAll('[data-u]'))b.onclick=()=>{const k=b.dataset.u,v=SEGU[k].find(([x])=>String(x)===b.dataset.v)[0],n={...U};if(n[k]===v)delete n[k];else n[k]=v;U=uOk(n);for(const o of d.querySelectorAll(`[data-u="${k}"]`))o.setAttribute('aria-pressed',String(U?.[k]??'')===o.dataset.v);maj(true)};
+  for(const i of d.querySelectorAll('[data-n]')){i.oninput=()=>{const k=i.dataset.n,t=i.value.replace(/[^\d]/g,''),n={...U};if(/[^\d\s]/.test(i.value))i.value=t;if(t==='')delete n[k];else n[k]=+t;U=uOk(n);const ok=t===''||U?.[k]===+t;i.setAttribute('aria-invalid',!ok);maj(false)};i.onchange=()=>maj(true)}
+}
+/* Ce dont les calculs ont besoin, du plus utile au moins utile : [clé, nom court, case, à deux seulement] */
+const A2=()=>U?.nb===2,INFOS=[
+  ['nb','seul ou à deux',()=>segU('nb','Tu achètes…')],['age','ton âge',()=>numU('age','Ton âge','ans','Prix du solde restant dû, fin du crédit')],['age2','l’âge de l’autre',()=>numU('age2','Âge de l’autre personne','ans'),1],
+  ['net','ton revenu net',()=>numU('net','Revenu net par mois','€','Du ménage, pour savoir si la mensualité passe')],['bien','si tu as un logement',()=>segU('bien','As-tu déjà un logement ?','Change les droits d’enregistrement et les aides.')],
+  ['fum','si tu fumes',()=>segU('fum','Tu fumes ?','Change le prix du solde restant dû.')],['fum2','si l’autre fume',()=>segU('fum2','L’autre personne fume ?'),1],['q','la part assurée',()=>segU('q','Part du crédit assurée par personne','À 50 %, celui qui reste paie encore la moitié. À 100 %, plus rien.'),1],
+  ['dettes','tes autres crédits',()=>numU('dettes','Autres crédits par mois','€','0 si tu n’en as pas')],['cont','la valeur de tes meubles',()=>numU('cont','Valeur de tes meubles et affaires','€','Pour l’assurance habitation')],
+  ['elecm','ta facture d’électricité',()=>numU('elecm','Électricité du ménage par mois','€','Ta facture actuelle, sans chauffage électrique')],['dep','les personnes à charge',()=>numU('dep','Personnes à charge','','0 si tu n’en as pas')],
+  ['but','pour quoi faire',()=>segU('but','Pour quoi faire ?')],['impo','ton revenu imposable',()=>numU('impo','Revenu imposable par an','€','Sur ton avertissement-extrait de rôle, pour les prêts sociaux et les primes')],['t12','si tu travailles depuis 12 mois',()=>segU('t12','Tu travailles sans coupure depuis 12 mois ?')]];
+const infos=()=>INFOS.filter(x=>!x[3]||A2()),manque=()=>infos().filter(([k])=>U?.[k]==null);
+const jaugeU=()=>{const t=infos().length,n=t-manque().length;return `<div class="jg" role="img" aria-label="${n} infos sur ${t}"><i style="width:${n/t*100}%"></i></div>`};
+/* Sur une fiche : les cases qui manquent, quatre à la fois */
+function blocManque(apres){
+  const b=$('f-manque'),l=manque(),t=infos().length;if(!b)return;
+  if(!l.length){b.innerHTML='<p class="det" style="margin:0 0 6px">Calculé avec ton profil complet.</p>';return}
+  const v=l.slice(0,4);b.innerHTML=`<div class="mq"><h3 tabindex="-1">${l.length===1?'Il manque une info':`Il manque ${l.length} infos`} pour un calcul à ton image</h3>${jaugeU()}<p class="det" style="margin-top:8px">En attendant, le site prend des valeurs courantes. ${C.ok?'Gardé dans ton compte, pas partagé.':'Tout reste sur cet appareil.'}</p>${v.map(x=>x[2]()).join('')}${l.length>4?`<p class="det">Ensuite : ${l.slice(4,7).map(x=>x[1]).join(', ')}${l.length>7?'…':''}</p>`:''}<button type="button" class="lien" data-profil>Tout mon profil</button></div>`;
+  lieU(b,fini=>{ecrit('profil',U);apres();if(fini&&v.every(([k])=>U?.[k]!=null)){blocManque(apres);b.querySelector('h3')?.focus({preventScroll:true});mot(manque().length?'Enregistré, voici la suite':'Ton profil est complet')}});
+}
+
 function profil(){
-  const d=$('d-profil'),seg=(k,t,aide)=>`<div role="group" aria-label="${t}"><p class="fg">${t}</p>${aide?`<p class="det" style="margin-top:0">${aide}</p>`:''}<div class="seg">${SEGU[k].map(([v,n])=>`<button type="button" class="puce" data-u="${k}" data-v="${v}">${n}</button>`).join('')}</div></div>`;
-  const num=(k,t,un,aide)=>`<label class="ch">${t}<span class="un"><input type="text" inputmode="numeric" maxlength="8" data-n="${k}" value="${U?.[k]??''}" autocomplete="off"><i>${un}</i></span>${aide?`<small>${aide}</small>`:''}</label>`;
+  const d=$('d-profil'),seg=segU,num=numU;
   d.innerHTML=`<div class="fh"><h2>Mon profil</h2><button type="button" class="rond" data-ferme aria-label="Fermer">${IC.croix}</button></div>
   <p class="sous">Tout est facultatif, et ${C.ok?'les autres utilisateurs ne le voient pas':'tout reste sur cet appareil'}. À deux, réponds pour vous deux.</p>
-  <div id="u-res" aria-live="polite"></div>
+  <div id="u-jg"></div><div id="u-res" aria-live="polite"></div>
   <h3>Ton achat</h3>
   ${seg('but','Pour quoi faire ?')}
   ${seg('bien','As-tu déjà un logement ?','En Belgique ou à l’étranger.')}
   ${seg('nb','Tu achètes…')}<p class="det" id="u-duo"></p>
   <h3>Ton ménage</h3>
-  <div class="deux">${num('age','Ton âge','ans','Le plus âgé, à deux')}${num('dep','Personnes à charge','')}</div>
+  <div class="deux">${num('age','Ton âge','ans')}<div class="u-d2">${num('age2','Âge de l’autre','ans')}</div></div>
+  ${num('dep','Personnes à charge','')}
   <div id="u-petits">${num('petits','Dont enfants de moins de 6 ans','')}</div>
   <h3>Tes revenus</h3>
   <div class="deux">${num('net','Revenu net par mois','€','Du ménage')}${num('dettes','Autres crédits par mois','€','Voiture, prêt perso…')}</div>
@@ -150,6 +179,16 @@ function profil(){
   <label class="cur"><span>Taux fixe<b id="u-ta"></b></span><input type="range" data-kr="taux" min="2" max="7" step="0.05" value="${+K.taux}"></label>
   <label class="cur"><span>Part du revenu pour les crédits<b id="u-pa"></b></span><input type="range" id="u-part" min="20" max="50" step="1" value="${U?.part||33}"></label><p class="det">Un tiers est un repère courant. Chaque banque a ses règles.</p>
   ${seg('accord','Où en es-tu avec la banque ?')}
+  <h3 id="u-as">Tes assurances</h3>
+  ${seg('fum','Tu fumes ?','La vape compte souvent comme du tabac, demande à l’assureur.')}
+  <div class="u-d2">${seg('fum2','L’autre personne fume ?')}${seg('q','Part du crédit assurée par personne','À 50 %, celui qui reste paie encore la moitié du crédit. À 100 %, il ne paie plus rien.')}</div>
+  ${num('cont','Valeur de tes meubles et affaires','€','Meubles, vêtements, appareils, vélo')}
+  <p class="fg">Ajouter au calcul</p><div class="seg"><button type="button" class="puce" data-ab="rc">RC familiale</button><button type="button" class="puce" data-ab="pj">Protection juridique</button><button type="button" class="puce" data-ab="vol">Demander le prix du vol</button></div><p class="det">Laisse la RC familiale éteinte si tu en as déjà une. Le vol n’a pas de prix public : il est seulement ajouté à ta demande de devis.</p>
+  <p class="fg">Coût par mois</p><div class="seg"><button type="button" class="puce" data-ab="non">Compter les assurances</button></div>
+  <h3>Ton énergie</h3>
+  ${num('elecm','Électricité du ménage par mois','€','Ta facture actuelle, sans chauffage électrique. Ajoutée au coût par mois')}
+  <label class="cur"><span>Prix du gaz, par kWh<b id="u-ga"></b></span><input type="range" data-kr="gaz" min="0.05" max="0.25" step="0.005" value="${+K.gaz}"></label>
+  <label class="cur"><span>Prix de l’électricité, par kWh<b id="u-el"></b></span><input type="range" data-kr="elec" min="0.15" max="0.60" step="0.01" value="${+K.elec}"></label><p class="det">Sur ta facture : le total payé divisé par les kWh.</p>
   <h3>Ton futur logement</h3>
   ${seg('type','Que cherches-tu ?')}
   ${seg('ch','Chambres, au minimum')}<div class="seg" style="margin-top:8px"><button type="button" class="puce" data-u="bureau" data-v="1">${SEGU.bureau[0][1]}</button></div>
@@ -161,14 +200,16 @@ function profil(){
   const maj=()=>{
     ecrit('profil',U);change=true;
     for(const b of d.querySelectorAll('[data-u]'))b.setAttribute('aria-pressed',String(U?.[b.dataset.u]??'')===b.dataset.v);
-    $('u-petits').hidden=!U?.dep;$('u-ap').textContent=eur(K.apport);$('u-du').textContent=K.duree+' ans';$('u-ta').textContent=K.taux.toFixed(2).replace('.',',')+' %';$('u-pa').textContent=(U?.part||33)+' %';
+    for(const e of d.querySelectorAll('.u-d2'))e.hidden=!A2();for(const b of d.querySelectorAll('[data-ab]'))b.setAttribute('aria-pressed',b.dataset.ab==='non'?!K.assur.non:!!K.assur[b.dataset.ab]);
+    $('u-ga').textContent=cents(K.gaz);$('u-el').textContent=cents(K.elec);$('u-petits').hidden=!U?.dep;$('u-ap').textContent=eur(K.apport);$('u-du').textContent=K.duree+' ans';$('u-ta').textContent=K.taux.toFixed(2).replace('.',',')+' %';$('u-pa').textContent=(U?.part||33)+' %';
     $('u-duo').textContent=U?.nb===2&&(U.bien==='garde'||U.bien==='vend')?'Si un seul de vous deux a ce logement, demande au notaire : la règle peut se calculer par personne.':'';
     const [q1,q2]=QUOT(),z=prixMax('F',q2),y=prixMax('F',q1),fp=filtreProfil(),nf=combien(fp),cher=filtreBesoins().prix&&!fp.prix;
     $('u-res').innerHTML=U?`<div class="res"><div class="faits"><div><b>${U.net||K.apport?eur(z.p):'?'}</b><span>prix possible au plus, en Flandre</span></div><div><b>${eur(droits({prix:3e5,ins:'41002',ville:'',fiche:{}}))}</b><span>de droits pour 300 000 € en Flandre</span></div><div><b>${nf}</b><span>${MOTS[fp.type||''][nf>1?1:0]} à regarder, selon tes besoins</span></div></div><p class="det">${z.par==='revenu'?'Limité par la mensualité':U.net?'Limité par ton apport':'Calculé avec ton apport seul. Ajoute ton revenu net pour un vrai plafond'}. ${y.p<z.p?`Jusqu’à ${eur(y.p)}, tu empruntes ${q1} % au plus, ce qui passe le mieux en banque.`:''} ${cher?`Rien n’est sous ton prix possible : ${nf>1?'les '+nf+' '+MOTS[fp.type||''][1]+' trouvés coûtent plus':'le seul résultat coûte plus'}. `:!nf?'Rien dans le radar ne répond à tout. Allège un besoin. ':''}Un ordre de grandeur, pas une offre de crédit.</p></div>`:'';
+    {const l=manque(),t=infos().length;$('u-jg').innerHTML=`<p><b>${t-l.length} infos sur ${t}</b> utiles aux calculs</p>${jaugeU()}${l.length?`<p class="det">Il manque : ${l.map(x=>x[1]).join(', ')}.</p>`:''}`}
     $('u-filtre').textContent=`Filtrer (${nf})`;$('u-filtre').hidden=!U||!nf;$('u-raz').parentNode.hidden=!U;
   };
-  for(const b of d.querySelectorAll('[data-u]'))b.onclick=()=>{const k=b.dataset.u,v=SEGU[k].find(([x])=>String(x)===b.dataset.v)[0],n={...U};if(n[k]===v)delete n[k];else n[k]=v;U=uOk(n);maj()};
-  for(const i of d.querySelectorAll('[data-n]'))i.oninput=()=>{const k=i.dataset.n,t=i.value.replace(/[^\d]/g,''),n={...U};if(/[^\d\s]/.test(i.value))i.value=t;if(t==='')delete n[k];else n[k]=+t;U=uOk(n);const ok=t===''||U?.[k]===+t;i.setAttribute('aria-invalid',!ok);maj()};
+  lieU(d,maj);
+  for(const b of d.querySelectorAll('[data-ab]'))b.onclick=()=>{const k=b.dataset.ab;if(K.assur[k])delete K.assur[k];else K.assur[k]=1;ecrit('credit',K);maj()};
   for(const i of d.querySelectorAll('[data-kr]'))i.oninput=()=>{K[i.dataset.kr]=+i.value;ecrit('credit',K);maj()};
   $('u-part').oninput=e=>{U=uOk({...U,part:+e.target.value});maj()};
   $('u-raz').onclick=()=>{const a=U;U=null;maj();profil();mot('Profil effacé','Annuler',()=>{U=a;ecrit('profil',U);if(d.open)profil();else rend()})};
@@ -190,6 +231,9 @@ let nuage=null,C={};const SYNC=['suivi','profil','credit','travail','poids','rec
 const lit=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},ecrit=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));if(SYNC.includes(k))nuage?.change();return true}catch{return false}};
 let W=lit('travail',null),V=lit('voiture',{}),T=lit('transport',{}),S=lit('suivi',{}),F=lit('filtres',{}),C0=lit('comparer',[]),K={apport:30000,duree:25,taux:4.5,gaz:.12,elec:.34,...lit('credit',{})},R0=lit('repere',{}),P=lit('poids',null),E=lit('recherches',[]),G=lit('terrain',{}),A=lit('agences',{}),U=uOk(lit('profil',null));
 K.assur=aOk(K.assur);
+/* Âge, tabac… étaient gardés un moment avec les devis : ils vont dans le profil. */
+function versU(){const a=K.assur,n={...U};let c=0;if(a.fum>1)a.fum2=a.fum=1;for(const k of['nb','age','age2','fum','fum2','q','cont'])if(a[k]!=null){if(n[k]==null){n[k]=a[k];c=1}delete a[k]}if(c){U=uOk(n);ecrit('profil',U)}}
+versU();
 choix=Array.isArray(C0)?C0.slice(0,3):[];
 const moi=id=>S[id]||{};
 const actif=s=>!!s&&!!(s.fav||s.st||s.note||s.vis||s.ct),repere=m=>({p:m.prix,d:m.dispo||'AVAILABLE'});
@@ -270,7 +314,7 @@ const energie=m=>{const k=m.kwh||CLASSE[m.peb];if(!k||!m.surface)return null;con
 /* Charges communes d'un appartement : celles de l'annonce, sinon la médiane au m² des immeubles de même taille (D.ref, calculé par maj.py). */
 const charges=m=>flat(m)?m.charges??((D.ref?.[m.imm?.t||'autre']||0)*(m.surface||100)||mediane(D.maisons.map(x=>x.charges))||0):0;
 const IMM={petit:'Petit immeuble',moyen:'Immeuble moyen',grand:'Grand immeuble'},imm=(m,c)=>{const i=m.imm;return i?IMM[i.t]+(c&&(i.e||i.n)?` (${[i.e&&i.e+' étages',i.n&&i.n+' logements'].filter(Boolean).join(', ')})`:''):''};
-const mois=m=>{const c=mens(m),p=prec(m),pe=(p??mediane(D.maisons.map(prec))??0)/12,e=energie(m),ch=charges(m);const a=K.assur.non?0:assurM(m).an/12;return{c,p:pe,estime:p==null,e,ch,a,t:c+pe+(e||0)+ch+a}};
+const mois=m=>{const c=mens(m),p=prec(m),pe=(p??mediane(D.maisons.map(prec))??0)/12,e=energie(m),ch=charges(m);const a=K.assur.non?0:assurM(m).an/12,me=U?.elecm||0;return{c,p:pe,estime:p==null,e,ch,a,m:me,t:c+pe+(e||0)+ch+a+me}};
 
 /* Assurances : ce que l'annonce dit, mis en mots simples pour assur.js */
 function faitsA(m){
@@ -280,7 +324,7 @@ function faitsA(m){
     toit:d('Toit rénové')||(/neuve|rénov|renouvel|refaite|vernieuwd/i.test(f.Toiture||'')&&!/annexe/i.test(f.Toiture))?'neuf':'',ino:inond(m),etat:d('À rafraîchir ou rénover')||(!A&&TRAVAUX.test(m.moins||''))?'renover':d('Entièrement rénovée')?'renovee':'',loue:loue(m),
     ver:d('Véranda'),sol:!!e.solaire||d('Panneaux solaires')||/panneaux solaires/i.test(f.Toiture||''),pac:d('Pompe à chaleur')||/pompe à chaleur/i.test(ch),borne:d('Borne de recharge'),cave:!!e.cave,prot:!!e.protege,alarme:d('Alarme'),grand:m.imm?.t==='grand',cop:!!m.cop,etage:m.etage,adr:m.adresse||m.ville};
 }
-const optA=()=>({...K.assur,age:U?.age??K.assur.age,nb:U?.nb??K.assur.nb??1,dep:U?.dep||0,duree:K.duree,taux:K.taux});
+const optA=()=>({...K.assur,age:U?.age,age2:U?.age2,nb:U?.nb||1,fum:U?.fum,fum2:U?.fum2,q:U?.q,cont:U?.cont,dep:U?.dep||0,duree:K.duree,taux:K.taux});
 const parAn=z=>z.t==='sru'?z.p/K.duree:z.p,groupe=z=>z.t==='inc'?'inc':'srd',devis=id=>K.assur.dv[id]||[];
 const retenus=id=>Object.fromEntries(devis(id).filter(z=>z.c).map(z=>[groupe(z),Math.round(parAn(z))]));
 const assurM=m=>ASSUR.cout(faitsA(m),optA(),emprunt(m),retenus(m.id)),nivA=m=>ASSUR.niveau(faitsA(m)),fourch=c=>Math.round(c.b)===Math.round(c.h)?eur(c.b):`${eur(c.b).replace(/\s?€/,'')} à ${eur(c.h)}`;
@@ -471,7 +515,7 @@ function trie(l){const t=F.tri||'score';return l.sort((a,b)=>(t==='prix'?a.prix-
 function carteM(m,une){
   const p=photos(m).slice(0,5),tr=W&&m.lat?`<p>${esc(enVoiture(m))} en voiture, ${esc(enVoiture(m,POINTE))} en pointe</p>`:'';
   const im=`<div class="im"><div class="defile">${p.map((u,i)=>`<div>${img(u,'',i>0||!une)}</div>`).join('')||'<div class="vide">Pas de photo</div>'}</div>${plaque(m,F.tri==='moi')}${neuve(m)&&!une?`<span class="neuf">${flat(m)?'Nouveau':'Nouvelle'}</span>`:''}${p.length>1?`<div class="points">${p.map((_,i)=>`<i${i?'':' class="ici"'}></i>`).join('')}</div>`:''}${une?`<div class="dit"><p>${flat(m)?'Le mieux noté des nouveaux':'La meilleure du dernier passage'}</p><h2>${esc(m.ville)}</h2><span class="eu">${eur(m.prix)}</span><p>${esc(bref(m))}</p></div>`:''}</div>`;
-  return `<div class="c${libre(m)?'':' off'}"><a href="#${esc(m.id)}">${im}${une?'':`<div class="l1"><h2>${esc(m.ville)}</h2><span class="eu">${eur(m.prix)}</span></div><p>${esc(bref(m))}</p>${tr}${F.tri==='cout'?`<p>≈ ${eur(mois(m).t)} par mois, crédit, précompte, chauffage${flat(m)?', charges':''}${K.assur.non?'':' et assurances'}</p>`:''}${m.enligne?`<p>${enVente(m)}</p>`:''}${etiq(m)}`}</a>${bComp(m)}${bCoeur(m)}</div>`;
+  return `<div class="c${libre(m)?'':' off'}"><a href="#${esc(m.id)}">${im}${une?'':`<div class="l1"><h2>${esc(m.ville)}</h2><span class="eu">${eur(m.prix)}</span></div><p>${esc(bref(m))}</p>${tr}${F.tri==='cout'?`<p>≈ ${eur(mois(m).t)} par mois, crédit, précompte, chauffage${flat(m)?', charges':''}${K.assur.non?'':' et assurances'}</p>`:''}${m.enligne?`<p>${enVente(m)}</p>`:''}${etiq(m)}`}</a>${p.length>1?`<button type="button" class="gl g" data-gl="-1" aria-label="Photo précédente">${IC.gauche}</button><button type="button" class="gl" data-gl="1" aria-label="Photo suivante">${IC.droite}</button>`:''}${bComp(m)}${bCoeur(m)}</div>`;
 }
 /* Maisons, appartements ou les deux */
 const blocTypes=(l,v=F.type||'')=>[['','Tout'],['maison','Maisons'],['appart','Appartements']].map(([k,t])=>`<button type="button" data-type="${k}" aria-pressed="${v===k}">${t} <span>${l.filter(m=>!k||flat(m)===(k==='appart')).length}</span></button>`).join('');
@@ -625,7 +669,7 @@ function chargeNuage(){return nuP??=import('./nuage.js?v=1').then(async m=>{nuag
 function poseNuage(k,v,ids){
   if(k==='suivi'){S=v&&typeof v==='object'?v:{};for(const id of ids||[]){const m=D.maisons.find(x=>x.id===id);if(!actif(S[id]))delete R0[id];else if(m&&!R0[id])R0[id]=repere(m)}ecritL('repere',R0)}
   else if(k==='profil')U=v=uOk(v);
-  else if(k==='credit'){for(const c of['apport','duree','taux','gaz','elec'])if(Number.isFinite(v?.[c]))K[c]=v[c];if(v?.assur)K.assur=aOk(v.assur)}
+  else if(k==='credit'){for(const c of['apport','duree','taux','gaz','elec'])if(Number.isFinite(v?.[c]))K[c]=v[c];if(v?.assur){K.assur=aOk(v.assur);versU()}}
   else if(k==='travail'){W=v=point(v);V={};T={};ecritL('voiture',V);ecritL('transport',T);if(W)voitures().then(()=>recharge()).catch(()=>{})}
   else if(k==='poids')P=v=v&&CRIT.every(([c])=>Number.isFinite(v[c]))?v:null;
   else if(k==='recherches')E=v=rOk(v);
@@ -780,16 +824,16 @@ const lignesC=l=>`<ul class="cv">${l.map(([e,t,k,txt,s])=>`<li><b>${k}</b><span 
 const pli=(k,t,h,aide='')=>`<details class="pli" data-pli="${k}"${plis.has(k)?' open':''}><summary><b>${t}</b>${aide?`<span>${aide}</span>`:''}</summary><div>${h}</div></details>`,plis=new Set();
 const liePlis=d=>{for(const e of d.querySelectorAll('[data-pli]'))e.ontoggle=()=>{e.open?plis.add(e.dataset.pli):plis.delete(e.dataset.pli)}};
 function coutA(m){
-  const c=assurM(m),o=optA(),dv=c.lignes.filter(z=>z.dv).length,hyp=[!o.age&&c.lignes.some(z=>z.k==='srd')&&`emprunteur de ${ASSUR.DEF.age} ans`,o.fum==null&&c.lignes.some(z=>z.k==='srd')&&'non-fumeur',o.cont==null&&faitsA(m).but!=='louer'&&`${eur(ASSUR.DEF.cont)} de contenu`].filter(Boolean);
+  const c=assurM(m),o=optA(),dv=c.lignes.filter(z=>z.dv).length,hyp=[U?.nb==null&&'achat seul',!o.age&&c.lignes.some(z=>z.k==='srd')&&`emprunteur de ${ASSUR.DEF.age} ans`,o.fum==null&&c.lignes.some(z=>z.k==='srd')&&'non-fumeur',o.cont==null&&faitsA(m).but!=='louer'&&`${eur(ASSUR.DEF.cont)} de contenu`].filter(Boolean);
   return `<p class="men">≈ ${eur(c.an/12)} <small>par mois${dv?dv===c.lignes.length?', selon tes devis':', en partie selon tes devis':', estimés'}</small></p>
   <ul class="pres cout">${c.lignes.map(z=>`<li><div><span>${z.n}${z.dv?', ton devis':''}</span><b>${fourch(z)}</b></div></li>`).join('')}<li class="fort"><div><span>Total par an</span><b>${fourch(c)}</b></div></li></ul>
-  <p class="det">${c.val?`À reconstruire : environ ${eur(c.val)}, sans rapport avec le prix d’achat. `:flat(m)?'Le bâtiment est assuré par l’immeuble, dans tes charges. ':'Surface inconnue, calculé pour une maison moyenne. '}${hyp.length?`Hypothèses : ${hyp.join(', ')}. `:''}Ordre de grandeur du site, pas une offre : seul un devis compte.</p>`;
+  <p class="det">${c.val?`À reconstruire : environ ${eur(c.val)}, sans rapport avec le prix d’achat. `:flat(m)?'Le bâtiment est assuré par l’immeuble, dans tes charges. ':'Surface inconnue, calculé pour une maison moyenne. '}${hyp.length?`Hypothèses : ${hyp.join(', ')}. `:''}Ordre de grandeur du site, pas une offre : seul un devis compte.${hyp.length?' <button type="button" class="lien" data-assur>Mettre mes infos</button>':''}</p>`;
 }
 function blocAssur(m,apres){
   const b=$('f-as'),x=faitsA(m),r=ASSUR.risques(x),n=ASSUR.NIV[ASSUR.niveau(x,r)],et=ASSUR.etapes(x),q=()=>moi(m.id).q||[],fait=()=>{const l=et.flatMap(e=>e[1]);return `${l.filter(([k])=>q().includes(k)).length} sur ${l.length}`},d=devis(m.id);
   const moinsCher=g=>Math.min(...d.filter(z=>groupe(z)===g).map(parAn)),ordre={non:0,voir:1,inc:2,info:3,ok:4};
   b.innerHTML=`<h2>Assurances <span class="et ${n[0]}">${n[1]}</span></h2><div id="as-cout">${coutA(m)}</div>
-  <div class="act" style="margin-top:14px"><button type="button" class="b plein" data-devis>Demander un devis</button><button type="button" class="b" data-assur>Régler</button></div>
+  <div class="act" style="margin-top:14px"><button type="button" class="b plein" data-devis>Demander un devis</button><button type="button" class="b" data-assur>Mes infos</button></div>
   ${pli('risques','Ce que l’assureur va regarder',lignesEt([...r].sort((a,b)=>ordre[a[0]]-ordre[b[0]]),EC),(k=>k?`${k} à régler`:'')(r.filter(z=>z[0]==='non'||z[0]==='voir').length))}
   ${pli('couv','Les assurances à prévoir ici',lignesC(ASSUR.couvertures(x,optA())))}
   ${pli('devis','Mes devis',`${d.length?`<ul class="dv">${d.map((z,i)=>`<li><label><input type="radio" name="dv-${groupe(z)}" data-dvc="${i}"${z.c?' checked':''}><span><b>${esc(z.n||'Sans nom')}</b><span>${DVT[z.t]}${z.f!=null?`, franchise ${eur(z.f)}`:''}${d.filter(y=>groupe(y)===groupe(z)).length>1&&parAn(z)===moinsCher(groupe(z))?', le moins cher':''}</span></span><b>${eur(z.p)}</b></label><button type="button" class="rond" data-dvs="${i}" aria-label="Supprimer ${esc(z.n||'ce devis')}">${IC.croix}</button></li>`).join('')}</ul><p class="det">Le devis coché remplace l’estimation. Moins cher ne veut pas dire mieux : compare aussi la franchise, l’inondation et le vol.</p>`:'<p class="det" style="margin-top:0">Ajoute les prix reçus : ils remplacent l’estimation et entrent dans le coût par mois.</p>'}
@@ -815,32 +859,11 @@ function demande(m){
   for(const b of d.querySelectorAll('[data-l]'))b.onclick=()=>{l=b.dataset.l;ecrit('langue',l);maj()};for(const b of d.querySelectorAll('[data-g]'))b.onclick=()=>{quoi=b.dataset.g;maj()};
   $('e-t').oninput=lien;$('e-cop').onclick=async()=>{try{await navigator.clipboard.writeText($('e-t').value);$('e-cop').textContent='Copié'}catch{$('e-t').select()}};if($('e-sh'))$('e-sh').onclick=()=>navigator.share({text:$('e-t').value}).catch(()=>{});maj();
 }
-/* Réglages des assurances */
-function reglAssur(){
-  const d=$('d-assur'),o=()=>optA(),seg=(k,t,l,aide)=>`<div role="group" aria-label="${t}"><p class="fg">${t}</p><div class="seg">${l.map(([v,n])=>`<button type="button" class="puce" data-a="${k}" data-v="${v}">${n}</button>`).join('')}</div>${aide?`<p class="det">${aide}</p>`:''}</div>`;
-  const num=(k,t,un,v)=>`<label class="ch">${t}<span class="un"><input type="text" inputmode="numeric" maxlength="7" data-an="${k}" value="${v??''}" autocomplete="off"><i>${un}</i></span></label>`,deux=o().nb===2;
-  d.innerHTML=`<div class="fh"><h2>Mes assurances</h2><button type="button" class="rond" data-ferme aria-label="Fermer">${IC.croix}</button></div><p class="sous">Pour des estimations plus justes. ${C.ok?'Gardé dans ton compte, pas partagé':'Tout reste sur cet appareil'}.</p>
-  ${seg('nb','Tu empruntes…',[[1,'Seul'],[2,'À deux']])}
-  <div class="deux">${num('age',deux?'Âge du plus âgé':'Ton âge','ans',o().age)}${deux?num('age2','Âge de l’autre','ans',K.assur.age2):''}</div>
-  ${seg('fum','Tabac',deux?[[0,'Aucun fumeur'],[1,'Un fumeur'],[2,'Deux fumeurs']]:[[0,'Non-fumeur'],[1,'Fumeur']],'La vape compte souvent comme du tabac, demande à l’assureur.')}
-  ${deux?seg('q','Part assurée par personne',[[50,'50 %'],[75,'75 %'],[100,'100 %']],'À 50 %, celui qui reste paie encore la moitié du crédit. À 100 %, il ne paie plus rien.'):''}
-  ${num('cont','Valeur de tes meubles et affaires','€',K.assur.cont)}
-  <p class="fg">Ajouter au calcul</p><div class="seg"><button type="button" class="puce" data-ab="rc">RC familiale</button><button type="button" class="puce" data-ab="pj">Protection juridique</button><button type="button" class="puce" data-ab="vol">Demander le prix du vol</button></div><p class="det">Laisse la RC familiale éteinte si tu en as déjà une. Le vol n’a pas de prix public : il est seulement ajouté à ta demande de devis.</p>
-  <p class="fg">Coût par mois</p><div class="seg"><button type="button" class="puce" data-ab="non">Compter les assurances</button></div>
-  <div class="fa"><button type="button" class="b plein" data-ferme>Terminé</button></div>`;
-  const maj=()=>{K.assur=aOk(K.assur);ecrit('credit',K);change=true;for(const b of d.querySelectorAll('[data-a]'))b.setAttribute('aria-pressed',String(b.dataset.a==='q'?o().q||50:b.dataset.a==='nb'?o().nb:K.assur[b.dataset.a]??'')===b.dataset.v);for(const b of d.querySelectorAll('[data-ab]'))b.setAttribute('aria-pressed',b.dataset.ab==='non'?!K.assur.non:!!K.assur[b.dataset.ab])};
-  /* L'âge et « seul ou à deux » viennent du profil s'il existe. */
-  const pose1=(k,v)=>{if(U&&(k==='age'||k==='nb')){const n={...U};if(v==null)delete n[k];else n[k]=v;U=uOk(n);ecrit('profil',U)}else if(v==null)delete K.assur[k];else K.assur[k]=v};
-  for(const b of d.querySelectorAll('[data-a]'))b.onclick=()=>{const k=b.dataset.a;pose1(k,+b.dataset.v);if(k==='nb'&&+b.dataset.v===1&&K.assur.fum>1)K.assur.fum=1;maj();if(k==='nb')reglAssur()};
-  for(const b of d.querySelectorAll('[data-ab]'))b.onclick=()=>{const k=b.dataset.ab;if(K.assur[k])delete K.assur[k];else K.assur[k]=1;maj()};
-  for(const i of d.querySelectorAll('[data-an]'))i.oninput=()=>{const t=i.value.replace(/\D/g,''),k=i.dataset.an,[a,b]=k==='cont'?[0,500000]:[18,99],ok=t===''||(+t>=a&&+t<=b);if(/[^\d\s]/.test(i.value))i.value=t;i.setAttribute('aria-invalid',!ok);if(ok){pose1(k,t===''?null:+t);maj()}};
-  const c=change;maj();change=c;
-}
 /* Page « Assurances » : tes biens, puis le guide */
 function assurances(){
   const suivis=D.maisons.filter(m=>libre(m)&&actif(S[m.id])&&S[m.id].st!=='ecartee'),l=(suivis.length?suivis:[...D.maisons].filter(m=>libre(m)&&m.tier!=='N')).sort((a,b)=>b.score-a.score).slice(0,8),o=optA(),b=$('p-assurances');
   b.innerHTML=`<h1 class="titre">Assurances</h1><p class="sous">Ce qu’il te faut pour acheter, ce que ça coûte, et ce qui est gratuit.</p>
-  <div class="reg" style="border:0"><p>${[o.age?o.age+' ans':`${ASSUR.DEF.age} ans par défaut`,o.nb===2?`à deux, ${o.q||50} % chacun`:'seul',o.fum?o.fum>1?'deux fumeurs':o.nb===2?'un fumeur':'fumeur':'non-fumeur',`${eur(o.cont??ASSUR.DEF.cont)} de contenu`,`crédit sur ${K.duree} ans`].join(', ')}.</p><button type="button" class="b plein" data-assur>Régler mes assurances</button></div>
+  <div class="reg" style="border:0"><p>${[o.age?o.age+' ans':`${ASSUR.DEF.age} ans par défaut`,o.nb===2?`à deux, ${o.q||50} % chacun`:'seul',(n=>n?n>1?'deux fumeurs':o.nb===2?'un fumeur':'fumeur':'non-fumeur')((o.fum||0)+(o.nb===2&&o.fum2||0)),`${eur(o.cont??ASSUR.DEF.cont)} de contenu`,`crédit sur ${K.duree} ans`].join(', ')}.</p><button type="button" class="b plein" data-assur>Mettre mes infos</button></div>
   <section class="bloc"><h2>${suivis.length?'Les biens que tu suis':'Les mieux notés'}</h2><ul class="ctrl large">${l.map(m=>{const n=ASSUR.NIV[nivA(m)],c=assurM(m);return `<li><span class="et ${n[0]}">${n[1]}</span><div><b><a href="#${esc(m.id)}">${esc(m.ville)}, ${eur(m.prix)}</a></b><span>${fourch(c)} par an${c.lignes.some(z=>z.dv)?', avec tes devis':''}${flat(m)?', immeuble assuré par les charges':''}</span></div></li>`}).join('')}</ul><p class="det">Solde restant dû compris. Ouvre un bien pour voir ce que l’assureur va regarder, et préparer la demande de devis.</p></section>
   <section class="bloc"><h2>Obligatoire, gratuit ou facultatif</h2>${lignesC(ASSUR.couvertures())}</section>
   <section class="bloc"><h2>Quand faire quoi</h2>${ASSUR.etapes().map(([t,l])=>`<h3 class="aid">${t}</h3><ul class="pu">${l.map(z=>`<li>${z[1]}</li>`).join('')}</ul>`).join('')}<p class="det">Sur la fiche d’un bien, cette liste se coche et s’adapte au bien.</p></section>
@@ -853,6 +876,7 @@ function fiche(m){
   etalonne();$('p-fiche').innerHTML=`<div class="car" role="group" aria-label="Photos"><div class="defile" id="piste" tabindex="0">${ph.map((u,i)=>`<button type="button" data-gal="${i}">${img(u,`Photo ${i+1} sur ${ph.length}`,i>1)}</button>`).join('')||'<div class="vide">Pas de photo pour ce bien</div>'}</div>
   <button type="button" class="sur" id="f-ret" aria-label="Retour">${IC.gauche}</button><button type="button" class="sur" id="f-part" aria-label="Partager">${IC.part}</button>${bCoeur(m)}
   ${ph.length>1?`<button type="button" class="sur fl" id="av" aria-label="Photo précédente">${IC.gauche}</button><button type="button" class="sur fl" id="ap" aria-label="Photo suivante">${IC.droite}</button><button type="button" id="n" data-gal="-1" aria-label="Voir toutes les photos">1 / ${ph.length}</button>`:''}</div>
+  ${ph.length>1?`<div id="mini" role="group" aria-label="Miniatures">${ph.map((u,i)=>`<button type="button" aria-label="Aller à la photo ${i+1}">${img(u,'',true)}</button>`).join('')}</div>`:''}
   <div class="tete"><div><h1>${esc(m.ville)}</h1><p>${esc(m.adresse||'Adresse non publiée')}</p></div>${plaque(m)}</div>
   <div class="prix"><b>${eur(m.prix)}</b><span>${m.parking?.oblige&&m.parking.eur?`+ ${eur(m.parking.eur)} de parking obligatoire, `:''}${eur(budget(m).t)} tous frais compris</span></div>${m.enligne?`<p class="vente">${enVente(m)}</p>`:''}${histo(m)?`<p class="vente">Prix : ${histo(m).map(([d,p],i)=>`${eur(p)} ${i?'depuis':''} le ${jour(d)}`.replace(/  /,' ')).join(', puis ')}</p>`:''}<div id="f-et">${libre(m)&&m.dispo?'<span class="et ok">À vendre</span>':''}${etiq(m)}</div>
   ${x?`<div class="jauge"><b>${String(Math.abs(x.p)).replace('.',',')} % ${x.p<0?'sous':'au-dessus de'} la médiane</b> de la commune, au m²<div class="rail"><i style="left:${Math.max(3,Math.min(97,50+x.p))}%"></i></div><small><span>${nb(x.m)} €/m² ici</span><span>médiane ${nb(x.med)} €/m²</span></small></div>`:''}
@@ -865,7 +889,7 @@ function fiche(m){
     <label class="ch">Notes<textarea id="i-note" rows="3" placeholder="Impressions, travaux, questions…">${esc(s.note||'')}</textarea></label>${s.vis?`<p class="bil">${esc(bilan(m))}</p>`:''}<button type="button" class="b ag" id="b-vis">${s.vis?'Reprendre la visite':'Mode visite'}</button><small>${esc([quiM(m.id),ouGarde()].filter(Boolean).join(' '))}</small></section>
     ${blocRoute(m)}
     <section class="bloc"><h2>Coût par mois</h2><p class="men"><span id="k-t0"></span> <small>par mois</small></p>
-    <ul class="pres cout"><li><div><span>Crédit</span><b id="k-m"></b></div></li><li><div><span id="k-pn"></span><b id="k-p"></b></div></li><li><div><span>Chauffage et eau chaude, estimés</span><b id="k-e"></b></div></li>${flat(m)?`<li><div><span>${m.charges!=null?'Charges communes':'Charges communes, estimées'}</span><b id="k-c"></b></div></li>`:''}<li id="k-sl"><div><span>Assurances, estimées</span><b id="k-s"></b></div></li></ul>${flat(m)?'<p class="det">Les charges comprennent parfois le chauffage : il serait alors compté deux fois ici. Demande le détail.</p>':''}<p class="det" id="k-d"></p>
+    <ul class="pres cout"><li><div><span>Crédit</span><b id="k-m"></b></div></li><li><div><span id="k-pn"></span><b id="k-p"></b></div></li><li><div><span>Chauffage et eau chaude, estimés</span><b id="k-e"></b></div></li>${flat(m)?`<li><div><span>${m.charges!=null?'Charges communes':'Charges communes, estimées'}</span><b id="k-c"></b></div></li>`:''}<li id="k-sl"><div><span>Assurances, estimées</span><b id="k-s"></b></div></li><li id="k-ml"><div><span>Électricité du ménage</span><b id="k-mm"></b></div></li></ul>${flat(m)?'<p class="det">Les charges comprennent parfois le chauffage : il serait alors compté deux fois ici. Demande le détail.</p>':''}<p class="det" id="k-d"></p>
     <details class="nrj" open><summary>Budget complet</summary><ul class="pres cout" id="k-b"></ul><p class="det" id="k-27"></p></details>
     <label class="cur"><span>Apport<b id="k-a"></b></span><input type="range" id="i-ap" min="0" max="200000" step="5000" value="${+K.apport}"></label>
     <label class="cur"><span>Durée<b id="k-n"></b></span><input type="range" id="i-du" min="10" max="30" step="5" value="${+K.duree}"></label>
@@ -894,7 +918,9 @@ function fiche(m){
     p.onscroll=()=>{$('n').textContent=i()+1+' / '+ph.length};$('av').onclick=()=>va(i()-1);$('ap').onclick=()=>va(i()+1);
     p.onkeydown=e=>{if(e.key==='ArrowRight'){e.preventDefault();va(i()+1)}if(e.key==='ArrowLeft'){e.preventDefault();va(i()-1)}};
   }
-  for(const b of $('p-fiche').querySelectorAll('[data-gal]'))b.onclick=()=>{const k=b.dataset.gal<0?Math.round($('piste').scrollLeft/$('piste').clientWidth):+b.dataset.gal;$('d-photos').innerHTML=`<button type="button" class="rond" data-ferme aria-label="Fermer">${IC.croix}</button>`+ph.map((u,i)=>img(u,`Photo ${i+1} sur ${ph.length}`,Math.abs(i-k)>2)).join('');ouvre($('d-photos'));const c=$('d-photos').querySelectorAll('img')[k];const va=()=>c.scrollIntoView({block:'center'});va();if(!c.complete)c.addEventListener('load',va,{once:true})};
+  for(const b of $('p-fiche').querySelectorAll('[data-gal]'))b.onclick=()=>{const p=$('piste'),k=b.dataset.gal<0?Math.round(p.scrollLeft/p.clientWidth):+b.dataset.gal;ouvre($('d-photos'));PHOTOS.ouvre($('d-photos'),ph,k,{img,IC,titre:esc(m.ville),ferme,change:i=>p.scrollTo({left:i*p.clientWidth,behavior:'instant'})})};
+  if($('mini')){const p=$('piste'),l=[...$('mini').children],ici=()=>{const i=Math.round(p.scrollLeft/p.clientWidth);l.forEach((b,k)=>b.setAttribute('aria-current',k===i));$('mini').scrollTo({left:l[i]?.offsetLeft-$('mini').clientWidth/2+30,behavior:'smooth'})};l.forEach((b,k)=>b.onclick=()=>p.scrollTo({left:k*p.clientWidth,behavior:'instant'}));p.addEventListener('scrollend',ici);l[0].setAttribute('aria-current',true);
+    /* Safari ancien n'a pas scrollend */if(!('onscrollend' in window)){let t;p.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(ici,120)})}}
   $('f-ret').onclick=()=>pas>1?history.back():location.hash='';
   $('f-part').onclick=async()=>{const u=location.origin+location.pathname+'#'+m.id;try{if(navigator.share)await navigator.share({title:`${m.ville}, ${eur(m.prix)}`,url:u});else{await navigator.clipboard.writeText(u);mot('Lien copié')}}catch{}};
   if($('f-carte'))$('f-carte').onclick=()=>{vise=m.id};
@@ -902,13 +928,13 @@ function fiche(m){
   const ag=()=>{const s=moi(m.id);$('b-ag').hidden=!(s.st==='visite'&&s.visite);if(!$('b-ag').hidden)$('b-ag').href=agenda(m)};ag();$('b-ag').onclick=ag;
   $('i-vis').onchange=e=>{note(m.id,{visite:e.target.value},m);ag()};$('i-note').oninput=e=>note(m.id,{note:e.target.value},m);
   lieQ($('p-fiche'),m);
-  const ct=n=>(n*100).toFixed(1).replace('.0','').replace('.',',')+' cents',calc=()=>{const e=emprunt(m),qt=Math.round(e/prixT(m)*100),x=mois(m);$('k-t0').textContent='≈ '+eur(x.t);$('k-m').textContent=eur(x.c);$('k-pn').textContent=x.estime?'Précompte, moyenne du radar':'Précompte';$('k-p').textContent=eur(x.p);$('k-e').textContent=x.e==null?'Inconnu':eur(x.e);if($('k-c'))$('k-c').textContent=eur(x.ch);$('k-s').textContent=eur(x.a);$('k-sl').hidden=!!K.assur.non;if($('as-cout'))$('as-cout').innerHTML=coutA(m);
+  const ct=cents,calc=()=>{const e=emprunt(m),qt=Math.round(e/prixT(m)*100),x=mois(m);$('k-t0').textContent='≈ '+eur(x.t);$('k-m').textContent=eur(x.c);$('k-pn').textContent=x.estime?'Précompte, moyenne du radar':'Précompte';$('k-p').textContent=eur(x.p);$('k-e').textContent=x.e==null?'Inconnu':eur(x.e);if($('k-c'))$('k-c').textContent=eur(x.ch);$('k-s').textContent=eur(x.a);$('k-sl').hidden=!!K.assur.non;$('k-mm').textContent=eur(x.m);$('k-ml').hidden=!x.m;if($('as-cout'))$('as-cout').innerHTML=coutA(m);
     $('k-a').textContent=eur(K.apport);$('k-n').textContent=K.duree+' ans';$('k-t').textContent=K.taux.toFixed(2).replace('.',',')+' %';$('k-g').textContent=ct(K.gaz);$('k-l').textContent=ct(K.elec);
     const b=budget(m),a=budget(m,true);
     $('k-b').innerHTML=[['Prix demandé',m.prix],...(prixT(m)>m.prix?[['Parking obligatoire',prixT(m)-m.prix]]:[]),['Droits d’enregistrement'+tauxD(m),b.d],['Notaire et acte d’achat',b.n],['Acte de crédit',b.c],['Total',b.t],['Ton apport',-Math.min(K.apport,b.t)],['À emprunter',b.l]].map(([k,v])=>`<li${/Total|emprunter/.test(k)?' class="fort"':''}><div><span>${k}</span><b>${v<0?'− '+eur(-v):eur(v)}</b></div></li>`).join('');
     $('k-27').textContent=(region(m)==='F'&&!TAUX27&&reduit()?`Avec un compromis signé avant le 1er janvier 2027, les droits seraient à 2 % : ${eur(b.d-a.d)} de moins. `:'')+(reduit()?'Vaut pour un seul logement, où tu habites.'+(U?.bien==='vend'?` Le tien doit être vendu dans les ${REVENTE[region(m)]}.`:''):`Taux plein : ${pourquoi()}.`)+' Pas compris : expertise de la banque, assurances payées en une fois, travaux, déménagement.';
-    $('k-d').textContent=`Pour ${eur(e)} empruntés, soit ${qt} % du prix.${qt>90?' Au-delà de 90 %, les banques demandent en général un taux plus élevé.':''} ${K.assur.non?'Assurances et électricité':'Électricité'} du ménage non comptée${K.assur.non?'s':''}.`;ecrit('credit',K);if(U)$('f-prof').innerHTML=contenuProfil(m)};
-  for(const [i,k] of[['i-ap','apport'],['i-du','duree'],['i-ta','taux'],['i-ga','gaz'],['i-el','elec']])$(i).oninput=e=>{K[k]=+e.target.value;calc()};blocAssur(m,()=>calc());calc();
+    $('k-d').textContent=`Pour ${eur(e)} empruntés, soit ${qt} % du prix.${qt>90?' Au-delà de 90 %, les banques demandent en général un taux plus élevé.':''} ${[K.assur.non&&'assurances',!x.m&&'électricité du ménage'].filter(Boolean).join(' et ').replace(/^./,z=>'Pas compté : '+z)}`;ecrit('credit',K);if(U)$('f-prof').innerHTML=contenuProfil(m)};
+  for(const [i,k] of[['i-ap','apport'],['i-du','duree'],['i-ta','taux'],['i-ga','gaz'],['i-el','elec']])$(i).oninput=e=>{K[k]=+e.target.value;calc()};blocAssur(m,()=>calc());calc();blocManque(()=>{calc();if(!$('f-as').contains(document.activeElement))blocAssur(m,()=>calc())});
   $('b-vis').onclick=()=>{visite(m);ouvre($('d-visite'))};
   for(const b of $('p-fiche').querySelectorAll('[data-ecrire]'))b.onclick=()=>{message(m);ouvre($('d-agence'))};
   remplit(m);if($('t-carte')){blocTerrain(m);if($('b-sol'))blocSoleil(m)}
@@ -988,8 +1014,7 @@ function reglages(){
   const ios='<h4>iPhone</h4><ol><li>Installe l’app gratuite <a href="https://scriptable.app" rel="noopener">Scriptable</a>.</li><li>Copie le script ci-dessous, puis colle-le dans un nouveau script de Scriptable.</li><li>Ajoute un petit widget Scriptable à l’écran d’accueil et choisis ce script.</li></ol><button type="button" class="b" id="b-ios">Copier le script iPhone</button>';
   $('d-regl').innerHTML=`<div class="fh"><h2>Réglages</h2><button type="button" class="rond" data-ferme aria-label="Fermer">${IC.croix}</button></div>
   <div class="reg"><h3>Mon compte</h3><p>${C.ok?`Connecté : ${esc(C.nom)}. ${commun()?`Liste commune avec ${esc(etL(autresM()))}.`:'Ton suivi se retrouve sur tous tes appareils.'}`:'Pour retrouver ton suivi sur tous tes appareils et partager une liste à plusieurs.'}</p><button type="button" class="b${C.ok?'':' plein'}" data-compte>${C.ok?'Gérer mon compte':'Me connecter'}</button></div>
-  <div class="reg"><h3>Mon profil</h3><p>${U?'Rempli. Il adapte les droits, le budget, les aides et les alertes de chaque fiche.':'Premier achat, logement à vendre, revenus, besoins : les frais, le budget et les aides se calculent pour toi.'}</p><button type="button" class="b${U?'':' plein'}" data-profil>${U?'Modifier mon profil':'Remplir mon profil'}</button></div>
-  <div class="reg"><h3>Mes assurances</h3><p>Âge, tabac, part assurée, contenu : pour estimer l’assurance habitation et le solde restant dû de chaque bien.</p><button type="button" class="b" data-assur>Régler mes assurances</button></div>
+  <div class="reg"><h3>Mon profil</h3><p>${U?`${infos().length-manque().length} infos sur ${infos().length}. Il adapte les droits, le crédit, les assurances, les aides et les alertes de chaque fiche.`:'Premier achat, logement à vendre, revenus, besoins : les frais, le budget et les aides se calculent pour toi.'}</p><button type="button" class="b${U?'':' plein'}" data-profil>${U?'Modifier mon profil':'Remplir mon profil'}</button></div>
   <div class="reg"><h3>Mon lieu de travail</h3><p>${W?'Activé. Cherche une autre adresse pour en changer.':'Pour voir les temps de trajet en voiture et en transports en commun.'}</p>
   <form id="f-adr"><label class="ch"><span class="lu">Adresse du travail</span><input type="search" id="i-adr" autocomplete="street-address" enterkeyhint="search" placeholder="Rue, numéro, commune"></label><button class="b${W?'':' plein'}" id="b-adr">Chercher</button></form><ul class="adr" id="l-adr" aria-live="polite"></ul>
   <p class="pt">Ta recherche est envoyée à Nominatim, données © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>. Le lieu choisi ${C.ok?'est gardé dans ton compte':'reste dans ce navigateur'} et sert seulement à calculer les trajets.</p>${W?'<button type="button" class="b" id="b-oubli">Oublier mon lieu de travail</button>':''}</div>
@@ -1010,7 +1035,7 @@ function recoit(t){
   try{const d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))),s={};
     for(const [id,x] of Object.entries(d.s||{}))if(/^[0-9a-f-]{36}$/.test(id)&&x&&typeof x==='object')s[id]={fav:!!x.fav,st:STATUT[x.st]?x.st:undefined,visite:typeof x.visite==='string'?x.visite:undefined,note:typeof x.note==='string'?x.note:undefined,q:Array.isArray(x.q)?x.q.map(String):undefined,vis:visOk(x.vis),ct:/^\d{4}-\d\d-\d\d$/.test(x.ct)?x.ct:undefined,v:x.v&&{ville:String(x.v.ville),prix:+x.v.prix||0}};
     if(!confirm(`Copier ici le suivi de ${Object.keys(s).length} bien(s) ? Pour un bien déjà suivi ici, la version du lien remplace la tienne.`))return;
-    S={...S,...JSON.parse(JSON.stringify(s))};ecrit('suivi',S);{for(const [k,x] of Object.entries(d.a||{}))if(/^[\w.-]{3,60}$/.test(k)&&x&&typeof x==='object')A[k]={tel:String(x.tel||'').slice(0,30),mail:String(x.mail||'').slice(0,80)};ecrit('agences',A);if(typeof d.n==='string'&&d.n)ecrit('nom',d.n.slice(0,60));const e=rOk(d.e);if(e.length){E=e;ecrit('recherches',E)}}if(d.p&&CRIT.every(([k])=>Number.isFinite(d.p[k]))){P=Object.fromEntries(CRIT.map(([k])=>[k,d.p[k]]));ecrit('poids',P)}for(const k of['apport','duree','taux','gaz','elec'])if(Number.isFinite(d.k?.[k]))K[k]=d.k[k];if(d.k?.assur)K.assur=aOk(d.k.assur);ecrit('credit',K);{const u=uOk(d.u);if(u){U=u;ecrit('profil',U)}}if(point(d.w))pose(d.w);mot('Suivi copié sur cet appareil');
+    S={...S,...JSON.parse(JSON.stringify(s))};ecrit('suivi',S);{for(const [k,x] of Object.entries(d.a||{}))if(/^[\w.-]{3,60}$/.test(k)&&x&&typeof x==='object')A[k]={tel:String(x.tel||'').slice(0,30),mail:String(x.mail||'').slice(0,80)};ecrit('agences',A);if(typeof d.n==='string'&&d.n)ecrit('nom',d.n.slice(0,60));const e=rOk(d.e);if(e.length){E=e;ecrit('recherches',E)}}if(d.p&&CRIT.every(([k])=>Number.isFinite(d.p[k]))){P=Object.fromEntries(CRIT.map(([k])=>[k,d.p[k]]));ecrit('poids',P)}for(const k of['apport','duree','taux','gaz','elec'])if(Number.isFinite(d.k?.[k]))K[k]=d.k[k];if(d.k?.assur){K.assur=aOk(d.k.assur);versU()}ecrit('credit',K);{const u=uOk(d.u);if(u){U=u;ecrit('profil',U)}}if(point(d.w))pose(d.w);mot('Suivi copié sur cet appareil');
   }catch{mot('Ce lien est incomplet. Recrée-le depuis l’autre appareil.')}
 }
 function pose(w){W=w;V={};T={};ecrit('travail',W);ecrit('voiture',V);ecrit('transport',T)}
@@ -1040,11 +1065,12 @@ function route(){
 document.addEventListener('click',e=>{
   const c=e.target.closest('[data-fav]');if(c){const m=D.maisons.find(x=>x.id===c.dataset.fav),v=!moi(m.id).fav;note(m.id,{fav:v},m);c.setAttribute('aria-pressed',v);mot(v?'Ajouté à ton suivi':'Retiré des favoris');return}
   const k=e.target.closest('[data-comp]');if(k){bascule(k.dataset.comp);if(page==='comparer')comparer();return}
+  const g=e.target.closest('[data-gl]');if(g){const p=g.parentNode.querySelector('.defile'),n=p.children.length,i=Math.round(p.scrollLeft/p.clientWidth);p.scrollTo({left:(i+ +g.dataset.gl+n)%n*p.clientWidth,behavior:'smooth'});return}
   if(e.target.closest('[data-filtres]')){filtres();return ouvre($('d-filtres'))}
   if(e.target.closest('#b-regl,[data-regl]')){reglages();return ouvre($('d-regl'))}
   if(e.target.closest('[data-compte]')){const o=document.querySelector('dialog[open]'),d=$('d-compte');compte();if(!o)return ouvre(d);o.close();d.showModal();d.scrollTop=0;return}
   if(e.target.closest('[data-profil]')){const o=document.querySelector('dialog[open]'),d=$('d-profil');profil();if(!o)return ouvre(d);o.close();d.showModal();d.scrollTop=0;return}
-  if(e.target.closest('[data-assur]')){const o=document.querySelector('dialog[open]'),d=$('d-assur');reglAssur();if(!o)return ouvre(d);o.close();d.showModal();d.scrollTop=0;return}
+  if(e.target.closest('[data-assur]')){profil();ouvre($('d-profil'));$('u-as').scrollIntoView();return}
   if(e.target.closest('[data-poids]')){poids();return ouvre($('d-note'))}
   if(e.target.closest('[data-vu]')){for(const [id,s] of Object.entries(S)){const m=D.maisons.find(x=>x.id===id);if(actif(s))R0[id]=m?repere(m):{...R0[id],x:1}}ecrit('repere',R0);changements();return}
   const o=e.target.closest('[data-ote]');if(o){for(const c of o.dataset.ote.split(' '))for(const k of FIL[c].k)delete F[k];ecrit('filtres',F);liste();return}
