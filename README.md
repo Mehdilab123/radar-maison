@@ -5,9 +5,9 @@ Site : https://mehdilab123.github.io/radar-maison/
 
 ## Le site
 
-`index.html`, `style.css` et `app.js`, sans étape de construction. Pages : liste, carte, suivi, comparaison, fiche.
+`index.html`, `style.css`, `assur.js` et `app.js`, sans étape de construction. Pages : liste, carte, suivi, comparaison, marché, assurances, fiche.
 Favoris, statuts, notes, crédit et lieu de travail restent dans le navigateur (`localStorage`), jamais dans ce dépôt. Avec un compte (facultatif), ils sont aussi synchronisés dans une base privée.
-Après un changement de `style.css` ou `app.js`, augmenter le `?v=` dans `index.html`.
+Après un changement de `style.css`, `assur.js` ou `app.js`, augmenter le `?v=` dans `index.html`.
 Carte : [Leaflet](https://leafletjs.com) 1.9.4 (licence dans `leaflet/`), fonds © OpenStreetMap.
 
 Recherche d'adresse : [Nominatim](https://operations.osmfoundation.org/policies/nominatim/), une requête par appui sur « Chercher », jamais pendant la frappe ni en lot.
@@ -22,6 +22,17 @@ Calculs faits dans `app.js`, avec leurs règles en commentaire : score d'inondat
 `terrain.js` lit, depuis le navigateur, les données ouvertes de la Flandre : adresses et cadastre (Digitaal Vlaanderen), zones inondables 2023 (VMM), bruit 2021 (Departement Omgeving). Les scores P et G ainsi lus restent indicatifs, le rapport officiel fait foi. Les frais d'achat suivent les barèmes des notaires de 2026.
 
 Les numéros et e-mails des agences (`contacts` dans `maisons.json`) sont ceux qu'elles publient sur leur propre site.
+
+## Les assurances
+
+`assur.js` contient les règles, les prix et les sources, sans accès à la page. `faitsA` (`app.js`) traduit une annonce en faits simples, puis `ASSUR` donne :
+
+- `cout` : fourchette par an. Maison : surface × 1 650 à 2 050 €/m² selon les façades, puis 1,2 à 2,2 ‰, plus le contenu. Appartement : contenu seul, le bâtiment est dans les charges. Solde restant dû : montant, durée, âge (+5,8 % par an), tabac (× 1,47). Le supplément pour un score d'inondation C (× 1,2) ou D (× 1,5) sur le haut de la fourchette est un choix du site.
+- `risques` et `niveau` : ce qui peut bloquer, à régler ou inconnu. Sert au contrôle rapide, au filtre et au comparateur.
+- `couvertures`, `etapes`, `PIEGES`, `lettre` : guide, liste à cocher et demande de devis en français ou en néerlandais.
+
+Les réglages et les devis (`assur` dans `credit`) sont privés. Les cases cochées vont dans le suivi, donc dans la liste commune.
+Prix et règles vérifiés le 24 décembre 2026 (`LE`), à revoir chaque janvier.
 
 ## Les appartements
 

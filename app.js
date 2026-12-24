@@ -92,8 +92,8 @@ function avis(m){
   const g=region(m),b=budget(m),q=b.l/m.prix*100,[q1,q2]=QUOT(),r=[],p=(e,k,t)=>r.push([e,k,t]),pc=x=>Math.round(x)+'\u00a0%',x=mois(m);
   p(reduit()?'ok':'non','Droits d’enregistrement',reduit()?`${eur(b.d)}, tarif réduit${U.bien==='vend'?`. Il faut vendre ton logement actuel dans les ${REVENTE[g]}`:''}. Condition : ${RESTER[g]}`:`${eur(b.d)} au taux plein, car ${pourquoi()}`);
   p(q<=q1?'ok':q<=q2?'voir':'non','Apport',b.l<=0?'Ton apport couvre tout':q<=q1?`${pc(q)} du prix à emprunter, sous les ${q1} % que les banques demandent en général`:q<=q2?`${pc(q)} du prix à emprunter. Possible${U.bien==='non'&&habite()?', surtout pour un premier achat':''}, mais pas dans toutes les banques. Avec ${eur(b.l-m.prix*q1/100)} de plus, tu passes sous ${q1}\u00a0%`:`${pc(q)} du prix à emprunter : il manque environ ${eur(b.l-m.prix*q2/100)}`);
-  if(U.net){const t=(x.c+(U.dettes||0))/U.net*100,s=U.part||33;p(t<=s+.5?'ok':t<=s+7?'voir':'non','Mensualité',`${eur(x.c)} de crédit${U.dettes?` et ${eur(U.dettes)} d’autres crédits`:''}, soit ${pc(t)} de ton revenu net. Il reste ${eur(Math.max(0,U.net-(U.dettes||0)-x.t))} après chauffage et précompte`)}
-  if(U.loyer&&habite()){const e=x.t-U.loyer;p(e<=0?'ok':'info','Face à ton loyer',Math.abs(e)<15?'À peu près le même coût par mois':`≈ ${eur(Math.abs(e))} de ${e>0?'plus':'moins'} par mois, énergie et précompte compris`)}
+  if(U.net){const t=(x.c+(U.dettes||0))/U.net*100,s=U.part||33;p(t<=s+.5?'ok':t<=s+7?'voir':'non','Mensualité',`${eur(x.c)} de crédit${U.dettes?` et ${eur(U.dettes)} d’autres crédits`:''}, soit ${pc(t)} de ton revenu net. Il reste ${eur(Math.max(0,U.net-(U.dettes||0)-x.t))} après chauffage, précompte${flat(m)?', charges':''}${K.assur.non?'':' et assurances'}`)}
+  if(U.loyer&&habite()){const e=x.t-U.loyer;p(e<=0?'ok':'info','Face à ton loyer',Math.abs(e)<15?'À peu près le même coût par mois':`≈ ${eur(Math.abs(e))} de ${e>0?'plus':'moins'} par mois, énergie${K.assur.non?' et précompte compris':', précompte et assurances compris'}`)}
   if(U.age&&b.l>0){const f=U.age+K.duree;p(f>=67?'voir':'ok','Fin du crédit',`À ${f} ans${f>=67?'. Certaines banques fixent un âge limite, demande avant':''}`)}
   if(U.travaux){const o=g==='F'&&/[EF]/.test(m.peb||''),a=TRAVAUX.test(m.moins||'');p(U.travaux==='gros'?'ok':o?'non':a?(U.travaux==='aucun'?'non':'voir'):'ok','Travaux',o?`PEB ${m.peb} à amener au D dans les 6 ans`:a?'L’annonce ou le radar parle de travaux':'Pas de travaux annoncés')}
   const l=[],o=(v,t)=>l.push([v,t]),n=besoinCh();
@@ -176,10 +176,20 @@ function profil(){
   const c=change;maj();change=c;
 }
 
+/* Assurances, réglages privés gardés avec le crédit : fum fumeurs, q part assurée chacun, cont contenu, non = ne pas compter dans le coût par mois, dv devis reçus par bien */
+const DVT={inc:'Habitation',srd:'Solde restant dû, par an',sru:'Solde restant dû, en une fois'};
+function aOk(x){
+  const o={dv:{}};if(!x||typeof x!=='object')return o;const n=(k,a,b)=>{if(Number.isFinite(x[k])&&x[k]>=a&&x[k]<=b)o[k]=Math.round(x[k])};
+  n('age',18,99);n('age2',18,99);n('nb',1,2);n('fum',0,2);n('cont',0,500000);if([50,75,100].includes(x.q))o.q=x.q;for(const k of['rc','pj','vol','non'])if(x[k])o[k]=1;
+  for(const [id,l] of Object.entries(x.dv||{}).slice(0,60)){if(!/^[0-9a-f-]{36}$/.test(id)||!Array.isArray(l))continue;const d=l.filter(z=>z&&DVT[z.t]&&Number.isFinite(z.p)&&z.p>0&&z.p<1e5).slice(0,12).map(z=>({t:z.t,n:String(z.n||'').slice(0,40),p:Math.round(z.p),...(Number.isFinite(z.f)&&z.f>=0?{f:Math.round(z.f)}:{}),...(z.c?{c:1}:{})}));if(d.length)o.dv[id]=d}
+  return o;
+}
+
 /* Tout ce qui est personnel (favoris, notes, crédit, lieu de travail) est gardé dans ce navigateur et, seulement avec un compte, dans la base (nuage.js). Rien de cela n'est dans le dépôt. */
 let nuage=null,C={};const SYNC=['suivi','profil','credit','travail','poids','recherches','agences','nom','langue','comparer'];
 const lit=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},ecrit=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));if(SYNC.includes(k))nuage?.change();return true}catch{return false}};
 let W=lit('travail',null),V=lit('voiture',{}),T=lit('transport',{}),S=lit('suivi',{}),F=lit('filtres',{}),C0=lit('comparer',[]),K={apport:30000,duree:25,taux:4.5,gaz:.12,elec:.34,...lit('credit',{})},R0=lit('repere',{}),P=lit('poids',null),E=lit('recherches',[]),G=lit('terrain',{}),A=lit('agences',{}),U=uOk(lit('profil',null));
+K.assur=aOk(K.assur);
 choix=Array.isArray(C0)?C0.slice(0,3):[];
 const moi=id=>S[id]||{};
 const actif=s=>!!s&&!!(s.fav||s.st||s.note||s.vis||s.ct),repere=m=>({p:m.prix,d:m.dispo||'AVAILABLE'});
@@ -260,7 +270,20 @@ const energie=m=>{const k=m.kwh||CLASSE[m.peb];if(!k||!m.surface)return null;con
 /* Charges communes d'un appartement : celles de l'annonce, sinon la médiane au m² des immeubles de même taille (D.ref, calculé par maj.py). */
 const charges=m=>flat(m)?m.charges??((D.ref?.[m.imm?.t||'autre']||0)*(m.surface||100)||mediane(D.maisons.map(x=>x.charges))||0):0;
 const IMM={petit:'Petit immeuble',moyen:'Immeuble moyen',grand:'Grand immeuble'},imm=(m,c)=>{const i=m.imm;return i?IMM[i.t]+(c&&(i.e||i.n)?` (${[i.e&&i.e+' étages',i.n&&i.n+' logements'].filter(Boolean).join(', ')})`:''):''};
-const mois=m=>{const c=mens(m),p=prec(m),pe=(p??mediane(D.maisons.map(prec))??0)/12,e=energie(m),ch=charges(m);return{c,p:pe,estime:p==null,e,ch,t:c+pe+(e||0)+ch}};
+const mois=m=>{const c=mens(m),p=prec(m),pe=(p??mediane(D.maisons.map(prec))??0)/12,e=energie(m),ch=charges(m);const a=K.assur.non?0:assurM(m).an/12;return{c,p:pe,estime:p==null,e,ch,a,t:c+pe+(e||0)+ch+a}};
+
+/* Assurances : ce que l'annonce dit, mis en mots simples pour assur.js */
+function faitsA(m){
+  const f=m.fiche||{},e=m.eq||{},d=t=>!!m.dits?.includes(t),ch=f.Chauffage||'',an=y=>y>=1700&&y<=new Date().getFullYear()+2?+y:0,A=flat(m),el=elec(m);
+  return{app:A,reg:region(m),but:U?.but||'habiter',m2:m.surface||0,fac:e.facades||0,annee:an(e.annee)||(/^\d{4}$/.test(f['Année']||'')?an(f['Année']):0),renove:an(e.renove)||an(/rénov\S* en (\d{4})/i.exec(f['Année']||'')?.[1]),
+    elec:/(non|pas) conforme/i.test(el)?'non':/conforme/i.test(el)?'ok':'',chauf:/mazout/i.test(ch)?'mazout':/gaz/i.test(ch)?'gaz':d('Pompe à chaleur')||/pompe à chaleur/i.test(ch)?'pac':/électri|accumulat/i.test(ch)?'elec':d('Chaudière à condensation')?'gaz':'',poele:/poêle|insert|pellet|feu ouvert|cheminée|\bbois\b/i.test(ch),
+    toit:d('Toit rénové')||(/neuve|rénov|renouvel|refaite|vernieuwd/i.test(f.Toiture||'')&&!/annexe/i.test(f.Toiture))?'neuf':'',ino:inond(m),etat:d('À rafraîchir ou rénover')||(!A&&TRAVAUX.test(m.moins||''))?'renover':d('Entièrement rénovée')?'renovee':'',loue:loue(m),
+    ver:d('Véranda'),sol:!!e.solaire||d('Panneaux solaires')||/panneaux solaires/i.test(f.Toiture||''),pac:d('Pompe à chaleur')||/pompe à chaleur/i.test(ch),borne:d('Borne de recharge'),cave:!!e.cave,prot:!!e.protege,alarme:d('Alarme'),grand:m.imm?.t==='grand',cop:!!m.cop,etage:m.etage,adr:m.adresse||m.ville};
+}
+const optA=()=>({...K.assur,age:U?.age??K.assur.age,nb:U?.nb??K.assur.nb??1,dep:U?.dep||0,duree:K.duree,taux:K.taux});
+const parAn=z=>z.t==='sru'?z.p/K.duree:z.p,groupe=z=>z.t==='inc'?'inc':'srd',devis=id=>K.assur.dv[id]||[];
+const retenus=id=>Object.fromEntries(devis(id).filter(z=>z.c).map(z=>[groupe(z),Math.round(parAn(z))]));
+const assurM=m=>ASSUR.cout(faitsA(m),optA(),emprunt(m),retenus(m.id)),nivA=m=>ASSUR.niveau(faitsA(m)),fourch=c=>Math.round(c.b)===Math.round(c.h)?eur(c.b):`${eur(c.b).replace(/\s?€/,'')} à ${eur(c.h)}`;
 
 /* Repère pour une offre : des règles simples et visibles, en % du prix demandé. */
 function offre(m){
@@ -322,6 +345,10 @@ const QU={
   box:['Prix du garage ou de la place, et est-ce obligatoire ?','Combien coûte le garage ou la place de parking, et est-ce obligatoire de l’acheter ?','Hoeveel kost de garage of staanplaats, en is de aankoop verplicht?'],
   eau2:['L’immeuble a-t-il déjà été inondé ? Demander le rapport officiel','L’immeuble a-t-il déjà été inondé ? Puis-je recevoir le rapport d’inondation ?','Is het gebouw ooit overstroomd? Mag ik het overstromingsrapport ontvangen?'],
   libre2:['Quand l’appartement sera-t-il libre ?','Quand l’appartement sera-t-il libre ?','Wanneer komt het appartement vrij?'],
+  sin:['Y a-t-il eu des sinistres : eau, incendie, tempête ? L’assureur te le demandera','Y a-t-il eu des sinistres ces dernières années (dégât des eaux, incendie, tempête) ?','Waren er de laatste jaren schadegevallen (waterschade, brand, storm)?'],
+  bloc:['Recevoir la police d’assurance de l’immeuble, sa franchise et les sinistres récents','Puis-je recevoir la police d’assurance de l’immeuble, avec la franchise et les sinistres des dernières années ?','Mag ik de blokpolis van het gebouw ontvangen, met de vrijstelling en de schadegevallen van de laatste jaren?'],
+  citerne:['Demander l’attestation de la citerne à mazout','La citerne à mazout a-t-elle une attestation valable, et est-elle enterrée ?','Is er een geldig attest voor de stookolietank, en is ze ondergronds?'],
+  dix:['Demander les factures et les attestations décennales des travaux','Avez-vous les factures et les attestations d’assurance décennale des travaux ?','Hebt u de facturen en de attesten van de tienjarige aansprakelijkheid van de werken?'],
   offres:['Y a-t-il déjà des offres ?','Y a-t-il déjà des offres ?','Zijn er al biedingen?']};
 /* L'électricité est dans la fiche, sinon dans le résumé du mail */
 const elec=m=>m.fiche?.['Électricité']||(/(électricité|installation électrique) (non |pas )?conforme/i.exec([m.moins,m.plus,m.resume].join(' ')))?.[0]||'';
@@ -336,6 +363,7 @@ function questions(m){
   if(!m.parking?.ok&&!(m.parking?.oblige&&m.parking.eur))q.push(A&&/supplément/.test(m.parking?.t)?'box':'park');if(!A&&!m.jardin&&!(G[m.id]?.aire-G[m.id]?.bati>25))q.push('jard');
   if(/[CD]/.test(inond(m)))q.push(A?'eau2':'eau');else if(!inond(m)&&region(m)==='F')q.push('scores');
   if(loue(m))q.push('bail');else if(libreA(m)!=='oui')q.push(A?'libre2':'libre');
+  {const x=faitsA(m),y=new Date().getFullYear()-10;q.push(A?'bloc':'sin');if(x.chauf==='mazout')q.push('citerne');if(x.annee>=y||x.renove>=y||x.etat==='renovee')q.push('dix')}
   q.push('offres');return q.map(k=>[k,QU[k][0]]);
 }
 /* Contrôle rapide : ce qu'on irait vérifier ailleurs */
@@ -354,9 +382,10 @@ function controle(m){
   if(x)p(x.p>15?'voir':'ok','Prix au m²',`${String(Math.abs(x.p)).replace('.',',')} % ${x.p<0?'sous':'au-dessus de'} la médiane`);
   if(m.eq?.preemption)p('voir','Droit de préemption','Une autorité peut acheter avant toi, le notaire vérifie');
   if(m.eq?.protege)p('voir','Bâtiment protégé','Travaux soumis à autorisation');
+  {const z=ASSUR.risques(faitsA(m)),v=ASSUR.niveau(faitsA(m),z),l=z.filter(y=>y[0]===(v==='ko'?'non':v==='op'?'voir':'inc')).map(y=>y[1].toLowerCase());p({ko:'non',op:'voir',inc:'inc',ok:'ok'}[v],ASSU,v==='ok'?'Rien de spécial à signaler à l’assureur':`${v==='inc'?'À demander':'À régler avec l’assureur'} : ${l.join(', ')}`)}
   return r;
 }
-const EC={ok:['ok','Bon'],voir:['op','À voir'],non:['ko','Attention'],inc:['','Inconnu'],info:['','Info']},surveiller=m=>controle(m).filter(x=>x[0]==='voir'||x[0]==='non').map(x=>x[1]);
+const ASSU='Assurance',EC={ok:['ok','Bon'],voir:['op','À voir'],non:['ko','Attention'],inc:['','Inconnu'],info:['','Info']},surveiller=m=>controle(m).filter(x=>x[1]!==ASSU&&(x[0]==='voir'||x[0]==='non')).map(x=>x[1]);
 const blocControle=m=>`<ul class="ctrl">${controle(m).map(([e,k,t])=>`<li><span class="et ${EC[e][0]}">${EC[e][1]}</span><div><b>${k}</b><span>${esc(t)}</span></div></li>`).join('')}</ul>`;
 const hs=h=>h<.5?'moins de 30 min':`${Math.floor(h)||''}${h>=1?' h':''}${h%1?h<1?'30 min':' 30':''}`;
 /* Terrain : une demande par maison, puis gardé dans ce navigateur */
@@ -416,6 +445,7 @@ const FIL={
   gare:{k:['gare'],t:()=>`Gare à ${F.gare} km au plus`,ok:m=>m.gare!=null?m.gare<=F.gare:null},
   bon:{k:['bon'],t:()=>'Sans travaux annoncés',ok:m=>!TRAVAUX.test(m.moins||'')},
   sec:{k:['sec'],t:()=>F.sec==='ab'?'Inondation A ou B':'Sans inondation C ni D',ok:m=>F.sec==='ab'?/[AB]/.test(inond(m)):!/[CD]/.test(inond(m))},
+  as:{k:['as'],t:()=>F.as==='ok'?'Simple à assurer':'Assurance sans point bloquant',ok:m=>{const v=nivA(m);return F.as==='ok'?(v==='inc'?null:v==='ok'):v!=='ko'}},
   jours:{k:['jours'],t:()=>F.jours==='neuf'?'En ligne depuis 7 jours au plus':'En ligne depuis 30 jours ou plus',ok:m=>m.enligne?(F.jours==='neuf'?age(m)<=7:age(m)>=30):null},
   indispo:{k:['indispo'],t:()=>'Avec les vendues et retirées',ok:()=>true},
   neuf:{k:['neuf'],vite:1,t:()=>'Nouveautés',ok:neuve},baisse:{k:['baisse'],vite:1,t:()=>'Prix baissés',ok:m=>!!baisse(m)},nego:{k:['nego'],vite:1,t:()=>'À négocier',ok:m=>m.tier==='N'}
@@ -431,7 +461,7 @@ const sans=c=>avec(Object.fromEntries(FIL[c].k.map(k=>[k,undefined])));
 function fOk(x){const o={};if(!x||typeof x!=='object')return o;
   for(const k of['pmin','prix','mois','route','ch','surf','gare','chg','rc'])if(Number.isFinite(x[k])&&x[k]>0)o[k]=x[k];
   for(const k of['jardin','parking','lift','terr','bon','indispo','neuf','baisse','nego','doute'])if(x[k])o[k]=true;
-  if(PEB.includes(x.peb))o.peb=x.peb;if(['maison','appart'].includes(x.type))o.type=x.type;if(['rez','bas','haut'].includes(x.etage))o.etage=x.etage;if(['petit','sansg','grand'].includes(x.imm))o.imm=x.imm;if(x.sec)o.sec=x.sec==='ab'?'ab':'cd';if(['neuf','long'].includes(x.jours))o.jours=x.jours;
+  if(PEB.includes(x.peb))o.peb=x.peb;if(['maison','appart'].includes(x.type))o.type=x.type;if(['rez','bas','haut'].includes(x.etage))o.etage=x.etage;if(['petit','sansg','grand'].includes(x.imm))o.imm=x.imm;if(['ok','sans'].includes(x.as))o.as=x.as;if(x.sec)o.sec=x.sec==='ab'?'ab':'cd';if(['neuf','long'].includes(x.jours))o.jours=x.jours;
   if(Array.isArray(x.com)&&x.com.length)o.com=x.com.filter(c=>typeof c==='string').slice(0,40).sort();
   if(TRI[x.tri])o.tri=x.tri;return o}
 const rOk=l=>Array.isArray(l)?l.filter(x=>x&&typeof x.n==='string'&&x.n.trim()).slice(0,6).map(x=>({n:x.n.trim().slice(0,30),f:fOk(x.f)})):[];
@@ -441,7 +471,7 @@ function trie(l){const t=F.tri||'score';return l.sort((a,b)=>(t==='prix'?a.prix-
 function carteM(m,une){
   const p=photos(m).slice(0,5),tr=W&&m.lat?`<p>${esc(enVoiture(m))} en voiture, ${esc(enVoiture(m,POINTE))} en pointe</p>`:'';
   const im=`<div class="im"><div class="defile">${p.map((u,i)=>`<div>${img(u,'',i>0||!une)}</div>`).join('')||'<div class="vide">Pas de photo</div>'}</div>${plaque(m,F.tri==='moi')}${neuve(m)&&!une?`<span class="neuf">${flat(m)?'Nouveau':'Nouvelle'}</span>`:''}${p.length>1?`<div class="points">${p.map((_,i)=>`<i${i?'':' class="ici"'}></i>`).join('')}</div>`:''}${une?`<div class="dit"><p>${flat(m)?'Le mieux noté des nouveaux':'La meilleure du dernier passage'}</p><h2>${esc(m.ville)}</h2><span class="eu">${eur(m.prix)}</span><p>${esc(bref(m))}</p></div>`:''}</div>`;
-  return `<div class="c${libre(m)?'':' off'}"><a href="#${esc(m.id)}">${im}${une?'':`<div class="l1"><h2>${esc(m.ville)}</h2><span class="eu">${eur(m.prix)}</span></div><p>${esc(bref(m))}</p>${tr}${F.tri==='cout'?`<p>≈ ${eur(mois(m).t)} par mois, crédit, précompte et chauffage</p>`:''}${m.enligne?`<p>${enVente(m)}</p>`:''}${etiq(m)}`}</a>${bComp(m)}${bCoeur(m)}</div>`;
+  return `<div class="c${libre(m)?'':' off'}"><a href="#${esc(m.id)}">${im}${une?'':`<div class="l1"><h2>${esc(m.ville)}</h2><span class="eu">${eur(m.prix)}</span></div><p>${esc(bref(m))}</p>${tr}${F.tri==='cout'?`<p>≈ ${eur(mois(m).t)} par mois, crédit, précompte, chauffage${flat(m)?', charges':''}${K.assur.non?'':' et assurances'}</p>`:''}${m.enligne?`<p>${enVente(m)}</p>`:''}${etiq(m)}`}</a>${bComp(m)}${bCoeur(m)}</div>`;
 }
 /* Maisons, appartements ou les deux */
 const blocTypes=(l,v=F.type||'')=>[['','Tout'],['maison','Maisons'],['appart','Appartements']].map(([k,t])=>`<button type="button" data-type="${k}" aria-pressed="${v===k}">${t} <span>${l.filter(m=>!k||flat(m)===(k==='appart')).length}</span></button>`).join('');
@@ -535,7 +565,7 @@ function filtres(){
   <div id="f-rech"></div>
   <p class="fg" style="margin-top:8px">Type de bien</p>${seg('type',[['','Tout'],['maison','Maisons'],['appart','Appartements']])}
   <div class="cur"><span>Prix<b id="o-prix"></b></span><div class="duo"><div class="hist" aria-hidden="true">${'<i></i>'.repeat(N)}</div><input type="range" id="i-pmin" aria-label="Prix minimum" min="${lo}" max="${hi}" step="5000" value="${F.pmin||lo}"><input type="range" id="i-prix" aria-label="Prix maximum" min="${lo}" max="${hi}" step="5000" value="${F.prix||hi}"></div></div>
-  <label class="cur"><span>Coût par mois au plus<b id="o-mois"></b></span><input type="range" id="i-mois" min="${mlo}" max="${mhi}" step="50" value="${F.mois||mhi}"></label><p class="det" style="margin-top:4px">Crédit, précompte, chauffage et charges communes, avec ${eur(K.apport)} d’apport sur ${K.duree} ans. Réglable sur une fiche.</p>
+  <label class="cur"><span>Coût par mois au plus<b id="o-mois"></b></span><input type="range" id="i-mois" min="${mlo}" max="${mhi}" step="50" value="${F.mois||mhi}"></label><p class="det" style="margin-top:4px">Crédit, précompte, chauffage, charges communes${K.assur.non?'':' et assurances'}, avec ${eur(K.apport)} d’apport sur ${K.duree} ans. Réglable sur une fiche.</p>
   ${W?`<label class="cur"><span>Trajet en heure de pointe<b id="o-route"></b></span><input type="range" id="i-route" min="10" max="60" step="5" value="${F.route||60}"></label>`:''}
   <p class="fg">Communes</p><div class="seg" id="f-com">${cs.map((c,i)=>`<button type="button" class="puce" data-co="${esc(c)}"${i>=coupeC&&!F.com?.includes(c)?' hidden':''}>${esc(c)}${q}</button>`).join('')}${cs.length>coupeC?`<button type="button" class="puce plus" id="f-plus">Toutes les communes</button>`:''}</div>
   <p class="fg">Chambres</p>${seg('ch',[['','Toutes'],[2,'2 et +'],[3,'3 et +'],[4,'4 et +']])}
@@ -549,6 +579,7 @@ function filtres(){
   <p class="fg">Revenu cadastral, non indexé</p>${seg('rc',[['','Peu importe'],[1000,'1 000 € au plus'],[1250,'1 250 € au plus'],[1500,'1 500 € au plus']])}<p class="det">Peu d’annonces publient les charges ou le RC : active « Garder aussi quand l’info manque » pour ne pas les perdre. Ces réglages ne touchent pas les maisons.</p></div>
   <p class="fg">Gare</p>${seg('gare',[['','Peu importe'],[1,'1 km au plus'],[2,'2 km au plus']])}
   <p class="fg">Inondation</p>${seg('sec',[['','Peu importe'],['cd','Sans C ni D'],['ab','Score A ou B connu']])}
+  <p class="fg">Assurance</p>${seg('as',[['','Peu importe'],['sans','Sans point bloquant'],['ok','Simple']])}<p class="det">D’après l’inondation, l’électricité, le chauffage, les travaux et l’occupation connus.</p>
   <p class="fg">En ligne depuis</p>${seg('jours',[['','Peu importe'],['neuf','7 jours au plus'],['long','30 jours ou plus']])}
   <p class="fg">Affichage</p>${tog([['doute','Garder aussi quand l’info manque'],['indispo','Montrer les vendues et retirées']])}<p class="det">« L’info manque » : l’annonce ne dit rien du jardin, du parking ou de l’étage, par exemple.</p>
   <div id="f-nom"></div>
@@ -594,7 +625,7 @@ function chargeNuage(){return nuP??=import('./nuage.js?v=1').then(async m=>{nuag
 function poseNuage(k,v,ids){
   if(k==='suivi'){S=v&&typeof v==='object'?v:{};for(const id of ids||[]){const m=D.maisons.find(x=>x.id===id);if(!actif(S[id]))delete R0[id];else if(m&&!R0[id])R0[id]=repere(m)}ecritL('repere',R0)}
   else if(k==='profil')U=v=uOk(v);
-  else if(k==='credit'){for(const c of['apport','duree','taux','gaz','elec'])if(Number.isFinite(v?.[c]))K[c]=v[c]}
+  else if(k==='credit'){for(const c of['apport','duree','taux','gaz','elec'])if(Number.isFinite(v?.[c]))K[c]=v[c];if(v?.assur)K.assur=aOk(v.assur)}
   else if(k==='travail'){W=v=point(v);V={};T={};ecritL('voiture',V);ecritL('transport',T);if(W)voitures().then(()=>recharge()).catch(()=>{})}
   else if(k==='poids')P=v=v&&CRIT.every(([c])=>Number.isFinite(v[c]))?v:null;
   else if(k==='recherches')E=v=rOk(v);
@@ -739,6 +770,83 @@ function agenda(m){
 }
 
 /* Fiche */
+/* Cases à cocher d'un bien, gardées dans son suivi */
+const lieQ=(d,m,f)=>{for(const c of d.querySelectorAll('[data-q]'))c.onchange=()=>{const l=new Set(moi(m.id).q||[]);c.checked?l.add(c.dataset.q):l.delete(c.dataset.q);note(m.id,{q:[...l]},m);f?.()}};
+
+/* Assurances : l'écran. Les règles et les prix sont dans assur.js. */
+const ins=t=>esc(t).replace(/ ([:;!?€%])/g,'\u00a0$1');
+const src=(...l)=>l.map(k=>`<a href="${ASSUR.S[k][1]}" target="_blank" rel="noopener">${esc(ASSUR.S[k][0])}</a>`).join(', ');
+const lignesC=l=>`<ul class="cv">${l.map(([e,t,k,txt,s])=>`<li><b>${k}</b><span class="et ${e}">${t}</span><p>${ins(txt)}</p>${s.length?`<p class="src">${src(...s)}</p>`:''}</li>`).join('')}</ul>`;
+const pli=(k,t,h,aide='')=>`<details class="pli" data-pli="${k}"${plis.has(k)?' open':''}><summary><b>${t}</b>${aide?`<span>${aide}</span>`:''}</summary><div>${h}</div></details>`,plis=new Set();
+const liePlis=d=>{for(const e of d.querySelectorAll('[data-pli]'))e.ontoggle=()=>{e.open?plis.add(e.dataset.pli):plis.delete(e.dataset.pli)}};
+function coutA(m){
+  const c=assurM(m),o=optA(),dv=c.lignes.filter(z=>z.dv).length,hyp=[!o.age&&c.lignes.some(z=>z.k==='srd')&&`emprunteur de ${ASSUR.DEF.age} ans`,o.fum==null&&c.lignes.some(z=>z.k==='srd')&&'non-fumeur',o.cont==null&&faitsA(m).but!=='louer'&&`${eur(ASSUR.DEF.cont)} de contenu`].filter(Boolean);
+  return `<p class="men">≈ ${eur(c.an/12)} <small>par mois${dv?dv===c.lignes.length?', selon tes devis':', en partie selon tes devis':', estimés'}</small></p>
+  <ul class="pres cout">${c.lignes.map(z=>`<li><div><span>${z.n}${z.dv?', ton devis':''}</span><b>${fourch(z)}</b></div></li>`).join('')}<li class="fort"><div><span>Total par an</span><b>${fourch(c)}</b></div></li></ul>
+  <p class="det">${c.val?`À reconstruire : environ ${eur(c.val)}, sans rapport avec le prix d’achat. `:flat(m)?'Le bâtiment est assuré par l’immeuble, dans tes charges. ':'Surface inconnue, calculé pour une maison moyenne. '}${hyp.length?`Hypothèses : ${hyp.join(', ')}. `:''}Ordre de grandeur du site, pas une offre : seul un devis compte.</p>`;
+}
+function blocAssur(m,apres){
+  const b=$('f-as'),x=faitsA(m),r=ASSUR.risques(x),n=ASSUR.NIV[ASSUR.niveau(x,r)],et=ASSUR.etapes(x),q=()=>moi(m.id).q||[],fait=()=>{const l=et.flatMap(e=>e[1]);return `${l.filter(([k])=>q().includes(k)).length} sur ${l.length}`},d=devis(m.id);
+  const moinsCher=g=>Math.min(...d.filter(z=>groupe(z)===g).map(parAn)),ordre={non:0,voir:1,inc:2,info:3,ok:4};
+  b.innerHTML=`<h2>Assurances <span class="et ${n[0]}">${n[1]}</span></h2><div id="as-cout">${coutA(m)}</div>
+  <div class="act" style="margin-top:14px"><button type="button" class="b plein" data-devis>Demander un devis</button><button type="button" class="b" data-assur>Régler</button></div>
+  ${pli('risques','Ce que l’assureur va regarder',lignesEt([...r].sort((a,b)=>ordre[a[0]]-ordre[b[0]]),EC),(k=>k?`${k} à régler`:'')(r.filter(z=>z[0]==='non'||z[0]==='voir').length))}
+  ${pli('couv','Les assurances à prévoir ici',lignesC(ASSUR.couvertures(x,optA())))}
+  ${pli('devis','Mes devis',`${d.length?`<ul class="dv">${d.map((z,i)=>`<li><label><input type="radio" name="dv-${groupe(z)}" data-dvc="${i}"${z.c?' checked':''}><span><b>${esc(z.n||'Sans nom')}</b><span>${DVT[z.t]}${z.f!=null?`, franchise ${eur(z.f)}`:''}${d.filter(y=>groupe(y)===groupe(z)).length>1&&parAn(z)===moinsCher(groupe(z))?', le moins cher':''}</span></span><b>${eur(z.p)}</b></label><button type="button" class="rond" data-dvs="${i}" aria-label="Supprimer ${esc(z.n||'ce devis')}">${IC.croix}</button></li>`).join('')}</ul><p class="det">Le devis coché remplace l’estimation. Moins cher ne veut pas dire mieux : compare aussi la franchise, l’inondation et le vol.</p>`:'<p class="det" style="margin-top:0">Ajoute les prix reçus : ils remplacent l’estimation et entrent dans le coût par mois.</p>'}
+    <form id="dv-f"><label class="ch">Assurance<select id="dv-t">${Object.entries(DVT).map(([k,t])=>`<option value="${k}">${t}</option>`).join('')}</select></label><label class="ch">Assureur<input type="text" id="dv-n" maxlength="40" autocomplete="off"></label><div class="deux"><label class="ch">Prime, en €<input type="text" inputmode="numeric" id="dv-p" maxlength="7" autocomplete="off"></label><label class="ch">Franchise, en €<input type="text" inputmode="numeric" id="dv-x" maxlength="6" autocomplete="off"></label></div><button class="b ag">Ajouter ce devis</button></form><p class="det">${C.ok?'Gardé dans ton compte, pas partagé.':'Gardé sur cet appareil.'}</p>`,d.length?`${d.length} reçu${d.length>1?'s':''}`:'')}
+  ${pli('etapes','Quand faire quoi',et.map(([t,l])=>`<h3 class="aid">${t}</h3><div class="dem">${l.map(([k,t])=>`<label><input type="checkbox" data-q="${k}"${q().includes(k)?' checked':''}><span>${t}</span></label>`).join('')}</div>`).join(''),fait())}
+  <p><a class="lien" href="#assurances">Le guide des assurances</a></p>`;
+  liePlis(b);lieQ(b,m,()=>{b.querySelector('[data-pli=etapes] summary span').textContent=fait()});
+  const garde=l=>{for(const g of['inc','srd']){const y=l.filter(z=>groupe(z)===g);if(y.length&&!y.some(z=>z.c))y.reduce((a,z)=>parAn(z)<parAn(a)?z:a).c=1}if(l.length)K.assur.dv[m.id]=l;else delete K.assur.dv[m.id];K.assur=aOk(K.assur);ecrit('credit',K);blocAssur(m,apres);apres()};
+  for(const i of b.querySelectorAll('[data-dvc]'))i.onchange=()=>garde(d.map((z,k)=>groupe(z)===groupe(d[i.dataset.dvc])?{...z,c:k===+i.dataset.dvc?1:0}:z));
+  for(const i of b.querySelectorAll('[data-dvs]'))i.onclick=()=>garde(d.filter((_,k)=>k!==+i.dataset.dvs));
+  const num=i=>{const t=$(i).value.replace(/[^\d,.]/g,'').replace(',','.');return t===''?null:Math.round(+t)};
+  $('dv-f').onsubmit=e=>{e.preventDefault();const p=num('dv-p'),f=num('dv-x');if(!(p>0&&p<1e5)){$('dv-p').setAttribute('aria-invalid',true);$('dv-p').focus();return mot('Indique la prime, en euros.')}if(d.length>=12)return mot('12 devis au plus par bien. Supprimes-en un.');garde([...d,{t:$('dv-t').value,n:$('dv-n').value.trim(),p,...(f!=null&&Number.isFinite(f)?{f}:{})}]);mot('Devis ajouté')};
+  b.querySelector('[data-devis]').onclick=()=>{demande(m);ouvre($('d-devis'))};
+}
+/* Message pour un courtier : préparé ici, envoyé par toi */
+function demande(m){
+  let l=lit('langue',region(m)==='F'?'nl':'fr'),quoi=emprunt(m)>0?'tout':'hab';const d=$('d-devis'),x=faitsA(m),c=ASSUR.cout(x,optA(),emprunt(m));
+  d.innerHTML=`<div class="fh"><h2>Demander un devis</h2><button type="button" class="rond" data-ferme aria-label="Fermer">${IC.croix}</button></div><p class="sous">Pour un courtier, un assureur ou ta banque. Envoie-le à plusieurs.</p>
+  <div class="seg"><button type="button" class="puce" data-l="nl">Néerlandais</button><button type="button" class="puce" data-l="fr">Français</button></div><div class="seg"><button type="button" class="puce" data-g="tout">Les deux</button><button type="button" class="puce" data-g="hab">Habitation</button><button type="button" class="puce" data-g="srd">Solde restant dû</button></div>
+  <label class="ch">Message<textarea id="e-t" rows="14"></textarea></label><p class="det">Relis avant d’envoyer : adresse, montant du crédit, âge et tabac y sont. N’ajoute rien sur ta santé ici, le questionnaire médical de l’assureur sert à ça.</p>
+  <div class="act">${navigator.share?'<button type="button" class="b" id="e-sh">WhatsApp ou autre</button>':''}</div><div class="fa"><button type="button" class="b" id="e-cop">Copier</button><a class="b plein" id="e-env" href="#">Envoyer par e-mail</a></div>`;
+  const lien=()=>{$('e-env').href=`mailto:?subject=${encodeURIComponent(l==='fr'?'Demande de devis d’assurance':'Offerteaanvraag verzekering')}&body=${encodeURIComponent($('e-t').value)}`},maj=()=>{$('e-t').value=ASSUR.lettre(x,optA(),c,emprunt(m),l==='fr',quoi,lit('nom',''));for(const b of d.querySelectorAll('[data-l]'))b.setAttribute('aria-pressed',b.dataset.l===l);for(const b of d.querySelectorAll('[data-g]'))b.setAttribute('aria-pressed',b.dataset.g===quoi);lien()};
+  for(const b of d.querySelectorAll('[data-l]'))b.onclick=()=>{l=b.dataset.l;ecrit('langue',l);maj()};for(const b of d.querySelectorAll('[data-g]'))b.onclick=()=>{quoi=b.dataset.g;maj()};
+  $('e-t').oninput=lien;$('e-cop').onclick=async()=>{try{await navigator.clipboard.writeText($('e-t').value);$('e-cop').textContent='Copié'}catch{$('e-t').select()}};if($('e-sh'))$('e-sh').onclick=()=>navigator.share({text:$('e-t').value}).catch(()=>{});maj();
+}
+/* Réglages des assurances */
+function reglAssur(){
+  const d=$('d-assur'),o=()=>optA(),seg=(k,t,l,aide)=>`<div role="group" aria-label="${t}"><p class="fg">${t}</p><div class="seg">${l.map(([v,n])=>`<button type="button" class="puce" data-a="${k}" data-v="${v}">${n}</button>`).join('')}</div>${aide?`<p class="det">${aide}</p>`:''}</div>`;
+  const num=(k,t,un,v)=>`<label class="ch">${t}<span class="un"><input type="text" inputmode="numeric" maxlength="7" data-an="${k}" value="${v??''}" autocomplete="off"><i>${un}</i></span></label>`,deux=o().nb===2;
+  d.innerHTML=`<div class="fh"><h2>Mes assurances</h2><button type="button" class="rond" data-ferme aria-label="Fermer">${IC.croix}</button></div><p class="sous">Pour des estimations plus justes. ${C.ok?'Gardé dans ton compte, pas partagé':'Tout reste sur cet appareil'}.</p>
+  ${seg('nb','Tu empruntes…',[[1,'Seul'],[2,'À deux']])}
+  <div class="deux">${num('age',deux?'Âge du plus âgé':'Ton âge','ans',o().age)}${deux?num('age2','Âge de l’autre','ans',K.assur.age2):''}</div>
+  ${seg('fum','Tabac',deux?[[0,'Aucun fumeur'],[1,'Un fumeur'],[2,'Deux fumeurs']]:[[0,'Non-fumeur'],[1,'Fumeur']],'La vape compte souvent comme du tabac, demande à l’assureur.')}
+  ${deux?seg('q','Part assurée par personne',[[50,'50 %'],[75,'75 %'],[100,'100 %']],'À 50 %, celui qui reste paie encore la moitié du crédit. À 100 %, il ne paie plus rien.'):''}
+  ${num('cont','Valeur de tes meubles et affaires','€',K.assur.cont)}
+  <p class="fg">Ajouter au calcul</p><div class="seg"><button type="button" class="puce" data-ab="rc">RC familiale</button><button type="button" class="puce" data-ab="pj">Protection juridique</button><button type="button" class="puce" data-ab="vol">Demander le prix du vol</button></div><p class="det">Laisse la RC familiale éteinte si tu en as déjà une. Le vol n’a pas de prix public : il est seulement ajouté à ta demande de devis.</p>
+  <p class="fg">Coût par mois</p><div class="seg"><button type="button" class="puce" data-ab="non">Compter les assurances</button></div>
+  <div class="fa"><button type="button" class="b plein" data-ferme>Terminé</button></div>`;
+  const maj=()=>{K.assur=aOk(K.assur);ecrit('credit',K);change=true;for(const b of d.querySelectorAll('[data-a]'))b.setAttribute('aria-pressed',String(b.dataset.a==='q'?o().q||50:b.dataset.a==='nb'?o().nb:K.assur[b.dataset.a]??'')===b.dataset.v);for(const b of d.querySelectorAll('[data-ab]'))b.setAttribute('aria-pressed',b.dataset.ab==='non'?!K.assur.non:!!K.assur[b.dataset.ab])};
+  /* L'âge et « seul ou à deux » viennent du profil s'il existe. */
+  const pose1=(k,v)=>{if(U&&(k==='age'||k==='nb')){const n={...U};if(v==null)delete n[k];else n[k]=v;U=uOk(n);ecrit('profil',U)}else if(v==null)delete K.assur[k];else K.assur[k]=v};
+  for(const b of d.querySelectorAll('[data-a]'))b.onclick=()=>{const k=b.dataset.a;pose1(k,+b.dataset.v);if(k==='nb'&&+b.dataset.v===1&&K.assur.fum>1)K.assur.fum=1;maj();if(k==='nb')reglAssur()};
+  for(const b of d.querySelectorAll('[data-ab]'))b.onclick=()=>{const k=b.dataset.ab;if(K.assur[k])delete K.assur[k];else K.assur[k]=1;maj()};
+  for(const i of d.querySelectorAll('[data-an]'))i.oninput=()=>{const t=i.value.replace(/\D/g,''),k=i.dataset.an,[a,b]=k==='cont'?[0,500000]:[18,99],ok=t===''||(+t>=a&&+t<=b);if(/[^\d\s]/.test(i.value))i.value=t;i.setAttribute('aria-invalid',!ok);if(ok){pose1(k,t===''?null:+t);maj()}};
+  const c=change;maj();change=c;
+}
+/* Page « Assurances » : tes biens, puis le guide */
+function assurances(){
+  const suivis=D.maisons.filter(m=>libre(m)&&actif(S[m.id])&&S[m.id].st!=='ecartee'),l=(suivis.length?suivis:[...D.maisons].filter(m=>libre(m)&&m.tier!=='N')).sort((a,b)=>b.score-a.score).slice(0,8),o=optA(),b=$('p-assurances');
+  b.innerHTML=`<h1 class="titre">Assurances</h1><p class="sous">Ce qu’il te faut pour acheter, ce que ça coûte, et ce qui est gratuit.</p>
+  <div class="reg" style="border:0"><p>${[o.age?o.age+' ans':`${ASSUR.DEF.age} ans par défaut`,o.nb===2?`à deux, ${o.q||50} % chacun`:'seul',o.fum?o.fum>1?'deux fumeurs':o.nb===2?'un fumeur':'fumeur':'non-fumeur',`${eur(o.cont??ASSUR.DEF.cont)} de contenu`,`crédit sur ${K.duree} ans`].join(', ')}.</p><button type="button" class="b plein" data-assur>Régler mes assurances</button></div>
+  <section class="bloc"><h2>${suivis.length?'Les biens que tu suis':'Les mieux notés'}</h2><ul class="ctrl large">${l.map(m=>{const n=ASSUR.NIV[nivA(m)],c=assurM(m);return `<li><span class="et ${n[0]}">${n[1]}</span><div><b><a href="#${esc(m.id)}">${esc(m.ville)}, ${eur(m.prix)}</a></b><span>${fourch(c)} par an${c.lignes.some(z=>z.dv)?', avec tes devis':''}${flat(m)?', immeuble assuré par les charges':''}</span></div></li>`}).join('')}</ul><p class="det">Solde restant dû compris. Ouvre un bien pour voir ce que l’assureur va regarder, et préparer la demande de devis.</p></section>
+  <section class="bloc"><h2>Obligatoire, gratuit ou facultatif</h2>${lignesC(ASSUR.couvertures())}</section>
+  <section class="bloc"><h2>Quand faire quoi</h2>${ASSUR.etapes().map(([t,l])=>`<h3 class="aid">${t}</h3><ul class="pu">${l.map(z=>`<li>${z[1]}</li>`).join('')}</ul>`).join('')}<p class="det">Sur la fiche d’un bien, cette liste se coche et s’adapte au bien.</p></section>
+  <section class="bloc"><h2>Les pièges</h2><ul class="cv">${ASSUR.PIEGES.map(([k,t,s])=>`<li><b>${k}</b><p>${ins(t)}</p><p class="src">${src(s)}</p></li>`).join('')}</ul></section>
+  <section class="bloc"><h2>Comment c’est calculé</h2><p>Maison : surface × 1 650 à 2 050 € par m² selon les façades, puis 1,2 à 2,2 € de prime pour 1 000 € à reconstruire, plus le contenu. Un score d’inondation C ou D élargit la fourchette vers le haut : c’est un choix du site, aucun assureur ne publie son barème.</p><p style="margin-top:8px">Appartement : seulement ton contenu, le bâtiment est dans les charges. Solde restant dû : montant emprunté, durée, âge et tabac, d’après des prix publiés par des courtiers. Les banques sont souvent plus chères.</p><p class="det">Prix : ${src('prix1','prix2','prix3','prix4','prix5')}. Règles sur l’eau : ${src('eau','tarif')}. Banque : ${src('banque')}. Panneaux solaires : ${src('solaire')}.</p><p class="det">Vérifié le ${ASSUR.LE}. Ce guide informe, il ne remplace ni un courtier, ni ton notaire, ni les conditions de ton contrat.</p></section>`;
+}
 function fiche(m){
   const ph=photos(m),s=moi(m.id),x=m2(m),f=(k,v)=>v?`<div><b>${esc(v)}</b><span>${k}</span></div>`:'',av=(k,v)=>v?`<div><dt>${k}</dt><dd class="maj">${esc(v.t)}</dd></div>`:'',q=questions(m);
   const carteG='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((m.adresse||m.ville)+', Belgique'),im='https://imino.be/fr/publication/'+esc(m.id);
@@ -757,7 +865,7 @@ function fiche(m){
     <label class="ch">Notes<textarea id="i-note" rows="3" placeholder="Impressions, travaux, questions…">${esc(s.note||'')}</textarea></label>${s.vis?`<p class="bil">${esc(bilan(m))}</p>`:''}<button type="button" class="b ag" id="b-vis">${s.vis?'Reprendre la visite':'Mode visite'}</button><small>${esc([quiM(m.id),ouGarde()].filter(Boolean).join(' '))}</small></section>
     ${blocRoute(m)}
     <section class="bloc"><h2>Coût par mois</h2><p class="men"><span id="k-t0"></span> <small>par mois</small></p>
-    <ul class="pres cout"><li><div><span>Crédit</span><b id="k-m"></b></div></li><li><div><span id="k-pn"></span><b id="k-p"></b></div></li><li><div><span>Chauffage et eau chaude, estimés</span><b id="k-e"></b></div></li>${flat(m)?`<li><div><span>${m.charges!=null?'Charges communes':'Charges communes, estimées'}</span><b id="k-c"></b></div></li>`:''}</ul>${flat(m)?'<p class="det">Les charges comprennent parfois le chauffage : il serait alors compté deux fois ici. Demande le détail.</p>':''}<p class="det" id="k-d"></p>
+    <ul class="pres cout"><li><div><span>Crédit</span><b id="k-m"></b></div></li><li><div><span id="k-pn"></span><b id="k-p"></b></div></li><li><div><span>Chauffage et eau chaude, estimés</span><b id="k-e"></b></div></li>${flat(m)?`<li><div><span>${m.charges!=null?'Charges communes':'Charges communes, estimées'}</span><b id="k-c"></b></div></li>`:''}<li id="k-sl"><div><span>Assurances, estimées</span><b id="k-s"></b></div></li></ul>${flat(m)?'<p class="det">Les charges comprennent parfois le chauffage : il serait alors compté deux fois ici. Demande le détail.</p>':''}<p class="det" id="k-d"></p>
     <details class="nrj" open><summary>Budget complet</summary><ul class="pres cout" id="k-b"></ul><p class="det" id="k-27"></p></details>
     <label class="cur"><span>Apport<b id="k-a"></b></span><input type="range" id="i-ap" min="0" max="200000" step="5000" value="${+K.apport}"></label>
     <label class="cur"><span>Durée<b id="k-n"></b></span><input type="range" id="i-du" min="10" max="30" step="5" value="${+K.duree}"></label>
@@ -770,6 +878,7 @@ function fiche(m){
     ${m.plus||m.moins?`<section class="bloc pc"><h2>Pour et contre</h2>${m.plus?`<ul class="p">${coupe(m.plus).map(t=>`<li>${IC.plus}<span>${esc(t)}</span></li>`).join('')}</ul>`:''}${m.moins?`<ul class="m">${coupe(m.moins).map(t=>`<li>${IC.moins}<span>${esc(t)}</span></li>`).join('')}</ul>`:''}</section>`:''}
     ${m.resume?`<section class="bloc"><h2>En bref</h2><p>${esc(m.resume)}</p></section>`:''}
     ${blocOffre(m)}
+    <section class="bloc" id="f-as"></section>
     ${flat(m)?`<section class="bloc"><h2>La copropriété</h2><p>Avant de signer, demande ces documents. Le vendeur ou son syndic doit les fournir (article 3.94 du Code civil).</p><ul class="pres">${['Les PV d’assemblée générale des 3 dernières années','Les décomptes de charges des 2 dernières années','Le fonds de roulement et le fonds de réserve','Les appels de fonds déjà décidés pour des travaux','Les dettes du vendeur et les procès en cours','Le dernier bilan approuvé'].map(t=>`<li><div><span>${t}</span></div></li>`).join('')}</ul></section>`:''}
     ${q.length?`<section class="bloc dem"><h2>À demander à l’agence</h2><p class="det" style="margin:0 0 6px">Coche ce qui a sa réponse. Le reste ira dans ton message.</p>${q.map(([k,t])=>`<label><input type="checkbox" data-q="${k}"${(s.q||[]).includes(k)?' checked':''}><span>${esc(t)}</span></label>`).join('')}<button type="button" class="b ag" data-ecrire>Préparer le message</button></section>`:''}
     ${region(m)==='F'&&m.lat?`<section class="bloc"><h2>${flat(m)?'L’immeuble vu d’en haut':'Le terrain'}</h2><div id="t-carte" aria-label="Carte du terrain"></div><div class="seg">${[['photo','Photo aérienne'],['cadastre','Cadastre'],['eau','Inondation'],['bruit','Bruit']].map(([k,t])=>`<button type="button" class="puce" data-couche="${k}" aria-pressed="${k==='photo'}">${t}</button>`).join('')}</div><p class="det" id="t-leg"></p><div id="t-faits"></div></section>${flat(m)?'':'<section class="bloc" id="b-sol"><h2>Le soleil au jardin</h2><div id="t-sol"><p class="det">Calcul en cours…</p></div></section>'}`:''}
@@ -792,14 +901,14 @@ function fiche(m){
   for(const b of $('p-fiche').querySelectorAll('[data-st]'))b.onclick=()=>{const st=moi(m.id).st===b.dataset.st?'':b.dataset.st;note(m.id,{st},m);for(const o of $('p-fiche').querySelectorAll('[data-st]'))o.setAttribute('aria-pressed',o.dataset.st===st);$('l-vis').hidden=st!=='visite';ag();$('f-et').innerHTML=(libre(m)&&m.dispo?'<span class="et ok">À vendre</span>':'')+etiq(m);if(st==='ecartee')mot('Écarté : ce bien ne sera plus dans la liste.')};
   const ag=()=>{const s=moi(m.id);$('b-ag').hidden=!(s.st==='visite'&&s.visite);if(!$('b-ag').hidden)$('b-ag').href=agenda(m)};ag();$('b-ag').onclick=ag;
   $('i-vis').onchange=e=>{note(m.id,{visite:e.target.value},m);ag()};$('i-note').oninput=e=>note(m.id,{note:e.target.value},m);
-  for(const c of $('p-fiche').querySelectorAll('[data-q]'))c.onchange=()=>{const l=new Set(moi(m.id).q||[]);c.checked?l.add(c.dataset.q):l.delete(c.dataset.q);note(m.id,{q:[...l]},m)};
-  const ct=n=>(n*100).toFixed(1).replace('.0','').replace('.',',')+' cents',calc=()=>{const e=emprunt(m),qt=Math.round(e/prixT(m)*100),x=mois(m);$('k-t0').textContent='≈ '+eur(x.t);$('k-m').textContent=eur(x.c);$('k-pn').textContent=x.estime?'Précompte, moyenne du radar':'Précompte';$('k-p').textContent=eur(x.p);$('k-e').textContent=x.e==null?'Inconnu':eur(x.e);if($('k-c'))$('k-c').textContent=eur(x.ch);
+  lieQ($('p-fiche'),m);
+  const ct=n=>(n*100).toFixed(1).replace('.0','').replace('.',',')+' cents',calc=()=>{const e=emprunt(m),qt=Math.round(e/prixT(m)*100),x=mois(m);$('k-t0').textContent='≈ '+eur(x.t);$('k-m').textContent=eur(x.c);$('k-pn').textContent=x.estime?'Précompte, moyenne du radar':'Précompte';$('k-p').textContent=eur(x.p);$('k-e').textContent=x.e==null?'Inconnu':eur(x.e);if($('k-c'))$('k-c').textContent=eur(x.ch);$('k-s').textContent=eur(x.a);$('k-sl').hidden=!!K.assur.non;if($('as-cout'))$('as-cout').innerHTML=coutA(m);
     $('k-a').textContent=eur(K.apport);$('k-n').textContent=K.duree+' ans';$('k-t').textContent=K.taux.toFixed(2).replace('.',',')+' %';$('k-g').textContent=ct(K.gaz);$('k-l').textContent=ct(K.elec);
     const b=budget(m),a=budget(m,true);
     $('k-b').innerHTML=[['Prix demandé',m.prix],...(prixT(m)>m.prix?[['Parking obligatoire',prixT(m)-m.prix]]:[]),['Droits d’enregistrement'+tauxD(m),b.d],['Notaire et acte d’achat',b.n],['Acte de crédit',b.c],['Total',b.t],['Ton apport',-Math.min(K.apport,b.t)],['À emprunter',b.l]].map(([k,v])=>`<li${/Total|emprunter/.test(k)?' class="fort"':''}><div><span>${k}</span><b>${v<0?'− '+eur(-v):eur(v)}</b></div></li>`).join('');
-    $('k-27').textContent=(region(m)==='F'&&!TAUX27&&reduit()?`Avec un compromis signé avant le 1er janvier 2027, les droits seraient à 2 % : ${eur(b.d-a.d)} de moins. `:'')+(reduit()?'Vaut pour un seul logement, où tu habites.'+(U?.bien==='vend'?` Le tien doit être vendu dans les ${REVENTE[region(m)]}.`:''):`Taux plein : ${pourquoi()}.`)+' Pas compris : expertise de la banque, assurances, travaux, déménagement.';
-    $('k-d').textContent=`Pour ${eur(e)} empruntés, soit ${qt} % du prix.${qt>90?' Au-delà de 90 %, les banques demandent en général un taux plus élevé.':''} Assurances et électricité du ménage non comptées.`;ecrit('credit',K);if(U)$('f-prof').innerHTML=contenuProfil(m)};
-  for(const [i,k] of[['i-ap','apport'],['i-du','duree'],['i-ta','taux'],['i-ga','gaz'],['i-el','elec']])$(i).oninput=e=>{K[k]=+e.target.value;calc()};calc();
+    $('k-27').textContent=(region(m)==='F'&&!TAUX27&&reduit()?`Avec un compromis signé avant le 1er janvier 2027, les droits seraient à 2 % : ${eur(b.d-a.d)} de moins. `:'')+(reduit()?'Vaut pour un seul logement, où tu habites.'+(U?.bien==='vend'?` Le tien doit être vendu dans les ${REVENTE[region(m)]}.`:''):`Taux plein : ${pourquoi()}.`)+' Pas compris : expertise de la banque, assurances payées en une fois, travaux, déménagement.';
+    $('k-d').textContent=`Pour ${eur(e)} empruntés, soit ${qt} % du prix.${qt>90?' Au-delà de 90 %, les banques demandent en général un taux plus élevé.':''} ${K.assur.non?'Assurances et électricité':'Électricité'} du ménage non comptée${K.assur.non?'s':''}.`;ecrit('credit',K);if(U)$('f-prof').innerHTML=contenuProfil(m)};
+  for(const [i,k] of[['i-ap','apport'],['i-du','duree'],['i-ta','taux'],['i-ga','gaz'],['i-el','elec']])$(i).oninput=e=>{K[k]=+e.target.value;calc()};blocAssur(m,()=>calc());calc();
   $('b-vis').onclick=()=>{visite(m);ouvre($('d-visite'))};
   for(const b of $('p-fiche').querySelectorAll('[data-ecrire]'))b.onclick=()=>{message(m);ouvre($('d-agence'))};
   remplit(m);if($('t-carte')){blocTerrain(m);if($('b-sol'))blocSoleil(m)}
@@ -851,7 +960,7 @@ function comparer(){
     return;
   }
   /* sens : -1 le plus petit gagne, 1 le plus grand */
-  const R=[['Type',m=>flat(m)?'Appartement':'Maison'],['Prix',m=>eur(m.prix),m=>m.prix,-1],['Tous frais compris',m=>eur(budget(m).t),m=>budget(m).t,-1],['Mensualité du crédit',m=>eur(mens(m)),m=>mens(m),-1],['Coût par mois estimé',m=>'≈ '+eur(mois(m).t),m=>mois(m).t,-1],['Soleil au jardin, juin',m=>G[m.id]?.sol?.j?'≈ '+hs(G[m.id].sol.j[0][0]):'',m=>G[m.id]?.sol?.j?.[0][0]||null,1],['Précompte par an',m=>prec(m)?'≈ '+eur(prec(m)):'',m=>prec(m),-1],['Prix au m²',m=>m.surface?nb(m.prix/m.surface)+' €':'',m=>m.surface&&m.prix/m.surface,-1],['Note du radar',m=>m.score,m=>m.score,1],...(P?[['Ma note',m=>maNote(m),m=>maNote(m),1]]:[]),['À surveiller',m=>surveiller(m).join(', ')||'Rien de signalé',m=>surveiller(m).length,-1],['Inondation',m=>inond(m)&&'Score '+inond(m),m=>inond(m)?'ABCD'.indexOf(inond(m)):null,-1],['Surface',m=>m.surface?m.surface+' m²':'',m=>m.surface,1],['Chambres',m=>m.chambres||'',m=>m.chambres,1],['PEB',m=>m.peb||'',m=>PEB.includes(m.peb)?PEB.indexOf(m.peb)+1:null,-1],
+  const R=[['Type',m=>flat(m)?'Appartement':'Maison'],['Prix',m=>eur(m.prix),m=>m.prix,-1],['Tous frais compris',m=>eur(budget(m).t),m=>budget(m).t,-1],['Mensualité du crédit',m=>eur(mens(m)),m=>mens(m),-1],['Coût par mois estimé',m=>'≈ '+eur(mois(m).t),m=>mois(m).t,-1],['Assurances par an, estimées',m=>fourch(assurM(m)),m=>assurM(m).an,-1],['Facilité à assurer',m=>ASSUR.NIV[nivA(m)][1],m=>['ok','inc','op','ko'].indexOf(nivA(m)),-1],['Soleil au jardin, juin',m=>G[m.id]?.sol?.j?'≈ '+hs(G[m.id].sol.j[0][0]):'',m=>G[m.id]?.sol?.j?.[0][0]||null,1],['Précompte par an',m=>prec(m)?'≈ '+eur(prec(m)):'',m=>prec(m),-1],['Prix au m²',m=>m.surface?nb(m.prix/m.surface)+' €':'',m=>m.surface&&m.prix/m.surface,-1],['Note du radar',m=>m.score,m=>m.score,1],...(P?[['Ma note',m=>maNote(m),m=>maNote(m),1]]:[]),['À surveiller',m=>surveiller(m).join(', ')||'Rien de signalé',m=>surveiller(m).length,-1],['Inondation',m=>inond(m)&&'Score '+inond(m),m=>inond(m)?'ABCD'.indexOf(inond(m)):null,-1],['Surface',m=>m.surface?m.surface+' m²':'',m=>m.surface,1],['Chambres',m=>m.chambres||'',m=>m.chambres,1],['PEB',m=>m.peb||'',m=>PEB.includes(m.peb)?PEB.indexOf(m.peb)+1:null,-1],
     ...(W?[['Voiture, heure de pointe',m=>enVoiture(m,POINTE),m=>auto(m)?.s,-1],['Transports en commun',m=>T[m.id]?(T[m.id].s?duree(mn(T[m.id].s)):'Aucun'):m.lat?'…':'',m=>T[m.id]?.s,-1]]:[]),
     ...(l.some(flat)?[['Étage',m=>flat(m)?(m.etage==null?'':m.etage?rang(m.etage)+(m.lift?', ascenseur':m.lift===false?', sans ascenseur':''):'Rez-de-chaussée'):'Sans objet'],['Immeuble',m=>flat(m)?imm(m,true):'Sans objet'],['Charges par mois',m=>flat(m)?(m.charges!=null?eur(m.charges):'≈ '+eur(Math.round(charges(m)/10)*10)):'Aucune',charges,-1],['Terrasse ou balcon',m=>m.terrasse?(m.terrasse.ok?'Oui':'Non confirmé'):'']]:[]),['Disponibilité',m=>genre(m,DISPO[m.dispo]||'Disponible')],['En vente depuis',m=>m.enligne?depuis(m):''],['Baisse de prix',m=>baisse(m)?eur(baisse(m)):'Aucune',m=>baisse(m),1],['Gare',m=>m.gare!=null?String(m.gare).replace('.',',')+' km':'',m=>m.gare,-1],...['BUS_STOP','SUPERMARKET','SCHOOL'].map(k=>[PRES.find(p=>p[0]===k)[1],m=>m.pres?.[k]!=null?loin(m.pres[k]):'',m=>m.pres?.[k],-1]),['Terrain',m=>m.terrain||'',m=>parseFloat(String(m.terrain||'').replace(/\s/g,''))||null,1],['Jardin',m=>m.jardin?(m.jardin.ok?'Oui':'Non confirmé'):''],['Parking',m=>m.parking?(m.parking.ok?'Oui':m.parking.eur?'+ '+eur(m.parking.eur):'Non confirmé'):''],['Électricité',m=>m.fiche?.['Électricité']],['Chauffage',m=>m.fiche?.Chauffage],['Ma visite',m=>moi(m.id).vis?bilan(m):'Pas encore'],['Mes notes',m=>moi(m.id).note||'Aucune']];
   const dess=()=>{$('p-comparer').innerHTML=`<h1 class="titre">Comparer</h1><p class="sous">En vert, la meilleure valeur de chaque ligne.</p><div class="tab"><table><thead><tr>${l.map(m=>`<th scope="col"><a href="#${esc(m.id)}">${photos(m)[0]?img(photos(m)[0],'',false):''}${esc(m.ville)}</a>${bRetire(m)}</th>`).join('')}</tr></thead><tbody>${R.map(([t,a,v,sens])=>{const n=v?l.map(v):[],w=n.filter(x=>x!=null&&x!==''&&!isNaN(x)),b=w.length>1&&Math.min(...w)!==Math.max(...w)?(sens<0?Math.min(...w):Math.max(...w)):null;return `<tr><th colspan="${l.length}" scope="rowgroup">${t}</th></tr><tr class="v">${l.map((m,i)=>`<td><span class="${b!=null&&n[i]===b?'top':''}">${esc(a(m)||'Inconnu')}</span></td>`).join('')}</tr>`}).join('')}</tbody></table></div><p class="act">${l.length<3?'<a class="b" href="#">Ajouter un bien</a>':''}<button type="button" class="b" id="c-part">${IC.part}Partager</button><button type="button" class="b" id="c-vide">Vider le comparateur</button></p>`;$('c-part').onclick=()=>partage(l.map(m=>m.id),'Des biens à comparer');$('c-vide').onclick=()=>{choix=[];ecrit('comparer',choix);rend()}};
@@ -880,6 +989,7 @@ function reglages(){
   $('d-regl').innerHTML=`<div class="fh"><h2>Réglages</h2><button type="button" class="rond" data-ferme aria-label="Fermer">${IC.croix}</button></div>
   <div class="reg"><h3>Mon compte</h3><p>${C.ok?`Connecté : ${esc(C.nom)}. ${commun()?`Liste commune avec ${esc(etL(autresM()))}.`:'Ton suivi se retrouve sur tous tes appareils.'}`:'Pour retrouver ton suivi sur tous tes appareils et partager une liste à plusieurs.'}</p><button type="button" class="b${C.ok?'':' plein'}" data-compte>${C.ok?'Gérer mon compte':'Me connecter'}</button></div>
   <div class="reg"><h3>Mon profil</h3><p>${U?'Rempli. Il adapte les droits, le budget, les aides et les alertes de chaque fiche.':'Premier achat, logement à vendre, revenus, besoins : les frais, le budget et les aides se calculent pour toi.'}</p><button type="button" class="b${U?'':' plein'}" data-profil>${U?'Modifier mon profil':'Remplir mon profil'}</button></div>
+  <div class="reg"><h3>Mes assurances</h3><p>Âge, tabac, part assurée, contenu : pour estimer l’assurance habitation et le solde restant dû de chaque bien.</p><button type="button" class="b" data-assur>Régler mes assurances</button></div>
   <div class="reg"><h3>Mon lieu de travail</h3><p>${W?'Activé. Cherche une autre adresse pour en changer.':'Pour voir les temps de trajet en voiture et en transports en commun.'}</p>
   <form id="f-adr"><label class="ch"><span class="lu">Adresse du travail</span><input type="search" id="i-adr" autocomplete="street-address" enterkeyhint="search" placeholder="Rue, numéro, commune"></label><button class="b${W?'':' plein'}" id="b-adr">Chercher</button></form><ul class="adr" id="l-adr" aria-live="polite"></ul>
   <p class="pt">Ta recherche est envoyée à Nominatim, données © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>. Le lieu choisi ${C.ok?'est gardé dans ton compte':'reste dans ce navigateur'} et sert seulement à calculer les trajets.</p>${W?'<button type="button" class="b" id="b-oubli">Oublier mon lieu de travail</button>':''}</div>
@@ -900,7 +1010,7 @@ function recoit(t){
   try{const d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))),s={};
     for(const [id,x] of Object.entries(d.s||{}))if(/^[0-9a-f-]{36}$/.test(id)&&x&&typeof x==='object')s[id]={fav:!!x.fav,st:STATUT[x.st]?x.st:undefined,visite:typeof x.visite==='string'?x.visite:undefined,note:typeof x.note==='string'?x.note:undefined,q:Array.isArray(x.q)?x.q.map(String):undefined,vis:visOk(x.vis),ct:/^\d{4}-\d\d-\d\d$/.test(x.ct)?x.ct:undefined,v:x.v&&{ville:String(x.v.ville),prix:+x.v.prix||0}};
     if(!confirm(`Copier ici le suivi de ${Object.keys(s).length} bien(s) ? Pour un bien déjà suivi ici, la version du lien remplace la tienne.`))return;
-    S={...S,...JSON.parse(JSON.stringify(s))};ecrit('suivi',S);{for(const [k,x] of Object.entries(d.a||{}))if(/^[\w.-]{3,60}$/.test(k)&&x&&typeof x==='object')A[k]={tel:String(x.tel||'').slice(0,30),mail:String(x.mail||'').slice(0,80)};ecrit('agences',A);if(typeof d.n==='string'&&d.n)ecrit('nom',d.n.slice(0,60));const e=rOk(d.e);if(e.length){E=e;ecrit('recherches',E)}}if(d.p&&CRIT.every(([k])=>Number.isFinite(d.p[k]))){P=Object.fromEntries(CRIT.map(([k])=>[k,d.p[k]]));ecrit('poids',P)}for(const k of['apport','duree','taux','gaz','elec'])if(Number.isFinite(d.k?.[k]))K[k]=d.k[k];ecrit('credit',K);{const u=uOk(d.u);if(u){U=u;ecrit('profil',U)}}if(point(d.w))pose(d.w);mot('Suivi copié sur cet appareil');
+    S={...S,...JSON.parse(JSON.stringify(s))};ecrit('suivi',S);{for(const [k,x] of Object.entries(d.a||{}))if(/^[\w.-]{3,60}$/.test(k)&&x&&typeof x==='object')A[k]={tel:String(x.tel||'').slice(0,30),mail:String(x.mail||'').slice(0,80)};ecrit('agences',A);if(typeof d.n==='string'&&d.n)ecrit('nom',d.n.slice(0,60));const e=rOk(d.e);if(e.length){E=e;ecrit('recherches',E)}}if(d.p&&CRIT.every(([k])=>Number.isFinite(d.p[k]))){P=Object.fromEntries(CRIT.map(([k])=>[k,d.p[k]]));ecrit('poids',P)}for(const k of['apport','duree','taux','gaz','elec'])if(Number.isFinite(d.k?.[k]))K[k]=d.k[k];if(d.k?.assur)K.assur=aOk(d.k.assur);ecrit('credit',K);{const u=uOk(d.u);if(u){U=u;ecrit('profil',U)}}if(point(d.w))pose(d.w);mot('Suivi copié sur cet appareil');
   }catch{mot('Ce lien est incomplet. Recrée-le depuis l’autre appareil.')}
 }
 function pose(w){W=w;V={};T={};ecrit('travail',W);ecrit('voiture',V);ecrit('transport',T)}
@@ -910,7 +1020,7 @@ function nav(){
   const n=Object.values(S).filter(s=>actif(s)&&s.st!=='ecartee').length,nc=choix.filter(id=>D.maisons.some(m=>m.id===id)).length;
   $('nav').innerHTML=[['','liste','Liste',IC.maison],['carte','carte','Carte',IC.carte],['suivi','suivi','Mon suivi',IC.coeur],['comparer','comparer','Comparer',IC.comp]].map(([h,p,t,i])=>`<a href="#${h}"${page===p?' aria-current="page"':''}>${i}<span>${t}</span>${p==='suivi'&&n?`<i>${n}</i>`:p==='comparer'&&nc?`<i>${nc}</i>`:''}</a>`).join('');
 }
-function rend(){if(page==='liste')liste();if(page==='carte')pageCarte();if(page==='suivi')suivi();if(page==='comparer')comparer();if(page==='selection')selection();if(page==='marche')marche();nav()}
+function rend(){if(page==='liste')liste();if(page==='carte')pageCarte();if(page==='suivi')suivi();if(page==='comparer')comparer();if(page==='selection')selection();if(page==='marche')marche();if(page==='assurances')assurances();nav()}
 function route(){
   const h=location.hash,w=/^#travail=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)$/.exec(h);let act=false;
   if(w||h==='#travail='){pose(w?[+w[1],+w[2]]:null);act=true;if(w)mot('Temps de trajet activés sur cet appareil')}
@@ -919,10 +1029,10 @@ function route(){
   if(act){history.replaceState(null,'',location.pathname);voitures().then(rend).catch(()=>{})}
   let id=location.hash.slice(1);try{id=decodeURIComponent(id)}catch{}
   const m=id&&D.maisons.find(x=>x.id===id),avant=page;
-  page=m?'fiche':['carte','suivi','comparer','marche'].includes(id)?id:id.startsWith('selection=')?'selection':'liste';
+  page=m?'fiche':['carte','suivi','comparer','marche','assurances'].includes(id)?id:id.startsWith('selection=')?'selection':'liste';
   if(avant==='liste'&&page!=='liste')posListe=scrollY;
   document.body.classList.toggle('en-fiche',!!m);
-  for(const p of['liste','carte','suivi','comparer','selection','marche','fiche'])$('p-'+p).hidden=p!==page;
+  for(const p of['liste','carte','suivi','comparer','selection','marche','assurances','fiche'])$('p-'+p).hidden=p!==page;
   document.title=m?m.ville+', Radar maison':'Radar maison';etalonne();if(m)fiche(m);
   if(m||page!==avant){rend();scrollTo(0,page==='liste'&&avant?posListe:0)}else nav();
   if(id&&page==='liste')mot('Cette annonce n’est plus dans la liste.');
@@ -934,6 +1044,7 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#b-regl,[data-regl]')){reglages();return ouvre($('d-regl'))}
   if(e.target.closest('[data-compte]')){const o=document.querySelector('dialog[open]'),d=$('d-compte');compte();if(!o)return ouvre(d);o.close();d.showModal();d.scrollTop=0;return}
   if(e.target.closest('[data-profil]')){const o=document.querySelector('dialog[open]'),d=$('d-profil');profil();if(!o)return ouvre(d);o.close();d.showModal();d.scrollTop=0;return}
+  if(e.target.closest('[data-assur]')){const o=document.querySelector('dialog[open]'),d=$('d-assur');reglAssur();if(!o)return ouvre(d);o.close();d.showModal();d.scrollTop=0;return}
   if(e.target.closest('[data-poids]')){poids();return ouvre($('d-note'))}
   if(e.target.closest('[data-vu]')){for(const [id,s] of Object.entries(S)){const m=D.maisons.find(x=>x.id===id);if(actif(s))R0[id]=m?repere(m):{...R0[id],x:1}}ecrit('repere',R0);changements();return}
   const o=e.target.closest('[data-ote]');if(o){for(const c of o.dataset.ote.split(' '))for(const k of FIL[c].k)delete F[k];ecrit('filtres',F);liste();return}
@@ -951,6 +1062,6 @@ addEventListener('hashchange',()=>{pas++;route()});
 $('b-regl').innerHTML=IC.regl;pas=1;nav();
 fetch('maisons.json?t='+Math.floor(Date.now()/6e5)).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;choix=choix.filter(id=>d.maisons.some(m=>m.id===id));if(F.tri==='route'&&!W)F.tri='score';
   const n=d.maisons.filter(m=>libre(m)&&neuve(m)).length,nl=d.maisons.filter(libre),na=nl.filter(flat).length;$('etat').textContent=`${nl.length-na} maisons${na?` et ${na} appartements`:''} disponibles${n?`, dont ${n} nouveauté${n>1?'s':''}`:''}.  Mis à jour le ${new Date(d.maj).toLocaleString('fr-BE',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}.`;
-  $('l-marche').hidden=false;route();fond();if(lit('nuage',null)||C.ok)chargeNuage().catch(()=>{});voitures().then(()=>{if(page==='liste'&&W)liste()}).catch(()=>{});
+  $('l-marche').hidden=$('l-assur').hidden=false;route();fond();if(lit('nuage',null)||C.ok)chargeNuage().catch(()=>{});voitures().then(()=>{if(page==='liste'&&W)liste()}).catch(()=>{});
 }).catch(()=>{$('etat').textContent='Les annonces n’ont pas pu être chargées. Recharge la page.'});
 }
