@@ -29,7 +29,8 @@ Les numéros et e-mails des agences (`contacts` dans `maisons.json`) sont ceux q
 
 ## Les photos
 
-`photos.js` : pincer, double toucher, molette ou boutons pour zoomer (jusqu'à 6 fois), glisser pour changer, glisser vers le bas pour fermer, miniatures et vue d'ensemble. `grande` donne l'adresse en grand format quand le serveur de l'agence la publie ; sinon la photo d'origine reste.
+`photos.js` : pincer, double toucher, molette ou boutons pour zoomer (jusqu'à 6 fois), glisser pour changer, glisser vers le bas pour fermer, miniatures et vue d'ensemble. `grandes` donne les adresses en grand format que le serveur de l'agence publie ; sinon la photo d'origine reste.
+Imino ne donne ses premières photos qu'en vignette de 256 px. `nettes` (dans `maisons.json`) relie chaque vignette à la même photo sur le site de l'agence. `maj.py` le remplit pour Century 21 et à chaque page d'agence lue (`manque`, puis `photos`, 5 biens par jour). Pour les agences qui numérotent leurs photos, le site cherche lui-même à l'ouverture de la fiche et retient le résultat dans le navigateur. Si l'agence ne répond pas, la vignette revient. Rien n'est collecté sur le site d'Imino, ses conditions l'interdisent.
 
 ## Les assurances
 

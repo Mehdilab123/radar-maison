@@ -2,28 +2,52 @@
 /* Visionneuse de photos : glisser, pincer ou double-toucher pour zoomer, glisser vers le bas pour fermer, miniatures et vue d'ensemble. */
 const PHOTOS=(()=>{
 const MAX=6;
-/* Version en grand quand le serveur de l'agence la publie. L'adresse d'origine reste affichée si la grande ne répond pas. */
-function grande(u){
+/* Versions en grand que le serveur de l'agence publie, de la plus grande à la plus petite. L'adresse d'origine reste affichée si aucune ne répond. */
+const c21=(u,w,h)=>{const j=JSON.parse(atob(u.split('/').pop().split('?')[0]));j.edits.resize={withoutEnlargement:true,width:w,height:h,fit:'inside'};return'https://images.century21.be/'+btoa(JSON.stringify(j))};
+const whise=(u,t)=>u.replace(/(\/Pictures\/\d+\/)\d+\//,`$1${t}/`);
+function grandes(u){if(/r2\.storagewhise\.eu\/.*\/Pictures\/\d+\/\d+\//.test(u))return[1920,1600,1280].map(t=>whise(u,t)).filter(x=>x!==u);const g=grande(u);return g===u?[]:[g]}
+/* Version légère pour les listes et les miniatures. '' : trop lourde, prendre la vignette. */
+function petite(u){
   try{
-    if(u.includes('r2.storagewhise.eu/'))return u.replace(/(\/Pictures\/\d+\/)640\//,'$11600/');
-    if(u.includes('www.era.be/'))return u.replace(/\/styles\/[^/]+\/public\//,'/').split('?')[0];
-    if(u.includes('.imgix.net/'))return u.split('?')[0]+'?w=1600&auto=format';
-    if(u.startsWith('https://images.century21.be/')){const j=JSON.parse(atob(u.split('/').pop().split('?')[0]));j.edits.resize={withoutEnlargement:true,width:1600,height:1200,fit:'inside'};return'https://images.century21.be/'+btoa(JSON.stringify(j))}
+    if(u.includes('r2.storagewhise.eu/'))return whise(u,640);
+    if(u.startsWith('https://images.century21.be/'))return c21(u,800,600);
+    if(u.includes('.imgix.net/'))return u.split('?')[0]+'?w=800&auto=format';
+    if(u.includes('primary.jwwb.nl/'))return u.replace(/width=\d+&height=\d+/,'width=705&height=486');
+    if(u.includes('asgard-odin.s3.'))return'';
   }catch{}
   return u;
 }
-/* o : {img (fabrique la balise), IC, titre, ferme, change(i)} */
+const essaie=u=>new Promise(r=>{const i=new Image();i.referrerPolicy='no-referrer';i.onload=()=>r(i.naturalWidth>1?i:null);i.onerror=()=>r(null);i.src=u});
+/* Remplace l'image par la première grande version qui répond, si elle est vraiment plus grande. */
+async function ameliore(im,u){if(im.dataset.hd)return;im.dataset.hd=1;for(const g of grandes(u)){const h=await essaie(g);if(!h)continue;if(im.isConnected&&h.naturalWidth>im.naturalWidth){im.dataset.s=im.getAttribute('src');im.src=g}return}}
+/* Certaines agences numérotent leurs photos : cherche, juste avant la première connue, celles qui ont les proportions des vignettes. Tout ou rien. */
+async function retrouve(vignettes,u){
+  const x=/^(.*[-/])(\d{4,18})(\.(?:jpe?g|webp|png)(?:\?.*)?)$/i.exec(u);if(!x||!/\/photo\/|\/photos\//.test(u))return null;
+  const r=i=>i.naturalWidth/i.naturalHeight,v=await Promise.all(vignettes.map(essaie));if(v.some(i=>!i))return null;
+  const c=(await Promise.all([1,2,3,4,5,6].map(k=>essaie(x[1]+String(+x[2]-k).padStart(x[2].length,'0')+x[3])))).filter(Boolean),o=v.reverse().map((i,k)=>c[k]&&Math.abs(r(c[k])/r(i)-1)<.02?c[k].src:'');
+  return o.every(Boolean)?o.reverse():null;
+}
+function grande(u){
+  try{
+    if(u.includes('www.era.be/'))return u.replace(/\/styles\/[^/]+\/public\//,'/').split('?')[0];
+    if(u.includes('.imgix.net/'))return u.split('?')[0]+'?w=1600&auto=format';
+    if(u.startsWith('https://images.century21.be/'))return c21(u,1600,1200);
+    if(u.includes('primary.jwwb.nl/'))return u.replace(/width=\d+&height=\d+/,'width=1600&height=1200');
+  }catch{}
+  return u;
+}
+/* o : {img et mini (fabriquent la balise, grande ou petite), IC, titre, ferme, change(i)} */
 function ouvre(d,urls,k,o){
   const n=urls.length,I=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
   d.innerHTML=`<div id="ph-s" tabindex="0" role="group" aria-label="Photo, glisser pour changer, pincer pour zoomer"><div id="ph-t">${urls.map((_,i)=>`<div class="ph-f" data-i="${i}"></div>`).join('')}</div></div>
   <div id="ph-h"><span id="ph-n" role="status"></span>${n>1?`<button type="button" class="rond" id="ph-v" aria-label="Voir toutes les photos" aria-pressed="false">${I('<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>')}</button>`:''}<button type="button" class="rond" id="ph-m" aria-label="Dézoomer">${I('<circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500 21 21M7.500 10.500h6"/>')}</button><button type="button" class="rond" id="ph-p" aria-label="Zoomer">${I('<circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500 21 21M7.500 10.500h6M10.500 7.500v6"/>')}</button><button type="button" class="rond" data-ferme aria-label="Fermer">${o.IC.croix}</button></div>
-  ${n>1?`<button type="button" class="rond ph-a" id="ph-g" aria-label="Photo précédente">${o.IC.gauche}</button><button type="button" class="rond ph-a" id="ph-d" aria-label="Photo suivante">${o.IC.droite}</button><div id="ph-b">${urls.map((u,i)=>`<button type="button" data-v="${i}" aria-label="Photo ${i+1}">${o.img(u,'',true)}</button>`).join('')}</div>`:''}<div id="ph-w" hidden>${n>1?urls.map((u,i)=>`<button type="button" data-v="${i}" aria-label="Agrandir la photo ${i+1}">${o.img(u,'',true)}</button>`).join(''):''}</div>`;
+  ${n>1?`<button type="button" class="rond ph-a" id="ph-g" aria-label="Photo précédente">${o.IC.gauche}</button><button type="button" class="rond ph-a" id="ph-d" aria-label="Photo suivante">${o.IC.droite}</button><div id="ph-b">${urls.map((u,i)=>`<button type="button" data-v="${i}" aria-label="Photo ${i+1}">${o.mini(u)}</button>`).join('')}</div>`:''}<div id="ph-w" hidden>${n>1?urls.map((u,i)=>`<button type="button" data-v="${i}" aria-label="Agrandir la photo ${i+1}">${o.mini(u)}</button>`).join(''):''}</div>`;
   const $=i=>d.querySelector('#'+i),S=$('ph-s'),T=$('ph-t'),doux=!matchMedia('(prefers-reduced-motion:reduce)').matches;
   let i=k,z=1,x=0,y=0,tap=0,tx=0,ty=0,seul=0,geste=null;const P=new Map();
   const cadre=j=>T.children[j],image=()=>cadre(i).querySelector('img');
   function charge(j){
     const f=cadre(j);if(!f||f.firstChild)return;f.innerHTML=o.img(urls[j],`Photo ${j+1} sur ${n}${o.titre?', '+o.titre:''}`,false);const im=f.firstChild;im.draggable=false;
-    const g=grande(urls[j]);if(g!==urls[j]){const h=new Image();h.referrerPolicy='no-referrer';h.onload=()=>{const c=f.querySelector('img');if(c&&h.naturalWidth>c.naturalWidth)c.src=g;else if(!c&&h.naturalWidth)f.innerHTML=o.img(g,'',false)};h.src=g}
+    ameliore(im,urls[j]);
   }
   const trans=(e,on)=>{e.style.transition=on&&doux?'transform .24s cubic-bezier(.2,.8,.3,1)':'none'};
   const piste=(dx=0,on=true)=>{trans(T,on);T.style.transform=`translate3d(${-i*S.clientWidth+dx}px,0,0)`};
@@ -69,5 +93,5 @@ function ouvre(d,urls,k,o){
   va(i,false);S.focus();
   return{va};
 }
-return{ouvre,grande};
+return{ouvre,petite,ameliore,retrouve};
 })();

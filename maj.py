@@ -6,8 +6,8 @@
   python3 maj.py annonces FICHIER...  lit des réponses Imino (getEstatesByIds) : photos, prix, disponibilité
   python3 maj.py apparts FICHIER PRIXMAX  lit une recherche Imino d'appartements et garde les mieux notés, jusqu'à PRIXMAX
                                     (à lancer avant ids ; tout le fichier sert à la médiane au m²)
-  python3 maj.py manque             affiche les maisons avec trop peu de photos (JSON, une par ligne)
-  python3 maj.py photos ID PAGE FICHIER  ajoute les photos de la page de l'agence ; FICHIER contient leurs adresses
+  python3 maj.py manque             affiche les biens avec trop peu de photos, ou une couverture floue (JSON, une par ligne)
+  python3 maj.py photos ID PAGE FICHIER  ajoute les photos de la page de l'agence et leur grande couverture ; FICHIER contient leurs adresses, dans l'ordre de la page
                                     (un fichier vide note seulement que la page a été vue)
   python3 maj.py sanscontact        affiche les agences dont il manque le téléphone et l'e-mail (JSON, une par ligne)
   python3 maj.py contact CLE PAGE TEL MAIL  garde le numéro et l'e-mail publiés sur PAGE, une page du site de l'agence
@@ -15,7 +15,7 @@
 
 Le dépôt est public : ce script ne garde ni trajet, ni budget, ni nom de personne.
 """
-import datetime as dt, hashlib, json, os, re, subprocess, sys
+import base64, datetime as dt, hashlib, json, os, re, subprocess, sys
 from zoneinfo import ZoneInfo
 from urllib.parse import urlparse, parse_qs
 try:
@@ -55,6 +55,8 @@ def ecrit(d):
         if m["vu"] < limite and m.get("enligne") and m.get("fin"):
             d.setdefault("archives", []).append({k: m[k] for k in ("id", "type", "ville", "ins", "prix", "surface", "enligne", "fin") if m.get(k)})
     d["maisons"] = sorted((m for m in d["maisons"] if m["vu"] >= limite), key=lambda m: (m["vu"], m["score"]), reverse=True)
+    for m in d["maisons"]:
+        nettes(m)
     if "contacts" in d:
         utiles = {cle(m) for m in d["maisons"]}
         d["contacts"] = {k: c for k, c in sorted(d["contacts"].items()) if k in utiles or "." in k}
@@ -675,10 +677,61 @@ def ville(e):
     return f"{v} ({q})" if q else v
 
 
+def vignettes(m):
+    """Les premières photos viennent d'Imino, en petit (256 px de haut) ; les suivantes, de l'agence."""
+    l = m.get("photos", [])
+    n = next((i for i, u in enumerate(l) if "media.imino.be" not in u), len(l))
+    return l[:n], l[n:]
+
+
+def court(u):
+    return u.split("/")[-1].split(".")[0]
+
+
+def nettes(m):
+    """m["nettes"] : vignette Imino -> même photo en grand chez l'agence. Century 21 numérote ses photos : -0, -1, -2…"""
+    tete, reste = vignettes(m)
+    n = {k: v for k, v in m.get("nettes", {}).items() if k in map(court, tete)}
+    if tete and reste and reste[0].startswith("https://images.century21.be/"):
+        try:
+            j = json.loads(base64.b64decode(reste[0].split("/")[-1].split("?")[0] + "=="))
+            x = re.fullmatch(r"(.*-)(\d+)(\.\w+)", j["key"])
+            if x and int(x[2]) == len(tete):
+                for i, u in enumerate(tete):
+                    n.setdefault(court(u), "https://images.century21.be/" + base64.b64encode(json.dumps({**j, "key": f"{x[1]}{i}{x[3]}"}, separators=(",", ":")).encode()).decode())
+        except (ValueError, KeyError):
+            pass
+    if n: m["nettes"] = n
+    else: m.pop("nettes", None)
+
+
+def nom_photo(u):
+    x = re.search(r"([^/?]+)\.(?:jpe?g|png|webp|avif)", u, re.I)
+    return re.sub(r"_\d{3,4}$", "", x[1]) if x else u
+
+
+def couvertures(m, l):
+    """Sur la page de l'agence, les photos juste avant la première déjà connue sont celles des vignettes."""
+    tete, reste = vignettes(m)
+    connues = {nom_photo(u) for u in reste}
+    k = next((i for i, u in enumerate(l) if nom_photo(u) in connues), 0)
+    vues, avant = set(), []
+    for u in l[:k]:
+        if nom_photo(u) not in vues and base(u) == base(l[k]):
+            vues.add(nom_photo(u)); avant.append(u)
+    if (m.get("source") or "").startswith("era.") and avant:  # ERA répète sa première photo
+        avant = [avant[-1]] * len(tete)
+    if tete and len(avant) >= len(tete):
+        m["nettes"] = dict(zip(map(court, tete), avant[-len(tete):]))
+
+
 def manque():
     limite = (dt.date.today() - dt.timedelta(days=REVOIR_JOURS)).isoformat()
     l = [m for m in charge()["maisons"] if m.get("dispo") != "RETIREE" and m.get("source") and len(m.get("photos", [])) < PEU
          and len(m.get("photosAgence", [])) < PEU and m.get("photosVues", "") <= limite]
+    # Puis les biens dont la couverture n'existe qu'en vignette, les mieux notés d'abord
+    l += sorted((m for m in charge()["maisons"] if m.get("dispo") == "AVAILABLE" and m.get("source") and len(vignettes(m)[0]) > len(m.get("nettes", {}))
+                 and vignettes(m)[1] and m.get("photosVues", "") <= limite and m["id"] not in {x["id"] for x in l}), key=lambda m: (not m.get("agence"), -m["score"]))
     for m in l[:MAX_MANQUE]:
         print(json.dumps({"id": m["id"], "site": m["source"], "page": m.get("agence", ""), "adresse": m.get("adresse", ""), "ville": m["ville"],
                           "prix": m["prix"], "surface": m.get("surface"), "chambres": m.get("chambres")}, ensure_ascii=False))
@@ -703,6 +756,7 @@ def photos_agence(id_, page, fichier):
             l.append(u)
     m["photosVues"] = dt.date.today().isoformat()
     m.setdefault("agence", page)
+    couvertures(m, l)
     if len(l) > len(m.get("photos", [])):
         m["photosAgence"] = l[:30]
     print(m["ville"], len(l), "photo(s) chez l'agence,", len(m.get("photos", [])), "sur Imino")

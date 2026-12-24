@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-24T16:59:56Z",
+ "maj": "2026-12-24T20:45:48Z",
  "mail": "2026-12-24",
  "maisons": [
   {
@@ -83,7 +83,11 @@
     "t": "garage"
    },
    "rcx": 1173,
-   "m2": "2 222 €/m² médiane 3 127 € sur 19 appartements semblables de la commune (-28,9 %)"
+   "m2": "2 222 €/m² médiane 3 127 € sur 19 appartements semblables de la commune (-28,9 %)",
+   "nettes": {
+    "09cb5719-785b-4a3a-9323-49a55770c97d": "https://www.kantoorleemans.be/images/property/photo/full/uitzonderlijk-appartement-te-koop-in-asse-zellik-28642.jpg",
+    "3126aa00-89e2-454e-92f0-848b1ae9beab": "https://www.kantoorleemans.be/images/property/photo/full/uitzonderlijk-appartement-te-koop-in-asse-zellik-28643.jpg"
+   }
   },
   {
    "id": "a6249912-1d73-3678-9210-b959fdd7848a",
@@ -250,7 +254,11 @@
     "t": "garage"
    },
    "rcx": 1028,
-   "m2": "2 190 €/m² médiane 2 670 € sur 15 appartements semblables de la commune (-18,0 %)"
+   "m2": "2 190 €/m² médiane 2 670 € sur 15 appartements semblables de la commune (-18,0 %)",
+   "nettes": {
+    "b996c036-9778-4c42-88de-c54a78f82497": "https://www.immotijl.be/images/property/photo/full/appartement-te-koop-in-denderleeuw-2167.webp",
+    "9fdcc9c2-1790-4115-847a-0d49017d4e71": "https://www.immotijl.be/images/property/photo/full/appartement-te-koop-in-denderleeuw-2168.webp"
+   }
   },
   {
    "id": "d9dd1edb-7f90-3382-8c98-e928ac0bed70",
@@ -334,7 +342,11 @@
     "t": "garage"
    },
    "rcx": 706,
-   "m2": "2 304 €/m² médiane 2 670 € sur 15 appartements semblables de la commune (-13,7 %)"
+   "m2": "2 304 €/m² médiane 2 670 € sur 15 appartements semblables de la commune (-13,7 %)",
+   "nettes": {
+    "2a9d4703-5174-4189-b034-0a7fe105b161": "https://www.immotijl.be/images/property/photo/full/gelijkvloers-te-koop-in-denderleeuw-6795.webp",
+    "894d2018-afe4-4208-8dda-f58828f7e191": "https://www.immotijl.be/images/property/photo/full/gelijkvloers-te-koop-in-denderleeuw-6796.webp"
+   }
   },
   {
    "id": "4d486b73-c928-31e3-8f76-dc559c919b98",
@@ -1010,7 +1022,11 @@
     "eur": 12500,
     "oblige": true
    },
-   "m2": "2 347 €/m² médiane 2 940 € sur 30 appartements semblables de la commune (-20,2 %)"
+   "m2": "2 347 €/m² médiane 2 940 € sur 30 appartements semblables de la commune (-20,2 %)",
+   "nettes": {
+    "8411f49d-a939-45ed-90f3-b7ebe0aad6b1": "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvVFpHa1g2SUIwUk5iSjhkWU83Z3QvY2IzZjQ2MTAtYWMzMi00NDg0LTg0YTYtN2E5ZjAzNTZjNDFkLTAuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
+    "8aca425e-4814-44dc-94b2-86f764c46e78": "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvVFpHa1g2SUIwUk5iSjhkWU83Z3QvY2IzZjQ2MTAtYWMzMi00NDg0LTg0YTYtN2E5ZjAzNTZjNDFkLTEuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0="
+   }
   },
   {
    "tier": "A",
@@ -1113,7 +1129,14 @@
     "https://files.zabun.be/upload/73/images/88a669b13d400a1075ae20d44d1cfbf4795567c6400b1e55683294038c16c6e5.jpg"
    ],
    "lat": 50.9445,
-   "lng": 3.9746
+   "lng": 3.9746,
+   "nettes": {
+    "4875f2ec-41cd-44fa-ba3d-c8ae36977d38": "https://files.zabun.be/upload/73/images/09e319ffed52a50c16971b8f724013254b144ba5f5588719f8f0a5996aeb5664.jpg",
+    "cc20403b-d151-4e13-9487-43db0f4b394d": "https://files.zabun.be/upload/73/images/d7459549e849d3931219dda36b191e726c3b6a143804772e1f20195765694e0f.jpg",
+    "c9b2948a-3052-4bcc-9656-c827e9f93568": "https://files.zabun.be/upload/73/images/f044d0b4805be20f5f15a50f00f51a2cfd6008077d1eaeee288965d2daa608a8.jpg",
+    "2f91dd3a-9792-4aa4-9674-160c612a8eba": "https://files.zabun.be/upload/73/images/05a5430ecb7c1e4e6ea590004f742e7e9a0fb79bc459e2d2a4753d1aaa7b7362.jpg",
+    "d1950fef-60dc-49b8-b9f3-9f02a4da6f6c": "https://files.zabun.be/upload/73/images/b6c73488cc16a21c3f61a80acf647f56c1860494db29b45a554efbd0de34222c.jpg"
+   }
   },
   {
    "id": "24c24d10-403a-32a1-ae26-58cc3f5288eb",
@@ -1203,7 +1226,11 @@
     "t": "garage"
    },
    "rcx": 1211,
-   "m2": "2 580 €/m² médiane 3 127 € sur 19 appartements semblables de la commune (-17,5 %)"
+   "m2": "2 580 €/m² médiane 3 127 € sur 19 appartements semblables de la commune (-17,5 %)",
+   "nettes": {
+    "71c8c3b4-958f-4042-9555-8b44507edc55": "https://www.valimmas.be/images/property/photo/full/duplex-te-koop-in-asse-15283.jpg",
+    "d50f440b-4e55-43d3-90a9-905aa2cf4c75": "https://www.valimmas.be/images/property/photo/full/duplex-te-koop-in-asse-15284.jpg"
+   }
   },
   {
    "id": "7e9b6889-43af-364d-9c17-06fa5fbcfdee",
@@ -1361,7 +1388,11 @@
     "ok": true,
     "t": "garage"
    },
-   "m2": "3 869 €/m² médiane 3 738 € sur 67 appartements semblables de la commune (+3,5 %)"
+   "m2": "3 869 €/m² médiane 3 738 € sur 67 appartements semblables de la commune (+3,5 %)",
+   "nettes": {
+    "97fc04cf-72eb-46e7-863f-18e0208304ec": "https://www.casalina.be/images/property/photo/appartement-te-koop-in-evere-11691.jpg",
+    "8302844a-ad37-497f-b98e-6cbff2488463": "https://www.casalina.be/images/property/photo/appartement-te-koop-in-evere-11692.jpg"
+   }
   },
   {
    "id": "d1625f61-d59f-37d7-af5e-f5b37da2bd70",
@@ -1629,7 +1660,11 @@
     "eur": 12500,
     "oblige": true
    },
-   "m2": "2 417 €/m² médiane 2 940 € sur 30 appartements semblables de la commune (-17,8 %)"
+   "m2": "2 417 €/m² médiane 2 940 € sur 30 appartements semblables de la commune (-17,8 %)",
+   "nettes": {
+    "1bc060dc-1932-4e47-8d9d-73519a9da4aa": "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvcE5KZFpLSUJMbnkzajg0WW5tcFIvNmM5MDNhMmUtZjk0YS00NTc0LWFiMjItOWRhZTVjNTQ0MDZmLTAuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
+    "1e564668-f3cb-4cae-9e53-8dff7a408ba6": "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvcE5KZFpLSUJMbnkzajg0WW5tcFIvNmM5MDNhMmUtZjk0YS00NTc0LWFiMjItOWRhZTVjNTQ0MDZmLTEuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0="
+   }
   },
   {
    "id": "5e96e7d5-17c0-385a-902e-175ead833553",
@@ -1781,7 +1816,11 @@
     "ok": false,
     "t": "pas de parking annoncé"
    },
-   "m2": "2 670 €/m² médiane 3 738 € sur 67 appartements semblables de la commune (-28,6 %)"
+   "m2": "2 670 €/m² médiane 3 738 € sur 67 appartements semblables de la commune (-28,6 %)",
+   "nettes": {
+    "08f4b2bc-bd13-425a-b205-b9c6f33186fe": "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvWXNIM01hSUJlWFIwVU5SR3JJRE8vY2JlMWY4NmQtNGMxNS00MDg0LWIxZDgtODllZWJiYTNiNjUyLTAuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
+    "a37a4115-8a74-4cb8-b28f-575d7e48a5cd": "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvWXNIM01hSUJlWFIwVU5SR3JJRE8vY2JlMWY4NmQtNGMxNS00MDg0LWIxZDgtODllZWJiYTNiNjUyLTEuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0="
+   }
   },
   {
    "id": "0ba2c963-65ee-300d-9bf1-bb947d445fd2",
@@ -2305,7 +2344,10 @@
     "ok": false,
     "t": "parking à demander, l'annonce n'en parle pas"
    },
-   "m2": "2 320 €/m² médiane 2 685 € sur 95 appartements semblables de la commune (-13,6 %)"
+   "m2": "2 320 €/m² médiane 2 685 € sur 95 appartements semblables de la commune (-13,6 %)",
+   "nettes": {
+    "4cc5defc-87e3-454d-aceb-40e72c5e9620": "https://vastima.be/Files/Zabun/images/4513383/3746002266000035808_800.webp"
+   }
   },
   {
    "id": "3fa8e218-b471-3399-b717-7f7ca9a0970b",
@@ -2397,7 +2439,11 @@
     "t": "parking à demander, l'annonce n'en parle pas"
    },
    "rcx": 1008,
-   "m2": "2 306 €/m² médiane 2 685 € sur 95 appartements semblables de la commune (-14,1 %)"
+   "m2": "2 306 €/m² médiane 2 685 € sur 95 appartements semblables de la commune (-14,1 %)",
+   "nettes": {
+    "5434bfbc-2da0-43fe-932d-d9c2bbf8f29a": "https://www.verrassendvastgoed.be/files/panden/property/photo/appartement-te-koop-in-aalst-61427-1920-1920-90.jpg",
+    "304c8cb8-9482-4c54-8cce-40059050e2e4": "https://www.verrassendvastgoed.be/files/panden/property/photo/appartement-te-koop-in-aalst-61428-1920-1920-90.jpg"
+   }
   },
   {
    "id": "143fa503-32b1-386d-b960-b880838ee80a",
@@ -2479,7 +2525,11 @@
     "ok": true,
     "t": "garage"
    },
-   "m2": "3 210 €/m² médiane 3 554 € sur 69 appartements semblables de la commune (-9,7 %)"
+   "m2": "3 210 €/m² médiane 3 554 € sur 69 appartements semblables de la commune (-9,7 %)",
+   "nettes": {
+    "e77a9aca-8587-467b-8b36-f92d8ba6405b": "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvZHRaUTE1OEJuN01HYTVoY0ZnVlgvYjlmNGM2OWQtZjI0Mi00NTRlLTg1MjQtODIyMmU0NjY0MjFiLTAuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
+    "81e1f68f-11fd-40a4-9d27-d0fb0d5c6842": "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvZHRaUTE1OEJuN01HYTVoY0ZnVlgvYjlmNGM2OWQtZjI0Mi00NTRlLTg1MjQtODIyMmU0NjY0MjFiLTEuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0="
+   }
   },
   {
    "id": "0bc8b915-5659-37b0-8568-b94957069c33",
@@ -3162,7 +3212,11 @@
     "ok": true,
     "t": "garage"
    },
-   "rcx": 924
+   "rcx": 924,
+   "nettes": {
+    "243662df-079d-44ea-88b8-6fa299548cb5": "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvd1FlZUxxSUJ2RU9US04wRFVxTm4vMGIzNzBmYjEtZmE4OS00NTg2LThhODktOTk5M2NmYzI4Y2ZmLTAuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
+    "f00f282a-b155-47b4-886c-cc77f1477626": "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvd1FlZUxxSUJ2RU9US04wRFVxTm4vMGIzNzBmYjEtZmE4OS00NTg2LThhODktOTk5M2NmYzI4Y2ZmLTEuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0="
+   }
   },
   {
    "id": "a3feea6a-c310-3d38-93dc-22ef27c26331",
@@ -3351,7 +3405,11 @@
     "ok": true,
     "t": "garage"
    },
-   "rcx": 955
+   "rcx": 955,
+   "nettes": {
+    "19b6e7c6-bcc6-4b62-a496-386bd2fa68c2": "https://www.immotijl.be/images/property/photo/full/gelijkvloers-te-koop-in-opwijk-11175.webp",
+    "81b6cae4-cb7c-491f-956a-ed01fea2cd2b": "https://www.immotijl.be/images/property/photo/full/gelijkvloers-te-koop-in-opwijk-11176.webp"
+   }
   },
   {
    "id": "330839a8-088b-3c44-b8a0-91d493c6f944",
@@ -3597,7 +3655,11 @@
    "score": 72,
    "tier": "A",
    "plus": "15 % sous le prix médian au m² de la commune, PEB B, gare à 400 m, terrasse, ascenseur",
-   "moins": "Pas de parking annoncé"
+   "moins": "Pas de parking annoncé",
+   "nettes": {
+    "03e15be3-f55e-4adf-a74f-3d8fcfafd865": "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvcmdkSVZLSUJ2RU9US04wREw2UUcvODg5M2E1YjAtY2M1NC00NDY3LWI4NDgtYzAyZjVkYjFjMmU0LTAuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
+    "9f632934-e54d-4e82-bcfe-53b365c239ab": "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvcmdkSVZLSUJ2RU9US04wREw2UUcvODg5M2E1YjAtY2M1NC00NDY3LWI4NDgtYzAyZjVkYjFjMmU0LTEuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0="
+   }
   },
   {
    "id": "00f1f4f3-b1fe-3a7b-a06b-4da011b562d7",
@@ -3767,7 +3829,11 @@
    "score": 72,
    "tier": "A",
    "plus": "PEB A, gare à 500 m, terrasse, place de parking",
-   "moins": "Loué actuellement"
+   "moins": "Loué actuellement",
+   "nettes": {
+    "78ecfb6c-535a-4d45-a685-e145167d39b3": "https://www.immotijl.be/images/property/photo/full/appartement-te-koop-in-denderleeuw-1428.webp",
+    "1e065fa1-fa6f-4d54-b413-45e9923c36e2": "https://www.immotijl.be/images/property/photo/full/appartement-te-koop-in-denderleeuw-1429.webp"
+   }
   },
   {
    "id": "d5028ccb-5285-3b84-b735-bebd631584cd",
@@ -4188,7 +4254,11 @@
    "score": 72,
    "tier": "A",
    "plus": "22 % sous le prix médian au m² de la commune, PEB B, gare à 450 m, terrasse, petit immeuble",
-   "moins": "Pas de parking annoncé"
+   "moins": "Pas de parking annoncé",
+   "nettes": {
+    "824e430f-916b-4f45-94dc-1c0b1e292f28": "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvQkdjSnA2QUI2ZEF0NnZncUl4MlEvZDI5YjhjNDYtNzYzYi00ZTI3LWEyYzQtYTI0M2RiYzQ0ZDBhLTAuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
+    "a8d76104-ad72-48bc-8abe-0bcbfe535b78": "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvQkdjSnA2QUI2ZEF0NnZncUl4MlEvZDI5YjhjNDYtNzYzYi00ZTI3LWEyYzQtYTI0M2RiYzQ0ZDBhLTEuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0="
+   }
   },
   {
    "id": "357d0ae0-3692-374d-8b51-a2b2b6235633",
@@ -4274,7 +4344,11 @@
     "t": "garage"
    },
    "m2": "1 923 €/m² médiane 2 749 € sur 136 appartements semblables de la commune (-30,0 %)",
-   "moins": "Grand immeuble, charges estimées à 420 € par mois"
+   "moins": "Grand immeuble, charges estimées à 420 € par mois",
+   "nettes": {
+    "04dbe010-15f5-493a-8a4f-2a18cc184303": "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvcDlKZVpLSUJMbnkzajg0WWkyclAvZDRlZjIxNjMtNWNmMi00N2NhLTgyZTAtYmMwZjlkYTg1ZmY5LTAuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
+    "f37a2423-ee2e-43d0-8d0c-f07617831717": "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvcDlKZVpLSUJMbnkzajg0WWkyclAvZDRlZjIxNjMtNWNmMi00N2NhLTgyZTAtYmMwZjlkYTg1ZmY5LTEuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0="
+   }
   },
   {
    "id": "5cd0f2f1-abf0-3a62-a04d-313952a33452",
@@ -5189,7 +5263,11 @@
    "score": 70,
    "tier": "A",
    "plus": "24 % sous le prix médian au m² de la commune, PEB B, ascenseur",
-   "moins": "Parking en supplément (prix à demander)"
+   "moins": "Parking en supplément (prix à demander)",
+   "nettes": {
+    "e0933c9b-7013-4721-9923-8cf43326143d": "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvU0FkVkVhSUJ2RU9US04wRF82TzcvNTUyYWI0MmMtOTIzOC00N2E4LTg3MGUtY2RiNjZjOWQ1OWQ1LTAuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
+    "35d70e05-4775-4020-8a96-4d6eaeccbc77": "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvU0FkVkVhSUJ2RU9US04wRF82TzcvNTUyYWI0MmMtOTIzOC00N2E4LTg3MGUtY2RiNjZjOWQ1OWQ1LTEuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0="
+   }
   },
   {
    "id": "d766d125-acbe-3ca1-bf05-2484d0d70ddb",
@@ -5359,7 +5437,11 @@
     "t": "garage"
    },
    "rcx": 1074,
-   "m2": "2 029 €/m² médiane 2 685 € sur 95 appartements semblables de la commune (-24,4 %)"
+   "m2": "2 029 €/m² médiane 2 685 € sur 95 appartements semblables de la commune (-24,4 %)",
+   "nettes": {
+    "724bcd46-11c4-4b27-b528-66534f707047": "https://www.immotijl.be/images/property/photo/full/appartement-te-koop-in-aalst-8308.webp",
+    "01558dcd-8fa7-4d74-aac7-2cd3f8407621": "https://www.immotijl.be/images/property/photo/full/appartement-te-koop-in-aalst-8309.webp"
+   }
   },
   {
    "id": "0bf8e5aa-c32d-3247-bb07-bbf584cf26b4",
@@ -5924,7 +6006,11 @@
     "t": "parking à demander, l'annonce n'en parle pas"
    },
    "rcx": 681,
-   "m2": "1 528 €/m² médiane 2 670 € sur 15 appartements semblables de la commune (-42,8 %)"
+   "m2": "1 528 €/m² médiane 2 670 € sur 15 appartements semblables de la commune (-42,8 %)",
+   "nettes": {
+    "fd2157e0-e612-4faa-9092-ed6d5748d3bf": "https://www.immotijl.be/images/property/photo/full/appartement-te-koop-in-denderleeuw-6780.webp",
+    "c46d4fae-5462-4a6e-997e-bebdb7d7e9bc": "https://www.immotijl.be/images/property/photo/full/appartement-te-koop-in-denderleeuw-6781.webp"
+   }
   },
   {
    "id": "0247c86e-3ca1-3f62-9cdf-c972e8f10f9a",
@@ -6090,7 +6176,11 @@
     "https://files.zabun.be/upload/2227/images/1957237d9d7d876a00f5a0aa4795d2df2a7d823f3cf0d11aa31e0e065b9e329e.jpg"
    ],
    "lat": 50.8374,
-   "lng": 4.031
+   "lng": 4.031,
+   "nettes": {
+    "88db00aa-e453-4ac3-8076-b37f76561494": "https://files.zabun.be/upload/2227/images/bbf484505aaaefd79a635296d115f07a03770f4e74dd396e8e99ebf81d7938ac.jpg",
+    "a137ea8c-ffec-40f2-99a1-3535e68b5159": "https://files.zabun.be/upload/2227/images/02935fcdbfab83997bbaea6b85e9abc5116f8aa7e8837950ffdfe13bca165c73.jpg"
+   }
   },
   {
    "id": "b5ea5480-b452-3095-b942-e74765b99107",
@@ -6584,7 +6674,11 @@
     "https://www.era.be/sites/default/files/styles/media_carousel_small/public/eraforce/images/property/00PTs00000ys2gzMAAOsbroekstraat%20-%2014%20-%20%20-%209300.jpeg?itok=yPWme3d0"
    ],
    "lat": 50.9325,
-   "lng": 4.0415
+   "lng": 4.0415,
+   "nettes": {
+    "c68d6a73-15a7-4302-adb5-0ff174443ccf": "https://www.era.be/sites/default/files/eraforce/images/property/00PTs00000ys9TbMAIOsbroekstraat%20-%2014%20-%20%20-%209300.jpeg",
+    "ccbe90c6-661a-4c0f-9aa4-60a1e95cae1a": "https://www.era.be/sites/default/files/eraforce/images/property/00PTs00000ys9TbMAIOsbroekstraat%20-%2014%20-%20%20-%209300.jpeg"
+   }
   },
   {
    "tier": "B",
@@ -6670,7 +6764,11 @@
     "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvcjlMcm42SUJMbnkzajg0WXltdEEvMTgxYmVkMDAtYWVhOC00ZWRkLWFmNzAtY2Q5ZDg1YThiOWVjLTE3LmpwZyIsImVkaXRzIjp7IndlYnAiOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGwsInJlc2l6ZSI6eyJ3aXRob3V0RW5sYXJnZW1lbnQiOnRydWUsIndpZHRoIjozMTAsImhlaWdodCI6MTc3fX19"
    ],
    "lat": 50.7199,
-   "lng": 4.1979
+   "lng": 4.1979,
+   "nettes": {
+    "6be15a59-11c2-4e4b-b7ee-6bc6cf70547d": "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvcjlMcm42SUJMbnkzajg0WXltdEEvMTgxYmVkMDAtYWVhOC00ZWRkLWFmNzAtY2Q5ZDg1YThiOWVjLTAuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
+    "0783c999-a38f-497c-b3a3-3d6a4b3a6281": "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvcjlMcm42SUJMbnkzajg0WXltdEEvMTgxYmVkMDAtYWVhOC00ZWRkLWFmNzAtY2Q5ZDg1YThiOWVjLTEuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0="
+   }
   },
   {
    "id": "d8d04f19-abb7-39cc-9895-07ef73a38a73",
@@ -6937,7 +7035,11 @@
    },
    "dits": [
     "Volets"
-   ]
+   ],
+   "nettes": {
+    "5a05d6cb-d74d-47a9-8c22-57ec12fd8c40": "https://www.era.be/sites/default/files/eraforce/images/property/00PTs000010ZlYEMA0Gentse%20Steenweg%20-%2086%20-%20%20-%209300.jpeg",
+    "4b02f111-4955-4b5f-80f6-194840171567": "https://www.era.be/sites/default/files/eraforce/images/property/00PTs000010ZlYEMA0Gentse%20Steenweg%20-%2086%20-%20%20-%209300.jpeg"
+   }
   },
   {
    "tier": "A",
@@ -7034,7 +7136,14 @@
    "dits": [
     "Panneaux solaires",
     "Prête à habiter"
-   ]
+   ],
+   "nettes": {
+    "2de48886-af4c-46ef-a0ea-95bd61d9ba46": "https://files.zabun.be/upload/4593/images/c94734992f509180cf0a63dcc9fd1e4393c71c8fa52d8fcf84387f55e1f7dd1f.jpg",
+    "275e5551-ba01-4fa4-b003-f26688769710": "https://files.zabun.be/upload/4593/images/de44bd62ac44d83dc07c7b9372c27fa3e0a392d7634716bb6fd8e516b597fefa.jpg",
+    "c1a04e55-3389-4ed8-b84d-2e31c0c08931": "https://files.zabun.be/upload/4593/images/2992c7c805b1266027ce415ca4b9c168a5bc3a10571ba6fa70e670ceffc9a440.jpg",
+    "5cfe44a1-0c77-4b07-9f61-3de066446a76": "https://files.zabun.be/upload/4593/images/a8e8caaa751303b320dc2e8ad30a3d0159bad909dcbffcdb2c044fce029d332f.jpg",
+    "90c59c94-1927-42e7-8f1a-dbd6d2923e09": "https://files.zabun.be/upload/4593/images/eba0ddc9f1bc57dd7649e8e129c89f2ae0724911eea177dbb49108366b5ac58b.jpg"
+   }
   },
   {
    "tier": "B",
@@ -7120,7 +7229,11 @@
     "Toit isolé",
     "Buanderie",
     "Rue calme"
-   ]
+   ],
+   "nettes": {
+    "4b442676-38d3-4802-934b-4bd4248c020b": "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvWkpISGtLSUIwUk5iSjhkWXdya2ovNmUyNDFlZDMtNWE3Yi00MjU1LTgzNjUtNzc3MWNmNGVjZWY1LTAuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
+    "62657919-cb0b-4b4e-9611-c6aa907f87f4": "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvWkpISGtLSUIwUk5iSjhkWXdya2ovNmUyNDFlZDMtNWE3Yi00MjU1LTgzNjUtNzc3MWNmNGVjZWY1LTEuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0="
+   }
   },
   {
    "tier": "A",
@@ -7294,7 +7407,11 @@
    },
    "dits": [
     "Véranda"
-   ]
+   ],
+   "nettes": {
+    "eaecf0b2-26a3-4b29-9f95-a71494442c0e": "https://www.era.be/sites/default/files/eraforce/images/property/00PTs00000iyu2vMAATweelindendreef%20-%2047%20-%20%20-%201850.jpeg",
+    "55c32078-48a3-41af-9b24-7f9aa0b64142": "https://www.era.be/sites/default/files/eraforce/images/property/00PTs00000iyu2vMAATweelindendreef%20-%2047%20-%20%20-%201850.jpeg"
+   }
   },
   {
    "tier": "A",
@@ -7492,7 +7609,11 @@
    "dits": [
     "Bureau",
     "À rafraîchir ou rénover"
-   ]
+   ],
+   "nettes": {
+    "41bbcb77-f1dc-42b4-bd66-05e61eabfa8e": "https://www.immotijl.be/images/property/photo/full/bel-etage-te-koop-in-aalst-10883.webp",
+    "ac680b55-3f53-44e7-8ec5-7c8b3c4fb4a5": "https://www.immotijl.be/images/property/photo/full/bel-etage-te-koop-in-aalst-10884.webp"
+   }
   },
   {
    "tier": "A",
@@ -7587,7 +7708,10 @@
     "Louée actuellement",
     "Toit rénové"
    ],
-   "kwh": 177
+   "kwh": 177,
+   "nettes": {
+    "a0e9b38b-83e8-420b-9dbf-b36974552dd7": "https://r2.storagewhise.eu/storage13272/Pictures/7982204/1920/bd7bdb5989784f8594772c399454524f.jpg"
+   }
   },
   {
    "tier": "A",
@@ -7719,7 +7843,11 @@
    "dits": [
     "Rue calme",
     "À rafraîchir ou rénover"
-   ]
+   ],
+   "nettes": {
+    "aeb85c06-2d93-4e6a-bb9e-adf1a9b2b3ed": "https://cdn.omnicasapictures.com/data.public/206-20200910085852/0/033/E3639329320069365198_859AXL.jpg?639329284092930000",
+    "438e2348-b828-44a9-b8b3-7396b1497758": "https://cdn.omnicasapictures.com/data.public/206-20200910085852/0/033/E2639329320092086596_859BXL.jpg?639329284101900000"
+   }
   },
   {
    "tier": "B",
@@ -7810,7 +7938,11 @@
    "dits": [
     "Louée actuellement",
     "Pompe à chaleur"
-   ]
+   ],
+   "nettes": {
+    "ce55962b-7ed9-45a7-8b26-5e7666324f66": "https://www.era.be/sites/default/files/eraforce/images/property/00PTs00000zxnXtMAIHet%20Vestjen%20-%2018%20-%20%20-%209320.jpeg",
+    "2e851f4c-7dfa-47b6-ba45-a9bcaab78fdf": "https://www.era.be/sites/default/files/eraforce/images/property/00PTs00000zxnXtMAIHet%20Vestjen%20-%2018%20-%20%20-%209320.jpeg"
+   }
   },
   {
    "tier": "A",
@@ -8078,7 +8210,11 @@
     "Rue calme",
     "Entièrement rénovée",
     "Prête à habiter"
-   ]
+   ],
+   "nettes": {
+    "79de94ef-5243-4d33-96ad-7d86b2742332": "https://www.verrassendvastgoed.be/files/panden/property/photo/huis-te-koop-in-lede-63032-1920-1920-90.jpg",
+    "eb2f038d-a7d9-4dfa-ab2f-2f49b2a1e03b": "https://www.verrassendvastgoed.be/files/panden/property/photo/huis-te-koop-in-lede-63033-1920-1920-90.jpg"
+   }
   },
   {
    "tier": "N",
@@ -8174,7 +8310,11 @@
    "dits": [
     "Grenier aménageable",
     "Véranda"
-   ]
+   ],
+   "nettes": {
+    "e3d54796-9e75-459c-a451-f06a82fd5663": "https://www.immotijl.be/images/property/photo/full/woning-te-koop-in-erpe-mere-10976.webp",
+    "d51a7819-b538-4048-8d10-e9e9a97ea424": "https://www.immotijl.be/images/property/photo/full/woning-te-koop-in-erpe-mere-10977.webp"
+   }
   },
   {
    "tier": "A",
@@ -8271,7 +8411,11 @@
     "Grenier aménageable",
     "Buanderie",
     "Véranda"
-   ]
+   ],
+   "nettes": {
+    "53075aef-8bbe-48b0-b8f0-6a08656b77a8": "https://r2.storagewhise.eu/storage13350/Pictures/7978035/1920/a78dd2f2984c49e8a3ac8adc2f5b4d13.jpg",
+    "2b910fa6-931c-4847-96fd-2cbf3fc74448": "https://r2.storagewhise.eu/storage13350/Pictures/7978035/1920/b14769b314ff4ccda2a7aef1d6d93fde.jpg"
+   }
   },
   {
    "tier": "N",
@@ -8349,6 +8493,10 @@
    "inond": {
     "p": "A",
     "g": "A"
+   },
+   "nettes": {
+    "a5e6917f-dbc3-45ee-af1c-697ad358ce19": "https://primary.jwwb.nl/public/o/k/b/temp-nmbbtgatdschjevreybt/whatsapp-image-2026-11-16-at-13-45-02-1-high.jpg?enable-io=true&fit=bounds&width=1600&height=1200",
+    "e98c70e9-2fa0-4a3d-9322-3ea053b21812": "https://primary.jwwb.nl/public/o/k/b/temp-nmbbtgatdschjevreybt/whatsapp-image-2026-11-16-at-13-45-02-2-high.jpg?enable-io=true&fit=bounds&width=1600&height=1200"
    }
   },
   {
@@ -8478,7 +8626,11 @@
     "Toit rénové",
     "Buanderie",
     "Rue calme"
-   ]
+   ],
+   "nettes": {
+    "b486c89b-d5d2-4a25-bbfc-3ea928ff50ed": "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvZHRMYlg2SUJMbnkzajg0WVgycEgvNTZjNzg2YjUtZTJhZC00YzI0LTk0MjMtMDdlNzYzMzgxYzI1LTAuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
+    "9445c77a-c62e-448d-8097-3c28d3ca9e0b": "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvZHRMYlg2SUJMbnkzajg0WVgycEgvNTZjNzg2YjUtZTJhZC00YzI0LTk0MjMtMDdlNzYzMzgxYzI1LTEuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0="
+   }
   },
   {
    "tier": "N",
@@ -8771,7 +8923,11 @@
    "dits": [
     "Buanderie",
     "Bureau"
-   ]
+   ],
+   "nettes": {
+    "be3225e1-6cc7-4622-80b7-efbba462e965": "https://r2.storagewhise.eu/storage10504/Pictures/7853182/1920/3ace1088c0c54323b88c0cfc8804ff20.jpg",
+    "194f22dd-0eda-48e9-8f5c-6bb54b01f365": "https://r2.storagewhise.eu/storage10504/Pictures/7853182/1920/caf97e37393145e788332f40f573f8db.jpg"
+   }
   },
   {
    "tier": "N",
@@ -8843,7 +8999,11 @@
    },
    "dits": [
     "Panneaux solaires"
-   ]
+   ],
+   "nettes": {
+    "a5cfb01c-5574-44d5-b736-03b12d7d0d81": "https://r2.storagewhise.eu/storage10504/Pictures/7919964/1920/00986b8256db4195a294cc780b3d94bf.jpg",
+    "ceccb598-b50c-459a-864a-8e3fabc3747b": "https://r2.storagewhise.eu/storage10504/Pictures/7919964/1920/d9068d2cde6b41be8119349a2a789c85.jpg"
+   }
   },
   {
    "tier": "A",
@@ -9023,7 +9183,11 @@
    "dits": [
     "Panneaux solaires",
     "Prête à habiter"
-   ]
+   ],
+   "nettes": {
+    "7f8754d5-98fd-4ef4-a738-16563eb8ead6": "https://r2.storagewhise.eu/storage13350/Pictures/7972090/1920/f8682b71e7004e2da4048d358eba3431.jpg",
+    "64438d9f-6be4-4125-b708-eee244f83474": "https://r2.storagewhise.eu/storage13350/Pictures/7972090/1920/ac9746d1e4a847568530512a7bc6654b.jpg"
+   }
   },
   {
    "tier": "B",
@@ -9111,7 +9275,11 @@
    "dits": [
     "Rue calme",
     "Prête à habiter"
-   ]
+   ],
+   "nettes": {
+    "0424983a-7b83-4d23-a7e9-6d28c09bc169": "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvb2RKZFpLSUJMbnkzajg0WUZtb1EvMGM1NTc3MDEtYzk1Zi00ZDIxLTg5OTMtNjZhYmQwYmZhMTdiLTAuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
+    "a3539601-ed37-4d51-916e-bc6d32be46ca": "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvb2RKZFpLSUJMbnkzajg0WUZtb1EvMGM1NTc3MDEtYzk1Zi00ZDIxLTg5OTMtNjZhYmQwYmZhMTdiLTEuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0="
+   }
   },
   {
    "tier": "B",
@@ -9199,7 +9367,11 @@
    },
    "dits": [
     "À rafraîchir ou rénover"
-   ]
+   ],
+   "nettes": {
+    "a4150032-1def-4a7d-8020-9af4133f47cb": "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvbnBGZVpLSUIwUk5iSjhkWWc3amMvZGU2NmY0OTAtODkwNi00MTA0LWJhYzktOThiZjM4MDVhMzMxLTAuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
+    "3a196312-1b00-464a-a80a-1c898e2cbb72": "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvbnBGZVpLSUIwUk5iSjhkWWc3amMvZGU2NmY0OTAtODkwNi00MTA0LWJhYzktOThiZjM4MDVhMzMxLTEuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0="
+   }
   },
   {
    "tier": "C",
@@ -9267,7 +9439,11 @@
    "dits": [
     "Louée actuellement",
     "À rafraîchir ou rénover"
-   ]
+   ],
+   "nettes": {
+    "51ab2f86-b578-43cc-afe1-3a52ee00920d": "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvcWRKZlpLSUJMbnkzajg0WUFHb3gvNzllZmE5M2EtY2I2Yi00ZGE3LTgwODMtMDJjYTQxOWJlY2FkLTAuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
+    "447716a9-1db9-4a52-8135-a7b17e079e86": "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvcWRKZlpLSUJMbnkzajg0WUFHb3gvNzllZmE5M2EtY2I2Yi00ZGE3LTgwODMtMDJjYTQxOWJlY2FkLTEuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0="
+   }
   },
   {
    "tier": "N",
@@ -9338,6 +9514,10 @@
    "ins": "42011",
    "eq": {
     "sdb": 1
+   },
+   "nettes": {
+    "f12c69c8-ea12-4a83-9b95-0635b090d774": "https://www.era.be/sites/default/files/eraforce/images/property/00PTs00000wP8z3MACLange%20Minnestraat%20-%20106%20-%20%20-%209280.jpeg",
+    "c554fc13-75bc-47ee-9b48-97e222678a88": "https://www.era.be/sites/default/files/eraforce/images/property/00PTs00000wP8z3MACLange%20Minnestraat%20-%20106%20-%20%20-%209280.jpeg"
    }
   },
   {
@@ -9522,6 +9702,10 @@
    "ins": "41002",
    "eq": {
     "sdb": 1
+   },
+   "nettes": {
+    "2e11f056-04ad-4158-9141-0f9cd5e8b881": "https://www.era.be/sites/default/files/eraforce/images/property/00PTs00000yQNw9MAGGeraardsbergsesteenweg%20-%2040%20-%20%20-%209320.jpeg",
+    "f378b709-4c75-4c59-96e5-21f7ef56fc11": "https://www.era.be/sites/default/files/eraforce/images/property/00PTs00000yQNw9MAGGeraardsbergsesteenweg%20-%2040%20-%20%20-%209320.jpeg"
    }
   },
   {
@@ -9740,7 +9924,11 @@
    "dits": [
     "Entièrement rénovée",
     "Prête à habiter"
-   ]
+   ],
+   "nettes": {
+    "54aa78aa-463d-4a00-8bd2-9d88cc71cc46": "https://asgard-odin.s3.eu-west-3.amazonaws.com/production/public/picture/63587a70-94bd-421c-a6ad-2bce7fbd1cba.jpg",
+    "96dce5bf-3df9-4f2d-a9c9-28e3839cb7ae": "https://asgard-odin.s3.eu-west-3.amazonaws.com/production/public/picture/190c8987-9e25-45aa-92cd-e3621567ac9f.jpg"
+   }
   },
   {
    "tier": "A",
@@ -9822,7 +10010,11 @@
    },
    "dits": [
     "Bureau"
-   ]
+   ],
+   "nettes": {
+    "62b313ad-36f2-443f-bea2-fa8d802853e4": "https://r2.storagewhise.eu/storage13350/Pictures/7974704/1920/5ea167d4aef54400ba3ecd95de0eaafd.png",
+    "708a3f42-a9e5-4bca-a4bf-e4b5e9d84177": "https://r2.storagewhise.eu/storage13350/Pictures/7974704/1920/7001e6a0409a4bdea9cbd6edf253f550.jpg"
+   }
   },
   {
    "tier": "N",
@@ -9982,7 +10174,11 @@
     "Bureau",
     "Véranda",
     "Rue calme"
-   ]
+   ],
+   "nettes": {
+    "fa50c519-a3eb-4f5c-aafc-3ca9d54e867b": "https://asgard-odin.s3.eu-west-3.amazonaws.com/production/public/picture/a4c15993-a7c3-48ae-9bc4-894fe8491fb2.png",
+    "49f0165a-3c1a-4deb-97af-ee60abe8b6e0": "https://asgard-odin.s3.eu-west-3.amazonaws.com/production/public/picture/f38f9421-503a-48cb-acfe-13d5d4d5b17e.jpg"
+   }
   },
   {
    "tier": "A",
@@ -10071,7 +10267,11 @@
    "dits": [
     "Chaudière à condensation",
     "Prête à habiter"
-   ]
+   ],
+   "nettes": {
+    "6b1b0690-51ab-4414-97fc-6c7e0ac05e58": "https://www.era.be/sites/default/files/eraforce/images/property/00PTs00000vbf0EMAQBolleweg%20-%2097%20-%20%20-%209300.jpeg",
+    "c7b518d5-f6a3-4b68-9b60-cd0ca5595e9f": "https://www.era.be/sites/default/files/eraforce/images/property/00PTs00000vbf0EMAQBolleweg%20-%2097%20-%20%20-%209300.jpeg"
+   }
   },
   {
    "tier": "A",
@@ -10569,7 +10769,11 @@
    "dits": [
     "Buanderie",
     "Prête à habiter"
-   ]
+   ],
+   "nettes": {
+    "8e6f75f5-c586-48b1-8081-dbd0b524ae53": "https://www.immotijl.be/images/property/photo/full/woning-te-koop-in-aalst-9418.webp",
+    "39049289-dacb-46cc-84c3-826860e92469": "https://www.immotijl.be/images/property/photo/full/woning-te-koop-in-aalst-9419.webp"
+   }
   },
   {
    "tier": "C",
@@ -10637,7 +10841,11 @@
     "Pompe à chaleur",
     "Panneaux solaires",
     "Bureau"
-   ]
+   ],
+   "nettes": {
+    "9c5d38ad-7958-47f8-a94f-c769a035808b": "https://www.era.be/sites/default/files/eraforce/images/property/00PTs00000sx3pYMAQBerenhoek%20-%2032%20-%20%20-%209450.jpeg",
+    "b2c8b707-6d41-49e7-a079-0c6bf94833a3": "https://www.era.be/sites/default/files/eraforce/images/property/00PTs00000sx3pYMAQBerenhoek%20-%2032%20-%20%20-%209450.jpeg"
+   }
   },
   {
    "tier": "S",
@@ -10735,7 +10943,11 @@
     "Grenier aménageable",
     "À rafraîchir ou rénover",
     "Prête à habiter"
-   ]
+   ],
+   "nettes": {
+    "b11c3bf8-e9da-4486-b7ec-6b67a2f00a91": "https://immohooge.be/images/properties/04e5abe3-6a10-46f4-a177-8cbe4e5e26f6/9c6d5ec5-201d-4097-8a53-703d8a1d10a8.jpg?w=1280",
+    "63ee5504-7ca0-45e5-a7a9-6b4a6afa8db6": "https://immohooge.be/images/properties/04e5abe3-6a10-46f4-a177-8cbe4e5e26f6/ab1f1705-565e-4af9-a112-1f6f88741eed.jpg?w=1280"
+   }
   },
   {
    "tier": "A",
@@ -10820,7 +11032,11 @@
    },
    "dits": [
     "Panneaux solaires"
-   ]
+   ],
+   "nettes": {
+    "d3580151-3096-4cc0-a811-e79810e500bc": "https://r2.storagewhise.eu/storage13350/Pictures/7974153/1920/071f19b208de44a0973812e337869e36.jpg",
+    "eb98e7d2-b47a-4f2d-95cc-24af83226ae7": "https://r2.storagewhise.eu/storage13350/Pictures/7974153/1920/09cf868d32d14f5f8885f34591d04096.jpg"
+   }
   },
   {
    "tier": "A",
@@ -10920,7 +11136,10 @@
    "dits": [
     "Bureau",
     "Prête à habiter"
-   ]
+   ],
+   "nettes": {
+    "01589fb5-dcaa-4d53-8b87-086497c61c6f": "https://vastima.be/Files/Zabun/images/4533242/3746002266000036499_800.webp"
+   }
   },
   {
    "tier": "B",
@@ -11106,7 +11325,10 @@
    },
    "dits": [
     "Bureau"
-   ]
+   ],
+   "nettes": {
+    "1747fdea-e599-4a84-8b1c-3adae3e8df32": "https://vastima.be/Files/Zabun/images/4533187/3746002266000036485_800.webp"
+   }
   },
   {
    "tier": "B",
@@ -11243,7 +11465,11 @@
    },
    "dits": [
     "Prête à habiter"
-   ]
+   ],
+   "nettes": {
+    "61d19469-5daa-4045-9744-bf3c7908d978": "https://www.immo-optima.be/images/property/photo/lg/huis-te-koop-in-lebbeke-26225.jpg",
+    "edf1f3aa-b3d1-4b83-acc6-60274373a338": "https://www.immo-optima.be/images/property/photo/lg/huis-te-koop-in-lebbeke-26226.jpg"
+   }
   },
   {
    "tier": "B",
@@ -11338,7 +11564,11 @@
    },
    "dits": [
     "Prête à habiter"
-   ]
+   ],
+   "nettes": {
+    "61258765-5758-4641-8f6e-c95af2221e22": "https://immohooge.be/images/properties/ab121e61-5502-448b-a2cd-af91f5ec2e08/3244d6bc-00a4-40cf-9e07-614695b19483.jpg?w=1280",
+    "cf6745a4-d1e8-453e-b71b-2f643ef9b10f": "https://immohooge.be/images/properties/ab121e61-5502-448b-a2cd-af91f5ec2e08/f928feec-1927-4aef-962b-38a0feabc9d8.jpg?w=1280"
+   }
   },
   {
    "tier": "C",
