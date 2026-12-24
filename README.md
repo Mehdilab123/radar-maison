@@ -25,7 +25,7 @@ Les numéros et e-mails des agences (`contacts` dans `maisons.json`) sont ceux q
 
 ## Les infos du profil
 
-`INFOS` (`app.js`) liste ce dont les calculs ont besoin, du plus utile au moins utile. Ce qui manque est demandé directement sur la fiche, quatre cases à la fois, et le calcul se refait aussitôt. Sans réponse, le site prend des valeurs courantes et les affiche comme hypothèses.
+`INFOS` (`app.js`) liste ce dont les calculs ont besoin, du plus utile au moins utile. Ce qui manque est demandé directement sur la fiche, quatre cases à la fois, et le calcul se refait aussitôt. Dans « Mon profil », ces cases passent en haut. Le prix possible est calculé pour les trois régions (`possible`), et le filtre « Dans mon budget » compare chaque bien au plafond de sa région. Sans réponse, le site prend des valeurs courantes et les affiche comme hypothèses.
 
 ## Les photos
 

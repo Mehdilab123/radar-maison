@@ -56,6 +56,15 @@ function prixMax(g,quot){
   const m=f(a+1000);return{p:Math.floor(a/1000)*1000,par:d!=null&&mens(m)>d?'revenu':'apport'};
 }
 
+/* Le prix possible dépend de la région : les droits d'enregistrement n'y sont pas les mêmes. */
+const memoP={},possible=(g,q=QUOT()[1])=>memoP[[g,q,U?.net,U?.part,U?.dettes,U?.but,U?.bien,K.apport,K.duree,K.taux].join()]??=prixMax(g,q);
+const LIEU={F:'41002',B:'21001',W:'25105'},droitsA=(g,p)=>droits({prix:p,ins:LIEU[g],ville:'',fiche:{}});
+function blocRegions(l,cher){
+  const q1=QUOT()[0],R=['F','B','W'].map(g=>[g,possible(g),possible(g,q1),l.filter(m=>region(m)===g).length]),z=R[0][1],y=R.filter(x=>x[2].p<x[1].p);
+  return `<div class="res"><table class="rg"><thead><tr><th scope="col"><span class="lu">Région</span></th><th scope="col">Prix possible</th><th scope="col">Droits à ce prix</th><th scope="col">Biens</th></tr></thead><tbody>${R.map(([g,x,,n])=>`<tr><th scope="row">${REGION[g]}</th><td><b>${x.p>0?eur(x.p):'0 €'}</b></td><td>${eur(droitsA(g,x.p))}</td><td>${n}</td></tr>`).join('')}</tbody></table>
+  <p class="det">${z.par==='revenu'?'Limité par la mensualité':U.net?'Limité par ton apport':'Calculé avec ton apport seul. Ajoute ton revenu net pour un vrai plafond'}. « Biens » : ceux du radar qui répondent à tes besoins${cher||!U.net?'':' et à ce prix'}. ${y.length?`Pour emprunter ${q1} % au plus, ce qui passe le mieux en banque : ${y.map(x=>`${eur(x[2].p)} en ${REGION[x[0]]}`).join(', ').replace('en Bruxelles','à Bruxelles')}. `:''}${cher?'Rien n’est sous ton prix possible : les biens comptés coûtent plus. ':!l.length?'Rien dans le radar ne répond à tout. Allège un besoin. ':''}Un ordre de grandeur, pas une offre de crédit.</p></div>`;
+}
+
 /* Aides, montants de 2026 (Fonds du Logement de Bruxelles : barème de 2027 dès janvier) */
 const BAR={premie:{seul:[24750,43240,55020],autre:[37110,60520,78610],plus:4420},
   woon:{rev:[[48137,72197,4807],[50428,75635,5036]],prix:[[289800,14500],[318700,16000],[347700,17400]]},
@@ -118,11 +127,11 @@ function contenuProfil(m){
 const blocProfil=m=>`<section class="bloc"><h2>Avec ton profil</h2><div id="f-manque"></div><div id="f-prof">${contenuProfil(m)}</div></section>`;
 
 /* Filtres de la liste tirés du profil. « doute » garde les maisons dont l'annonce ne dit rien. */
-function filtreProfil(){const f=filtreBesoins();if(!f.prix)return f;const g={...f};delete g.prix;return combien(f)||!combien(g)?f:g}
+function filtreProfil(){const f=filtreBesoins();if(!f.pos)return f;const g={...f};delete g.pos;return combien(f)||!combien(g)?f:g}
 const combien=f=>avecF(f,()=>D.maisons.filter(passe).length);
 function filtreBesoins(){
   const f={tri:F.tri,type:U?.type?(U.type==='tout'?undefined:U.type):F.type,doute:true},n=besoinCh();if(n>1)f.ch=Math.min(4,n);if(U?.jardin==='must')f.jardin=true;if(/place|elec/.test(U?.voit||''))f.parking=true;if(U?.voit==='sans')f.gare=2;if(U?.travaux==='aucun')f.bon=true;
-  if(U?.net){const p=Math.floor(prixMax('F',QUOT()[1]).p/5000)*5000,h=Math.max(...D.maisons.map(m=>m.prix));if(p<h)f.prix=p}
+  if(U?.net)f.pos=true;
   return f;
 }
 const avecF=(f,g)=>{const a=F;F=f;const r=g();F=a;return r};
@@ -131,8 +140,8 @@ const avecF=(f,g)=>{const a=F;F=f;const r=g();F=a;return r};
 const presente=fr=>[habite()&&(U.bien==='non'?(fr?'Je cherche mon premier logement, pour y habiter.':'Ik zoek mijn eerste woning, om er zelf te wonen.'):(fr?'Je cherche un logement pour y habiter.':'Ik zoek een woning om er zelf te wonen.')),U.accord==='oui'?(fr?'J’ai un accord de principe de ma banque.':'Ik heb een principeakkoord van mijn bank.'):U.accord==='simu'&&(fr?'Ma simulation de crédit est faite.':'Mijn kredietsimulatie is klaar.')].filter(Boolean).join(' ');
 
 /* Les cases du profil, les mêmes dans la fenêtre « Mon profil » et sur une fiche */
-const segU=(k,t,aide)=>`<div role="group" aria-label="${t}"><p class="fg">${t}</p>${aide?`<p class="det" style="margin-top:0">${aide}</p>`:''}<div class="seg">${SEGU[k].map(([v,n])=>`<button type="button" class="puce" data-u="${k}" data-v="${v}" aria-pressed="${U?.[k]===v}">${n}</button>`).join('')}</div></div>`;
-const numU=(k,t,un,aide)=>`<label class="ch">${t}<span class="un"><input type="text" inputmode="numeric" maxlength="8" data-n="${k}" value="${U?.[k]??''}" autocomplete="off"><i>${un}</i></span>${aide?`<small>${aide}</small>`:''}</label>`;
+const segU=(k,t,aide)=>`<div role="group" aria-label="${t}"><p class="fg">${t} <em class="rf" data-r="${k}" hidden>À remplir</em></p>${aide?`<p class="det" style="margin-top:0">${aide}</p>`:''}<div class="seg">${SEGU[k].map(([v,n])=>`<button type="button" class="puce" data-u="${k}" data-v="${v}" aria-pressed="${U?.[k]===v}">${n}</button>`).join('')}</div></div>`;
+const numU=(k,t,un,aide)=>`<label class="ch">${t} <em class="rf" data-r="${k}" hidden>À remplir</em><span class="un"><input type="text" inputmode="numeric" maxlength="8" data-n="${k}" value="${U?.[k]??''}" autocomplete="off"><i>${un}</i></span>${aide?`<small>${aide}</small>`:''}</label>`;
 /* maj(fini) : fini est faux pendant la frappe */
 function lieU(d,maj){
   for(const b of d.querySelectorAll('[data-u]'))b.onclick=()=>{const k=b.dataset.u,v=SEGU[k].find(([x])=>String(x)===b.dataset.v)[0],n={...U};if(n[k]===v)delete n[k];else n[k]=v;U=uOk(n);for(const o of d.querySelectorAll(`[data-u="${k}"]`))o.setAttribute('aria-pressed',String(U?.[k]??'')===o.dataset.v);maj(true)};
@@ -157,10 +166,11 @@ function blocManque(apres){
 }
 
 function profil(){
-  const d=$('d-profil'),seg=segU,num=numU;
+  /* Ce qui manque passe en haut, quatre cases à la fois ; le reste garde sa place, marqué « À remplir ». */
+  const d=$('d-profil'),haut=manque().slice(0,4),la=k=>haut.some(x=>x[0]===k),seg=(k,...a)=>la(k)?'':segU(k,...a),num=(k,...a)=>la(k)?'':numU(k,...a);
   d.innerHTML=`<div class="fh"><h2>Mon profil</h2><button type="button" class="rond" data-ferme aria-label="Fermer">${IC.croix}</button></div>
   <p class="sous">Tout est facultatif, et ${C.ok?'les autres utilisateurs ne le voient pas':'tout reste sur cet appareil'}. À deux, réponds pour vous deux.</p>
-  <div id="u-jg"></div><div id="u-res" aria-live="polite"></div>
+  <div id="u-jg"></div>${haut.length?`<div class="mq" id="u-mq"><h3>À compléter${manque().length>4?`, d’abord ${haut.length} sur ${manque().length}`:''}</h3>${haut.map(x=>x[2]()).join('')}</div>`:''}<div id="u-res" aria-live="polite"></div>
   <h3>Ton achat</h3>
   ${seg('but','Pour quoi faire ?')}
   ${seg('bien','As-tu déjà un logement ?','En Belgique ou à l’étranger.')}
@@ -197,15 +207,17 @@ function profil(){
   ${seg('travaux','Travaux que tu acceptes')}
   <div class="act"><button type="button" class="b" id="u-raz">Effacer mon profil</button></div>
   <div class="fa"><button type="button" class="b" id="u-filtre"></button><button type="button" class="b plein" data-ferme>Terminé</button></div>`;
-  const maj=()=>{
+  const maj=fini=>{
     ecrit('profil',U);change=true;
     for(const b of d.querySelectorAll('[data-u]'))b.setAttribute('aria-pressed',String(U?.[b.dataset.u]??'')===b.dataset.v);
     for(const e of d.querySelectorAll('.u-d2'))e.hidden=!A2();for(const b of d.querySelectorAll('[data-ab]'))b.setAttribute('aria-pressed',b.dataset.ab==='non'?!K.assur.non:!!K.assur[b.dataset.ab]);
     $('u-ga').textContent=cents(K.gaz);$('u-el').textContent=cents(K.elec);$('u-petits').hidden=!U?.dep;$('u-ap').textContent=eur(K.apport);$('u-du').textContent=K.duree+' ans';$('u-ta').textContent=K.taux.toFixed(2).replace('.',',')+' %';$('u-pa').textContent=(U?.part||33)+' %';
     $('u-duo').textContent=U?.nb===2&&(U.bien==='garde'||U.bien==='vend')?'Si un seul de vous deux a ce logement, demande au notaire : la règle peut se calculer par personne.':'';
-    const [q1,q2]=QUOT(),z=prixMax('F',q2),y=prixMax('F',q1),fp=filtreProfil(),nf=combien(fp),cher=filtreBesoins().prix&&!fp.prix;
-    $('u-res').innerHTML=U?`<div class="res"><div class="faits"><div><b>${U.net||K.apport?eur(z.p):'?'}</b><span>prix possible au plus, en Flandre</span></div><div><b>${eur(droits({prix:3e5,ins:'41002',ville:'',fiche:{}}))}</b><span>de droits pour 300 000 € en Flandre</span></div><div><b>${nf}</b><span>${MOTS[fp.type||''][nf>1?1:0]} à regarder, selon tes besoins</span></div></div><p class="det">${z.par==='revenu'?'Limité par la mensualité':U.net?'Limité par ton apport':'Calculé avec ton apport seul. Ajoute ton revenu net pour un vrai plafond'}. ${y.p<z.p?`Jusqu’à ${eur(y.p)}, tu empruntes ${q1} % au plus, ce qui passe le mieux en banque.`:''} ${cher?`Rien n’est sous ton prix possible : ${nf>1?'les '+nf+' '+MOTS[fp.type||''][1]+' trouvés coûtent plus':'le seul résultat coûte plus'}. `:!nf?'Rien dans le radar ne répond à tout. Allège un besoin. ':''}Un ordre de grandeur, pas une offre de crédit.</p></div>`:'';
-    {const l=manque(),t=infos().length;$('u-jg').innerHTML=`<p><b>${t-l.length} infos sur ${t}</b> utiles aux calculs</p>${jaugeU()}${l.length?`<p class="det">Il manque : ${l.map(x=>x[1]).join(', ')}.</p>`:''}`}
+    const fp=filtreProfil(),nf=combien(fp),cher=filtreBesoins().pos&&!fp.pos,trouves=avecF(fp,()=>D.maisons.filter(passe));
+    $('u-res').innerHTML=U?blocRegions(trouves,cher):'';
+    const l=manque(),t=infos().length;$('u-jg').innerHTML=`<p><b>${t-l.length} infos sur ${t}</b> utiles aux calculs</p>${jaugeU()}`;
+    for(const e of d.querySelectorAll('.rf'))e.hidden=!l.some(x=>x[0]===e.dataset.r)||haut.some(x=>x[0]===e.dataset.r);
+    if(fini===true&&haut.length&&haut.every(([k])=>U?.[k]!=null)){const y=d.scrollTop;profil();d.scrollTop=Math.min(y,$('u-jg').offsetTop-70);mot(l.length?'Enregistré, voici la suite':'Ton profil est complet');return}
     $('u-filtre').textContent=`Filtrer (${nf})`;$('u-filtre').hidden=!U||!nf;$('u-raz').parentNode.hidden=!U;
   };
   lieU(d,maj);
@@ -493,6 +505,7 @@ const FIL={
   gare:{k:['gare'],t:()=>`Gare à ${F.gare} km au plus`,ok:m=>m.gare!=null?m.gare<=F.gare:null},
   bon:{k:['bon'],t:()=>'Sans travaux annoncés',ok:m=>!TRAVAUX.test(m.moins||'')},
   sec:{k:['sec'],t:()=>F.sec==='ab'?'Inondation A ou B':'Sans inondation C ni D',ok:m=>F.sec==='ab'?/[AB]/.test(inond(m)):!/[CD]/.test(inond(m))},
+  pos:{k:['pos'],t:()=>'Dans mon budget',ok:m=>!U?.net||prixT(m)<=possible(region(m)).p},
   as:{k:['as'],t:()=>F.as==='ok'?'Simple à assurer':'Assurance sans point bloquant',ok:m=>{const v=nivA(m);return F.as==='ok'?(v==='inc'?null:v==='ok'):v!=='ko'}},
   jours:{k:['jours'],t:()=>F.jours==='neuf'?'En ligne depuis 7 jours au plus':'En ligne depuis 30 jours ou plus',ok:m=>m.enligne?(F.jours==='neuf'?age(m)<=7:age(m)>=30):null},
   indispo:{k:['indispo'],t:()=>'Avec les vendues et retirées',ok:()=>true},
@@ -508,7 +521,7 @@ const sans=c=>avec(Object.fromEntries(FIL[c].k.map(k=>[k,undefined])));
 /* Ne garde que des filtres connus et bien formés (filtres enregistrés, copie venue d'un autre appareil) */
 function fOk(x){const o={};if(!x||typeof x!=='object')return o;
   for(const k of['pmin','prix','mois','route','ch','surf','gare','chg','rc'])if(Number.isFinite(x[k])&&x[k]>0)o[k]=x[k];
-  for(const k of['jardin','parking','lift','terr','bon','indispo','neuf','baisse','nego','doute'])if(x[k])o[k]=true;
+  for(const k of['jardin','parking','lift','terr','bon','indispo','neuf','baisse','nego','doute','pos'])if(x[k])o[k]=true;
   if(PEB.includes(x.peb))o.peb=x.peb;if(['maison','appart'].includes(x.type))o.type=x.type;if(['rez','bas','haut'].includes(x.etage))o.etage=x.etage;if(['petit','sansg','grand'].includes(x.imm))o.imm=x.imm;if(['ok','sans'].includes(x.as))o.as=x.as;if(x.sec)o.sec=x.sec==='ab'?'ab':'cd';if(['neuf','long'].includes(x.jours))o.jours=x.jours;
   if(Array.isArray(x.com)&&x.com.length)o.com=x.com.filter(c=>typeof c==='string').slice(0,40).sort();
   if(TRI[x.tri])o.tri=x.tri;return o}
@@ -614,6 +627,7 @@ function filtres(){
   <p class="fg" style="margin-top:8px">Type de bien</p>${seg('type',[['','Tout'],['maison','Maisons'],['appart','Appartements']])}
   <div class="cur"><span>Prix<b id="o-prix"></b></span><div class="duo"><div class="hist" aria-hidden="true">${'<i></i>'.repeat(N)}</div><input type="range" id="i-pmin" aria-label="Prix minimum" min="${lo}" max="${hi}" step="5000" value="${F.pmin||lo}"><input type="range" id="i-prix" aria-label="Prix maximum" min="${lo}" max="${hi}" step="5000" value="${F.prix||hi}"></div></div>
   <label class="cur"><span>Coût par mois au plus<b id="o-mois"></b></span><input type="range" id="i-mois" min="${mlo}" max="${mhi}" step="50" value="${F.mois||mhi}"></label><p class="det" style="margin-top:4px">Crédit, précompte, chauffage, charges communes${K.assur.non?'':' et assurances'}, avec ${eur(K.apport)} d’apport sur ${K.duree} ans. Réglable sur une fiche.</p>
+  ${U?.net?`<p class="fg">Ton profil</p>${tog([['pos','Dans mon budget']])}<p class="det">Jusqu’à ${eur(possible('F').p)} en Flandre, ${eur(possible('B').p)} à Bruxelles et ${eur(possible('W').p)} en Wallonie.</p>`:''}
   ${W?`<label class="cur"><span>Trajet en heure de pointe<b id="o-route"></b></span><input type="range" id="i-route" min="10" max="60" step="5" value="${F.route||60}"></label>`:''}
   <p class="fg">Communes</p><div class="seg" id="f-com">${cs.map((c,i)=>`<button type="button" class="puce" data-co="${esc(c)}"${i>=coupeC&&!F.com?.includes(c)?' hidden':''}>${esc(c)}${q}</button>`).join('')}${cs.length>coupeC?`<button type="button" class="puce plus" id="f-plus">Toutes les communes</button>`:''}</div>
   <p class="fg">Chambres</p>${seg('ch',[['','Toutes'],[2,'2 et +'],[3,'3 et +'],[4,'4 et +']])}
