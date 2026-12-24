@@ -26,7 +26,9 @@ Les numéros et e-mails des agences (`contacts` dans `maisons.json`) sont ceux q
 ## Les appartements
 
 `python3 maj.py apparts FICHIER PRIXMAX` lit une recherche Imino d'appartements, écarte les ventes en viager, les biens vendus sous TVA, les doublons et les annonces sans photo, puis garde les 60 mieux notés (un appartement déjà affiché reste jusqu'à la 120e place).
-La note sur 100 est calculée par `note_app` : prix au m² face à la médiane des appartements de la recherche dans la même commune (25), PEB (20), gare ou métro (15), jardin, terrasse ou balcon (12), parking (10), taille (10), étage et ascenseur (8), moins les soucis signalés. Elle n'est pas comparable au point près à celle des maisons, qui vient du mail.
+La note sur 100 est calculée par `note_app` : prix au m² face à la médiane des appartements de la recherche dans la même commune (25), PEB (20), gare ou métro (15), jardin, terrasse ou balcon (12), parking (10), taille (10), étage et ascenseur (8), moins les charges au-delà de 150 € par mois et les soucis signalés. Sans charges publiées, `ref` donne la médiane au m² des immeubles de même taille. Elle n'est pas comparable au point près à celle des maisons, qui vient du mail.
+La taille de l'immeuble (`imm`) vaut « grand » dès 7 étages, 25 logements ou un concierge, « petit » jusqu'à 3 étages ou 10 logements.
+Le précompte est estimé avec les centimes 2026 (`CENT_BXL`, `CENT_FL`), à revoir chaque année.
 L'étage, l'ascenseur, les charges et le prix d'un parking en supplément sont lus dans le texte de l'agence par des règles simples : à vérifier.
 
 ## Compte et liste commune

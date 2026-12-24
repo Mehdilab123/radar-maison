@@ -445,10 +445,37 @@ def charges(e, t):
     return None
 
 
+NOMBRES = {"deux": 2, "twee": 2, "trois": 3, "drie": 3, "quatre": 4, "vier": 4, "cinq": 5, "vijf": 5, "six": 6, "zes": 6, "sept": 7, "zeven": 7, "huit": 8, "acht": 8, "neuf": 9, "negen": 9, "dix": 10, "tien": 10}
+_N = r"(\d{1,3}|" + "|".join(NOMBRES) + ")"
+IMMEUBLE = r"(?:immeuble|résidence|copropriété|gebouw|residentie|building|residence|co-?ownership|mede-?eigendom|complex\w*|block|blok|slechts|seulement|only)"
+UNITES = re.compile(IMMEUBLE + r"[^.\d]{0,45}?\b" + _N + r" ?(?:appartements?|appartementen|apartments|unités|units|wooneenheden|woonunits|entiteiten|logements|lots|flats)\b", re.I)
+NIVEAUX = re.compile(IMMEUBLE + r"[^.\d]{0,25}?\b" + _N + r"[- ]?(?:étages|verdiepingen|niveaux|bouwlagen|floors|stor(?:e?y|ies))\b", re.I)
+PETIT = re.compile(r"petite (?:co-?propriété|résidence)|petit immeuble|kleine (?:residentie|mede-?eigendom|building)|kleinschalig|small (?:residence|building|co-?ownership)", re.I)
+TOUR = re.compile(r"\bconcierge|conci[eë]rge|huisbewaarder|woontoren|torengebouw|hoogbouw|residential tower|immeuble.tour|tour résidentielle|appartementstoren", re.I)
+RC_TEXTE = re.compile(r"(?:kadastraal inkomen|revenu cadastral|cadastral income|\bk\.?i\.?\b|\br\.?c\.?\b)[^.\d€]{0,25}€? ?(\d[ .]?\d{3}|\d{3})(?:,\d\d)? ?(?:€|eur)?", re.I)
+
+
+def immeuble(e, t, et):
+    """La taille de l'immeuble, d'après l'étage, le nombre d'étages, de logements, ou un concierge. Rien si l'annonce n'en dit rien."""
+    nb = lambda x: NOMBRES.get(x.group(1).lower()) or (int(x.group(1)) if x.group(1).isdigit() else None) if x else None
+    u, h = nb(UNITES.search(t)), nb(NIVEAUX.search(t))
+    f = e.get("numberOfFloors")
+    # Certaines agences y mettent les niveaux de l'appartement : 1 ou 2 ne prouve rien.
+    if isinstance(f, int) and 3 <= f <= 40 and f >= (et or 0): h = f
+    if h and (h > 40 or h < (et or 0)): h = None
+    if u and not 2 <= u <= 400: u = None
+    c = bool(dit(TOUR, t))
+    haut = max(h or 0, et or 0)
+    taille = "grand" if haut >= 7 or (u or 0) >= 25 or c else "petit" if (u or 99) <= 10 or PETIT.search(t) or (h or 99) <= 3 else "moyen" if haut >= 4 or u else None
+    o = {k: v for k, v in (("t", taille), ("e", h), ("n", u), ("c", c or None)) if v}
+    return o if taille else None
+
+
 def appart(e):
     """Ce qui distingue un appartement : étage, ascenseur, extérieur, parking, charges."""
     a, su, t = e.get("amenities") or {}, e.get("surface") or {}, texte(e)
     o = {"etage": etage(e, t), "charges": charges(e, t)}
+    o["imm"] = immeuble(e, t, o["etage"])
     lift = re.search(MOTIFS["lift"], t)
     o["lift"] = True if a.get("hasElevator") or dit(MOTIFS["lift"], t) else False if lift or a.get("hasElevator") is False else None
     ter, bal, jar = dit(MOTIFS["terrasse"], t), dit(MOTIFS["balcon"], t), dit(MOTIFS["jardin"], t, MOTIFS["commun"])
@@ -485,8 +512,25 @@ def appart(e):
     return {k: v for k, v in o.items() if v is not None}
 
 
-def note_app(m, ecart):
-    """Note sur 100 : prix au m² 25, PEB 20, transports 15, extérieur 12, parking 10, taille 10, accès 8, moins les soucis."""
+# Précompte : centimes additionnels communaux 2026. Bruxelles : brochure PRI/OV 2026 de Bruxelles Fiscalité. Flandre : (commune, province), complété par les fiches du mail.
+COEFF_RC = 2.3  # indexation du RC pour 2026
+CENT_BXL = {"21001": 3850, "21002": 2440, "21003": 3690, "21004": 3457, "21005": 3475, "21006": 3990, "21007": 3990, "21008": 3880, "21009": 3450, "21010": 3990,
+            "21011": 3890, "21012": 3890, "21013": 3450, "21014": 4090, "21015": 4191, "21016": 3400, "21017": 3390, "21018": 3175, "21019": 2700}
+CENT_FL = {"41002": (944, 148.47), "41048": (940, 148.47), "41082": (755.67, 148.47), "23027": (920, 171.75), "23025": (800, 171.75)}
+
+
+def multiplicateurs(maisons):
+    """Ce que coûte 1 € de RC non indexé par an, par commune."""
+    fl = dict(CENT_FL)
+    for m in maisons:
+        x = re.search(r"centimes [^\d]+?([\d ]+(?:,\d+)?) \+ prov\. (\d+(?:,\d+)?)", (m.get("fiche") or {}).get("Précompte", ""))
+        if x and m.get("ins") and not m.get("type"):
+            fl[m["ins"]] = tuple(float(v.replace(" ", "").replace(",", ".")) for v in x.groups())
+    return {**{k: COEFF_RC * .0125 * (1 + 9.89 + c / 100) for k, c in CENT_BXL.items()}, **{k: COEFF_RC * .0397 * (1 + (c + p) / 100) for k, (c, p) in fl.items()}}
+
+
+def note_app(m, ecart, ref):
+    """Note sur 100 : prix au m² 25, PEB 20, transports 15, extérieur 12, parking 10, taille 10, accès 8, moins les charges au-delà de 150 € par mois et les soucis."""
     n, plus, moins = 0, [], []
     pts = 8 if ecart is None else max(0, min(25, 10 - ecart * 50))
     n += pts
@@ -517,7 +561,16 @@ def note_app(m, ecart):
     if li is False and (et or 0) > 2: moins.append(f"{et}e étage sans ascenseur")
     ch = m.get("charges")
     if ch == 0: plus.append("pas de charges communes selon l'annonce")
+    # Sans charges publiées, on prend la médiane au m² des immeubles de même taille.
+    t = (m.get("imm") or {}).get("t")
+    est = ch if ch is not None else (ref.get(t or "autre") or 0) * (s or 100)
+    n -= max(0, min(12, (est - 150) / 20))
+    if t == "grand":
+        g = m["imm"]
+        moins.append("grand immeuble" + (f" de {g['e']} étages" if g.get("e") else f" de {g['n']} logements" if g.get("n") else "") + ("" if ch is not None else f", charges estimées à {round(est / 10) * 10} € par mois"))
+    if t == "petit": plus.append("petit immeuble")
     if ch and ch >= 200: moins.append(f"charges de {ch} € par mois")
+    if m.get("rcx", 0) >= 1500: moins.append(f"RC élevé ({m['rcx']} €)")
     d = m.get("dits", [])
     if "Louée actuellement" in d: n -= 6; moins.append("loué actuellement")
     if "À rafraîchir ou rénover" in d: n -= 5; moins.append("à rafraîchir ou rénover")
@@ -534,6 +587,16 @@ def apparts(fichier, prixmax):
     if len(es) < 20:
         sys.exit("réponse trop courte, rien n'est changé")
     m2, compte, cand, vus = {}, {}, [], set()
+    fr = lambda x: f"{round(x):,}".replace(",", " ")
+    mult = multiplicateurs(d["maisons"])
+    # Charges médianes au m², par taille d'immeuble, sur toutes les annonces qui les publient
+    ch_m2, deja = {}, set()
+    for e in es:
+        a, c = appart(e), (e.get("insCode"), e["price"]["amount"], round(e["surface"]["living"]))
+        if a.get("charges") and c not in deja:
+            ch_m2.setdefault((a.get("imm") or {}).get("t", "autre"), []).append(a["charges"] / e["surface"]["living"])
+        deja.add(c)
+    d["ref"] = ref = {k: round(statistics.median(l), 2) for k, l in ch_m2.items() if len(l) >= 10}
     par = {m["id"]: m for m in d["maisons"]}
     es.sort(key=lambda e: (e["id"] not in par, -len(e.get("pictures") or [])))  # entre deux annonces du même bien : celle déjà connue, puis la mieux illustrée
     for e in es:
@@ -553,16 +616,21 @@ def apparts(fichier, prixmax):
         m = {**v, "id": e["id"], "type": "appart", "vu": jour, "premier": v.get("premier", jour), "fiche": {}, "ville": ville(e), "prix": v.get("prix", int(p["amount"])), "peb": peb, "surface": round(s)}
         if ch: m["chambres"] = ch
         fusionne(m, e)
-        for k in ("etage", "lift", "charges", "terrasse", "jardin", "parking", "cop"): m.pop(k, None)
+        for k in ("etage", "lift", "charges", "terrasse", "jardin", "parking", "cop", "imm", "rcx"): m.pop(k, None)
         m.update(appart(e))
         m["adresse"] = re.sub(r"\s+", " ", f"{rue}, {a['postalCode']} {m['ville'] if (a.get('city') or 'X').isupper() else a['city']}" if rue and a.get("postalCode") else re.sub(r"^Adres: |\s*réf : .*|\s*\(\d{4}\)$", "", m.get("adresse", ""))).replace(" ,", ",").strip()
         m["adresse"] = re.sub(r"(\d{4} .*) \(\d{4}\)$", r"\1", m["adresse"])
         if m.get("pres", {}).get("TRAIN_STATION"): m["gare"] = round(m["pres"]["TRAIN_STATION"] / 1000, 1)
         en, f = e.get("energy") or {}, m["fiche"]
-        rc = p.get("cadastralIncome")
+        x = RC_TEXTE.search(t)
+        rc, src = (p["cadastralIncome"], "donnée Imino") if p.get("cadastralIncome") else (int(re.sub(r"\D", "", x.group(1))), "selon l'annonce") if x else (None, "")
+        if not rc or not 150 <= rc <= 6000: rc = None
+        if rc: m["rcx"] = round(rc)
+        k = mult.get(e.get("insCode"))
+        if k: f["Précompte"] = f"~{fr(rc * k)} €/an (RC {fr(rc)} € × {k:.2f} à {COMMUNES.get(e.get('insCode'), '')}, avant réductions)".replace(".", ",") if rc else f"≈ RC × {k:.2f} par an à {COMMUNES.get(e.get('insCode'), '')}".replace(".", ",")
         chauf = {"GAS": "Gaz", "ELECTRIC": "Électrique", "ELECTRICITY": "Électrique", "FUEL_OIL": "Mazout", "OIL": "Mazout", "HEAT_PUMP": "Pompe à chaleur", "PELLET": "Pellets", "DISTRICT_HEATING": "Réseau de chaleur"}.get(en.get("heatingSource"))
         for k, x in (("Chauffage", chauf), ("Électricité", {True: "Conforme selon l'annonce", False: "Non conforme selon l'annonce"}.get(en.get("hasElectricalInstallationCertificate"))),
-                     ("RC", f"{int(rc)} € (non indexé, donnée Imino)" if rc else None), ("Année", str(e["constructionYear"]) if e.get("constructionYear") else None),
+                     ("RC", f"{int(rc)} € (non indexé, {src})" if rc else None), ("Année", str(e["constructionYear"]) if e.get("constructionYear") else None),
                      ("Vitrage", {"DOUBLE": "Double vitrage", "TRIPLE": "Triple vitrage", "SINGLE": "Simple vitrage"}.get(en.get("glazing"))), ("Charges", f"{m['charges']} € par mois selon l'annonce" if m.get("charges") else None)):
             if x: f[k] = x
         l = m2[e.get("insCode")]
@@ -571,9 +639,8 @@ def apparts(fichier, prixmax):
         ecart = eu / med - 1 if med else None
         m.pop("m2", None)
         if med:
-            fr = lambda x: f"{round(x):,}".replace(",", " ")
             m["m2"] = f"{fr(eu)} €/m² médiane {fr(med)} € sur {len(l)} appartements semblables de la commune ({ecart * 100:+.1f} %)".replace(".", ",")
-        m["score"], plus, moins = note_app(m, ecart)
+        m["score"], plus, moins = note_app(m, ecart, ref)
         m["tier"] = "S" if m["score"] >= 80 else "A" if m["score"] >= 70 else "B" if m["score"] >= 60 else "C" if m["score"] >= 50 else "D"
         m["plus"], m["moins"] = maj1(", ".join(plus)), maj1(", ".join(moins))
         cand.append({k: x for k, x in m.items() if x not in (None, "")})
