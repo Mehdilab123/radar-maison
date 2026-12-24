@@ -140,12 +140,19 @@ const avecF=(f,g)=>{const a=F;F=f;const r=g();F=a;return r};
 const presente=fr=>[habite()&&(U.bien==='non'?(fr?'Je cherche mon premier logement, pour y habiter.':'Ik zoek mijn eerste woning, om er zelf te wonen.'):(fr?'Je cherche un logement pour y habiter.':'Ik zoek een woning om er zelf te wonen.')),U.accord==='oui'?(fr?'J’ai un accord de principe de ma banque.':'Ik heb een principeakkoord van mijn bank.'):U.accord==='simu'&&(fr?'Ma simulation de crédit est faite.':'Mijn kredietsimulatie is klaar.')].filter(Boolean).join(' ');
 
 /* Les cases du profil, les mêmes dans la fenêtre « Mon profil » et sur une fiche */
-const segU=(k,t,aide)=>`<div role="group" aria-label="${t}"><p class="fg">${t} <em class="rf" data-r="${k}" hidden>À remplir</em></p>${aide?`<p class="det" style="margin-top:0">${aide}</p>`:''}<div class="seg">${SEGU[k].map(([v,n])=>`<button type="button" class="puce" data-u="${k}" data-v="${v}" aria-pressed="${U?.[k]===v}">${n}</button>`).join('')}</div></div>`;
-const numU=(k,t,un,aide)=>`<label class="ch">${t} <em class="rf" data-r="${k}" hidden>À remplir</em><span class="un"><input type="text" inputmode="numeric" maxlength="8" data-n="${k}" value="${U?.[k]??''}" autocomplete="off"><i>${un}</i></span>${aide?`<small>${aide}</small>`:''}</label>`;
+const segU=(k,t,aide)=>`<div role="group" aria-label="${t}"><p class="fg">${t} <em class="rf" data-r="${k}" hidden>À remplir</em><em class="fait" data-ok="${k}" hidden>Enregistré</em></p>${aide?`<p class="det" style="margin-top:0">${aide}</p>`:''}<div class="seg">${SEGU[k].map(([v,n])=>`<button type="button" class="puce" data-u="${k}" data-v="${v}" aria-pressed="${U?.[k]===v}">${n}</button>`).join('')}</div></div>`;
+const numU=(k,t,un,aide)=>`<label class="ch">${t} <em class="rf" data-r="${k}" hidden>À remplir</em><em class="fait" data-ok="${k}" hidden>Enregistré</em><span class="un"><input type="text" inputmode="decimal" enterkeyhint="done" maxlength="12" data-n="${k}" value="${U?.[k]??''}" autocomplete="off"><i>${un}</i></span>${aide?`<small>${aide}</small>`:''}<small class="faux" data-faux="${k}" role="alert"></small></label>`;
+/* « 20.000 », « 1 500 » et « 55,30 » : un ou deux chiffres après le dernier signe sont des centimes, trois sont des milliers. */
+const nombreU=t=>{const m=t.replace(/[\s\u202f\u00a0€]/g,'').match(/^(\d[\d.,]*?)(?:[.,](\d{0,2}))?$/);return m?Math.round(+(m[1].replace(/[.,]/g,'')+'.'+(m[2]||0))):NaN};
 /* maj(fini) : fini est faux pendant la frappe */
 function lieU(d,maj){
   for(const b of d.querySelectorAll('[data-u]'))b.onclick=()=>{const k=b.dataset.u,v=SEGU[k].find(([x])=>String(x)===b.dataset.v)[0],n={...U};if(n[k]===v)delete n[k];else n[k]=v;U=uOk(n);for(const o of d.querySelectorAll(`[data-u="${k}"]`))o.setAttribute('aria-pressed',String(U?.[k]??'')===o.dataset.v);maj(true)};
-  for(const i of d.querySelectorAll('[data-n]')){i.oninput=()=>{const k=i.dataset.n,t=i.value.replace(/[^\d]/g,''),n={...U};if(/[^\d\s]/.test(i.value))i.value=t;if(t==='')delete n[k];else n[k]=+t;U=uOk(n);const ok=t===''||U?.[k]===+t;i.setAttribute('aria-invalid',!ok);maj(false)};i.onchange=()=>maj(true)}
+  for(const i of d.querySelectorAll('[data-n]')){
+    const k=i.dataset.n,[mi,ma]=NUMU[k],lis=()=>{const t=i.value.trim(),x=nombreU(t),n={...U},ok=t===''||x>=mi&&x<=ma;if(t===''||!ok)delete n[k];else n[k]=x;U=uOk(n);return ok},faux=x=>{i.setAttribute('aria-invalid',x);d.querySelector(`[data-faux="${k}"]`).textContent=x?`Écris un nombre entre ${mi.toLocaleString('fr-BE')} et ${ma.toLocaleString('fr-BE')}.`:''};
+    i.oninput=()=>{if(lis())faux(false);maj(false)};
+    i.onchange=()=>{const ok=lis();faux(!ok);if(ok&&i.value.trim())i.value=U[k];maj(true)};
+    i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();i.blur()}};
+  }
 }
 /* Ce dont les calculs ont besoin, du plus utile au moins utile : [clé, nom court, case, à deux seulement] */
 const A2=()=>U?.nb===2,INFOS=[
@@ -157,12 +164,26 @@ const A2=()=>U?.nb===2,INFOS=[
   ['but','pour quoi faire',()=>segU('but','Pour quoi faire ?')],['impo','ton revenu imposable',()=>numU('impo','Revenu imposable par an','€','Sur ton avertissement-extrait de rôle, pour les prêts sociaux et les primes')],['t12','si tu travailles depuis 12 mois',()=>segU('t12','Tu travailles sans coupure depuis 12 mois ?')]];
 const infos=()=>INFOS.filter(x=>!x[3]||A2()),manque=()=>infos().filter(([k])=>U?.[k]==null);
 const jaugeU=()=>{const t=infos().length,n=t-manque().length;return `<div class="jg" role="img" aria-label="${n} infos sur ${t}"><i style="width:${n/t*100}%"></i></div>`};
+/* Une case remplie reste en place avec « Enregistré » : rien ne bouge sous le doigt. La suite vient sur demande. */
+function etatMq(b,v){
+  const r=v.filter(([k])=>U?.[k]==null).length,s=manque().length,h=b.querySelector('h3'),z=b.querySelector('.suite');
+  for(const [k] of v)b.querySelector(`[data-ok="${k}"]`).hidden=U?.[k]==null;
+  h.textContent=r?r<v.length?`Encore ${r} à compléter`:`À compléter${s>v.length?`, d’abord ${r} sur ${s}`:''}`:s?'Enregistré':'Ton profil est complet';
+  z.hidden=!!r||!s;z.textContent=s===1?'Voir la dernière info':`Voir les ${s} suivantes`;b.classList.toggle('plein',!r);
+}
+const SUITE='<button type="button" class="b plein suite" hidden></button>';
+/* Ce que tes réponses changent, sur le bien le mieux noté de la sélection */
+function exempleU(l){
+  const m=[...l].sort((a,b)=>b.score-a.score)[0];if(!m)return '';const x=mois(m),n=aides(m).length;
+  return `<div class="res exu"><h3>Ce que ça donne par mois</h3><p class="det">Exemple : ${nom(m)} à ${esc(m.ville)}, ${eur(m.prix)}, ${flat(m)?'le':'la'} mieux not${flat(m)?'é':'ée'} de ta sélection.</p><dl>${[['Crédit',x.c],['Assurances',x.a],['Chauffage',x.e],['Électricité',x.m,U?.elecm==null?'à remplir':eur(0)],['Précompte immobilier',x.p],['Charges',x.ch,'']].filter(z=>z[1]||z[2]).map(z=>`<div><dt>${z[0]}</dt><dd>${z[1]?eur(z[1]):z[2]}</dd></div>`).join('')}<div class="tot"><dt>Total</dt><dd>${eur(x.t)}</dd></div></dl><p class="det">${U?.impo?n?`${n===1?'Une aide possible':n+' aides possibles'} à voir sur sa fiche.`:'Aucune aide trouvée pour ce bien.':'Ajoute ton revenu imposable pour voir les prêts sociaux et les primes.'}</p></div>`;
+}
 /* Sur une fiche : les cases qui manquent, quatre à la fois */
 function blocManque(apres){
   const b=$('f-manque'),l=manque(),t=infos().length;if(!b)return;
   if(!l.length){b.innerHTML='<p class="det" style="margin:0 0 6px">Calculé avec ton profil complet.</p>';return}
-  const v=l.slice(0,4);b.innerHTML=`<div class="mq"><h3 tabindex="-1">${l.length===1?'Il manque une info':`Il manque ${l.length} infos`} pour un calcul à ton image</h3>${jaugeU()}<p class="det" style="margin-top:8px">En attendant, le site prend des valeurs courantes. ${C.ok?'Gardé dans ton compte, pas partagé.':'Tout reste sur cet appareil.'}</p>${v.map(x=>x[2]()).join('')}${l.length>4?`<p class="det">Ensuite : ${l.slice(4,7).map(x=>x[1]).join(', ')}${l.length>7?'…':''}</p>`:''}<button type="button" class="lien" data-profil>Tout mon profil</button></div>`;
-  lieU(b,fini=>{ecrit('profil',U);apres();if(fini&&v.every(([k])=>U?.[k]!=null)){blocManque(apres);b.querySelector('h3')?.focus({preventScroll:true});mot(manque().length?'Enregistré, voici la suite':'Ton profil est complet')}});
+  const v=l.slice(0,4);b.innerHTML=`<div class="mq"><h3 tabindex="-1"></h3><div data-jg>${jaugeU()}</div><p class="det" style="margin-top:8px">En attendant, le site prend des valeurs courantes. ${C.ok?'Gardé dans ton compte, pas partagé.':'Tout reste sur cet appareil.'}</p>${v.map(x=>x[2]()).join('')}${SUITE}${l.length>4?`<p class="det">Ensuite : ${l.slice(4,7).map(x=>x[1]).join(', ')}${l.length>7?'…':''}</p>`:''}<button type="button" class="lien" data-profil>Tout mon profil</button></div>`;
+  etatMq(b,v);lieU(b,()=>{ecrit('profil',U);apres();etatMq(b,v);b.querySelector('[data-jg]').innerHTML=jaugeU()});
+  b.querySelector('.suite').onclick=()=>{blocManque(apres);b.querySelector('h3')?.focus({preventScroll:true});b.scrollIntoView({block:'start'})};
 }
 
 function profil(){
@@ -170,7 +191,7 @@ function profil(){
   const d=$('d-profil'),haut=manque().slice(0,4),la=k=>haut.some(x=>x[0]===k),seg=(k,...a)=>la(k)?'':segU(k,...a),num=(k,...a)=>la(k)?'':numU(k,...a);
   d.innerHTML=`<div class="fh"><h2>Mon profil</h2><button type="button" class="rond" data-ferme aria-label="Fermer">${IC.croix}</button></div>
   <p class="sous">Tout est facultatif, et ${C.ok?'les autres utilisateurs ne le voient pas':'tout reste sur cet appareil'}. À deux, réponds pour vous deux.</p>
-  <div id="u-jg"></div>${haut.length?`<div class="mq" id="u-mq"><h3>À compléter${manque().length>4?`, d’abord ${haut.length} sur ${manque().length}`:''}</h3>${haut.map(x=>x[2]()).join('')}</div>`:''}<div id="u-res" aria-live="polite"></div>
+  <div id="u-jg"></div>${haut.length?`<div class="mq" id="u-mq"><h3 tabindex="-1"></h3>${haut.map(x=>x[2]()).join('')}${SUITE}</div>`:''}<div id="u-res" aria-live="polite"></div>
   <h3>Ton achat</h3>
   ${seg('but','Pour quoi faire ?')}
   ${seg('bien','As-tu déjà un logement ?','En Belgique ou à l’étranger.')}
@@ -207,20 +228,20 @@ function profil(){
   ${seg('travaux','Travaux que tu acceptes')}
   <div class="act"><button type="button" class="b" id="u-raz">Effacer mon profil</button></div>
   <div class="fa"><button type="button" class="b" id="u-filtre"></button><button type="button" class="b plein" data-ferme>Terminé</button></div>`;
-  const maj=fini=>{
+  const maj=()=>{
     ecrit('profil',U);change=true;
     for(const b of d.querySelectorAll('[data-u]'))b.setAttribute('aria-pressed',String(U?.[b.dataset.u]??'')===b.dataset.v);
     for(const e of d.querySelectorAll('.u-d2'))e.hidden=!A2();for(const b of d.querySelectorAll('[data-ab]'))b.setAttribute('aria-pressed',b.dataset.ab==='non'?!K.assur.non:!!K.assur[b.dataset.ab]);
     $('u-ga').textContent=cents(K.gaz);$('u-el').textContent=cents(K.elec);$('u-petits').hidden=!U?.dep;$('u-ap').textContent=eur(K.apport);$('u-du').textContent=K.duree+' ans';$('u-ta').textContent=K.taux.toFixed(2).replace('.',',')+' %';$('u-pa').textContent=(U?.part||33)+' %';
     $('u-duo').textContent=U?.nb===2&&(U.bien==='garde'||U.bien==='vend')?'Si un seul de vous deux a ce logement, demande au notaire : la règle peut se calculer par personne.':'';
     const fp=filtreProfil(),nf=combien(fp),cher=filtreBesoins().pos&&!fp.pos,trouves=avecF(fp,()=>D.maisons.filter(passe));
-    $('u-res').innerHTML=U?blocRegions(trouves,cher):'';
+    $('u-res').innerHTML=U?blocRegions(trouves,cher)+exempleU(trouves):'';
     const l=manque(),t=infos().length;$('u-jg').innerHTML=`<p><b>${t-l.length} infos sur ${t}</b> utiles aux calculs</p>${jaugeU()}`;
     for(const e of d.querySelectorAll('.rf'))e.hidden=!l.some(x=>x[0]===e.dataset.r)||haut.some(x=>x[0]===e.dataset.r);
-    if(fini===true&&haut.length&&haut.every(([k])=>U?.[k]!=null)){const y=d.scrollTop;profil();d.scrollTop=Math.min(y,$('u-jg').offsetTop-70);mot(l.length?'Enregistré, voici la suite':'Ton profil est complet');return}
+    if(haut.length)etatMq($('u-mq'),haut);
     $('u-filtre').textContent=`Filtrer (${nf})`;$('u-filtre').hidden=!U||!nf;$('u-raz').parentNode.hidden=!U;
   };
-  lieU(d,maj);
+  lieU(d,maj);if(haut.length)$('u-mq').querySelector('.suite').onclick=()=>{profil();d.scrollTop=0;d.querySelector('#u-mq h3')?.focus({preventScroll:true})};
   for(const b of d.querySelectorAll('[data-ab]'))b.onclick=()=>{const k=b.dataset.ab;if(K.assur[k])delete K.assur[k];else K.assur[k]=1;ecrit('credit',K);maj()};
   for(const i of d.querySelectorAll('[data-kr]'))i.oninput=()=>{K[i.dataset.kr]=+i.value;ecrit('credit',K);maj()};
   $('u-part').oninput=e=>{U=uOk({...U,part:+e.target.value});maj()};
