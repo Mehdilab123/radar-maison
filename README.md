@@ -23,6 +23,13 @@ Calculs faits dans `app.js`, avec leurs règles en commentaire : score d'inondat
 
 Les numéros et e-mails des agences (`contacts` dans `maisons.json`) sont ceux qu'elles publient sur leur propre site.
 
+## Lire vite
+
+Liste : grandes photos ou version compacte (`DENSE`), par paquets de 24 (`montre`). « Pas encore vues » s'appuie sur `vus`, gardé seulement dans le navigateur.
+Fiche : `essentiel` donne quatre réponses en haut (coût, budget, points à surveiller, questions), `sommaire` colle les rubriques en haut de l'écran, `blocControle` met d'abord ce qui demande une action et replie ce que l'annonce ne dit pas.
+Suivi : `etape` calcule la prochaine chose à faire d'après le statut, la date de visite et le message envoyé.
+Comparateur : seules les lignes qui diffèrent sont montrées. « Plus » regroupe le marché, les assurances, le compte, le profil et les réglages.
+
 ## Les infos du profil
 
 `INFOS` (`app.js`) liste ce dont les calculs ont besoin, du plus utile au moins utile. Ce qui manque est demandé directement sur la fiche, quatre cases à la fois, et le calcul se refait aussitôt. Dans « Mon profil », ces cases passent en haut. Le prix possible est calculé pour les trois régions (`possible`), et le filtre « Dans mon budget » compare chaque bien au plafond de sa région. Sans réponse, le site prend des valeurs courantes et les affiche comme hypothèses.

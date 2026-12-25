@@ -117,7 +117,7 @@ export async function sort(force){
   try{await attends((async()=>{await pousse();if(envoi)await envoi})(),6000);if(['refus','erreur','hors'].includes(etat)&&!force)return false}catch{if(!force)return false}
   ferme();await Au.signOut(auth);efface();return true;
 }
-function efface(){for(const k of['nuage','suivi','repere',...PRIVE,'voiture','transport'])try{localStorage.removeItem(k)}catch{}location.replace(location.pathname)}
+function efface(){for(const k of['nuage','suivi','repere','vus',...PRIVE,'voiture','transport'])try{localStorage.removeItem(k)}catch{}location.replace(location.pathname)}
 export async function invitation(){
   const a='abcdefghijklmnopqrstuvwxyz234567',code=[...crypto.getRandomValues(new Uint8Array(24))].map(x=>a[x&31]).join('');
   await Fs.setDoc(doc('invitations',code),{liste:user.uid,nom:prenom(),fin:Fs.Timestamp.fromMillis(Date.now()+7*864e5)});return code;

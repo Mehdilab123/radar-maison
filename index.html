@@ -12,18 +12,16 @@
 <link rel="icon" href="icone-192.png">
 <link rel="apple-touch-icon" href="icone-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
-<link rel="stylesheet" href="style.css?v=20">
+<link rel="stylesheet" href="style.css?v=21">
 </head>
 <body>
 <header class="haut"><div class="in">
   <a class="marque" href="#">Radar maison</a>
   <nav id="nav" aria-label="Pages"></nav>
-  <button type="button" class="rond" id="b-regl" aria-label="Réglages"></button>
 </div></header>
 <main class="in">
   <section id="p-liste">
     <p id="etat" role="status">Chargement…</p>
-    <a id="l-marche" class="lien" href="#marche" hidden>Le marché par commune</a><a id="l-assur" class="lien" href="#assurances" hidden>Les assurances</a>
     <input type="search" id="q" placeholder="Commune ou rue" aria-label="Rechercher une commune ou une rue" autocomplete="off" enterkeyhint="search">
     <div class="types" id="types" role="group" aria-label="Type de bien"></div>
     <div class="barre" id="barre"></div>
@@ -46,7 +44,7 @@
 <dialog id="d-agence" class="feuille" aria-label="Contacter l’agence"></dialog>
 <dialog id="d-profil" class="feuille" aria-label="Mon profil"></dialog>
 <dialog id="d-compte" class="feuille" aria-label="Mon compte"></dialog>
-<dialog id="d-regl" class="feuille" aria-label="Réglages"></dialog>
+<dialog id="d-regl" class="feuille" aria-label="Plus"></dialog>
 <dialog id="d-devis" class="feuille" aria-label="Demander un devis"></dialog>
 <dialog id="d-photos" aria-label="Toutes les photos"></dialog>
 <dialog id="d-3d" aria-label="La maison en 3D"></dialog>
@@ -55,6 +53,6 @@
 <script src="terrain.js?v=2"></script>
 <script src="photos.js?v=2"></script>
 <script src="assur.js?v=2"></script>
-<script src="app.js?v=26"></script>
+<script src="app.js?v=27"></script>
 </body>
 </html>
