@@ -17,7 +17,8 @@ jobs:
         with:
           fetch-depth: 30
           persist-credentials: false
-      - run: pip install --quiet --only-binary=:all: 'cryptography==51.0.1'
+      - run: |
+          pip install --quiet --only-binary=:all: cryptography==51.0.1
       - run: python outils/alertes.py ${{ github.event_name == 'workflow_dispatch' && '--essai' || '' }}
         env:
           ALERTES_CLE: ${{ secrets.ALERTES_CLE }}
