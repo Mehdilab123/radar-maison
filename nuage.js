@@ -13,11 +13,11 @@ const pris=s=>({...Object.fromEntries(CHAMPS.filter(c=>s[c]!=null).map(c=>[c,s[c
 const J=v=>v==null?'':JSON.stringify(v,(k,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.fromEntries(Object.keys(x).sort().map(c=>[c,x[c]])):x);
 const copie=v=>v==null?null:JSON.parse(JSON.stringify(v)),doc=(...c)=>Fs.doc(db,...c);
 
-let pont,user=null,liste='',membres={},infos={},base=null,etat='',coupe=[],minuteur,envoi=null,vol=new Set(),recu={},pretP=false,pretS=false,tour=0;
+let pont,user=null,liste='',membres={},infos={},base=null,etat='',coupe=[],minuteur,envoi=null,vol=new Set(),recu={},pretP=false,pretS=false,tour=0,regles=true;
 const prenom=()=>(user?.displayName||user?.email||'Moi').trim().split(/[\s@]/)[0].slice(0,40);
 const garde=()=>{try{localStorage.setItem('nuage',JSON.stringify(base))}catch{}};
 const dit=e=>{etat=e;pont.vue()};
-export const vue=()=>({ok:!!user,uid:user?.uid,nom:prenom(),mail:user?.email||'',liste,mien:liste===user?.uid,membres,etat});
+export const vue=()=>({ok:!!user,uid:user?.uid,nom:prenom(),mail:user?.email||'',liste,mien:liste===user?.uid,membres,etat,regles});
 export const par=id=>{const i=infos[id];return i&&Object.keys(membres).length>1?{nom:i.par===user?.uid?'toi':membres[i.par]||'un ancien membre',le:i.le}:null};
 
 /* ---------- Envoi : ce qui diffère de la base part, puis devient la base une fois reçu par le serveur */
@@ -31,10 +31,10 @@ export async function pousse(){
     for(const id of new Set([...Object.keys(S),...Object.keys(b.suivi)])){
       const ref=doc('listes',l,'suivi',id),s=S[id];
       if(!s){vol.add(id);W.push(Fs.deleteDoc(ref));fini.push(()=>{delete b.suivi[id]});continue}
-      const x={};for(const c of CHAMPS)if(J(s[c])!==J(b.suivi[id]?.[c]))x[c]=s[c]??Fs.deleteField();
-      const ma=mienA(s),av=J(ma)!==J(mienA(b.suivi[id])),mf=Object.keys(x);if(av){x.avis={[uid]:ma??Fs.deleteField()};mf.push('avis.'+uid)}
+      const x={};for(const c of CHAMPS)if((regles||c!=='tr')&&J(s[c])!==J(b.suivi[id]?.[c]))x[c]=s[c]??Fs.deleteField();
+      const ma=mienA(s),av=regles&&J(ma)!==J(mienA(b.suivi[id])),mf=Object.keys(x);if(av){x.avis={[uid]:ma??Fs.deleteField()};mf.push('avis.'+uid)}
       if(!mf.length)continue;
-      vol.add(id);W.push(Fs.setDoc(ref,{...x,par:uid,le:Fs.serverTimestamp()},{mergeFields:[...mf,'par','le']}));fini.push(()=>{const a={...b.suivi[id]?.avis};if(ma)a[uid]=ma;else delete a[uid];b.suivi[id]={...pris(s),...(Object.keys(a).length?{avis:a}:{})}});
+      vol.add(id);W.push(Fs.setDoc(ref,{...x,par:uid,le:Fs.serverTimestamp()},{mergeFields:[...mf,'par','le']}));fini.push(()=>{const a={...b.suivi[id]?.avis};if(ma)a[uid]=ma;else delete a[uid];b.suivi[id]={...pris(s),...(Object.keys(a).length?{avis:a}:{})};if(!regles){delete b.suivi[id].tr;delete b.suivi[id].avis}});
     }}
   if(!W.length)return;
   dit('envoi');
@@ -88,6 +88,8 @@ async function ouvre(u){
     let g=await Fs.getDoc(doc('users',u.uid)).catch(e=>{if(e.code==='unavailable')return null;throw e});if(t!==tour)return;
     if(!g){dit('hors');setTimeout(()=>{if(t===tour&&user)ouvre(u)},15000);return}
     const d=g.data()||{},l=d.liste||u.uid;
+    /* Les règles d'avant le 25 décembre 2026 refusent les travaux et les avis : ils restent alors sur l'appareil, le reste se synchronise. */
+    regles=await Fs.getDoc(doc('alertes',u.uid+'_0')).then(()=>true,e=>e.code!=='permission-denied');if(t!==tour)return;
     const mien=await Fs.getDoc(doc('listes',u.uid));if(t!==tour)return;
     if(!mien.exists())await Fs.setDoc(doc('listes',u.uid),{membres:{[u.uid]:prenom()}});
     let b=null;try{b=JSON.parse(localStorage.getItem('nuage'))}catch{}
@@ -106,7 +108,7 @@ async function ouvre(u){
 /* Ajoute des biens à une liste sans toucher à ceux qui y sont déjà */
 async function verse(l,S){
   const la=new Set((await Fs.getDocs(Fs.collection(db,'listes',l,'suivi'))).docs.map(d=>d.id));
-  await Promise.all(Object.entries(copie(S)||{}).filter(([id])=>!la.has(id)&&/^[0-9a-f-]{36}$/.test(id)).map(([id,s])=>Fs.setDoc(doc('listes',l,'suivi',id),{...pris(s),...(mienA(s)?{avis:{[user.uid]:mienA(s)}}:{}),par:user.uid,le:Fs.serverTimestamp()})));
+  await Promise.all(Object.entries(copie(S)||{}).filter(([id])=>!la.has(id)&&/^[0-9a-f-]{36}$/.test(id)).map(([id,s])=>Fs.setDoc(doc('listes',l,'suivi',id),{...(regles?{...pris(s),...(mienA(s)?{avis:{[user.uid]:mienA(s)}}:{})}:(({tr,...r})=>r)(pris(s))),par:user.uid,le:Fs.serverTimestamp()})));
 }
 async function retour(texte){const u=user;ferme();user=u;await Fs.setDoc(doc('users',u.uid),{liste:u.uid},{mergeFields:['liste']});if(texte)pont.mot(texte);return ouvre(u)}
 
