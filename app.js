@@ -872,7 +872,7 @@ const commun=()=>C.ok&&Object.keys(C.membres||{}).length>1,autresM=()=>Object.en
 const ouGarde=()=>!C.ok?'Visible sur cet appareil uniquement.':commun()?`Partagé avec ${etL(autresM())}.`:'Enregistré dans ton compte, pas partagé.';/* regles : faux tant que la base n'accepte pas les avis et les travaux */
 const quiM=id=>{const p=commun()&&nuage?.par(id);return p?`Modifié par ${p.nom}, le ${new Date(p.le).toLocaleString('fr-BE',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}.`:''};
 let nuP=null,invite=null;
-function chargeNuage(){return nuP??=import('./nuage.js?v=3').then(async m=>{nuage=m;await m.demarre({lis:k=>k==='suivi'?S:lit(k,null),pose:poseNuage,mot,vue:()=>{const cl=()=>JSON.stringify([C.ok,C.liste,C.membres]),a=cl();C=m.vue();if(C.ok)adopte();if(C.etat==='ok')pousseA().catch(()=>{});if(a!==cl()){if($('d-compte').open)compte();recharge()}else if($('co-etat'))$('co-etat').textContent=ETATS[C.etat]||''}});C=m.vue();return m}).catch(e=>{nuP=null;throw e})}
+function chargeNuage(){return nuP??=import('./nuage.js?v=4').then(async m=>{nuage=m;await m.demarre({lis:k=>k==='suivi'?S:lit(k,null),pose:poseNuage,mot,vue:()=>{const cl=()=>JSON.stringify([C.ok,C.liste,C.membres]),a=cl();C=m.vue();if(C.ok)adopte();if(C.etat==='ok')pousseA().catch(()=>{});if(a!==cl()){if($('d-compte').open)compte();recharge()}else if($('co-etat'))$('co-etat').textContent=ETATS[C.etat]||''}});C=m.vue();return m}).catch(e=>{nuP=null;throw e})}
 /* Ce qui arrive de la base passe par les mêmes contrôles que le reste. */
 function poseNuage(k,v,ids){
   if(k==='suivi'){S=v&&typeof v==='object'?v:{};for(const id of ids||[]){const m=D.maisons.find(x=>x.id===id);if(!actif(S[id]))delete R0[id];else if(m&&!R0[id])R0[id]=repere(m)}ecritL('repere',R0)}
@@ -1321,6 +1321,14 @@ document.addEventListener('scroll',e=>{const d=e.target;if(d.classList?.contains
 document.addEventListener('error',e=>{const i=e.target;if(i.tagName==='IMG'&&!i.closest('#carte')){if(i.dataset.s){const s=i.dataset.s;delete i.dataset.s;i.src=s;return}const s=document.createElement('span');s.className='vide';s.textContent='Photo indisponible';i.replaceWith(s)}},true);
 document.addEventListener('keydown',e=>{if(page!=='tri'||document.querySelector('dialog[open]')||e.altKey||e.ctrlKey||e.metaKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const d={ArrowRight:'garder',ArrowLeft:'ecarter',ArrowDown:'tard'}[e.key];if(d&&$('tr-c')){e.preventDefault();decide(d)}});
 addEventListener('hashchange',()=>{pas++;route()});
+/* Une page gardée ouverte reprend la dernière version du site quand on y revient, sauf si on est en train d'écrire. */
+let vuV=Date.now();const maV=document.querySelector('script[src^="app.js"]')?.src.split('?v=')[1];
+document.addEventListener('visibilitychange',async()=>{
+  if(document.hidden||!maV||Date.now()-vuV<6e5)return;vuV=Date.now();
+  try{const v=(await (await fetch('index.html',{cache:'no-store'})).text()).match(/app\.js\?v=(\d+)/)?.[1];if(!v||+v<=+maV)return;
+    if(document.querySelector('dialog[open]')||/TEXTAREA|INPUT/.test(document.activeElement?.tagName)){vuV=0;return}
+    await Promise.race([nuage?.pousse(),new Promise(r=>setTimeout(r,3000))]);location.reload()}catch{}
+});
 pas=1;nav();
 fetch('maisons.json?t='+Math.floor(Date.now()/6e5)).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;choix=choix.filter(id=>d.maisons.some(m=>m.id===id));if(F.tri==='route'&&!W)F.tri='score';
   const n=d.maisons.filter(m=>libre(m)&&neuve(m)).length,nl=d.maisons.filter(libre),na=nl.filter(flat).length;$('etat').textContent=`${nl.length-na} maisons${na?` et ${na} appartements`:''} disponibles${n?`, dont ${n} nouveauté${n>1?'s':''}`:''}.  Mis à jour le ${new Date(d.maj).toLocaleString('fr-BE',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}.`;

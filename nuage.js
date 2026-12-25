@@ -20,6 +20,8 @@ const dit=e=>{etat=e;pont.vue()};
 export const vue=()=>({ok:!!user,uid:user?.uid,nom:prenom(),mail:user?.email||'',liste,mien:liste===user?.uid,membres,etat,regles});
 export const par=id=>{const i=infos[id];return i&&Object.keys(membres).length>1?{nom:i.par===user?.uid?'toi':membres[i.par]||'un ancien membre',le:i.le}:null};
 
+/* Une page restée ouverte peut recevoir des données d'une version plus récente du site : elle ne supprime jamais un bien qui en contient. */
+const inconnu=id=>Object.keys(recu[id]||{}).some(k=>k!=='avis'&&!CHAMPS.includes(k));
 /* ---------- Envoi : ce qui diffère de la base part, puis devient la base une fois reçu par le serveur */
 export function change(){if(!user||!pretP&&!pretS)return;clearTimeout(minuteur);minuteur=setTimeout(pousse,1200)}
 export async function pousse(){
@@ -29,7 +31,7 @@ export async function pousse(){
     if(Object.keys(x).length)W.push(Fs.setDoc(doc('users',uid),x,{mergeFields:Object.keys(x)}))}
   if(pretS){const S=copie(pont.lis('suivi'))||{};
     for(const id of new Set([...Object.keys(S),...Object.keys(b.suivi)])){
-      const ref=doc('listes',l,'suivi',id),s=S[id];
+      const ref=doc('listes',l,'suivi',id),s=S[id]||(inconnu(id)?{}:null);
       if(!s){vol.add(id);W.push(Fs.deleteDoc(ref));fini.push(()=>{delete b.suivi[id]});continue}
       const x={};for(const c of CHAMPS)if((regles||c!=='tr')&&J(s[c])!==J(b.suivi[id]?.[c]))x[c]=s[c]??Fs.deleteField();
       const ma=mienA(s),av=regles&&J(ma)!==J(mienA(b.suivi[id])),mf=Object.keys(x);if(av){x.avis={[uid]:ma??Fs.deleteField()};mf.push('avis.'+uid)}
