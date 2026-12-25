@@ -44,7 +44,7 @@ Comparateur : seules les lignes qui diffèrent sont montrées. « Plus » regrou
 
 ## Démarches
 
-`demarches.js` contient les documents attendus selon la région et le type de bien, le brouillon d'offre en français et en néerlandais, et l'ordre d'une tournée (six visites au plus, rendez-vous fixés respectés). Durées : OSRM, avec 25 % et 3 minutes de marge. Règles vérifiées le 25 décembre 2026, à revoir avec les primes. Le brouillon d'offre n'est pas un avis juridique.
+`demarches.js` contient les documents attendus selon la région et le type de bien, le brouillon d'offre en français et en néerlandais, et l'ordre d'une tournée (six visites au plus, rendez-vous fixés respectés). Durées : OSRM, avec 25 % et 3 minutes de marge. Règles vérifiées le 25 décembre 2026, à revoir avec les primes. Le brouillon d'offre n'est pas un avis juridique. `papier.js` en fait un vrai fichier PDF, sans bibliothèque et sans marque du site.
 
 « À faire », en tête du suivi, réunit visites, relances, offres, documents et changements de prix.
 

@@ -32,12 +32,13 @@ function offre(o,x,eur,jour){
   const fr=o.l!=='nl',C=conditions(x).filter(c=>o.c.includes(c[0])).map(c=>c[fr?2:3]);
   if(o.credit)C.unshift(fr?`l’obtention d’un crédit hypothécaire de ${eur(o.credit)}, au taux normal du marché, dans les ${o.sem} semaines après la signature du compromis`:`het verkrijgen van een hypothecair krediet van ${eur(o.credit)}, tegen de normale marktrente, binnen ${o.sem} weken na de ondertekening van de verkoopovereenkomst`);
   const P=(a,b)=>fr?a:b,li=C.map((c,i)=>`- ${c}${i===C.length-1?'.':' ;'}`).join('\n');
+  const pl=/ (et|en|&) /.test(o.nom);
   return[P('Offre d’achat','Aankoopbod'),
-    [`${P('Acheteur','Koper')}${/ (et|en|&) |,/.test(o.nom)?P('s','s'):''} : ${o.nom||P('[nom et adresse]','[naam en adres]')}`,`${P('Bien','Goed')} : ${o.bien}`,`${P('Prix offert','Geboden prijs')} : ${eur(o.prix)}, ${P('frais et droits d’enregistrement non compris','kosten en registratierechten niet inbegrepen')}`].join('\n'),
+    [`${P('Acheteur','Koper')}${pl?'s':''} : ${o.nom||P('[nom et adresse]','[naam en adres]')}`,`${P('Bien','Goed')} : ${o.bien}`,`${P('Prix offert','Geboden prijs')} : ${eur(o.prix)}, ${P('frais et droits d’enregistrement non compris','kosten en registratierechten niet inbegrepen')}`].join('\n'),
     P(`Cette offre est valable jusqu’au ${jour(o.fin,'fr-BE')} à 18 h. Sans acceptation écrite du vendeur reçue avant ce moment, elle prend fin d’office.`,`Dit bod is geldig tot ${jour(o.fin,'nl-BE')} om 18 uur. Zonder schriftelijke aanvaarding door de verkoper vóór dat tijdstip vervalt het van rechtswege.`),
     C.length?P(`L’offre est faite sous ${C.length>1?'les conditions suspensives suivantes, à reprendre':'la condition suspensive suivante, à reprendre'} dans le compromis :`,`Het bod wordt gedaan onder de volgende opschortende voorwaarde${C.length>1?'n':''}, op te nemen in de verkoopovereenkomst:`)+'\n'+li:'',
     P('Aucun montant n’est payé avec cette offre. L’acompte sera versé à la signature du compromis, sur le compte du notaire.','Bij dit bod wordt geen bedrag betaald. Het voorschot wordt gestort bij de ondertekening van de verkoopovereenkomst, op de rekening van de notaris.'),
-    P(`Fait le ${jour(o.auj,'fr-BE')}\n\nSignature :`,`Opgemaakt op ${jour(o.auj,'nl-BE')}\n\nHandtekening:`)].filter(Boolean).join('\n\n').replace(/ :/g,fr?'\u00a0:':':').replace(/ ;/g,fr?'\u00a0;':';');
+    P(`Fait le ${jour(o.auj,'fr-BE')}\n\nSignature${pl?'s':''} :`,`Opgemaakt op ${jour(o.auj,'nl-BE')}\n\nHandtekening${pl?'en':''}:`)].filter(Boolean).join('\n\n').replace(/ :/g,fr?'\u00a0:':':').replace(/ ;/g,fr?'\u00a0;':';');
 }
 /* Meilleur ordre : d'abord respecter les heures déjà fixées, puis finir tôt. dur[i][j] en secondes ; avec un départ, l'indice 0 est le départ. */
 const route=s=>Math.ceil((s*1.25/60+3)/5)*5;
