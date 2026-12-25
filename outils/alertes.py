@@ -1,10 +1,11 @@
-"""Envoie les notifications quand maisons.json change. Lancé par GitHub (.github/workflows/alertes.yml), jamais par la page.
+"""Envoie les notifications quand maisons.json change, et chaque soir le rappel des visites du lendemain (--rappels).
+Lancé par GitHub (.github/workflows/alertes.yml), jamais par la page.
 
 Compare l'ancienne et la nouvelle liste, lit les abonnements chiffrés de la base, et prévient chaque appareil
 de ce qui correspond à ses critères. Secret attendu : ALERTES_CLE (voir outils/cles.html).
 Rien de personnel n'est écrit dans le journal, qui est public : seulement des nombres.
 """
-import base64, json, os, re, struct, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
+import base64, datetime, json, os, re, struct, subprocess, sys, time, urllib.error, urllib.parse, urllib.request, zoneinfo
 from cryptography.hazmat.primitives import hashes, hmac, serialization
 from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.hazmat.primitives.asymmetric.utils import decode_dss_signature
@@ -145,6 +146,16 @@ def message(l):
     return {'t': 'Radar maison : ' + t, 'b': '\n'.join(f"{m['ville']}, {eur(m['prix'])}" for _, m, _ in l[:5]) + (f'\net {len(l) - 5} de plus' if len(l) > 5 else ''), 'g': 'radar'}
 
 
+def rappel(a, demain):
+    """Les visites de demain, d'après les critères chiffrés de l'appareil : [date et heure, commune, identifiant]."""
+    l = sorted(x for x in a.get('r') or [] if isinstance(x, list) and len(x) == 3 and all(isinstance(y, str) for y in x) and x[0][:10] == demain)
+    if not l:
+        return None
+    if len(l) == 1:
+        return {'t': f'Demain à {l[0][0][11:16]} : visite à {l[0][1]}', 'b': 'Questions, documents et mode visite sont prêts dans la fiche.', 'id': l[0][2], 'g': 'visite'}
+    return {'t': f'Demain : {len(l)} visites', 'b': '\n'.join(f'{h[11:16]}, {v}' for h, v, _ in l), 'g': 'visite'}
+
+
 def lis(ref):
     try:
         return json.loads(subprocess.run(['git', 'show', f'{ref}:maisons.json'], capture_output=True, check=True).stdout)['maisons']
@@ -162,8 +173,9 @@ def main():
     if not site or list(site.groups()) != [b64(brut(k.public_key())) for k in (vapid, coffre)]:
         sys.exit('ALERTES_CLE ne correspond pas aux clés publiques de alertes.js : aucun envoi.')
     print('Clé secrète et clés du site : elles vont ensemble.')
-    essai, l = '--essai' in sys.argv, []
-    if not essai:
+    essai, rappels, l = '--essai' in sys.argv, '--rappels' in sys.argv, []
+    demain = (datetime.datetime.now(zoneinfo.ZoneInfo('Europe/Brussels')) + datetime.timedelta(days=1)).strftime('%Y-%m-%d')
+    if not essai and not rappels:
         av = os.environ.get('AVANT', '')
         avant = (lis(av) if av.strip('0') else None) or lis('HEAD~1')
         if avant is None:
@@ -181,11 +193,17 @@ def main():
         except Exception:
             illisibles += 1
             continue
-        z = [x for x in l if retient(a, x[0], x[1])]
-        if not z and not essai:
+        if essai:
+            msg = {'t': 'Radar maison', 'b': 'Les alertes arrivent bien sur cet appareil.', 'g': 'essai'}
+        elif rappels:
+            msg = rappel(a, demain)
+        else:
+            z = [x for x in l if retient(a, x[0], x[1])]
+            msg = z and message(z)
+        if not msg:
             continue
         n += 1
-        s = envoie(vapid, a, {'t': 'Radar maison', 'b': 'Les alertes arrivent bien sur cet appareil.', 'g': 'essai'} if essai else message(z))
+        s = envoie(vapid, a, msg)
         ok += s in (200, 201, 202)
         if s not in (200, 201, 202):
             print('Réponse du service de notification :', s)

@@ -38,6 +38,16 @@ Comparateur : seules les lignes qui diffèrent sont montrées. « Plus » regrou
 - **Dossier** (`#dossier=id`) : une feuille A4 pour la banque ou le notaire, enregistrée en PDF par le navigateur. Les revenus n'y sont que si on les ajoute.
 - **Photos de visite** (`visites.js`) : IndexedDB, réduites à 1600 px, jamais envoyées.
 
+## Biens ajoutés à la main
+
+`ajout.js` lit le lien et le texte collés d'une annonce trouvée ailleurs, dans le navigateur, sans ouvrir la page. Le bien vit dans le suivi privé (`S[id].v.b`), jamais dans `maisons.json`, et rejoint la liste, la carte, la fiche et le comparateur. Son adresse est cherchée une fois sur Nominatim, à l'enregistrement. Sur Android, l'app installée reçoit aussi « Partager » (`share_target` du manifeste).
+
+## Démarches
+
+`demarches.js` contient les documents attendus selon la région et le type de bien, le brouillon d'offre en français et en néerlandais, et l'ordre d'une tournée (six visites au plus, rendez-vous fixés respectés). Durées : OSRM, avec 25 % et 3 minutes de marge. Règles vérifiées le 25 décembre 2026, à revoir avec les primes. Le brouillon d'offre n'est pas un avis juridique.
+
+« À faire », en tête du suivi, réunit visites, relances, offres, documents et changements de prix.
+
 ## Notifications
 
 1. `alertes.js` abonne l'appareil et chiffre l'abonnement et les critères avec la clé publique `COFFRE`.
@@ -45,6 +55,8 @@ Comparateur : seules les lignes qui diffèrent sont montrées. « Plus » regrou
 3. Quand `maisons.json` change, `.github/workflows/alertes.yml` lance `outils/alertes.py` : comparaison avec la version précédente, déchiffrement, envoi aux services de notification des navigateurs. Le journal ne contient que des nombres.
 
 Le secret `ALERTES_CLE` du dépôt vient de `outils/cles.html`. En changer rend les anciens abonnements illisibles : il faut alors remplacer `VAPID` et `COFFRE` dans `alertes.js`, et chacun réactive ses notifications. Essai : onglet Actions, Alertes, Run workflow.
+
+Chaque soir vers 18 h (19 h en été), le même script lancé avec `--rappels` prévient des visites du lendemain. Les dates sont dans l'abonnement chiffré.
 
 ## Les infos du profil
 

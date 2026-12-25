@@ -66,7 +66,7 @@ function fusionne(){
     }
     {const u=user.uid,L=mienA(s),a={...c.avis};if(J(L)!==J(a[u])&&!(neuf?a[u]:J(L)===J(b.avis?.[u]))){if(L)a[u]=L;else delete a[u]}if(J(a)!==J(s.avis||{})){if(Object.keys(a).length)s.avis=a;else delete s.avis;bouge=true}if(c.avis)b.avis={...c.avis};else delete b.avis}
     if(recu[id])base.suivi[id]=b;else if(!Object.keys(b).length)delete base.suivi[id];else base.suivi[id]=b;
-    if(bouge){touches.push(id);if(Object.keys(s).some(f=>f!=='v'))S[id]=s;else delete S[id]}
+    if(bouge){touches.push(id);if(Object.keys(s).some(f=>f!=='v')||s.v?.b||s.v?.of)S[id]=s;else delete S[id]}
   }
   base.vuS=true;pretS=true;garde();
   if(touches.length)pont.pose('suivi',S,touches);
