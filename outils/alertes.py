@@ -4,7 +4,7 @@ Compare l'ancienne et la nouvelle liste, lit les abonnements chiffrés de la bas
 de ce qui correspond à ses critères. Secret attendu : ALERTES_CLE (voir outils/cles.html).
 Rien de personnel n'est écrit dans le journal, qui est public : seulement des nombres.
 """
-import base64, json, os, struct, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
+import base64, json, os, re, struct, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 from cryptography.hazmat.primitives import hashes, hmac, serialization
 from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.hazmat.primitives.asymmetric.utils import decode_dss_signature
@@ -156,6 +156,12 @@ def main():
     if not os.environ.get('ALERTES_CLE'):
         return print('Secret ALERTES_CLE absent : aucun envoi.')
     vapid, coffre = cles(os.environ['ALERTES_CLE'])
+    # La clé secrète doit être la jumelle des clés publiques du site, sinon personne ne reçoit rien.
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'alertes.js'), encoding='utf-8') as f:
+        site = re.search(r"VAPID='([^']*)',COFFRE='([^']*)'", f.read())
+    if not site or list(site.groups()) != [b64(brut(k.public_key())) for k in (vapid, coffre)]:
+        sys.exit('ALERTES_CLE ne correspond pas aux clés publiques de alertes.js : aucun envoi.')
+    print('Clé secrète et clés du site : elles vont ensemble.')
     essai, l = '--essai' in sys.argv, []
     if not essai:
         av = os.environ.get('AVANT', '')

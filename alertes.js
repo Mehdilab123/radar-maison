@@ -3,7 +3,7 @@
    (outils/alertes.py, lancé par GitHub à chaque mise à jour des annonces) peut les lire, avec la clé secrète du dépôt. */
 const ALERTES=(()=>{
 /* Clés publiques : signature des envois, puis chiffrement. Elles vont avec le secret ALERTES_CLE du dépôt (outils/cles.html). */
-const VAPID='',COFFRE='';
+const VAPID='BPevOfDq7IGkw2UM-_etVIcnjA1vX3t71tUIdHDA5piTpXbmqgVatqiDystg5xtojZccyz--xUhIudkHmkxsGwE',COFFRE='BHvFM3HnyywIfnrUg071ii5pzfYARnnvU-NGGKwbZHlEoDsOhJz9mR0Yzvrh68cGOqCQE6A0R2V2ieqn9FKSyq0';
 const enc=new TextEncoder(),b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),oct=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 const possible=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
 /* Une clé neuve à chaque envoi, et une taille fixe : le texte chiffré ne dit rien, même pas sa longueur. */
