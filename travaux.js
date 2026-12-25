@@ -30,7 +30,7 @@ const VL={dak:{4:[.5,5750],3:[.35,4025]},muur:{4:[.5,5000],3:[.35,3500]},vloer:{
 const RW=[[28900,.45],[41100,.35],[67100,.1]],RWMAX={m:75000,a:60000};
 /* Bornes des classes de PEB, en kWh/m² par an. Chaque région a sa propre échelle. */
 const CL={F:[['A',100],['B',200],['C',300],['D',400],['E',500],['F',1e9]],B:[['A',45],['B',95],['C',150],['D',210],['E',275],['F',345],['G',1e9]],W:[['A',85],['B',170],['C',255],['D',340],['E',425],['F',510],['G',1e9]]};
-const S={primeF:['Mijn VerbouwPremie','https://www.mijnverbouwpremie.be'],primeW:['Rénopack, Wallonie','https://www.wallonie.be/fr/actualites/renovation-energetique-le-nouveau-regime-de-soutien-entre-en-vigueur-le-1er-octobre'],primeB:['Primes Renolution, Bruxelles','https://environnement.brussels/pro/services-et-demandes/primes-et-aides-financieres/les-primes-renolution'],prixI:['Prix d’isolation, Test Achats','https://www.test-aankoop.be/woning-energie/isolatie/dossier/isoleren-in-5-vragen'],prixK:['Prix d’une rénovation, KBC','https://www.kbc.be/particulieren/nl/wonen/wat-kost-een-renovatie.html'],prixT:['Prix par poste, Trustup','https://blog.trustup.be/fr/prix-renovation-maison/']};
+const S={primeF:['Mijn VerbouwPremie','https://www.mijnverbouwpremie.be'],primeW:['Rénopack, Wallonie','https://www.wallonie.be/fr/actualites/renovation-energetique-le-nouveau-regime-de-soutien-entre-en-vigueur-le-1er-octobre'],primeB:['RENO-BOOST, Bruxelles','https://be.brussels/fr/propos-de-la-region/bruxelles-lance-ses-prets-reno-boost-0-des-janvier-2027-0'],prixI:['Prix d’isolation, Test Achats','https://www.test-aankoop.be/woning-energie/isolatie/dossier/isoleren-in-5-vragen'],prixK:['Prix d’une rénovation, KBC','https://www.kbc.be/particulieren/nl/wonen/wat-kost-een-renovatie.html'],prixT:['Prix par poste, Trustup','https://blog.trustup.be/fr/prix-renovation-maison/']};
 
 /* x : {app,reg,m2,niv,fac,front,annee,kwh,peb,elec,chauf,texte,toitOk,toitTexte,vitre} */
 function mesures(x){
@@ -69,7 +69,7 @@ function calcule(x,c,d={},p={}){
     if(!/^[EFG]$/.test(x.peb||''))note='Pas d’aide wallonne : le Rénopack demande un PEB E, F ou G.';
     else if(p.rev==null)note='Ajoute ton revenu imposable dans ton profil pour compter l’aide wallonne.';
     else{const r=RW.find(z=>p.rev<=z[0]);if(!r)note='Revenus trop hauts pour le Rénopack : reste le Rénoprêt, à taux réduit.';else{const e=l.filter(z=>z.g!=='Confort'),m=RWMAX[x.app?'a':'m'];pr=['bas','haut'].map(v=>Math.round(Math.min(e.reduce((s,z)=>s+z[v],0),m)*r[1]/100)*100);aide='W';note=`Rénopack : prêt à 0 %, dont ${Math.round(r[1]*100)} % effacés. Il faut un audit, et ${x.peb==='E'?'arriver au PEB C':'arriver au PEB D'}.`}}
-  }else note='Pas de prime à Bruxelles : elles sont suspendues. Un prêt à 0 % est annoncé pour le printemps 2027.';
+  }else note='Pas de prime à Bruxelles, mais un prêt de la Région, RENO-BOOST, dès janvier 2027 : à 0 % sous 47 100 € de revenus par an, à 2,5 % jusqu’à 76 407 €, plus 5 000 € par personne à charge. 60 000 € au plus. Attends les règles complètes avant de commencer des travaux.';
   /* Énergie : les parts s'enchaînent, une pompe à chaleur compte pour 0,75 */
   let f=1;for(const z of l)f*=1-P[z.k][6];const pac=l.some(z=>z.k==='pac')&&x.chauf!=='pac';if(pac)f*=.75;
   const k0=x.kwh,k1=k0?Math.round(k0*f):0,eco=k0&&f<.995;
