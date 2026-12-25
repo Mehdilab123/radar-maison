@@ -3,7 +3,8 @@ rules_version = '2';
    users/{uid}            : privé, lu et écrit par son seul propriétaire (profil, crédit, lieu de travail…)
    listes/{uid}           : la liste de suivi de cette personne et ses membres
    listes/{uid}/suivi/{…} : un bien suivi, lu et écrit par les membres de la liste
-   invitations/{code}     : lien d'invitation, valable 7 jours et une seule fois */
+   invitations/{code}     : lien d'invitation, valable 7 jours et une seule fois
+   alertes/{uid}_{0 à 7}  : abonnement aux notifications d'un appareil. Lisible par tous mais chiffré : seul le script d'envoi a la clé. */
 service cloud.firestore {
   match /databases/{database}/documents {
     function connecte() { return request.auth != null; }
@@ -49,12 +50,28 @@ service cloud.firestore {
 
       match /suivi/{annonce} {
         function membre() { return connecte() && moi() in get(/databases/$(database)/documents/listes/$(liste)).data.membres; }
+        /* Chacun n'ajoute, ne change ou ne retire que son propre avis. */
+        function avisOk(avant) {
+          return request.resource.data.get('avis', {}) is map
+            && request.resource.data.get('avis', {}).diff(avant).affectedKeys().hasOnly([moi()])
+            && request.resource.data.get('avis', {}).size() <= 20;
+        }
         allow read, delete: if membre();
         allow create, update: if membre() && annonce.matches('^[0-9a-f-]{36}$')
-          && request.resource.data.keys().hasOnly(['fav', 'st', 'visite', 'note', 'q', 'vis', 'ct', 'v', 'par', 'le'])
+          && request.resource.data.keys().hasOnly(['fav', 'st', 'visite', 'note', 'q', 'vis', 'ct', 'v', 'tr', 'avis', 'par', 'le'])
           && request.resource.data.par == moi() && request.resource.data.le == request.time
-          && request.resource.data.get('note', '') is string && request.resource.data.get('note', '').size() <= 5000;
+          && request.resource.data.get('note', '') is string && request.resource.data.get('note', '').size() <= 5000
+          && avisOk(resource == null ? {} : resource.data.get('avis', {}));
       }
+    }
+
+    match /alertes/{appareil} {
+      function mien() { return connecte() && appareil.matches('^' + moi() + '_[0-7]$'); }
+      allow read: if true;
+      allow delete: if mien();
+      allow create, update: if mien() && request.resource.data.keys().hasOnly(['c', 'le'])
+        && request.resource.data.c is string && request.resource.data.c.size() <= 6000
+        && request.resource.data.le == request.time;
     }
 
     match /invitations/{code} {

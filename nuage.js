@@ -6,7 +6,9 @@ const SDK='https://www.gstatic.com/firebasejs/13.5.1/firebase-';
 const [{initializeApp},Au,Fs]=await Promise.all([import(SDK+'app.js'),import(SDK+'auth.js'),import(SDK+'firestore.js')]);
 const app=initializeApp({apiKey:'AIzaSyBMvmQ_prRPxGZNgrNP54QLGmjI_qkYvtM',authDomain:'radar-maison-81873.firebaseapp.com',projectId:'radar-maison-81873',appId:'1:919253570038:web:31c6fb67a0977bb72377d7'});
 const auth=Au.getAuth(app),db=Fs.getFirestore(app);auth.languageCode='fr';
-const PRIVE=['profil','credit','travail','poids','recherches','agences','nom','langue','comparer'],CHAMPS=['fav','st','visite','note','q','vis','ct','v'];
+const PRIVE=['profil','credit','travail','poids','recherches','agences','nom','langue','comparer'],CHAMPS=['fav','st','visite','note','q','vis','ct','v','tr'];
+/* « avis » se règle personne par personne : chacun n'écrit que le sien, celui des autres vient toujours de la base. */
+const pris=s=>({...Object.fromEntries(CHAMPS.filter(c=>s[c]!=null).map(c=>[c,s[c]]))}),mienA=s=>s?.avis?.[user.uid]??null;
 /* Texte unique pour une valeur, quel que soit l'ordre des clés */
 const J=v=>v==null?'':JSON.stringify(v,(k,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.fromEntries(Object.keys(x).sort().map(c=>[c,x[c]])):x);
 const copie=v=>v==null?null:JSON.parse(JSON.stringify(v)),doc=(...c)=>Fs.doc(db,...c);
@@ -30,8 +32,9 @@ export async function pousse(){
       const ref=doc('listes',l,'suivi',id),s=S[id];
       if(!s){vol.add(id);W.push(Fs.deleteDoc(ref));fini.push(()=>{delete b.suivi[id]});continue}
       const x={};for(const c of CHAMPS)if(J(s[c])!==J(b.suivi[id]?.[c]))x[c]=s[c]??Fs.deleteField();
-      if(!Object.keys(x).length)continue;
-      vol.add(id);W.push(Fs.setDoc(ref,{...x,par:uid,le:Fs.serverTimestamp()},{mergeFields:[...Object.keys(x),'par','le']}));fini.push(()=>{b.suivi[id]=Object.fromEntries(CHAMPS.filter(c=>s[c]!=null).map(c=>[c,s[c]]))});
+      const ma=mienA(s),av=J(ma)!==J(mienA(b.suivi[id])),mf=Object.keys(x);if(av){x.avis={[uid]:ma??Fs.deleteField()};mf.push('avis.'+uid)}
+      if(!mf.length)continue;
+      vol.add(id);W.push(Fs.setDoc(ref,{...x,par:uid,le:Fs.serverTimestamp()},{mergeFields:[...mf,'par','le']}));fini.push(()=>{const a={...b.suivi[id]?.avis};if(ma)a[uid]=ma;else delete a[uid];b.suivi[id]={...pris(s),...(Object.keys(a).length?{avis:a}:{})}});
     }}
   if(!W.length)return;
   dit('envoi');
@@ -59,6 +62,7 @@ function fusionne(){
       else if(L!==C)continue;
       if(c[f]==null)delete b[f];else b[f]=c[f];
     }
+    {const u=user.uid,L=mienA(s),a={...c.avis};if(J(L)!==J(a[u])&&!(neuf?a[u]:J(L)===J(b.avis?.[u]))){if(L)a[u]=L;else delete a[u]}if(J(a)!==J(s.avis||{})){if(Object.keys(a).length)s.avis=a;else delete s.avis;bouge=true}if(c.avis)b.avis={...c.avis};else delete b.avis}
     if(recu[id])base.suivi[id]=b;else if(!Object.keys(b).length)delete base.suivi[id];else base.suivi[id]=b;
     if(bouge){touches.push(id);if(Object.keys(s).some(f=>f!=='v'))S[id]=s;else delete S[id]}
   }
@@ -102,7 +106,7 @@ async function ouvre(u){
 /* Ajoute des biens à une liste sans toucher à ceux qui y sont déjà */
 async function verse(l,S){
   const la=new Set((await Fs.getDocs(Fs.collection(db,'listes',l,'suivi'))).docs.map(d=>d.id));
-  await Promise.all(Object.entries(copie(S)||{}).filter(([id])=>!la.has(id)&&/^[0-9a-f-]{36}$/.test(id)).map(([id,s])=>Fs.setDoc(doc('listes',l,'suivi',id),{...Object.fromEntries(CHAMPS.filter(c=>s[c]!=null).map(c=>[c,s[c]])),par:user.uid,le:Fs.serverTimestamp()})));
+  await Promise.all(Object.entries(copie(S)||{}).filter(([id])=>!la.has(id)&&/^[0-9a-f-]{36}$/.test(id)).map(([id,s])=>Fs.setDoc(doc('listes',l,'suivi',id),{...pris(s),...(mienA(s)?{avis:{[user.uid]:mienA(s)}}:{}),par:user.uid,le:Fs.serverTimestamp()})));
 }
 async function retour(texte){const u=user;ferme();user=u;await Fs.setDoc(doc('users',u.uid),{liste:u.uid},{mergeFields:['liste']});if(texte)pont.mot(texte);return ouvre(u)}
 
@@ -115,9 +119,12 @@ const attends=(p,ms)=>Promise.race([p,new Promise((_,j)=>setTimeout(()=>j(Error(
 /* Rend faux si des changements n'ont pas pu partir : l'appareil les garde alors. */
 export async function sort(force){
   try{await attends((async()=>{await pousse();if(envoi)await envoi})(),6000);if(['refus','erreur','hors'].includes(etat)&&!force)return false}catch{if(!force)return false}
-  ferme();await Au.signOut(auth);efface();return true;
+  await sansAlerte();ferme();await Au.signOut(auth);efface();return true;
 }
-function efface(){for(const k of['nuage','suivi','repere','vus',...PRIVE,'voiture','transport'])try{localStorage.removeItem(k)}catch{}location.replace(location.pathname)}
+function efface(){for(const k of['nuage','suivi','repere','vus','tard','alertes',...PRIVE,'voiture','transport'])try{localStorage.removeItem(k)}catch{}location.replace(location.pathname)}
+/* Abonnement aux notifications d'un appareil (0 à 7), déjà chiffré. null : l'enlève. */
+export const alerte=(i,c)=>{const r=doc('alertes',user.uid+'_'+i);return c?Fs.setDoc(r,{c,le:Fs.serverTimestamp()}):Fs.deleteDoc(r)};
+async function sansAlerte(){let a=null;try{a=JSON.parse(localStorage.getItem('alertes'))}catch{}if(a?.on)await attends(alerte(a.id,null),4000).catch(()=>{});await navigator.serviceWorker?.getRegistration().then(r=>r?.pushManager.getSubscription()).then(s=>s?.unsubscribe()).catch(()=>{})}
 export async function invitation(){
   const a='abcdefghijklmnopqrstuvwxyz234567',code=[...crypto.getRandomValues(new Uint8Array(24))].map(x=>a[x&31]).join('');
   await Fs.setDoc(doc('invitations',code),{liste:user.uid,nom:prenom(),fin:Fs.Timestamp.fromMillis(Date.now()+7*864e5)});return code;
@@ -137,6 +144,7 @@ export async function quitte(){await pousse();const l=liste,uid=user.uid;coupe.f
 export const retire=id=>Fs.updateDoc(doc('listes',user.uid),new Fs.FieldPath('membres',id),Fs.deleteField());
 export async function supprime(){
   const u=user,uid=u.uid;if(Date.now()-new Date(u.metadata.lastSignInTime)>4*6e4)await Au.reauthenticateWithPopup(u,new Au.GoogleAuthProvider());
+  await sansAlerte();await Promise.all([0,1,2,3,4,5,6,7].map(i=>Fs.deleteDoc(doc('alertes',uid+'_'+i)).catch(()=>{})));
   const l=liste;ferme();
   if(l!==uid)await Fs.updateDoc(doc('listes',l),new Fs.FieldPath('membres',uid),Fs.deleteField()).catch(()=>{});
   await Promise.all((await Fs.getDocs(Fs.collection(db,'listes',uid,'suivi'))).docs.map(d=>Fs.deleteDoc(d.ref)));

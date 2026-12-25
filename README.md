@@ -30,6 +30,22 @@ Fiche : `essentiel` donne quatre réponses en haut (coût, budget, points à sur
 Suivi : `etape` calcule la prochaine chose à faire d'après le statut, la date de visite et le message envoyé.
 Comparateur : seules les lignes qui diffèrent sont montrées. « Plus » regroupe le marché, les assurances, le compte, le profil et les réglages.
 
+## Décider
+
+- **Tri rapide** (`#tri`) : un bien à la fois. Garder met en favori, Écarter pose le statut, Plus tard (`tard`) reste sur l'appareil.
+- **Budget travaux** (`travaux.js`) : `propose` lit l'annonce, `calcule` applique les prix et les primes de la région. Prix et primes vérifiés le 25 décembre 2026, à revoir chaque janvier. Choix gardés dans `suivi[id].tr`.
+- **Avis à plusieurs** : `suivi[id].avis = {uid: {n, t}}`. Chacun n'écrit que le sien, dans le code (`nuage.js`) et dans les règles.
+- **Dossier** (`#dossier=id`) : une feuille A4 pour la banque ou le notaire, enregistrée en PDF par le navigateur. Les revenus n'y sont que si on les ajoute.
+- **Photos de visite** (`visites.js`) : IndexedDB, réduites à 1600 px, jamais envoyées.
+
+## Notifications
+
+1. `alertes.js` abonne l'appareil et chiffre l'abonnement et les critères avec la clé publique `COFFRE`.
+2. `nuage.js` dépose le texte chiffré dans `alertes/{uid}_{0 à 7}`. La collection est lisible par tous, son contenu non.
+3. Quand `maisons.json` change, `.github/workflows/alertes.yml` lance `outils/alertes.py` : comparaison avec la version précédente, déchiffrement, envoi aux services de notification des navigateurs. Le journal ne contient que des nombres.
+
+Le secret `ALERTES_CLE` du dépôt vient de `outils/cles.html`. En changer rend les anciens abonnements illisibles : il faut alors remplacer `VAPID` et `COFFRE` dans `alertes.js`, et chacun réactive ses notifications. Essai : onglet Actions, Alertes, Run workflow.
+
 ## Les infos du profil
 
 `INFOS` (`app.js`) liste ce dont les calculs ont besoin, du plus utile au moins utile. Ce qui manque est demandé directement sur la fiche, quatre cases à la fois, et le calcul se refait aussitôt. Dans « Mon profil », ces cases passent en haut. Le prix possible est calculé pour les trois régions (`possible`), et le filtre « Dans mon budget » compare chaque bien au plafond de sa région. Sans réponse, le site prend des valeurs courantes et les affiche comme hypothèses.

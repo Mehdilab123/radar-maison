@@ -1,0 +1,24 @@
+name: Alertes
+on:
+  push:
+    branches: [main]
+    paths: [maisons.json]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: alertes
+jobs:
+  envoi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 30
+          persist-credentials: false
+      - run: pip install --quiet --only-binary :all: cryptography==51.0.1
+      - run: python outils/alertes.py ${{ github.event_name == 'workflow_dispatch' && '--essai' || '' }}
+        env:
+          ALERTES_CLE: ${{ secrets.ALERTES_CLE }}
+          AVANT: ${{ github.event.before }}

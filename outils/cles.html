@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline'">
+<title>Clé des alertes, Radar maison</title>
+<style>:root{color-scheme:light dark}body{font:17px/1.5 system-ui,sans-serif;max-width:620px;margin:40px auto;padding:0 18px}button{font:600 17px system-ui;padding:14px 22px;border:0;border-radius:99px;background:#2046b4;color:#fff;cursor:pointer}code{overflow-wrap:anywhere;font-size:14px}</style></head>
+<body><h1>Clé des alertes</h1>
+<p>Cette page fabrique la clé qui signe les notifications du site. Elle est créée dans ton navigateur et n’est envoyée nulle part.</p>
+<p><button id="c">Copier la clé secrète</button></p><p id="d" role="status">Colle-la ensuite dans le secret ALERTES_CLE du dépôt GitHub. Garde cette page ouverte jusque-là : une autre visite donne une autre clé.</p>
+<p>Clés publiques, sans danger :</p><p><code id="p">…</code></p>
+<script>
+const b64=b=>btoa(String.fromCharCode(...b)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),oct=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+(async()=>{const C={name:'ECDH',namedCurve:'P-256'},k=[await crypto.subtle.generateKey(C,true,['deriveBits']),await crypto.subtle.generateKey(C,true,['deriveBits'])];
+const d=(await Promise.all(k.map(x=>crypto.subtle.exportKey('jwk',x.privateKey)))).map(j=>oct(j.d)),p=await Promise.all(k.map(x=>crypto.subtle.exportKey('raw',x.publicKey)));
+document.getElementById('p').textContent=p.map(x=>b64(new Uint8Array(x))).join(' ');
+document.getElementById('c').onclick=async()=>{try{await navigator.clipboard.writeText(b64(new Uint8Array([...d[0],...d[1]])));document.getElementById('d').textContent='Clé copiée. Colle-la dans GitHub, puis copie autre chose pour vider le presse-papiers.'}catch{document.getElementById('d').textContent='La copie est bloquée par le navigateur. Autorise le presse-papiers et réessaie.'}}})();
+</script></body></html>
