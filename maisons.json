@@ -1,11 +1,107 @@
 {
- "maj": "2026-12-28T12:21:30Z",
- "mail": "2026-12-28",
+ "maj": "2026-12-29T12:16:36Z",
+ "mail": "2026-12-29",
  "maisons": [
+  {
+   "id": "a4236dac-019e-36c5-bf9e-729c06375115",
+   "type": "appart",
+   "vu": "2026-12-29",
+   "premier": "2026-12-29",
+   "fiche": {
+    "RC": "677 € (non indexé, donnée Imino)",
+    "Précompte": "~737 €/an (RC 677 € × 1,09 à Aalst, avant réductions)",
+    "Chauffage": "Gaz"
+   },
+   "ville": "Aalst",
+   "prix": 249000,
+   "peb": "B",
+   "surface": 131,
+   "chambres": 2,
+   "dispo": "AVAILABLE",
+   "inond": {
+    "p": "A",
+    "g": "A"
+   },
+   "kwh": 200,
+   "eq": {
+    "sdb": 1,
+    "wc": 1,
+    "facades": 2,
+    "jardin": 70
+   },
+   "dits": [
+    "Bureau",
+    "Véranda",
+    "Entièrement rénovée"
+   ],
+   "ins": "41002",
+   "source": "era.be",
+   "enligne": "2026-12-06",
+   "pres": {
+    "PARK": 60,
+    "BUS_STOP": 199,
+    "TRAIN_STATION": 478,
+    "PHARMACY": 559,
+    "SUPERMARKET": 595,
+    "SCHOOL": 626,
+    "BAKERY": 705,
+    "HOSPITAL": 940,
+    "CHILDCARE": 2108
+   },
+   "photos": [
+    "https://media.imino.be/publication/thumbnail/a4236dac-019e-36c5-bf9e-729c06375115/d2e8db75-cae8-41fb-b4af-3dba4025b8c6.jpeg",
+    "https://media.imino.be/publication/thumbnail/a4236dac-019e-36c5-bf9e-729c06375115/b9a660ad-ac57-431e-8109-9c6c9a1fd8e3.jpeg",
+    "https://www.era.be/sites/default/files/eraforce/images/property/00PTs00000ywqTeMAIDrie%20Sleutelsstraat%20-%2066%20-%201%20-%209300.jpeg",
+    "https://www.era.be/sites/default/files/eraforce/images/property/00PTs00000stTF1MAMDrie%20Sleutelsstraat%20-%2066%20-%201%20-%209300.jpeg",
+    "https://www.era.be/sites/default/files/eraforce/images/property/00PTs00000stBfFMAUDrie%20Sleutelsstraat%20-%2066%20-%201%20-%209300.jpeg",
+    "https://www.era.be/sites/default/files/eraforce/images/property/00PTs00000stURTMA2Drie%20Sleutelsstraat%20-%2066%20-%201%20-%209300.jpeg",
+    "https://www.era.be/sites/default/files/eraforce/images/property/00PTs00000stVc4MAEDrie%20Sleutelsstraat%20-%2066%20-%201%20-%209300.jpeg",
+    "https://www.era.be/sites/default/files/eraforce/images/property/00PTs00000stXdyMAEDrie%20Sleutelsstraat%20-%2066%20-%201%20-%209300.jpeg",
+    "https://www.era.be/sites/default/files/eraforce/images/property/00PTs00000stTlfMAEDrie%20Sleutelsstraat%20-%2066%20-%201%20-%209300.jpeg",
+    "https://www.era.be/sites/default/files/eraforce/images/property/00PTs00000stTVNMA2Drie%20Sleutelsstraat%20-%2066%20-%201%20-%209300.jpeg",
+    "https://www.era.be/sites/default/files/eraforce/images/property/00PTs00000stWrTMAUDrie%20Sleutelsstraat%20-%2066%20-%201%20-%209300.jpeg",
+    "https://www.era.be/sites/default/files/eraforce/images/property/00PTs00000stWwJMAUDrie%20Sleutelsstraat%20-%2066%20-%201%20-%209300.jpeg",
+    "https://www.era.be/sites/default/files/eraforce/images/property/00PTs00000stPbVMAUDrie%20Sleutelsstraat%20-%2066%20-%201%20-%209300.jpeg",
+    "https://www.era.be/sites/default/files/eraforce/images/property/00PTs00000stHIJMA2Drie%20Sleutelsstraat%20-%2066%20-%201%20-%209300.jpeg",
+    "https://www.era.be/sites/default/files/eraforce/images/property/00PTs00000st8HOMAYDrie%20Sleutelsstraat%20-%2066%20-%201%20-%209300.jpeg",
+    "https://www.era.be/sites/default/files/eraforce/images/property/00PTs00000stTF0MAMDrie%20Sleutelsstraat%20-%2066%20-%201%20-%209300.jpeg",
+    "https://www.era.be/sites/default/files/eraforce/images/property/00PTs00000stT46MAEDrie%20Sleutelsstraat%20-%2066%20-%201%20-%209300.jpeg",
+    "https://www.era.be/sites/default/files/eraforce/images/property/00PTs00000stRqKMAUDrie%20Sleutelsstraat%20-%2066%20-%201%20-%209300.jpeg",
+    "https://www.era.be/sites/default/files/eraforce/images/property/00PTs00000stR8pMAEDrie%20Sleutelsstraat%20-%2066%20-%201%20-%209300.jpeg",
+    "https://www.era.be/sites/default/files/eraforce/images/property/00PTs00000stNF1MAMDrie%20Sleutelsstraat%20-%2066%20-%201%20-%209300.jpeg",
+    "https://www.era.be/sites/default/files/eraforce/images/property/00PTs00000tBBAVMA4Drie%20Sleutelsstraat%20-%2066%20-%201%20-%209300.jpeg",
+    "https://www.era.be/sites/default/files/eraforce/images/property/00PTs00000tBk4lMACDrie%20Sleutelsstraat%20-%2066%20-%201%20-%209300.jpeg",
+    "https://www.era.be/sites/default/files/eraforce/images/property/00PTs00000stZNqMAMDrie%20Sleutelsstraat%20-%2066%20-%201%20-%209300.jpeg"
+   ],
+   "lat": 50.9469,
+   "lng": 4.0424,
+   "adresse": "Drie Sleutelsstraat 66, 9300 Aalst",
+   "etage": 0,
+   "lift": false,
+   "terrasse": {
+    "ok": true,
+    "t": "terrasse"
+   },
+   "jardin": {
+    "ok": true,
+    "t": "jardin de 70 m²"
+   },
+   "parking": {
+    "ok": false,
+    "t": "en supplément, prix à demander"
+   },
+   "gare": 0.5,
+   "rcx": 677,
+   "m2": "1 901 €/m² médiane 2 611 € sur 119 appartements semblables de la commune (-27,2 %)",
+   "score": 84,
+   "tier": "S",
+   "plus": "27 % sous le prix médian au m² de la commune, PEB B, gare à 500 m, jardin de 70 m², terrasse",
+   "moins": "Parking en supplément (prix à demander)"
+  },
   {
    "id": "ced7f98a-94a6-37b5-85ee-b45b6a7a5557",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-23",
    "fiche": {
     "RC": "1173 € (non indexé, donnée Imino)",
@@ -94,7 +190,7 @@
   {
    "id": "7e9b6889-43af-364d-9c17-06fa5fbcfdee",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-23",
    "fiche": {
     "RC": "1371 € (non indexé, donnée Imino)",
@@ -171,7 +267,7 @@
   {
    "id": "2dfe4a42-020e-33c0-9f58-eacd258463b8",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-25",
    "fiche": {
     "Chauffage": "Électrique",
@@ -267,7 +363,7 @@
   {
    "id": "ed30dd8b-f98b-39b7-8240-55205baf2e61",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-25",
    "fiche": {
     "Précompte": "≈ RC × 0,97 par an à Asse",
@@ -361,7 +457,7 @@
   {
    "id": "9b0d020f-0351-31bc-bcc9-6f5f7061b698",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-25",
    "fiche": {
     "Précompte": "≈ RC × 0,97 par an à Asse",
@@ -455,7 +551,7 @@
   {
    "id": "377e1340-4094-3b9d-a26e-c033a75d1b7d",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-25",
    "fiche": {
     "Précompte": "≈ RC × 0,97 par an à Asse",
@@ -555,7 +651,7 @@
   {
    "id": "4d486b73-c928-31e3-8f76-dc559c919b98",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-23",
    "fiche": {
     "RC": "1326 € (non indexé, donnée Imino)",
@@ -647,12 +743,12 @@
     "eur": 30000
    },
    "rcx": 1326,
-   "m2": "2 202 €/m² médiane 3 245 € sur 136 appartements semblables de la commune (-32,1 %)"
+   "m2": "2 202 €/m² médiane 3 244 € sur 139 appartements semblables de la commune (-32,1 %)"
   },
   {
    "id": "840b0e68-6aa3-3b09-bcd1-6234cc27efe7",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-24",
    "fiche": {
     "Chauffage": "Gaz",
@@ -746,7 +842,7 @@
   {
    "id": "995307e9-ef74-3a9d-8a5b-ee895be15c6f",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-27",
    "fiche": {
     "Précompte": "≈ RC × 1,29 par an à Uccle",
@@ -843,15 +939,104 @@
     "ok": true,
     "t": "place de parking"
    },
-   "m2": "3 253 €/m² médiane 4 322 € sur 105 appartements semblables de la commune (-24,7 %)"
+   "m2": "3 253 €/m² médiane 4 322 € sur 104 appartements semblables de la commune (-24,7 %)"
+  },
+  {
+   "id": "a6249912-1d73-3678-9210-b959fdd7848a",
+   "type": "appart",
+   "vu": "2026-12-29",
+   "premier": "2026-12-23",
+   "fiche": {
+    "Précompte": "≈ RC × 1,09 par an à Ninove",
+    "Chauffage": "Électrique",
+    "Électricité": "Conforme selon l'annonce",
+    "Année": "1957",
+    "Vitrage": "Double vitrage"
+   },
+   "ville": "Ninove",
+   "prix": 265000,
+   "peb": "A",
+   "surface": 129,
+   "chambres": 2,
+   "dispo": "AVAILABLE",
+   "kwh": 98,
+   "eq": {
+    "sdb": 1,
+    "wc": 1,
+    "annee": 1957,
+    "renove": 2009,
+    "jardin": 85,
+    "cave": true,
+    "solaire": true,
+    "clim": true
+   },
+   "dits": [
+    "Pompe à chaleur",
+    "Véranda"
+   ],
+   "ins": "41048",
+   "source": "topo-immo.be",
+   "enligne": "2026-10-09",
+   "pres": {
+    "BUS_STOP": 144,
+    "SUPERMARKET": 311,
+    "PHARMACY": 405,
+    "BAKERY": 478,
+    "SCHOOL": 558,
+    "TRAIN_STATION": 704,
+    "PARK": 730,
+    "CHILDCARE": 1173
+   },
+   "photos": [
+    "https://media.imino.be/publication/thumbnail/a6249912-1d73-3678-9210-b959fdd7848a/1966f761-279c-485a-b946-45f9b28c6ae3.jpg",
+    "https://media.imino.be/publication/thumbnail/a6249912-1d73-3678-9210-b959fdd7848a/43db6c04-7273-440c-aeb2-de5407960ac2.jpg",
+    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/47309/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzE1MDg3MzUvU2F2b29pc3RyYWF0LTMzLC0xLC05NDAwLU5pbm92ZS0xMC5qcGc.jpg",
+    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/47316/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzE1MDg3NTYvU2F2b29pc3RyYWF0LTMzLC0xLC05NDAwLU5pbm92ZS0xMS5qcGc.jpg",
+    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/47318/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzE1MDg3NTgvU2F2b29pc3RyYWF0LTMzLC0xLC05NDAwLU5pbm92ZS02LmpwZw.jpg",
+    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/47313/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzE1MDg3NDQvU2F2b29pc3RyYWF0LTMzLC0xLC05NDAwLU5pbm92ZS0xNS5qcGc.jpg",
+    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/47317/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzE1MDg3NTcvU2F2b29pc3RyYWF0LTMzLC0xLC05NDAwLU5pbm92ZS0xNi5qcGc.jpg",
+    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/47305/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzE1MDg3MzMvU2F2b29pc3RyYWF0LTMzLC0xLC05NDAwLU5pbm92ZS0xNy5qcGc.jpg",
+    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/47314/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzE1MDg3NTAvU2F2b29pc3RyYWF0LTMzLC0xLC05NDAwLU5pbm92ZS0xLmpwZw.jpg",
+    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/47306/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzE1MDg3MzEvU2F2b29pc3RyYWF0LTMzLC0xLC05NDAwLU5pbm92ZS0xOC5qcGc.jpg",
+    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/47307/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzE1MDg3MzIvU2F2b29pc3RyYWF0LTMzLC0xLC05NDAwLU5pbm92ZS01LmpwZw.jpg",
+    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/47312/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzE1MDg3MzkvU2F2b29pc3RyYWF0LTMzLC0xLC05NDAwLU5pbm92ZS0xMi5qcGc.jpg",
+    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/47311/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzE1MDg3NDUvU2F2b29pc3RyYWF0LTMzLC0xLC05NDAwLU5pbm92ZS0yOC5qcGc.jpg",
+    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/47308/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzE1MDg3MzQvU2F2b29pc3RyYWF0LTMzLC0xLC05NDAwLU5pbm92ZS0yNS5qcGc.jpg",
+    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/47681/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzE1MTc0MzYvMXN0ZS1mb3RvLTIuMC5qcGc.jpg",
+    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/47320/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzE1MDg4NjcvVGhvbWFzLmpwZw.jpg"
+   ],
+   "lat": 50.8374,
+   "lng": 4.0167,
+   "adresse": "Savooistraat 33, 9400 Ninove",
+   "gare": 0.7,
+   "score": 80,
+   "tier": "S",
+   "plus": "27 % sous le prix médian au m² de la commune, PEB A, gare à 700 m, jardin de 85 m², terrasse",
+   "moins": "Pas de parking annoncé",
+   "etage": 0,
+   "terrasse": {
+    "ok": true,
+    "t": "terrasse"
+   },
+   "jardin": {
+    "ok": true,
+    "t": "jardin de 85 m²"
+   },
+   "parking": {
+    "ok": false,
+    "t": "pas de parking annoncé"
+   },
+   "m2": "2 054 €/m² médiane 2 804 € sur 14 appartements semblables de la commune (-26,7 %)"
   },
   {
    "id": "ea51aa63-15b5-3002-bf7e-dcfdb7c87984",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-23",
    "fiche": {
     "RC": "1028 € (non indexé, donnée Imino)",
+    "Chauffage": "Gaz",
+    "Électricité": "Conforme selon l'annonce",
     "Année": "1974",
     "Vitrage": "Double vitrage"
    },
@@ -930,12 +1115,12 @@
     "t": "garage"
    },
    "rcx": 1028,
-   "m2": "2 190 €/m² médiane 2 677 € sur 15 appartements semblables de la commune (-18,2 %)"
+   "m2": "2 190 €/m² médiane 2 674 € sur 14 appartements semblables de la commune (-18,1 %)"
   },
   {
    "id": "d9dd1edb-7f90-3382-8c98-e928ac0bed70",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-23",
    "fiche": {
     "RC": "706 € (non indexé, donnée Imino)",
@@ -1020,99 +1205,12 @@
     "t": "garage"
    },
    "rcx": 706,
-   "m2": "2 304 €/m² médiane 2 677 € sur 15 appartements semblables de la commune (-13,9 %)"
-  },
-  {
-   "id": "a6249912-1d73-3678-9210-b959fdd7848a",
-   "type": "appart",
-   "vu": "2026-12-28",
-   "premier": "2026-12-23",
-   "fiche": {
-    "Précompte": "≈ RC × 1,09 par an à Ninove",
-    "Chauffage": "Électrique",
-    "Électricité": "Conforme selon l'annonce",
-    "Année": "1957",
-    "Vitrage": "Double vitrage"
-   },
-   "ville": "Ninove",
-   "prix": 265000,
-   "peb": "A",
-   "surface": 129,
-   "chambres": 2,
-   "dispo": "AVAILABLE",
-   "kwh": 98,
-   "eq": {
-    "sdb": 1,
-    "wc": 1,
-    "annee": 1957,
-    "renove": 2009,
-    "jardin": 85,
-    "cave": true,
-    "solaire": true,
-    "clim": true
-   },
-   "dits": [
-    "Pompe à chaleur",
-    "Véranda"
-   ],
-   "ins": "41048",
-   "source": "topo-immo.be",
-   "enligne": "2026-10-09",
-   "pres": {
-    "BUS_STOP": 144,
-    "SUPERMARKET": 311,
-    "PHARMACY": 405,
-    "BAKERY": 478,
-    "SCHOOL": 558,
-    "TRAIN_STATION": 704,
-    "PARK": 730,
-    "CHILDCARE": 1173
-   },
-   "photos": [
-    "https://media.imino.be/publication/thumbnail/a6249912-1d73-3678-9210-b959fdd7848a/1966f761-279c-485a-b946-45f9b28c6ae3.jpg",
-    "https://media.imino.be/publication/thumbnail/a6249912-1d73-3678-9210-b959fdd7848a/43db6c04-7273-440c-aeb2-de5407960ac2.jpg",
-    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/47309/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzE1MDg3MzUvU2F2b29pc3RyYWF0LTMzLC0xLC05NDAwLU5pbm92ZS0xMC5qcGc.jpg",
-    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/47316/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzE1MDg3NTYvU2F2b29pc3RyYWF0LTMzLC0xLC05NDAwLU5pbm92ZS0xMS5qcGc.jpg",
-    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/47318/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzE1MDg3NTgvU2F2b29pc3RyYWF0LTMzLC0xLC05NDAwLU5pbm92ZS02LmpwZw.jpg",
-    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/47313/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzE1MDg3NDQvU2F2b29pc3RyYWF0LTMzLC0xLC05NDAwLU5pbm92ZS0xNS5qcGc.jpg",
-    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/47317/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzE1MDg3NTcvU2F2b29pc3RyYWF0LTMzLC0xLC05NDAwLU5pbm92ZS0xNi5qcGc.jpg",
-    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/47305/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzE1MDg3MzMvU2F2b29pc3RyYWF0LTMzLC0xLC05NDAwLU5pbm92ZS0xNy5qcGc.jpg",
-    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/47314/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzE1MDg3NTAvU2F2b29pc3RyYWF0LTMzLC0xLC05NDAwLU5pbm92ZS0xLmpwZw.jpg",
-    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/47306/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzE1MDg3MzEvU2F2b29pc3RyYWF0LTMzLC0xLC05NDAwLU5pbm92ZS0xOC5qcGc.jpg",
-    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/47307/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzE1MDg3MzIvU2F2b29pc3RyYWF0LTMzLC0xLC05NDAwLU5pbm92ZS01LmpwZw.jpg",
-    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/47312/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzE1MDg3MzkvU2F2b29pc3RyYWF0LTMzLC0xLC05NDAwLU5pbm92ZS0xMi5qcGc.jpg",
-    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/47311/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzE1MDg3NDUvU2F2b29pc3RyYWF0LTMzLC0xLC05NDAwLU5pbm92ZS0yOC5qcGc.jpg",
-    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/47308/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzE1MDg3MzQvU2F2b29pc3RyYWF0LTMzLC0xLC05NDAwLU5pbm92ZS0yNS5qcGc.jpg",
-    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/47681/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzE1MTc0MzYvMXN0ZS1mb3RvLTIuMC5qcGc.jpg",
-    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/47320/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzE1MDg4NjcvVGhvbWFzLmpwZw.jpg"
-   ],
-   "lat": 50.8374,
-   "lng": 4.0167,
-   "adresse": "Savooistraat 33, 9400 Ninove",
-   "gare": 0.7,
-   "score": 79,
-   "tier": "A",
-   "plus": "24 % sous le prix médian au m² de la commune, PEB A, gare à 700 m, jardin de 85 m², terrasse",
-   "moins": "Pas de parking annoncé",
-   "etage": 0,
-   "terrasse": {
-    "ok": true,
-    "t": "terrasse"
-   },
-   "jardin": {
-    "ok": true,
-    "t": "jardin de 85 m²"
-   },
-   "parking": {
-    "ok": false,
-    "t": "pas de parking annoncé"
-   },
-   "m2": "2 054 €/m² médiane 2 689 € sur 15 appartements semblables de la commune (-23,6 %)"
+   "m2": "2 304 €/m² médiane 2 674 € sur 14 appartements semblables de la commune (-13,8 %)"
   },
   {
    "id": "267c262a-e485-372d-a725-a85610cea767",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-23",
    "fiche": {
     "Précompte": "≈ RC × 1,43 par an à Molenbeek-Saint-Jean",
@@ -1180,7 +1278,7 @@
    "gare": 0.5,
    "score": 79,
    "tier": "A",
-   "plus": "17 % sous le prix médian au m² de la commune, gare à 550 m, terrasse",
+   "plus": "18 % sous le prix médian au m² de la commune, gare à 550 m, terrasse",
    "moins": "Parking en supplément (19 000 €)",
    "kwh": 117,
    "charges": 95,
@@ -1198,12 +1296,12 @@
     "t": "en supplément, 19 000 €",
     "eur": 19000
    },
-   "m2": "2 321 €/m² médiane 2 812 € sur 137 appartements semblables de la commune (-17,5 %)"
+   "m2": "2 321 €/m² médiane 2 832 € sur 134 appartements semblables de la commune (-18,0 %)"
   },
   {
    "id": "719a1964-f908-3ec9-82e9-d6e6364d9737",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-23",
    "fiche": {
     "Précompte": "≈ RC × 1,42 par an à Anderlecht"
@@ -1268,12 +1366,12 @@
     "ok": true,
     "t": "place de parking"
    },
-   "m2": "2 991 €/m² médiane 3 245 € sur 136 appartements semblables de la commune (-7,8 %)"
+   "m2": "2 991 €/m² médiane 3 244 € sur 139 appartements semblables de la commune (-7,8 %)"
   },
   {
    "id": "f09a11c4-95ef-3f15-993d-03ebe917c5a8",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-23",
    "fiche": {
     "Précompte": "≈ RC × 1,46 par an à Evere",
@@ -1369,12 +1467,12 @@
     "t": "en supplément, 25 000 €",
     "eur": 25000
    },
-   "m2": "2 349 €/m² médiane 3 520 € sur 68 appartements semblables de la commune (-33,3 %)"
+   "m2": "2 349 €/m² médiane 3 520 € sur 69 appartements semblables de la commune (-33,3 %)"
   },
   {
    "id": "609efcd8-0fab-3fff-bde2-b4cad607f649",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-25",
    "fiche": {
     "RC": "743 € (non indexé, donnée Imino)",
@@ -1469,7 +1567,7 @@
   {
    "id": "fb0867bb-5539-3723-bf0c-96e64ed2da82",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-27",
    "fiche": {
     "Chauffage": "Gaz",
@@ -1563,7 +1661,7 @@
   {
    "id": "b15df963-efd1-3e2f-80e8-8bf7df4bae20",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-23",
    "fiche": {
     "Précompte": "≈ RC × 1,42 par an à Anderlecht",
@@ -1641,12 +1739,12 @@
     "ok": true,
     "t": "place de parking"
    },
-   "m2": "2 294 €/m² médiane 3 245 € sur 136 appartements semblables de la commune (-29,3 %)"
+   "m2": "2 294 €/m² médiane 3 244 € sur 139 appartements semblables de la commune (-29,3 %)"
   },
   {
    "id": "5d64839e-224f-3b92-8d26-901a6d9017ce",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-27",
    "fiche": {
     "Précompte": "≈ RC × 1,46 par an à Evere",
@@ -1744,12 +1842,12 @@
     "ok": false,
     "t": "en supplément, prix à demander"
    },
-   "m2": "2 550 €/m² médiane 3 520 € sur 68 appartements semblables de la commune (-27,5 %)"
+   "m2": "2 550 €/m² médiane 3 520 € sur 69 appartements semblables de la commune (-27,5 %)"
   },
   {
    "id": "15974b4b-40cd-321d-82dc-177e05694bab",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-23",
    "fiche": {
     "RC": "1077 € (non indexé, donnée Imino)",
@@ -1838,9 +1936,115 @@
    "m2": "2 950 €/m² médiane 3 228 € sur 44 appartements semblables de la commune (-8,6 %)"
   },
   {
+   "id": "29954d07-6041-3d33-84c3-52e6731d3670",
+   "type": "appart",
+   "vu": "2026-12-29",
+   "premier": "2026-12-23",
+   "fiche": {
+    "RC": "794 € (non indexé, donnée Imino)",
+    "Précompte": "~862 €/an (RC 794 € × 1,09 à Ninove, avant réductions)",
+    "Chauffage": "Électrique",
+    "Année": "2007",
+    "Vitrage": "Double vitrage",
+    "Charges": "100 € par mois selon l'annonce"
+   },
+   "ville": "Ninove",
+   "prix": 259500,
+   "peb": "B",
+   "surface": 109,
+   "chambres": 2,
+   "dispo": "AVAILABLE",
+   "inond": {
+    "p": "B",
+    "g": "B"
+   },
+   "kwh": 122,
+   "eq": {
+    "sdb": 1,
+    "wc": 1,
+    "facades": 2,
+    "annee": 2007,
+    "cuisine": "équipée",
+    "permis": true
+   },
+   "ins": "41048",
+   "source": "topo-immo.be",
+   "enligne": "2026-07-20",
+   "pres": {
+    "BUS_STOP": 78,
+    "SUPERMARKET": 521,
+    "SCHOOL": 837,
+    "PARK": 980,
+    "BAKERY": 1244,
+    "PHARMACY": 1265,
+    "TRAIN_STATION": 1428,
+    "CHILDCARE": 2090
+   },
+   "histo": [
+    [
+     "2026-07-20",
+     269500
+    ],
+    [
+     "2026-09-23",
+     259500
+    ]
+   ],
+   "photos": [
+    "https://media.imino.be/publication/thumbnail/29954d07-6041-3d33-84c3-52e6731d3670/0a65539d-13e7-46c0-928d-9925da9d0810.jpg",
+    "https://media.imino.be/publication/thumbnail/29954d07-6041-3d33-84c3-52e6731d3670/98193d11-856a-46d4-a909-f23aaba5a291.jpg",
+    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/36140/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzEyMjIzNDAvT3VkZS1FaWNoZW1iYWFuLTQ1LC01LC05NDAwLU5pbm92ZS0xMC5qcGc.jpg",
+    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/36136/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzEyMjIzMzQvT3VkZS1FaWNoZW1iYWFuLTQ1LC01LC05NDAwLU5pbm92ZS05LmpwZw.jpg",
+    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/36145/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzEyMjIzNDcvT3VkZS1FaWNoZW1iYWFuLTQ1LC01LC05NDAwLU5pbm92ZS04LmpwZw.jpg",
+    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/36138/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzEyMjIzMzcvT3VkZS1FaWNoZW1iYWFuLTQ1LC01LC05NDAwLU5pbm92ZS0xMS5qcGc.jpg",
+    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/36132/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzEyMjIzMjgvT3VkZS1FaWNoZW1iYWFuLTQ1LC01LC05NDAwLU5pbm92ZS00LmpwZw.jpg",
+    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/36130/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzEyMjIzMjMvT3VkZS1FaWNoZW1iYWFuLTQ1LC01LC05NDAwLU5pbm92ZS0xOC5qcGc.jpg",
+    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/36133/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzEyMjIzMjcvT3VkZS1FaWNoZW1iYWFuLTQ1LC01LC05NDAwLU5pbm92ZS0xOS5qcGc.jpg",
+    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/36146/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzEyMjIzNDgvT3VkZS1FaWNoZW1iYWFuLTQ1LC01LC05NDAwLU5pbm92ZS0xNi5qcGc.jpg",
+    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/36139/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzEyMjIzMzkvT3VkZS1FaWNoZW1iYWFuLTQ1LC01LC05NDAwLU5pbm92ZS0xNy5qcGc.jpg",
+    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/36131/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzEyMjIzMjYvT3VkZS1FaWNoZW1iYWFuLTQ1LC01LC05NDAwLU5pbm92ZS0yLmpwZw.jpg",
+    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/36137/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzEyMjIzMzYvT3VkZS1FaWNoZW1iYWFuLTQ1LC01LC05NDAwLU5pbm92ZS0xNS5qcGc.jpg",
+    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/36143/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzEyMjIzNDUvT3VkZS1FaWNoZW1iYWFuLTQ1LC01LC05NDAwLU5pbm92ZS0xNC5qcGc.jpg",
+    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/36135/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzEyMjIzMzAvT3VkZS1FaWNoZW1iYWFuLTQ1LC01LC05NDAwLU5pbm92ZS0xMi5qcGc.jpg",
+    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/36141/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzEyMjIzNDEvT3VkZS1FaWNoZW1iYWFuLTQ1LC01LC05NDAwLU5pbm92ZS0yMC5qcGc.jpg",
+    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/36147/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzEyMjIzNTAvT3VkZS1FaWNoZW1iYWFuLTQ1LC01LC05NDAwLU5pbm92ZS0yMS5qcGc.jpg",
+    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/36144/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzEyMjIzNDYvT3VkZS1FaWNoZW1iYWFuLTQ1LC01LC05NDAwLU5pbm92ZS0zNS5qcGc.jpg",
+    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/36142/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzEyMjIzNDIvT3VkZS1FaWNoZW1iYWFuLTQ1LC01LC05NDAwLU5pbm92ZS0yNy5qcGc.jpg",
+    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/36148/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzEyNDM3MDAvUm9iaW4uanBn.jpg"
+   ],
+   "lat": 50.8353,
+   "lng": 4.004,
+   "adresse": "Oude Eichembaan 45, 9400 Ninove",
+   "gare": 1.4,
+   "score": 77,
+   "tier": "A",
+   "plus": "15 % sous le prix médian au m² de la commune, PEB B, terrasse, place de parking, petit immeuble",
+   "etage": 1,
+   "charges": 100,
+   "imm": {
+    "t": "petit",
+    "n": 7
+   },
+   "lift": true,
+   "terrasse": {
+    "ok": true,
+    "t": "terrasse"
+   },
+   "jardin": {
+    "ok": false,
+    "t": "pas de jardin privatif annoncé"
+   },
+   "parking": {
+    "ok": true,
+    "t": "place de parking"
+   },
+   "rcx": 794,
+   "m2": "2 381 €/m² médiane 2 804 € sur 14 appartements semblables de la commune (-15,1 %)"
+  },
+  {
    "id": "5bcf3f4e-ed85-3b88-aa0a-22dd79190931",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-24",
    "fiche": {
     "Précompte": "≈ RC × 1,09 par an à Aalst",
@@ -1926,12 +2130,12 @@
     "ok": true,
     "t": "place de parking"
    },
-   "m2": "2 538 €/m² médiane 2 612 € sur 118 appartements semblables de la commune (-2,8 %)"
+   "m2": "2 538 €/m² médiane 2 611 € sur 119 appartements semblables de la commune (-2,8 %)"
   },
   {
    "id": "b975ba2e-c0fa-3a35-b9c5-4b2d66bd9d5d",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-23",
    "fiche": {
     "Précompte": "≈ RC × 1,37 par an à Berchem-Sainte-Agathe",
@@ -2021,7 +2225,7 @@
   {
    "id": "24c24d10-403a-32a1-ae26-58cc3f5288eb",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-23",
    "fiche": {
     "RC": "1211 € (non indexé, donnée Imino)",
@@ -2118,7 +2322,7 @@
   {
    "id": "f65fc1a2-e8e6-30c8-9562-c23203859c2e",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-27",
    "fiche": {},
    "ville": "Vilvoorde",
@@ -2207,7 +2411,7 @@
   {
    "id": "d1625f61-d59f-37d7-af5e-f5b37da2bd70",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-23",
    "fiche": {
     "Précompte": "≈ RC × 1,43 par an à Molenbeek-Saint-Jean",
@@ -2289,7 +2493,7 @@
    "gare": 0.4,
    "score": 76,
    "tier": "A",
-   "plus": "25 % sous le prix médian au m² de la commune, PEB B, gare à 400 m, terrasse de 10 m², ascenseur",
+   "plus": "26 % sous le prix médian au m² de la commune, PEB B, gare à 400 m, terrasse de 10 m², ascenseur",
    "moins": "Parking en supplément (20 000 €), grand immeuble, charges estimées à 270 € par mois",
    "kwh": 83,
    "etage": 7,
@@ -2311,12 +2515,12 @@
     "t": "en supplément, 20 000 €",
     "eur": 20000
    },
-   "m2": "2 100 €/m² médiane 2 812 € sur 137 appartements semblables de la commune (-25,3 %)"
+   "m2": "2 100 €/m² médiane 2 832 € sur 134 appartements semblables de la commune (-25,9 %)"
   },
   {
    "id": "9e865697-023d-3dce-b0f3-d0233abfb104",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-24",
    "fiche": {
     "RC": "1246 € (non indexé, donnée Imino)",
@@ -2433,12 +2637,12 @@
     "t": "garage"
    },
    "rcx": 1246,
-   "m2": "2 223 €/m² médiane 2 612 € sur 118 appartements semblables de la commune (-14,9 %)"
+   "m2": "2 223 €/m² médiane 2 611 € sur 119 appartements semblables de la commune (-14,9 %)"
   },
   {
    "id": "3f583519-cfcb-3e51-979a-767d55f45cdd",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-28",
    "fiche": {
     "Chauffage": "Gaz",
@@ -2510,6 +2714,10 @@
    "lat": 50.9547,
    "lng": 4.229,
    "adresse": "Meutersweg 8, 1785 Merchtem",
+   "gare": 0.4,
+   "score": 76,
+   "tier": "A",
+   "plus": "PEB A, gare à 400 m, terrasse, garage, petit immeuble",
    "imm": {
     "t": "petit",
     "e": 3
@@ -2526,16 +2734,114 @@
    "parking": {
     "ok": true,
     "t": "garage"
+   }
+  },
+  {
+   "id": "4e84ebdc-c161-3360-88ec-a37818bde617",
+   "type": "appart",
+   "vu": "2026-12-29",
+   "premier": "2026-12-29",
+   "fiche": {
+    "RC": "1705 € (non indexé, donnée Imino)",
+    "Chauffage": "Gaz",
+    "Année": "2005",
+    "Vitrage": "Double vitrage"
    },
-   "gare": 0.4,
+   "ville": "Haaltert",
+   "prix": 295000,
+   "peb": "B",
+   "surface": 166,
+   "chambres": 3,
+   "dispo": "AVAILABLE",
+   "inond": {
+    "p": "A",
+    "g": "A"
+   },
+   "kwh": 119,
+   "eq": {
+    "sdb": 1,
+    "wc": 1,
+    "facades": 3,
+    "annee": 2005,
+    "terrasse": 5,
+    "cuisine": "équipée",
+    "permis": true
+   },
+   "dits": [
+    "Prête à habiter"
+   ],
+   "ins": "41024",
+   "source": "vastima.be",
+   "enligne": "2026-11-24",
+   "pres": {
+    "PHARMACY": 154,
+    "BUS_STOP": 200,
+    "CHILDCARE": 208,
+    "PARK": 312,
+    "SUPERMARKET": 379,
+    "SCHOOL": 441,
+    "BAKERY": 1378,
+    "TRAIN_STATION": 1674,
+    "HOSPITAL": 4190
+   },
+   "photos": [
+    "https://media.imino.be/publication/thumbnail/4e84ebdc-c161-3360-88ec-a37818bde617/6aa1061b-9f19-4109-90c1-cca390249756.jpg",
+    "https://media.imino.be/publication/thumbnail/4e84ebdc-c161-3360-88ec-a37818bde617/acf881dd-ad74-4f47-8526-8b76d64bfae7.jpg",
+    "https://vastima.be/Files/Zabun/images/4521437/3746002266000035920_1200.webp",
+    "https://vastima.be/Files/Zabun/images/4521437/3746002266000035921_1200.webp",
+    "https://vastima.be/Files/Zabun/images/4521437/3746002266000035922_1200.webp",
+    "https://vastima.be/Files/Zabun/images/4521437/3746002266000035923_1200.webp",
+    "https://vastima.be/Files/Zabun/images/4521437/3746002266000035924_1200.webp",
+    "https://vastima.be/Files/Zabun/images/4521437/3746002266000035925_1200.webp",
+    "https://vastima.be/Files/Zabun/images/4521437/3746002266000035926_1200.webp",
+    "https://vastima.be/Files/Zabun/images/4521437/3746002266000035927_1200.webp",
+    "https://vastima.be/Files/Zabun/images/4521437/3746002266000035928_1200.webp",
+    "https://vastima.be/Files/Zabun/images/4521437/3746002266000035929_1200.webp",
+    "https://vastima.be/Files/Zabun/images/4521437/3746002266000035930_1200.webp",
+    "https://vastima.be/Files/Zabun/images/4521437/3746002266000035931_1200.webp",
+    "https://vastima.be/Files/Zabun/images/4521437/3746002266000035932_1200.webp",
+    "https://vastima.be/Files/Zabun/images/4521437/3746002266000035933_1200.webp",
+    "https://vastima.be/Files/Zabun/images/4521437/3746002266000035934_1200.webp",
+    "https://vastima.be/Files/Zabun/images/4521437/3746002266000035935_1200.webp",
+    "https://vastima.be/Files/Zabun/images/4521437/3746002266000035936_1200.webp",
+    "https://vastima.be/Files/Zabun/images/4521437/3746002266000035937_1200.webp",
+    "https://vastima.be/Files/Zabun/images/4521437/3746002266000035938_1200.webp",
+    "https://vastima.be/Files/Zabun/images/4521437/3746002266000035939_1200.webp",
+    "https://vastima.be/Files/Zabun/images/4521437/3746002266000035940_1200.webp",
+    "https://vastima.be/Files/Zabun/images/4521437/3746002266000035941_1200.webp",
+    "https://vastima.be/Files/Zabun/images/4521437/3746002266000035942_1200.webp",
+    "https://vastima.be/Files/Zabun/images/4521437/3746002266000035943_1200.webp",
+    "https://vastima.be/Files/Zabun/images/4521437/3746002266000035917_1200.webp"
+   ],
+   "lat": 50.8984,
+   "lng": 4.0039,
+   "adresse": "Droeskouterstraat 2, 9450 Haaltert",
+   "lift": true,
+   "terrasse": {
+    "ok": true,
+    "t": "terrasse de 5 m²"
+   },
+   "jardin": {
+    "ok": false,
+    "t": "pas de jardin privatif annoncé"
+   },
+   "parking": {
+    "ok": false,
+    "t": "en supplément, 25 000 €",
+    "eur": 25000
+   },
+   "gare": 1.7,
+   "rcx": 1705,
+   "m2": "1 777 €/m² médiane 2 519 € sur 8 appartements semblables de la commune (-29,4 %)",
    "score": 76,
    "tier": "A",
-   "plus": "PEB A, gare à 400 m, terrasse, garage, petit immeuble"
+   "plus": "29 % sous le prix médian au m² de la commune, PEB B, terrasse de 5 m²",
+   "moins": "Parking en supplément (25 000 €), RC élevé (1705 €)"
   },
   {
    "id": "416d4ea3-1b46-378f-97be-599d2538de14",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-23",
    "fiche": {
     "Précompte": "≈ RC × 1,46 par an à Evere",
@@ -2620,12 +2926,12 @@
     "ok": true,
     "t": "garage"
    },
-   "m2": "3 869 €/m² médiane 3 520 € sur 68 appartements semblables de la commune (+9,9 %)"
+   "m2": "3 869 €/m² médiane 3 520 € sur 69 appartements semblables de la commune (+9,9 %)"
   },
   {
    "id": "b99d4fa7-e61f-388a-8356-042f88e7d6e0",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-25",
    "fiche": {
     "Précompte": "≈ RC × 1,46 par an à Evere",
@@ -2690,12 +2996,12 @@
     "ok": true,
     "t": "garage"
    },
-   "m2": "3 736 €/m² médiane 3 520 € sur 68 appartements semblables de la commune (+6,1 %)"
+   "m2": "3 736 €/m² médiane 3 520 € sur 69 appartements semblables de la commune (+6,1 %)"
   },
   {
    "id": "2072ca5c-b929-3c44-a717-4d9ebdd5259e",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-25",
    "fiche": {
     "Précompte": "≈ RC × 1,46 par an à Evere",
@@ -2763,6 +3069,7 @@
    "score": 75,
    "tier": "A",
    "plus": "PEB A, gare à 400 m, jardin de 1000 m², terrasse de 4 m², garage",
+   "moins": "10 % au-dessus du prix médian au m² de la commune",
    "etage": 1,
    "charges": 150,
    "lift": true,
@@ -2778,13 +3085,12 @@
     "ok": true,
     "t": "garage"
    },
-   "m2": "3 875 €/m² médiane 3 520 € sur 68 appartements semblables de la commune (+10,1 %)",
-   "moins": "10 % au-dessus du prix médian au m² de la commune"
+   "m2": "3 875 €/m² médiane 3 520 € sur 69 appartements semblables de la commune (+10,1 %)"
   },
   {
    "id": "1565d828-1b8e-3450-849f-cb2d61ede6b7",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-23",
    "fiche": {
     "Chauffage": "Gaz",
@@ -2873,12 +3179,12 @@
     "t": "en supplément, 30 000 €",
     "eur": 30000
    },
-   "m2": "2 333 €/m² médiane 2 677 € sur 15 appartements semblables de la commune (-12,8 %)"
+   "m2": "2 333 €/m² médiane 2 674 € sur 14 appartements semblables de la commune (-12,7 %)"
   },
   {
    "id": "05f3abdf-3410-362c-a34a-f389b0b257d5",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-25",
    "fiche": {
     "Précompte": "≈ RC × 1,46 par an à Forest",
@@ -2973,115 +3279,9 @@
    "m2": "2 947 €/m² médiane 3 943 € sur 51 appartements semblables de la commune (-25,3 %)"
   },
   {
-   "id": "29954d07-6041-3d33-84c3-52e6731d3670",
-   "type": "appart",
-   "vu": "2026-12-28",
-   "premier": "2026-12-23",
-   "fiche": {
-    "RC": "794 € (non indexé, donnée Imino)",
-    "Précompte": "~862 €/an (RC 794 € × 1,09 à Ninove, avant réductions)",
-    "Chauffage": "Électrique",
-    "Année": "2007",
-    "Vitrage": "Double vitrage",
-    "Charges": "100 € par mois selon l'annonce"
-   },
-   "ville": "Ninove",
-   "prix": 259500,
-   "peb": "B",
-   "surface": 109,
-   "chambres": 2,
-   "dispo": "AVAILABLE",
-   "inond": {
-    "p": "B",
-    "g": "B"
-   },
-   "kwh": 122,
-   "eq": {
-    "sdb": 1,
-    "wc": 1,
-    "facades": 2,
-    "annee": 2007,
-    "cuisine": "équipée",
-    "permis": true
-   },
-   "ins": "41048",
-   "source": "topo-immo.be",
-   "enligne": "2026-07-20",
-   "pres": {
-    "BUS_STOP": 78,
-    "SUPERMARKET": 521,
-    "SCHOOL": 837,
-    "PARK": 980,
-    "BAKERY": 1244,
-    "PHARMACY": 1265,
-    "TRAIN_STATION": 1428,
-    "CHILDCARE": 2090
-   },
-   "histo": [
-    [
-     "2026-07-20",
-     269500
-    ],
-    [
-     "2026-09-23",
-     259500
-    ]
-   ],
-   "photos": [
-    "https://media.imino.be/publication/thumbnail/29954d07-6041-3d33-84c3-52e6731d3670/0a65539d-13e7-46c0-928d-9925da9d0810.jpg",
-    "https://media.imino.be/publication/thumbnail/29954d07-6041-3d33-84c3-52e6731d3670/98193d11-856a-46d4-a909-f23aaba5a291.jpg",
-    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/36140/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzEyMjIzNDAvT3VkZS1FaWNoZW1iYWFuLTQ1LC01LC05NDAwLU5pbm92ZS0xMC5qcGc.jpg",
-    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/36136/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzEyMjIzMzQvT3VkZS1FaWNoZW1iYWFuLTQ1LC01LC05NDAwLU5pbm92ZS05LmpwZw.jpg",
-    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/36145/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzEyMjIzNDcvT3VkZS1FaWNoZW1iYWFuLTQ1LC01LC05NDAwLU5pbm92ZS04LmpwZw.jpg",
-    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/36138/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzEyMjIzMzcvT3VkZS1FaWNoZW1iYWFuLTQ1LC01LC05NDAwLU5pbm92ZS0xMS5qcGc.jpg",
-    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/36132/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzEyMjIzMjgvT3VkZS1FaWNoZW1iYWFuLTQ1LC01LC05NDAwLU5pbm92ZS00LmpwZw.jpg",
-    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/36130/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzEyMjIzMjMvT3VkZS1FaWNoZW1iYWFuLTQ1LC01LC05NDAwLU5pbm92ZS0xOC5qcGc.jpg",
-    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/36133/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzEyMjIzMjcvT3VkZS1FaWNoZW1iYWFuLTQ1LC01LC05NDAwLU5pbm92ZS0xOS5qcGc.jpg",
-    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/36146/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzEyMjIzNDgvT3VkZS1FaWNoZW1iYWFuLTQ1LC01LC05NDAwLU5pbm92ZS0xNi5qcGc.jpg",
-    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/36139/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzEyMjIzMzkvT3VkZS1FaWNoZW1iYWFuLTQ1LC01LC05NDAwLU5pbm92ZS0xNy5qcGc.jpg",
-    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/36131/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzEyMjIzMjYvT3VkZS1FaWNoZW1iYWFuLTQ1LC01LC05NDAwLU5pbm92ZS0yLmpwZw.jpg",
-    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/36137/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzEyMjIzMzYvT3VkZS1FaWNoZW1iYWFuLTQ1LC01LC05NDAwLU5pbm92ZS0xNS5qcGc.jpg",
-    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/36143/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzEyMjIzNDUvT3VkZS1FaWNoZW1iYWFuLTQ1LC01LC05NDAwLU5pbm92ZS0xNC5qcGc.jpg",
-    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/36135/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzEyMjIzMzAvT3VkZS1FaWNoZW1iYWFuLTQ1LC01LC05NDAwLU5pbm92ZS0xMi5qcGc.jpg",
-    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/36141/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzEyMjIzNDEvT3VkZS1FaWNoZW1iYWFuLTQ1LC01LC05NDAwLU5pbm92ZS0yMC5qcGc.jpg",
-    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/36147/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzEyMjIzNTAvT3VkZS1FaWNoZW1iYWFuLTQ1LC01LC05NDAwLU5pbm92ZS0yMS5qcGc.jpg",
-    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/36144/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzEyMjIzNDYvT3VkZS1FaWNoZW1iYWFuLTQ1LC01LC05NDAwLU5pbm92ZS0zNS5qcGc.jpg",
-    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/36142/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzEyMjIzNDIvT3VkZS1FaWNoZW1iYWFuLTQ1LC01LC05NDAwLU5pbm92ZS0yNy5qcGc.jpg",
-    "https://hubr.fra1.cdn.digitaloceanspaces.com/production-hubr-group/estate-manager/36148/Z3M6Ly9tYXNvbi1wcm9kdWN0aW9uLXVwbG9hZHMvcHJvZHVjdGlvbi9hcHAvbW9kZWxzL2RvY3VtZW50LzEyNDM3MDAvUm9iaW4uanBn.jpg"
-   ],
-   "lat": 50.8353,
-   "lng": 4.004,
-   "adresse": "Oude Eichembaan 45, 9400 Ninove",
-   "gare": 1.4,
-   "score": 75,
-   "tier": "A",
-   "plus": "11 % sous le prix médian au m² de la commune, PEB B, terrasse, place de parking, petit immeuble",
-   "etage": 1,
-   "charges": 100,
-   "imm": {
-    "t": "petit",
-    "n": 7
-   },
-   "lift": true,
-   "terrasse": {
-    "ok": true,
-    "t": "terrasse"
-   },
-   "jardin": {
-    "ok": false,
-    "t": "pas de jardin privatif annoncé"
-   },
-   "parking": {
-    "ok": true,
-    "t": "place de parking"
-   },
-   "rcx": 794,
-   "m2": "2 381 €/m² médiane 2 689 € sur 15 appartements semblables de la commune (-11,5 %)"
-  },
-  {
    "id": "2e848699-984f-3866-8221-58565bc908d7",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-26",
    "fiche": {
     "Précompte": "≈ RC × 1,31 par an à Etterbeek",
@@ -3176,7 +3376,7 @@
   {
    "id": "7dc707c7-bd16-3e7e-96af-782a68881db4",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-23",
    "fiche": {
     "Précompte": "≈ RC × 1,37 par an à Berchem-Sainte-Agathe",
@@ -3260,107 +3460,9 @@
    "m2": "2 417 €/m² médiane 2 940 € sur 28 appartements semblables de la commune (-17,8 %)"
   },
   {
-   "tier": "A",
-   "score": 74,
-   "vu": "2026-12-28",
-   "fiche": {
-    "Chauffage": "Individuel, poêles au gaz (gaskachels)",
-    "Électricité": "Non conforme (contrôle du 03/12/2025)",
-    "RC": "282 € (non indexé)",
-    "Précompte": "~306 €/an (RC 282 € × coeff 2,3 × 3,97 % × centimes Ninove 940 + prov. 148,47)",
-    "Année": "1850",
-    "Vitrage": "Châssis PVC (type de vitrage non précisé)",
-    "Toiture": "Toit à deux pans (zadeldak), état non précisé",
-    "Inondation": "P A / G A (fiche agence : \"P-score A\", \"G-score A\")",
-    "Urbanisme": "Woongebied, permis de bâtir oui, pas de préemption, pas de citation, attestation amiante du 30/11/2025",
-    "Disponibilité": "À l'acte"
-   },
-   "id": "bef931b7-6414-39c4-b675-554142a83488",
-   "agence": "https://www.localsvastgoed.be/nl/huis-te-koop-in-ninove/7988223",
-   "ville": "Ninove",
-   "adresse": "Weggevoerdenstraat 62, 9400 Ninove",
-   "prix": 165000,
-   "total": 168300,
-   "m2": "1 988 €/m², médiane 2 035 € sur 50 biens de la commune (-2,3 %)",
-   "plus": "Très bas prix, gare à 300 m, aucun risque inondation modélisé, précompte faible",
-   "moins": "Maison de 1850 à rénover (salle de bains, électricité non conforme, poêles au gaz), pas de vrai jardin ni parking visible",
-   "peb": "C",
-   "surface": 83,
-   "chambres": 2,
-   "gare": 0.0,
-   "gareNom": "Ninove (bus De Lijn Ninove Abdijpoort à 70 m)",
-   "terrain": "50 m²",
-   "jardin": {
-    "ok": false,
-    "t": "pas de jardin cité, seulement une terrasse orientée ouest à l'étage"
-   },
-   "parking": {
-    "ok": false,
-    "t": "rien dans le texte, fiche agence \"garage 0\", centre-ville"
-   },
-   "premier": "2026-12-28",
-   "dispo": "AVAILABLE",
-   "inond": {
-    "p": "A",
-    "g": "A"
-   },
-   "kwh": 258,
-   "eq": {
-    "sdb": 1,
-    "wc": 1,
-    "etages": 2,
-    "facades": 2,
-    "annee": 1850,
-    "cuisine": "équipée",
-    "cave": true,
-    "permis": true
-   },
-   "dits": [
-    "Bureau",
-    "À rafraîchir ou rénover"
-   ],
-   "ins": "41048",
-   "source": "localsvastgoed.be",
-   "enligne": "2026-12-28",
-   "pres": {
-    "BUS_STOP": 64,
-    "BAKERY": 105,
-    "SCHOOL": 167,
-    "PHARMACY": 211,
-    "TRAIN_STATION": 278,
-    "SUPERMARKET": 468,
-    "CHILDCARE": 798,
-    "PARK": 931
-   },
-   "photos": [
-    "https://media.imino.be/publication/thumbnail/bef931b7-6414-39c4-b675-554142a83488/20d8671c-1352-49bd-a57f-e35236b5c56b.jpg",
-    "https://media.imino.be/publication/thumbnail/bef931b7-6414-39c4-b675-554142a83488/af757244-5c35-4148-a184-046c4cfe7a14.jpg",
-    "https://www.localsvastgoed.be/storage/localsvastgoed_template_fw4_be/properties/7988223/7988223-572eab1e9e9cdbfd0dbfda6fa79c2c4e.jpg",
-    "https://www.localsvastgoed.be/storage/localsvastgoed_template_fw4_be/properties/7988223/7988223-c79f9e68dcfbd6a3fcee29664cff9d8d.jpg",
-    "https://www.localsvastgoed.be/storage/localsvastgoed_template_fw4_be/properties/7988223/7988223-13ba1dcd8fb0ff55709bb9508bc8aa29.jpg",
-    "https://www.localsvastgoed.be/storage/localsvastgoed_template_fw4_be/properties/7988223/7988223-0ae19911873aaaedcd44a8d9786fa2b7.jpg",
-    "https://www.localsvastgoed.be/storage/localsvastgoed_template_fw4_be/properties/7988223/7988223-dfc8ae290fe383069df5fb8e88cf5770.jpg",
-    "https://www.localsvastgoed.be/storage/localsvastgoed_template_fw4_be/properties/7988223/7988223-a94918c00cbc2afdabbd2405301fb1f0.jpg",
-    "https://www.localsvastgoed.be/storage/localsvastgoed_template_fw4_be/properties/7988223/7988223-d57e73ad5d1c699e9f62635f2467989b.jpg",
-    "https://www.localsvastgoed.be/storage/localsvastgoed_template_fw4_be/properties/7988223/7988223-b249471c6778de014d63dbcf77c65571.jpg",
-    "https://www.localsvastgoed.be/storage/localsvastgoed_template_fw4_be/properties/7988223/7988223-ec73ab395c0b71ba83e7c14157a8c335.jpg",
-    "https://www.localsvastgoed.be/storage/localsvastgoed_template_fw4_be/properties/7988223/7988223-71211c5dc410306c2a56ad585c1d3e54.jpg",
-    "https://www.localsvastgoed.be/storage/localsvastgoed_template_fw4_be/properties/7988223/7988223-877845eb327ae1a1a1225d67b554e54d.jpg",
-    "https://www.localsvastgoed.be/storage/localsvastgoed_template_fw4_be/properties/7988223/7988223-fd42a4802f21ba7eb717c264bb958b37.jpg",
-    "https://www.localsvastgoed.be/storage/localsvastgoed_template_fw4_be/properties/7988223/7988223-08568ed9290ddf9c670760f69ae54f6f.jpg"
-   ],
-   "lat": 50.8395,
-   "lng": 4.0222,
-   "photosVues": "2026-12-28",
-   "nettes": {
-    "20d8671c-1352-49bd-a57f-e35236b5c56b": "https://www.localsvastgoed.be/storage/localsvastgoed_template_fw4_be/properties/7988223/7988223-2fb36a9c273dbf45789404706b994bcc.jpg",
-    "af757244-5c35-4148-a184-046c4cfe7a14": "https://www.localsvastgoed.be/storage/localsvastgoed_template_fw4_be/properties/7988223/7988223-7125e28a4c8e4c895f91f5501425e8b8.jpg"
-   }
-  },
-  {
    "id": "e46f56d2-ed51-3fd3-a48d-97415d618e42",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-23",
    "fiche": {
     "Précompte": "≈ RC × 1,46 par an à Forest",
@@ -3444,7 +3546,7 @@
   {
    "id": "7feaf7c8-e682-3cd6-a2e3-2f574a5da9b1",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-23",
    "fiche": {
     "Précompte": "≈ RC × 1,46 par an à Forest",
@@ -3534,7 +3636,7 @@
   {
    "id": "0a0072b8-404f-3580-8514-f9d60bbaf6d8",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-25",
    "fiche": {
     "Précompte": "≈ RC × 0,97 par an à Asse",
@@ -3601,76 +3703,78 @@
    "m2": "1 665 €/m² médiane 3 142 € sur 32 appartements semblables de la commune (-47,0 %)"
   },
   {
-   "id": "143fa503-32b1-386d-b960-b880838ee80a",
+   "id": "38b8b2c2-4433-3202-876d-f2206d7c5d6f",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-23",
    "fiche": {
-    "Précompte": "≈ RC × 1,52 par an à Schaerbeek"
+    "RC": "924 € (non indexé, donnée Imino)",
+    "Précompte": "~811 €/an (RC 924 € × 0,88 à Beersel, avant réductions)",
+    "Chauffage": "Gaz",
+    "Électricité": "Conforme selon l'annonce",
+    "Année": "2013",
+    "Vitrage": "Double vitrage"
    },
-   "ville": "Schaerbeek",
-   "prix": 260000,
-   "peb": "C",
-   "surface": 81,
+   "ville": "Beersel",
+   "prix": 345000,
+   "peb": "B",
+   "surface": 97,
    "chambres": 2,
    "dispo": "AVAILABLE",
-   "kwh": 144,
+   "kwh": 123,
    "eq": {
     "sdb": 1,
-    "facades": 2,
-    "cave": true
+    "wc": 1,
+    "annee": 2013
    },
-   "ins": "21015",
+   "dits": [
+    "Chaudière à condensation",
+    "Buanderie",
+    "Prête à habiter"
+   ],
+   "ins": "23003",
    "source": "century21.be",
-   "enligne": "2026-08-06",
+   "enligne": "2026-12-01",
    "pres": {
-    "PARK": 113,
-    "BUS_STOP": 134,
-    "PHARMACY": 156,
-    "TRAM_STOP": 159,
-    "SCHOOL": 230,
-    "BAKERY": 243,
-    "CHILDCARE": 304,
-    "TRAIN_STATION": 407,
-    "SUPERMARKET": 416,
-    "METRO_STATION": 1278,
-    "HOSPITAL": 1416
+    "SUPERMARKET": 24,
+    "BUS_STOP": 42,
+    "SCHOOL": 142,
+    "PARK": 151,
+    "TRAIN_STATION": 173,
+    "CHILDCARE": 323,
+    "PHARMACY": 603,
+    "BAKERY": 807,
+    "HOSPITAL": 3456
    },
    "photos": [
-    "https://media.imino.be/publication/thumbnail/143fa503-32b1-386d-b960-b880838ee80a/e77a9aca-8587-467b-8b36-f92d8ba6405b.jpg",
-    "https://media.imino.be/publication/thumbnail/143fa503-32b1-386d-b960-b880838ee80a/81e1f68f-11fd-40a4-9d27-d0fb0d5c6842.jpg",
-    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvZHRaUTE1OEJuN01HYTVoY0ZnVlgvYjlmNGM2OWQtZjI0Mi00NTRlLTg1MjQtODIyMmU0NjY0MjFiLTIuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
-    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvZHRaUTE1OEJuN01HYTVoY0ZnVlgvYjlmNGM2OWQtZjI0Mi00NTRlLTg1MjQtODIyMmU0NjY0MjFiLTMuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
-    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvZHRaUTE1OEJuN01HYTVoY0ZnVlgvYjlmNGM2OWQtZjI0Mi00NTRlLTg1MjQtODIyMmU0NjY0MjFiLTQuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
-    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvZHRaUTE1OEJuN01HYTVoY0ZnVlgvYjlmNGM2OWQtZjI0Mi00NTRlLTg1MjQtODIyMmU0NjY0MjFiLTUuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
-    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvZHRaUTE1OEJuN01HYTVoY0ZnVlgvYjlmNGM2OWQtZjI0Mi00NTRlLTg1MjQtODIyMmU0NjY0MjFiLTYuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
-    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvZHRaUTE1OEJuN01HYTVoY0ZnVlgvYjlmNGM2OWQtZjI0Mi00NTRlLTg1MjQtODIyMmU0NjY0MjFiLTcuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
-    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvZHRaUTE1OEJuN01HYTVoY0ZnVlgvYjlmNGM2OWQtZjI0Mi00NTRlLTg1MjQtODIyMmU0NjY0MjFiLTguanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
-    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvZHRaUTE1OEJuN01HYTVoY0ZnVlgvYjlmNGM2OWQtZjI0Mi00NTRlLTg1MjQtODIyMmU0NjY0MjFiLTkuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
-    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvZHRaUTE1OEJuN01HYTVoY0ZnVlgvYjlmNGM2OWQtZjI0Mi00NTRlLTg1MjQtODIyMmU0NjY0MjFiLTEwLmpwZyIsImVkaXRzIjp7IndlYnAiOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGwsInJlc2l6ZSI6eyJ3aXRob3V0RW5sYXJnZW1lbnQiOnRydWUsIndpZHRoIjozMTAsImhlaWdodCI6MTc3fX19",
-    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvZHRaUTE1OEJuN01HYTVoY0ZnVlgvYjlmNGM2OWQtZjI0Mi00NTRlLTg1MjQtODIyMmU0NjY0MjFiLTExLmpwZyIsImVkaXRzIjp7IndlYnAiOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGwsInJlc2l6ZSI6eyJ3aXRob3V0RW5sYXJnZW1lbnQiOnRydWUsIndpZHRoIjozMTAsImhlaWdodCI6MTc3fX19",
-    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvZHRaUTE1OEJuN01HYTVoY0ZnVlgvYjlmNGM2OWQtZjI0Mi00NTRlLTg1MjQtODIyMmU0NjY0MjFiLTEyLmpwZyIsImVkaXRzIjp7IndlYnAiOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGwsInJlc2l6ZSI6eyJ3aXRob3V0RW5sYXJnZW1lbnQiOnRydWUsIndpZHRoIjozMTAsImhlaWdodCI6MTc3fX19",
-    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvZHRaUTE1OEJuN01HYTVoY0ZnVlgvYjlmNGM2OWQtZjI0Mi00NTRlLTg1MjQtODIyMmU0NjY0MjFiLTEzLmpwZyIsImVkaXRzIjp7IndlYnAiOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGwsInJlc2l6ZSI6eyJ3aXRob3V0RW5sYXJnZW1lbnQiOnRydWUsIndpZHRoIjozMTAsImhlaWdodCI6MTc3fX19",
-    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvZHRaUTE1OEJuN01HYTVoY0ZnVlgvYjlmNGM2OWQtZjI0Mi00NTRlLTg1MjQtODIyMmU0NjY0MjFiLTE0LmpwZyIsImVkaXRzIjp7IndlYnAiOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGwsInJlc2l6ZSI6eyJ3aXRob3V0RW5sYXJnZW1lbnQiOnRydWUsIndpZHRoIjozMTAsImhlaWdodCI6MTc3fX19",
-    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvZHRaUTE1OEJuN01HYTVoY0ZnVlgvYjlmNGM2OWQtZjI0Mi00NTRlLTg1MjQtODIyMmU0NjY0MjFiLTE1LmpwZyIsImVkaXRzIjp7IndlYnAiOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGwsInJlc2l6ZSI6eyJ3aXRob3V0RW5sYXJnZW1lbnQiOnRydWUsIndpZHRoIjozMTAsImhlaWdodCI6MTc3fX19",
-    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvZHRaUTE1OEJuN01HYTVoY0ZnVlgvYjlmNGM2OWQtZjI0Mi00NTRlLTg1MjQtODIyMmU0NjY0MjFiLTE2LmpwZyIsImVkaXRzIjp7IndlYnAiOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGwsInJlc2l6ZSI6eyJ3aXRob3V0RW5sYXJnZW1lbnQiOnRydWUsIndpZHRoIjozMTAsImhlaWdodCI6MTc3fX19",
-    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvZHRaUTE1OEJuN01HYTVoY0ZnVlgvYjlmNGM2OWQtZjI0Mi00NTRlLTg1MjQtODIyMmU0NjY0MjFiLTE3LmpwZyIsImVkaXRzIjp7IndlYnAiOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGwsInJlc2l6ZSI6eyJ3aXRob3V0RW5sYXJnZW1lbnQiOnRydWUsIndpZHRoIjozMTAsImhlaWdodCI6MTc3fX19"
+    "https://media.imino.be/publication/thumbnail/38b8b2c2-4433-3202-876d-f2206d7c5d6f/243662df-079d-44ea-88b8-6fa299548cb5.jpg",
+    "https://media.imino.be/publication/thumbnail/38b8b2c2-4433-3202-876d-f2206d7c5d6f/f00f282a-b155-47b4-886c-cc77f1477626.jpg",
+    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvd1FlZUxxSUJ2RU9US04wRFVxTm4vMGIzNzBmYjEtZmE4OS00NTg2LThhODktOTk5M2NmYzI4Y2ZmLTIuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
+    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvd1FlZUxxSUJ2RU9US04wRFVxTm4vMGIzNzBmYjEtZmE4OS00NTg2LThhODktOTk5M2NmYzI4Y2ZmLTMuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
+    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvd1FlZUxxSUJ2RU9US04wRFVxTm4vMGIzNzBmYjEtZmE4OS00NTg2LThhODktOTk5M2NmYzI4Y2ZmLTQuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
+    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvd1FlZUxxSUJ2RU9US04wRFVxTm4vMGIzNzBmYjEtZmE4OS00NTg2LThhODktOTk5M2NmYzI4Y2ZmLTUuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
+    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvd1FlZUxxSUJ2RU9US04wRFVxTm4vMGIzNzBmYjEtZmE4OS00NTg2LThhODktOTk5M2NmYzI4Y2ZmLTYuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
+    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvd1FlZUxxSUJ2RU9US04wRFVxTm4vMGIzNzBmYjEtZmE4OS00NTg2LThhODktOTk5M2NmYzI4Y2ZmLTcuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
+    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvd1FlZUxxSUJ2RU9US04wRFVxTm4vMGIzNzBmYjEtZmE4OS00NTg2LThhODktOTk5M2NmYzI4Y2ZmLTguanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
+    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvd1FlZUxxSUJ2RU9US04wRFVxTm4vMGIzNzBmYjEtZmE4OS00NTg2LThhODktOTk5M2NmYzI4Y2ZmLTkuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
+    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvd1FlZUxxSUJ2RU9US04wRFVxTm4vMGIzNzBmYjEtZmE4OS00NTg2LThhODktOTk5M2NmYzI4Y2ZmLTEwLmpwZyIsImVkaXRzIjp7IndlYnAiOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGwsInJlc2l6ZSI6eyJ3aXRob3V0RW5sYXJnZW1lbnQiOnRydWUsIndpZHRoIjozMTAsImhlaWdodCI6MTc3fX19",
+    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvd1FlZUxxSUJ2RU9US04wRFVxTm4vMGIzNzBmYjEtZmE4OS00NTg2LThhODktOTk5M2NmYzI4Y2ZmLTExLmpwZyIsImVkaXRzIjp7IndlYnAiOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGwsInJlc2l6ZSI6eyJ3aXRob3V0RW5sYXJnZW1lbnQiOnRydWUsIndpZHRoIjozMTAsImhlaWdodCI6MTc3fX19",
+    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvd1FlZUxxSUJ2RU9US04wRFVxTm4vMGIzNzBmYjEtZmE4OS00NTg2LThhODktOTk5M2NmYzI4Y2ZmLTEyLmpwZyIsImVkaXRzIjp7IndlYnAiOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGwsInJlc2l6ZSI6eyJ3aXRob3V0RW5sYXJnZW1lbnQiOnRydWUsIndpZHRoIjozMTAsImhlaWdodCI6MTc3fX19",
+    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvd1FlZUxxSUJ2RU9US04wRFVxTm4vMGIzNzBmYjEtZmE4OS00NTg2LThhODktOTk5M2NmYzI4Y2ZmLTEzLmpwZyIsImVkaXRzIjp7IndlYnAiOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGwsInJlc2l6ZSI6eyJ3aXRob3V0RW5sYXJnZW1lbnQiOnRydWUsIndpZHRoIjozMTAsImhlaWdodCI6MTc3fX19",
+    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvd1FlZUxxSUJ2RU9US04wRFVxTm4vMGIzNzBmYjEtZmE4OS00NTg2LThhODktOTk5M2NmYzI4Y2ZmLTE0LmpwZyIsImVkaXRzIjp7IndlYnAiOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGwsInJlc2l6ZSI6eyJ3aXRob3V0RW5sYXJnZW1lbnQiOnRydWUsIndpZHRoIjozMTAsImhlaWdodCI6MTc3fX19"
    ],
-   "lat": 50.8581,
-   "lng": 4.391,
-   "adresse": "Av. Chazal 145, 1030 Schaerbeek",
-   "gare": 0.4,
-   "score": 73,
+   "lat": 50.7526,
+   "lng": 4.2674,
+   "adresse": "Guido Gezellestraat 71, 1654 Beersel",
+   "gare": 0.2,
+   "score": 74,
    "tier": "A",
-   "plus": "Gare à 400 m, terrasse, garage, ascenseur",
+   "plus": "PEB B, gare à 150 m, terrasse, garage",
    "nettes": {
-    "e77a9aca-8587-467b-8b36-f92d8ba6405b": "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvZHRaUTE1OEJuN01HYTVoY0ZnVlgvYjlmNGM2OWQtZjI0Mi00NTRlLTg1MjQtODIyMmU0NjY0MjFiLTAuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
-    "81e1f68f-11fd-40a4-9d27-d0fb0d5c6842": "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvZHRaUTE1OEJuN01HYTVoY0ZnVlgvYjlmNGM2OWQtZjI0Mi00NTRlLTg1MjQtODIyMmU0NjY0MjFiLTEuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0="
+    "243662df-079d-44ea-88b8-6fa299548cb5": "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvd1FlZUxxSUJ2RU9US04wRFVxTm4vMGIzNzBmYjEtZmE4OS00NTg2LThhODktOTk5M2NmYzI4Y2ZmLTAuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
+    "f00f282a-b155-47b4-886c-cc77f1477626": "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvd1FlZUxxSUJ2RU9US04wRFVxTm4vMGIzNzBmYjEtZmE4OS00NTg2LThhODktOTk5M2NmYzI4Y2ZmLTEuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0="
    },
-   "etage": 4,
-   "imm": {
-    "t": "moyen"
-   },
+   "etage": 1,
    "lift": true,
    "terrasse": {
     "ok": true,
@@ -3684,12 +3788,12 @@
     "ok": true,
     "t": "garage"
    },
-   "m2": "3 210 €/m² médiane 3 536 € sur 69 appartements semblables de la commune (-9,2 %)"
+   "rcx": 924
   },
   {
    "id": "3ff5ee90-ca6e-3022-b3c7-2f76770e0a68",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-23",
    "fiche": {
     "Précompte": "≈ RC × 1,29 par an à Uccle",
@@ -3787,100 +3891,12 @@
     "t": "en supplément, 30 000 €",
     "eur": 30000
    },
-   "m2": "3 250 €/m² médiane 4 322 € sur 105 appartements semblables de la commune (-24,8 %)"
-  },
-  {
-   "id": "38b8b2c2-4433-3202-876d-f2206d7c5d6f",
-   "type": "appart",
-   "vu": "2026-12-28",
-   "premier": "2026-12-23",
-   "fiche": {
-    "RC": "924 € (non indexé, donnée Imino)",
-    "Précompte": "~811 €/an (RC 924 € × 0,88 à Beersel, avant réductions)",
-    "Chauffage": "Gaz",
-    "Électricité": "Conforme selon l'annonce",
-    "Année": "2013",
-    "Vitrage": "Double vitrage"
-   },
-   "ville": "Beersel",
-   "prix": 345000,
-   "peb": "B",
-   "surface": 97,
-   "chambres": 2,
-   "dispo": "AVAILABLE",
-   "kwh": 123,
-   "eq": {
-    "sdb": 1,
-    "wc": 1,
-    "annee": 2013
-   },
-   "dits": [
-    "Chaudière à condensation",
-    "Buanderie",
-    "Prête à habiter"
-   ],
-   "ins": "23003",
-   "source": "century21.be",
-   "enligne": "2026-12-01",
-   "pres": {
-    "SUPERMARKET": 24,
-    "BUS_STOP": 42,
-    "SCHOOL": 142,
-    "PARK": 151,
-    "TRAIN_STATION": 173,
-    "CHILDCARE": 323,
-    "PHARMACY": 603,
-    "BAKERY": 807,
-    "HOSPITAL": 3456
-   },
-   "photos": [
-    "https://media.imino.be/publication/thumbnail/38b8b2c2-4433-3202-876d-f2206d7c5d6f/243662df-079d-44ea-88b8-6fa299548cb5.jpg",
-    "https://media.imino.be/publication/thumbnail/38b8b2c2-4433-3202-876d-f2206d7c5d6f/f00f282a-b155-47b4-886c-cc77f1477626.jpg",
-    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvd1FlZUxxSUJ2RU9US04wRFVxTm4vMGIzNzBmYjEtZmE4OS00NTg2LThhODktOTk5M2NmYzI4Y2ZmLTIuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
-    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvd1FlZUxxSUJ2RU9US04wRFVxTm4vMGIzNzBmYjEtZmE4OS00NTg2LThhODktOTk5M2NmYzI4Y2ZmLTMuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
-    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvd1FlZUxxSUJ2RU9US04wRFVxTm4vMGIzNzBmYjEtZmE4OS00NTg2LThhODktOTk5M2NmYzI4Y2ZmLTQuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
-    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvd1FlZUxxSUJ2RU9US04wRFVxTm4vMGIzNzBmYjEtZmE4OS00NTg2LThhODktOTk5M2NmYzI4Y2ZmLTUuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
-    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvd1FlZUxxSUJ2RU9US04wRFVxTm4vMGIzNzBmYjEtZmE4OS00NTg2LThhODktOTk5M2NmYzI4Y2ZmLTYuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
-    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvd1FlZUxxSUJ2RU9US04wRFVxTm4vMGIzNzBmYjEtZmE4OS00NTg2LThhODktOTk5M2NmYzI4Y2ZmLTcuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
-    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvd1FlZUxxSUJ2RU9US04wRFVxTm4vMGIzNzBmYjEtZmE4OS00NTg2LThhODktOTk5M2NmYzI4Y2ZmLTguanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
-    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvd1FlZUxxSUJ2RU9US04wRFVxTm4vMGIzNzBmYjEtZmE4OS00NTg2LThhODktOTk5M2NmYzI4Y2ZmLTkuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
-    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvd1FlZUxxSUJ2RU9US04wRFVxTm4vMGIzNzBmYjEtZmE4OS00NTg2LThhODktOTk5M2NmYzI4Y2ZmLTEwLmpwZyIsImVkaXRzIjp7IndlYnAiOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGwsInJlc2l6ZSI6eyJ3aXRob3V0RW5sYXJnZW1lbnQiOnRydWUsIndpZHRoIjozMTAsImhlaWdodCI6MTc3fX19",
-    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvd1FlZUxxSUJ2RU9US04wRFVxTm4vMGIzNzBmYjEtZmE4OS00NTg2LThhODktOTk5M2NmYzI4Y2ZmLTExLmpwZyIsImVkaXRzIjp7IndlYnAiOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGwsInJlc2l6ZSI6eyJ3aXRob3V0RW5sYXJnZW1lbnQiOnRydWUsIndpZHRoIjozMTAsImhlaWdodCI6MTc3fX19",
-    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvd1FlZUxxSUJ2RU9US04wRFVxTm4vMGIzNzBmYjEtZmE4OS00NTg2LThhODktOTk5M2NmYzI4Y2ZmLTEyLmpwZyIsImVkaXRzIjp7IndlYnAiOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGwsInJlc2l6ZSI6eyJ3aXRob3V0RW5sYXJnZW1lbnQiOnRydWUsIndpZHRoIjozMTAsImhlaWdodCI6MTc3fX19",
-    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvd1FlZUxxSUJ2RU9US04wRFVxTm4vMGIzNzBmYjEtZmE4OS00NTg2LThhODktOTk5M2NmYzI4Y2ZmLTEzLmpwZyIsImVkaXRzIjp7IndlYnAiOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGwsInJlc2l6ZSI6eyJ3aXRob3V0RW5sYXJnZW1lbnQiOnRydWUsIndpZHRoIjozMTAsImhlaWdodCI6MTc3fX19",
-    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvd1FlZUxxSUJ2RU9US04wRFVxTm4vMGIzNzBmYjEtZmE4OS00NTg2LThhODktOTk5M2NmYzI4Y2ZmLTE0LmpwZyIsImVkaXRzIjp7IndlYnAiOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGwsInJlc2l6ZSI6eyJ3aXRob3V0RW5sYXJnZW1lbnQiOnRydWUsIndpZHRoIjozMTAsImhlaWdodCI6MTc3fX19"
-   ],
-   "lat": 50.7526,
-   "lng": 4.2674,
-   "adresse": "Guido Gezellestraat 71, 1654 Beersel",
-   "gare": 0.2,
-   "score": 73,
-   "tier": "A",
-   "plus": "PEB B, gare à 150 m, terrasse, garage",
-   "nettes": {
-    "243662df-079d-44ea-88b8-6fa299548cb5": "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvd1FlZUxxSUJ2RU9US04wRFVxTm4vMGIzNzBmYjEtZmE4OS00NTg2LThhODktOTk5M2NmYzI4Y2ZmLTAuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
-    "f00f282a-b155-47b4-886c-cc77f1477626": "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvd1FlZUxxSUJ2RU9US04wRFVxTm4vMGIzNzBmYjEtZmE4OS00NTg2LThhODktOTk5M2NmYzI4Y2ZmLTEuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0="
-   },
-   "etage": 1,
-   "lift": true,
-   "terrasse": {
-    "ok": true,
-    "t": "terrasse"
-   },
-   "jardin": {
-    "ok": false,
-    "t": "pas de jardin privatif annoncé"
-   },
-   "parking": {
-    "ok": true,
-    "t": "garage"
-   },
-   "rcx": 924
+   "m2": "3 250 €/m² médiane 4 322 € sur 104 appartements semblables de la commune (-24,8 %)"
   },
   {
    "id": "a3feea6a-c310-3d38-93dc-22ef27c26331",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-23",
    "fiche": {
     "Précompte": "≈ RC × 1,43 par an à Molenbeek-Saint-Jean",
@@ -3949,7 +3965,7 @@
    "gare": 0.8,
    "score": 73,
    "tier": "A",
-   "plus": "43 % sous le prix médian au m² de la commune, gare à 750 m, terrasse de 17 m²",
+   "plus": "44 % sous le prix médian au m² de la commune, gare à 750 m, terrasse de 17 m²",
    "moins": "PEB D",
    "kwh": 167,
    "charges": 140,
@@ -3966,12 +3982,12 @@
     "ok": false,
     "t": "parking à demander, l'annonce n'en parle pas"
    },
-   "m2": "1 600 €/m² médiane 2 812 € sur 137 appartements semblables de la commune (-43,1 %)"
+   "m2": "1 600 €/m² médiane 2 832 € sur 134 appartements semblables de la commune (-43,5 %)"
   },
   {
    "id": "964f8c1f-cda7-39ee-980f-c9bbbf6d3a88",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-24",
    "fiche": {
     "RC": "955 € (non indexé, donnée Imino)",
@@ -4075,7 +4091,7 @@
   {
    "id": "75fad00f-c90a-319f-8e1e-801b2a56a6d8",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-23",
    "fiche": {
     "RC": "1017 € (non indexé, donnée Imino)",
@@ -4162,12 +4178,12 @@
     "t": "parking à demander, l'annonce n'en parle pas"
    },
    "rcx": 1017,
-   "m2": "2 320 €/m² médiane 2 612 € sur 118 appartements semblables de la commune (-11,2 %)"
+   "m2": "2 320 €/m² médiane 2 611 € sur 119 appartements semblables de la commune (-11,2 %)"
   },
   {
    "id": "952320b8-27d6-390e-b47f-1c3c95cd9a9d",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-23",
    "fiche": {
     "Précompte": "≈ RC × 1,31 par an à Bruxelles",
@@ -4246,12 +4262,12 @@
     "ok": false,
     "t": "pas de parking annoncé"
    },
-   "m2": "2 318 €/m² médiane 3 560 € sur 168 appartements semblables de la commune (-34,9 %)"
+   "m2": "2 318 €/m² médiane 3 585 € sur 166 appartements semblables de la commune (-35,3 %)"
   },
   {
    "id": "6a89321b-40b8-3590-9833-f07e360c8b39",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-24",
    "fiche": {
     "Précompte": "≈ RC × 1,43 par an à Molenbeek-Saint-Jean"
@@ -4306,7 +4322,7 @@
    "gare": 0.4,
    "score": 73,
    "tier": "A",
-   "plus": "17 % sous le prix médian au m² de la commune, PEB B, gare à 400 m, terrasse de 4 m², ascenseur",
+   "plus": "18 % sous le prix médian au m² de la commune, PEB B, gare à 400 m, terrasse de 4 m², ascenseur",
    "moins": "Pas de parking annoncé",
    "nettes": {
     "03e15be3-f55e-4adf-a74f-3d8fcfafd865": "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvcmdkSVZLSUJ2RU9US04wREw2UUcvODg5M2E1YjAtY2M1NC00NDY3LWI4NDgtYzAyZjVkYjFjMmU0LTAuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
@@ -4326,12 +4342,193 @@
     "ok": false,
     "t": "pas de parking annoncé"
    },
-   "m2": "2 330 €/m² médiane 2 812 € sur 137 appartements semblables de la commune (-17,2 %)"
+   "m2": "2 330 €/m² médiane 2 832 € sur 134 appartements semblables de la commune (-17,8 %)"
+  },
+  {
+   "id": "b38131e6-11c6-3607-a577-93a9f89bc377",
+   "type": "appart",
+   "vu": "2026-12-29",
+   "premier": "2026-12-26",
+   "fiche": {
+    "RC": "1541 € (non indexé, donnée Imino)",
+    "Précompte": "~2 206 €/an (RC 1 541 € × 1,43 à Molenbeek-Saint-Jean, avant réductions)",
+    "Chauffage": "Gaz",
+    "Année": "1993",
+    "Vitrage": "Double vitrage"
+   },
+   "ville": "Molenbeek-Saint-Jean",
+   "prix": 239000,
+   "peb": "C",
+   "surface": 105,
+   "chambres": 2,
+   "dispo": "AVAILABLE",
+   "kwh": 111,
+   "eq": {
+    "sdb": 1,
+    "wc": 1,
+    "etages": 2,
+    "facades": 2,
+    "annee": 1993,
+    "cuisine": "très équipée",
+    "cave": true
+   },
+   "ins": "21012",
+   "source": "weinvest.be",
+   "enligne": "2026-10-17",
+   "pres": {
+    "BUS_STOP": 51,
+    "PARK": 133,
+    "PHARMACY": 147,
+    "SCHOOL": 291,
+    "TRAM_STOP": 405,
+    "SUPERMARKET": 485,
+    "BAKERY": 518,
+    "METRO_STATION": 716,
+    "HOSPITAL": 752,
+    "TRAIN_STATION": 756,
+    "CHILDCARE": 987
+   },
+   "photos": [
+    "https://media.imino.be/publication/thumbnail/b38131e6-11c6-3607-a577-93a9f89bc377/75110c4f-d67c-4e04-a0e7-624b7a5ca12e.jpg",
+    "https://media.imino.be/publication/thumbnail/b38131e6-11c6-3607-a577-93a9f89bc377/9bbd6b48-657b-4ffc-9d96-115af0ffeb89.jpg",
+    "https://asgard-odin.s3.eu-west-3.amazonaws.com/production/public/picture/7c4419b9-32ef-4675-afdd-3354eb2d1ead.jpg",
+    "https://asgard-odin.s3.eu-west-3.amazonaws.com/production/public/picture/2ee26022-1613-4744-a759-5f13abb79344.jpg",
+    "https://asgard-odin.s3.eu-west-3.amazonaws.com/production/public/picture/57c7af7d-9e0e-4cff-82ec-bd067734936c.jpg",
+    "https://asgard-odin.s3.eu-west-3.amazonaws.com/production/public/picture/846b8725-32d5-4b24-adf7-425459a9fc65.jpg",
+    "https://asgard-odin.s3.eu-west-3.amazonaws.com/production/public/picture/1fed7fb7-e7ac-45a6-b5c7-2c9f1d47a10d.jpg",
+    "https://asgard-odin.s3.eu-west-3.amazonaws.com/production/public/picture/b3af75e3-ef04-488a-9587-7484466a4e43.jpg",
+    "https://asgard-odin.s3.eu-west-3.amazonaws.com/production/public/picture/9a1757d0-a4ce-46c5-854e-2461ec11602f.jpg",
+    "https://asgard-odin.s3.eu-west-3.amazonaws.com/production/public/picture/1ee6e58d-9a1d-4465-a92f-a2e03e48d28f.jpg",
+    "https://asgard-odin.s3.eu-west-3.amazonaws.com/production/public/picture/7b36c5a6-72e6-4fe0-abf9-fccc9bf664a4.jpg",
+    "https://asgard-odin.s3.eu-west-3.amazonaws.com/production/public/picture/63ed8c33-a46d-4a47-8cb1-70a63ea332d1.jpg",
+    "https://asgard-odin.s3.eu-west-3.amazonaws.com/production/public/picture/b1c30cce-0cdb-4d78-a054-61b714902307.jpg",
+    "https://asgard-odin.s3.eu-west-3.amazonaws.com/production/public/picture/6e247c0c-ad21-404b-9b50-f59b9a7ed38a.jpg",
+    "https://asgard-odin.s3.eu-west-3.amazonaws.com/production/public/picture/96e2ecdd-27c3-481e-9131-5dbb38deadaa.jpg",
+    "https://asgard-odin.s3.eu-west-3.amazonaws.com/production/public/picture/66cb2229-8e1b-47ed-a5ee-b21b8d08ced3.jpg",
+    "https://asgard-odin.s3.eu-west-3.amazonaws.com/production/public/picture/03a04eb7-62fd-471d-9487-dec57a911c61.jpg",
+    "https://asgard-odin.s3.eu-west-3.amazonaws.com/production/public/picture/5aef1a7b-9d75-48bf-8f85-728b5c6da2ee.jpg",
+    "https://asgard-odin.s3.eu-west-3.amazonaws.com/production/public/picture/3cea2219-2455-4e71-905a-0e942668a5a5.jpg",
+    "https://asgard-odin.s3.eu-west-3.amazonaws.com/production/public/picture/7682ae1a-54cd-45c9-a7ea-ad81ef200058.jpg",
+    "https://asgard-odin.s3.eu-west-3.amazonaws.com/production/public/picture/abb5d1a0-c866-42f8-86d8-7a9950103088.jpg",
+    "https://asgard-odin.s3.eu-west-3.amazonaws.com/production/public/picture/28d39a6a-07b9-4197-b82b-e53e0f957be7.jpg",
+    "https://asgard-odin.s3.eu-west-3.amazonaws.com/production/public/picture/488953bd-76fb-4855-a480-d3d592982921.jpg"
+   ],
+   "lat": 50.8509,
+   "lng": 4.3112,
+   "adresse": "Rue de Dilbeek 102, 1080 Molenbeek-Saint-Jean",
+   "gare": 0.8,
+   "score": 73,
+   "tier": "A",
+   "plus": "20 % sous le prix médian au m² de la commune, gare à 750 m, terrasse",
+   "moins": "Parking en supplément (30 000 €), RC élevé (1541 €)",
+   "etage": 1,
+   "lift": true,
+   "terrasse": {
+    "ok": true,
+    "t": "terrasse"
+   },
+   "jardin": {
+    "ok": false,
+    "t": "pas de jardin privatif annoncé"
+   },
+   "parking": {
+    "ok": false,
+    "t": "en supplément, 30 000 €",
+    "eur": 30000
+   },
+   "rcx": 1541,
+   "m2": "2 276 €/m² médiane 2 832 € sur 134 appartements semblables de la commune (-19,6 %)"
+  },
+  {
+   "id": "143fa503-32b1-386d-b960-b880838ee80a",
+   "type": "appart",
+   "vu": "2026-12-29",
+   "premier": "2026-12-23",
+   "fiche": {
+    "Précompte": "≈ RC × 1,52 par an à Schaerbeek"
+   },
+   "ville": "Schaerbeek",
+   "prix": 260000,
+   "peb": "C",
+   "surface": 81,
+   "chambres": 2,
+   "dispo": "AVAILABLE",
+   "kwh": 144,
+   "eq": {
+    "sdb": 1,
+    "facades": 2,
+    "cave": true
+   },
+   "ins": "21015",
+   "source": "century21.be",
+   "enligne": "2026-08-06",
+   "pres": {
+    "PARK": 113,
+    "BUS_STOP": 134,
+    "PHARMACY": 156,
+    "TRAM_STOP": 159,
+    "SCHOOL": 230,
+    "BAKERY": 243,
+    "CHILDCARE": 304,
+    "TRAIN_STATION": 407,
+    "SUPERMARKET": 416,
+    "METRO_STATION": 1278,
+    "HOSPITAL": 1416
+   },
+   "photos": [
+    "https://media.imino.be/publication/thumbnail/143fa503-32b1-386d-b960-b880838ee80a/e77a9aca-8587-467b-8b36-f92d8ba6405b.jpg",
+    "https://media.imino.be/publication/thumbnail/143fa503-32b1-386d-b960-b880838ee80a/81e1f68f-11fd-40a4-9d27-d0fb0d5c6842.jpg",
+    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvZHRaUTE1OEJuN01HYTVoY0ZnVlgvYjlmNGM2OWQtZjI0Mi00NTRlLTg1MjQtODIyMmU0NjY0MjFiLTIuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
+    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvZHRaUTE1OEJuN01HYTVoY0ZnVlgvYjlmNGM2OWQtZjI0Mi00NTRlLTg1MjQtODIyMmU0NjY0MjFiLTMuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
+    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvZHRaUTE1OEJuN01HYTVoY0ZnVlgvYjlmNGM2OWQtZjI0Mi00NTRlLTg1MjQtODIyMmU0NjY0MjFiLTQuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
+    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvZHRaUTE1OEJuN01HYTVoY0ZnVlgvYjlmNGM2OWQtZjI0Mi00NTRlLTg1MjQtODIyMmU0NjY0MjFiLTUuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
+    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvZHRaUTE1OEJuN01HYTVoY0ZnVlgvYjlmNGM2OWQtZjI0Mi00NTRlLTg1MjQtODIyMmU0NjY0MjFiLTYuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
+    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvZHRaUTE1OEJuN01HYTVoY0ZnVlgvYjlmNGM2OWQtZjI0Mi00NTRlLTg1MjQtODIyMmU0NjY0MjFiLTcuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
+    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvZHRaUTE1OEJuN01HYTVoY0ZnVlgvYjlmNGM2OWQtZjI0Mi00NTRlLTg1MjQtODIyMmU0NjY0MjFiLTguanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
+    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvZHRaUTE1OEJuN01HYTVoY0ZnVlgvYjlmNGM2OWQtZjI0Mi00NTRlLTg1MjQtODIyMmU0NjY0MjFiLTkuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
+    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvZHRaUTE1OEJuN01HYTVoY0ZnVlgvYjlmNGM2OWQtZjI0Mi00NTRlLTg1MjQtODIyMmU0NjY0MjFiLTEwLmpwZyIsImVkaXRzIjp7IndlYnAiOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGwsInJlc2l6ZSI6eyJ3aXRob3V0RW5sYXJnZW1lbnQiOnRydWUsIndpZHRoIjozMTAsImhlaWdodCI6MTc3fX19",
+    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvZHRaUTE1OEJuN01HYTVoY0ZnVlgvYjlmNGM2OWQtZjI0Mi00NTRlLTg1MjQtODIyMmU0NjY0MjFiLTExLmpwZyIsImVkaXRzIjp7IndlYnAiOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGwsInJlc2l6ZSI6eyJ3aXRob3V0RW5sYXJnZW1lbnQiOnRydWUsIndpZHRoIjozMTAsImhlaWdodCI6MTc3fX19",
+    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvZHRaUTE1OEJuN01HYTVoY0ZnVlgvYjlmNGM2OWQtZjI0Mi00NTRlLTg1MjQtODIyMmU0NjY0MjFiLTEyLmpwZyIsImVkaXRzIjp7IndlYnAiOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGwsInJlc2l6ZSI6eyJ3aXRob3V0RW5sYXJnZW1lbnQiOnRydWUsIndpZHRoIjozMTAsImhlaWdodCI6MTc3fX19",
+    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvZHRaUTE1OEJuN01HYTVoY0ZnVlgvYjlmNGM2OWQtZjI0Mi00NTRlLTg1MjQtODIyMmU0NjY0MjFiLTEzLmpwZyIsImVkaXRzIjp7IndlYnAiOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGwsInJlc2l6ZSI6eyJ3aXRob3V0RW5sYXJnZW1lbnQiOnRydWUsIndpZHRoIjozMTAsImhlaWdodCI6MTc3fX19",
+    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvZHRaUTE1OEJuN01HYTVoY0ZnVlgvYjlmNGM2OWQtZjI0Mi00NTRlLTg1MjQtODIyMmU0NjY0MjFiLTE0LmpwZyIsImVkaXRzIjp7IndlYnAiOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGwsInJlc2l6ZSI6eyJ3aXRob3V0RW5sYXJnZW1lbnQiOnRydWUsIndpZHRoIjozMTAsImhlaWdodCI6MTc3fX19",
+    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvZHRaUTE1OEJuN01HYTVoY0ZnVlgvYjlmNGM2OWQtZjI0Mi00NTRlLTg1MjQtODIyMmU0NjY0MjFiLTE1LmpwZyIsImVkaXRzIjp7IndlYnAiOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGwsInJlc2l6ZSI6eyJ3aXRob3V0RW5sYXJnZW1lbnQiOnRydWUsIndpZHRoIjozMTAsImhlaWdodCI6MTc3fX19",
+    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvZHRaUTE1OEJuN01HYTVoY0ZnVlgvYjlmNGM2OWQtZjI0Mi00NTRlLTg1MjQtODIyMmU0NjY0MjFiLTE2LmpwZyIsImVkaXRzIjp7IndlYnAiOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGwsInJlc2l6ZSI6eyJ3aXRob3V0RW5sYXJnZW1lbnQiOnRydWUsIndpZHRoIjozMTAsImhlaWdodCI6MTc3fX19",
+    "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvZHRaUTE1OEJuN01HYTVoY0ZnVlgvYjlmNGM2OWQtZjI0Mi00NTRlLTg1MjQtODIyMmU0NjY0MjFiLTE3LmpwZyIsImVkaXRzIjp7IndlYnAiOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGwsInJlc2l6ZSI6eyJ3aXRob3V0RW5sYXJnZW1lbnQiOnRydWUsIndpZHRoIjozMTAsImhlaWdodCI6MTc3fX19"
+   ],
+   "lat": 50.8581,
+   "lng": 4.391,
+   "adresse": "Av. Chazal 145, 1030 Schaerbeek",
+   "gare": 0.4,
+   "score": 72,
+   "tier": "A",
+   "plus": "Gare à 400 m, terrasse, garage, ascenseur",
+   "nettes": {
+    "e77a9aca-8587-467b-8b36-f92d8ba6405b": "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvZHRaUTE1OEJuN01HYTVoY0ZnVlgvYjlmNGM2OWQtZjI0Mi00NTRlLTg1MjQtODIyMmU0NjY0MjFiLTAuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
+    "81e1f68f-11fd-40a4-9d27-d0fb0d5c6842": "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvZHRaUTE1OEJuN01HYTVoY0ZnVlgvYjlmNGM2OWQtZjI0Mi00NTRlLTg1MjQtODIyMmU0NjY0MjFiLTEuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0="
+   },
+   "etage": 4,
+   "imm": {
+    "t": "moyen"
+   },
+   "lift": true,
+   "terrasse": {
+    "ok": true,
+    "t": "terrasse"
+   },
+   "jardin": {
+    "ok": false,
+    "t": "pas de jardin privatif annoncé"
+   },
+   "parking": {
+    "ok": true,
+    "t": "garage"
+   },
+   "m2": "3 210 €/m² médiane 3 506 € sur 68 appartements semblables de la commune (-8,5 %)"
   },
   {
    "id": "c19bee4e-8447-3930-a104-657b1bca2be1",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-23",
    "fiche": {
     "Précompte": "≈ RC × 1,46 par an à Evere",
@@ -4398,6 +4595,7 @@
    "score": 72,
    "tier": "A",
    "plus": "PEB A, gare à 400 m, jardin de 1000 m², terrasse de 4 m², garage",
+   "moins": "15 % au-dessus du prix médian au m² de la commune",
    "etage": 1,
    "charges": 150,
    "lift": true,
@@ -4413,13 +4611,12 @@
     "ok": true,
     "t": "garage"
    },
-   "m2": "4 054 €/m² médiane 3 520 € sur 68 appartements semblables de la commune (+15,2 %)",
-   "moins": "15 % au-dessus du prix médian au m² de la commune"
+   "m2": "4 054 €/m² médiane 3 520 € sur 69 appartements semblables de la commune (+15,2 %)"
   },
   {
    "id": "0ba2c963-65ee-300d-9bf1-bb947d445fd2",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-23",
    "fiche": {
     "Précompte": "≈ RC × 1,46 par an à Evere",
@@ -4503,12 +4700,12 @@
     "t": "en supplément, 20 000 €",
     "eur": 20000
    },
-   "m2": "3 000 €/m² médiane 3 520 € sur 68 appartements semblables de la commune (-14,8 %)"
+   "m2": "3 000 €/m² médiane 3 520 € sur 69 appartements semblables de la commune (-14,8 %)"
   },
   {
    "id": "37453843-7551-3571-bcee-ef0e4d213bdc",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-23",
    "fiche": {
     "Précompte": "≈ RC × 1,46 par an à Evere"
@@ -4584,12 +4781,12 @@
     "ok": false,
     "t": "pas de parking annoncé"
    },
-   "m2": "2 670 €/m² médiane 3 520 € sur 68 appartements semblables de la commune (-24,1 %)"
+   "m2": "2 670 €/m² médiane 3 520 € sur 69 appartements semblables de la commune (-24,1 %)"
   },
   {
    "id": "3fa8e218-b471-3399-b717-7f7ca9a0970b",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-23",
    "fiche": {
     "RC": "1008 € (non indexé, donnée Imino)",
@@ -4682,12 +4879,12 @@
     "t": "parking à demander, l'annonce n'en parle pas"
    },
    "rcx": 1008,
-   "m2": "2 306 €/m² médiane 2 612 € sur 118 appartements semblables de la commune (-11,7 %)"
+   "m2": "2 306 €/m² médiane 2 611 € sur 119 appartements semblables de la commune (-11,7 %)"
   },
   {
    "id": "5203e56d-6945-30ca-a8bf-74ce83917b0f",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-23",
    "fiche": {
     "RC": "1871 € (non indexé, donnée Imino)",
@@ -4782,16 +4979,18 @@
     "t": "garage"
    },
    "rcx": 1871,
-   "m2": "2 650 €/m² médiane 3 560 € sur 168 appartements semblables de la commune (-25,6 %)"
+   "m2": "2 650 €/m² médiane 3 585 € sur 166 appartements semblables de la commune (-26,1 %)"
   },
   {
    "id": "3880dba3-3ff4-3524-bd72-6fd1a1ec6e30",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-24",
    "fiche": {
     "RC": "914 € (non indexé, donnée Imino)",
-    "Année": "2009"
+    "Chauffage": "Gaz",
+    "Année": "2009",
+    "Vitrage": "Double vitrage"
    },
    "ville": "Denderleeuw",
    "prix": 235000,
@@ -4807,6 +5006,7 @@
    "eq": {
     "sdb": 1,
     "wc": 1,
+    "facades": 2,
     "annee": 2009,
     "cuisine": "équipée",
     "cave": true,
@@ -4845,7 +5045,7 @@
    ],
    "lat": 50.8874,
    "lng": 4.0727,
-   "adresse": "Kouterbaan 3/ 1.2, 9470 Denderleeuw",
+   "adresse": "Kouterbaan 3, 9470 Denderleeuw",
    "gare": 0.5,
    "score": 72,
    "tier": "A",
@@ -4870,12 +5070,12 @@
     "t": "place de parking"
    },
    "rcx": 914,
-   "m2": "2 670 €/m² médiane 2 677 € sur 15 appartements semblables de la commune (-0,2 %)"
+   "m2": "2 670 €/m² médiane 2 674 € sur 14 appartements semblables de la commune (-0,1 %)"
   },
   {
    "id": "de52db1c-fe41-361f-a834-6b3c4915fd2d",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-24",
    "fiche": {
     "RC": "957 € (non indexé, donnée Imino)",
@@ -4971,97 +5171,9 @@
    "rcx": 957
   },
   {
-   "id": "d5028ccb-5285-3b84-b735-bebd631584cd",
-   "type": "appart",
-   "vu": "2026-12-28",
-   "premier": "2026-12-24",
-   "fiche": {
-    "Électricité": "Conforme selon l'annonce",
-    "Année": "2004",
-    "Vitrage": "Double vitrage"
-   },
-   "ville": "Denderleeuw",
-   "prix": 282000,
-   "peb": "B",
-   "surface": 103,
-   "chambres": 2,
-   "dispo": "AVAILABLE",
-   "inond": {
-    "p": "A",
-    "g": "A"
-   },
-   "eq": {
-    "sdb": 1,
-    "wc": 1,
-    "etages": 3,
-    "facades": 2,
-    "annee": 2004,
-    "cuisine": "équipée"
-   },
-   "dits": [
-    "Rue calme",
-    "Prête à habiter"
-   ],
-   "ins": "41011",
-   "source": "wsb-group.be",
-   "enligne": "2026-11-06",
-   "pres": {
-    "BUS_STOP": 104,
-    "SUPERMARKET": 313,
-    "SCHOOL": 320,
-    "BAKERY": 372,
-    "PARK": 569,
-    "TRAIN_STATION": 841,
-    "PHARMACY": 1443,
-    "CHILDCARE": 1448,
-    "HOSPITAL": 6639
-   },
-   "photos": [
-    "https://media.imino.be/publication/thumbnail/d5028ccb-5285-3b84-b735-bebd631584cd/7971b101-814f-4475-9304-746d092b83ca.jpg",
-    "https://media.imino.be/publication/thumbnail/d5028ccb-5285-3b84-b735-bebd631584cd/d5b69ed9-ac5f-414d-9240-1f292a58ac8e.jpg",
-    "https://www.wsb-group.be/storage/wsbimmo_template_fw4_be/properties/7924866/7924866-0efda9ef8882cd5c7cd1472a4ce563b4.jpg",
-    "https://www.wsb-group.be/storage/wsbimmo_template_fw4_be/properties/7924866/7924866-b261261f603e9d451241fac33f70a59c.jpg",
-    "https://www.wsb-group.be/storage/wsbimmo_template_fw4_be/properties/7924866/7924866-fcfcfea5f17b03688782c9cd02c5074e.jpg",
-    "https://www.wsb-group.be/storage/wsbimmo_template_fw4_be/properties/7924866/7924866-670d9abf47aedbf1491d068248709be0.jpg",
-    "https://www.wsb-group.be/storage/wsbimmo_template_fw4_be/properties/7924866/7924866-055a3cfdd78e9dab64537a7ff7533650.jpg",
-    "https://www.wsb-group.be/storage/wsbimmo_template_fw4_be/properties/7924866/7924866-56a0c2eb228191320b90b8fdd6a67fb6.jpg",
-    "https://www.wsb-group.be/storage/wsbimmo_template_fw4_be/properties/7924866/7924866-0f1e171e9284569f89dfd9db8a313458.jpg",
-    "https://www.wsb-group.be/storage/wsbimmo_template_fw4_be/properties/7924866/7924866-200e85390eca79ae7b40f68b11707126.jpg",
-    "https://www.wsb-group.be/storage/wsbimmo_template_fw4_be/properties/7924866/7924866-4b55bbf196e53676e581913b4ccbf5c7.jpg",
-    "https://www.wsb-group.be/storage/wsbimmo_template_fw4_be/properties/7924866/7924866-e475e4851e0a17b979f4ca04e82e705a.jpg",
-    "https://www.wsb-group.be/storage/wsbimmo_template_fw4_be/properties/7924866/7924866-acbcd26adddee7d9cea281b06b2caf88.jpg"
-   ],
-   "lat": 50.8859,
-   "lng": 4.0788,
-   "adresse": "Guido Gezellestraat 58A, 9470 Denderleeuw",
-   "gare": 0.8,
-   "score": 72,
-   "tier": "A",
-   "plus": "PEB B, gare à 850 m, terrasse, garage, ascenseur, petit immeuble",
-   "etage": 2,
-   "imm": {
-    "t": "petit",
-    "e": 3
-   },
-   "lift": true,
-   "terrasse": {
-    "ok": true,
-    "t": "terrasse"
-   },
-   "jardin": {
-    "ok": false,
-    "t": "pas de jardin privatif annoncé"
-   },
-   "parking": {
-    "ok": true,
-    "t": "garage"
-   },
-   "m2": "2 738 €/m² médiane 2 677 € sur 15 appartements semblables de la commune (+2,3 %)"
-  },
-  {
    "id": "fa1d8116-2556-34de-98b6-82f17d67ec71",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-24",
    "fiche": {
     "Précompte": "≈ RC × 0,98 par an à Grimbergen",
@@ -5127,7 +5239,7 @@
    "gare": 2.7,
    "score": 72,
    "tier": "A",
-   "plus": "32 % sous le prix médian au m² de la commune, PEB B, ascenseur",
+   "plus": "31 % sous le prix médian au m² de la commune, PEB B, ascenseur",
    "moins": "Parking en supplément (prix à demander)",
    "nettes": {
     "e0933c9b-7013-4721-9923-8cf43326143d": "https://images.century21.be/eyJrZXkiOiJwcm9wZXJ0eS1hc3NldHMvU0FkVkVhSUJ2RU9US04wRF82TzcvNTUyYWI0MmMtOTIzOC00N2E4LTg3MGUtY2RiNjZjOWQ1OWQ1LTAuanBnIiwiZWRpdHMiOnsid2VicCI6eyJxdWFsaXR5Ijo3NX0sInJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjMxMCwiaGVpZ2h0IjoxNzd9fX0=",
@@ -5147,12 +5259,12 @@
     "ok": false,
     "t": "en supplément, prix à demander"
    },
-   "m2": "2 123 €/m² médiane 3 118 € sur 47 appartements semblables de la commune (-31,9 %)"
+   "m2": "2 123 €/m² médiane 3 094 € sur 47 appartements semblables de la commune (-31,4 %)"
   },
   {
    "id": "24ab3ef9-f294-38b2-9832-4e7603152bfa",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-25",
    "fiche": {
     "Précompte": "≈ RC × 1,09 par an à Aalst",
@@ -5232,12 +5344,12 @@
     "ok": false,
     "t": "parking à demander, l'annonce n'en parle pas"
    },
-   "m2": "2 173 €/m² médiane 2 612 € sur 118 appartements semblables de la commune (-16,8 %)"
+   "m2": "2 173 €/m² médiane 2 611 € sur 119 appartements semblables de la commune (-16,8 %)"
   },
   {
    "id": "38620f8b-72b3-3201-ac61-8a72a62bff5e",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-27",
    "fiche": {
     "Précompte": "≈ RC × 1,42 par an à Anderlecht",
@@ -5317,12 +5429,12 @@
     "ok": false,
     "t": "en supplément, prix à demander"
    },
-   "m2": "3 069 €/m² médiane 3 245 € sur 136 appartements semblables de la commune (-5,4 %)"
+   "m2": "3 069 €/m² médiane 3 244 € sur 139 appartements semblables de la commune (-5,4 %)"
   },
   {
    "id": "a447bdee-b433-30c5-890d-0db90fc3925a",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-27",
    "fiche": {
     "Précompte": "≈ RC × 1,46 par an à Forest",
@@ -5404,7 +5516,7 @@
   {
    "id": "365da53d-7654-330c-b1ca-db5b86513edc",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-23",
    "fiche": {
     "Précompte": "≈ RC × 1,09 par an à Aalst",
@@ -5495,86 +5607,64 @@
     "t": "en supplément, 20 000 €",
     "eur": 20000
    },
-   "m2": "2 016 €/m² médiane 2 612 € sur 118 appartements semblables de la commune (-22,8 %)"
+   "m2": "2 016 €/m² médiane 2 611 € sur 119 appartements semblables de la commune (-22,8 %)"
   },
   {
-   "id": "b38131e6-11c6-3607-a577-93a9f89bc377",
+   "id": "1b9b401c-0f14-34cb-9e48-447d785ce4f8",
    "type": "appart",
-   "vu": "2026-12-28",
-   "premier": "2026-12-26",
+   "vu": "2026-12-29",
+   "premier": "2026-12-24",
    "fiche": {
-    "RC": "1541 € (non indexé, donnée Imino)",
-    "Précompte": "~2 206 €/an (RC 1 541 € × 1,43 à Molenbeek-Saint-Jean, avant réductions)",
-    "Chauffage": "Gaz",
-    "Année": "1993",
-    "Vitrage": "Double vitrage"
+    "Précompte": "≈ RC × 1,31 par an à Bruxelles"
    },
-   "ville": "Molenbeek-Saint-Jean",
-   "prix": 239000,
+   "ville": "Bruxelles",
+   "prix": 335000,
    "peb": "C",
-   "surface": 105,
+   "surface": 100,
    "chambres": 2,
    "dispo": "AVAILABLE",
-   "kwh": 111,
+   "kwh": 107,
    "eq": {
     "sdb": 1,
-    "wc": 1,
-    "etages": 2,
-    "facades": 2,
-    "annee": 1993,
-    "cuisine": "très équipée",
-    "cave": true
+    "cuisine": "très équipée"
    },
-   "ins": "21012",
-   "source": "weinvest.be",
-   "enligne": "2026-10-17",
+   "ins": "21004",
+   "source": "immo-anderlecht.be",
+   "enligne": "2026-12-11",
    "pres": {
-    "BUS_STOP": 51,
-    "PARK": 133,
-    "PHARMACY": 147,
-    "SCHOOL": 291,
-    "TRAM_STOP": 405,
-    "SUPERMARKET": 485,
-    "BAKERY": 518,
-    "METRO_STATION": 716,
-    "HOSPITAL": 752,
-    "TRAIN_STATION": 756,
-    "CHILDCARE": 987
+    "BUS_STOP": 49,
+    "PARK": 86,
+    "SCHOOL": 122,
+    "SUPERMARKET": 147,
+    "TRAM_STOP": 321,
+    "PHARMACY": 500,
+    "CHILDCARE": 544,
+    "BAKERY": 591,
+    "METRO_STATION": 622,
+    "TRAIN_STATION": 673,
+    "HOSPITAL": 1349
    },
    "photos": [
-    "https://media.imino.be/publication/thumbnail/b38131e6-11c6-3607-a577-93a9f89bc377/75110c4f-d67c-4e04-a0e7-624b7a5ca12e.jpg",
-    "https://media.imino.be/publication/thumbnail/b38131e6-11c6-3607-a577-93a9f89bc377/9bbd6b48-657b-4ffc-9d96-115af0ffeb89.jpg",
-    "https://asgard-odin.s3.eu-west-3.amazonaws.com/production/public/picture/7c4419b9-32ef-4675-afdd-3354eb2d1ead.jpg",
-    "https://asgard-odin.s3.eu-west-3.amazonaws.com/production/public/picture/2ee26022-1613-4744-a759-5f13abb79344.jpg",
-    "https://asgard-odin.s3.eu-west-3.amazonaws.com/production/public/picture/57c7af7d-9e0e-4cff-82ec-bd067734936c.jpg",
-    "https://asgard-odin.s3.eu-west-3.amazonaws.com/production/public/picture/846b8725-32d5-4b24-adf7-425459a9fc65.jpg",
-    "https://asgard-odin.s3.eu-west-3.amazonaws.com/production/public/picture/1fed7fb7-e7ac-45a6-b5c7-2c9f1d47a10d.jpg",
-    "https://asgard-odin.s3.eu-west-3.amazonaws.com/production/public/picture/b3af75e3-ef04-488a-9587-7484466a4e43.jpg",
-    "https://asgard-odin.s3.eu-west-3.amazonaws.com/production/public/picture/9a1757d0-a4ce-46c5-854e-2461ec11602f.jpg",
-    "https://asgard-odin.s3.eu-west-3.amazonaws.com/production/public/picture/1ee6e58d-9a1d-4465-a92f-a2e03e48d28f.jpg",
-    "https://asgard-odin.s3.eu-west-3.amazonaws.com/production/public/picture/7b36c5a6-72e6-4fe0-abf9-fccc9bf664a4.jpg",
-    "https://asgard-odin.s3.eu-west-3.amazonaws.com/production/public/picture/63ed8c33-a46d-4a47-8cb1-70a63ea332d1.jpg",
-    "https://asgard-odin.s3.eu-west-3.amazonaws.com/production/public/picture/b1c30cce-0cdb-4d78-a054-61b714902307.jpg",
-    "https://asgard-odin.s3.eu-west-3.amazonaws.com/production/public/picture/6e247c0c-ad21-404b-9b50-f59b9a7ed38a.jpg",
-    "https://asgard-odin.s3.eu-west-3.amazonaws.com/production/public/picture/96e2ecdd-27c3-481e-9131-5dbb38deadaa.jpg",
-    "https://asgard-odin.s3.eu-west-3.amazonaws.com/production/public/picture/66cb2229-8e1b-47ed-a5ee-b21b8d08ced3.jpg",
-    "https://asgard-odin.s3.eu-west-3.amazonaws.com/production/public/picture/03a04eb7-62fd-471d-9487-dec57a911c61.jpg",
-    "https://asgard-odin.s3.eu-west-3.amazonaws.com/production/public/picture/5aef1a7b-9d75-48bf-8f85-728b5c6da2ee.jpg",
-    "https://asgard-odin.s3.eu-west-3.amazonaws.com/production/public/picture/3cea2219-2455-4e71-905a-0e942668a5a5.jpg",
-    "https://asgard-odin.s3.eu-west-3.amazonaws.com/production/public/picture/7682ae1a-54cd-45c9-a7ea-ad81ef200058.jpg",
-    "https://asgard-odin.s3.eu-west-3.amazonaws.com/production/public/picture/abb5d1a0-c866-42f8-86d8-7a9950103088.jpg",
-    "https://asgard-odin.s3.eu-west-3.amazonaws.com/production/public/picture/28d39a6a-07b9-4197-b82b-e53e0f957be7.jpg",
-    "https://asgard-odin.s3.eu-west-3.amazonaws.com/production/public/picture/488953bd-76fb-4855-a480-d3d592982921.jpg"
+    "https://media.imino.be/publication/thumbnail/1b9b401c-0f14-34cb-9e48-447d785ce4f8/c3ad6cdb-5bcd-4ba6-9760-3ce6fc61b83e.jpg",
+    "https://media.imino.be/publication/thumbnail/1b9b401c-0f14-34cb-9e48-447d785ce4f8/d49fe3e6-31cc-4b4e-9e18-cbfed6a00afa.jpg",
+    "https://r2.storagewhise.eu/storage10504/Pictures/5939333/640/5a649e1f7af44df0bd5f4b5f1d5de30e.jpg",
+    "https://r2.storagewhise.eu/storage10504/Pictures/5939333/640/d9c2ef3389754762a79ee5f9980ee692.jpg",
+    "https://r2.storagewhise.eu/storage10504/Pictures/5939333/640/d6cf5230191a4d08998e24b73df5461b.jpg",
+    "https://r2.storagewhise.eu/storage10504/Pictures/5939333/640/51cf12e6317e429badc13fd228bb16e5.jpg",
+    "https://r2.storagewhise.eu/storage10504/Pictures/5939333/640/f9675dbc739e4f2c8f3886ae49329c63.jpg",
+    "https://r2.storagewhise.eu/storage10504/Pictures/5939333/640/da937f36f2a443fd9aaea1d32b6a564b.jpg",
+    "https://r2.storagewhise.eu/storage10504/Pictures/5939333/640/9861bb028d46484d9f829824275f92ff.jpg",
+    "https://r2.storagewhise.eu/storage10504/Pictures/5939333/640/f75fa4a7a6bf42c9ba29b461371ee8b9.jpg",
+    "https://r2.storagewhise.eu/storage10504/Pictures/5939333/640/ba66198b29c3410d82112d91d4416fa9.jpg",
+    "https://r2.storagewhise.eu/storage10504/Pictures/5939333/640/7730692489ea4098b925018a1b49e015.jpg"
    ],
-   "lat": 50.8509,
-   "lng": 4.3112,
-   "adresse": "Rue de Dilbeek 102, 1080 Molenbeek-Saint-Jean",
-   "gare": 0.8,
+   "lat": 50.8659,
+   "lng": 4.3584,
+   "adresse": "Chaussée d'Anvers 311, 1000 Bruxelles",
+   "gare": 0.7,
    "score": 72,
    "tier": "A",
-   "plus": "19 % sous le prix médian au m² de la commune, gare à 750 m, terrasse",
-   "moins": "Parking en supplément (30 000 €), RC élevé (1541 €)",
-   "etage": 1,
+   "plus": "Gare à 650 m, terrasse, place de parking",
    "lift": true,
    "terrasse": {
     "ok": true,
@@ -5585,17 +5675,106 @@
     "t": "pas de jardin privatif annoncé"
    },
    "parking": {
-    "ok": false,
-    "t": "en supplément, 30 000 €",
-    "eur": 30000
+    "ok": true,
+    "t": "place de parking"
    },
-   "rcx": 1541,
-   "m2": "2 276 €/m² médiane 2 812 € sur 137 appartements semblables de la commune (-19,1 %)"
+   "m2": "3 350 €/m² médiane 3 585 € sur 166 appartements semblables de la commune (-6,6 %)"
+  },
+  {
+   "id": "3f1234f8-9c6e-3a1f-b529-84478f410946",
+   "type": "appart",
+   "vu": "2026-12-29",
+   "premier": "2026-12-29",
+   "fiche": {
+    "Chauffage": "Gaz",
+    "Électricité": "Conforme selon l'annonce",
+    "Année": "2004",
+    "Vitrage": "Double vitrage"
+   },
+   "ville": "Denderleeuw",
+   "prix": 282000,
+   "peb": "B",
+   "surface": 103,
+   "chambres": 2,
+   "dispo": "AVAILABLE",
+   "inond": {
+    "p": "A",
+    "g": "A"
+   },
+   "kwh": 112,
+   "eq": {
+    "sdb": 1,
+    "wc": 1,
+    "etages": 3,
+    "facades": 2,
+    "annee": 2004,
+    "terrasse": 7,
+    "cuisine": "équipée"
+   },
+   "dits": [
+    "Rue calme",
+    "Prête à habiter"
+   ],
+   "ins": "41011",
+   "source": "wsb-immo.be",
+   "enligne": "2026-11-06",
+   "pres": {
+    "BUS_STOP": 104,
+    "SUPERMARKET": 313,
+    "SCHOOL": 320,
+    "BAKERY": 372,
+    "PARK": 569,
+    "TRAIN_STATION": 841,
+    "PHARMACY": 1443,
+    "CHILDCARE": 1448,
+    "HOSPITAL": 6639
+   },
+   "photos": [
+    "https://media.imino.be/publication/thumbnail/3f1234f8-9c6e-3a1f-b529-84478f410946/11338869-b9ca-4528-85f4-de3fb0e4dbe9.jpg",
+    "https://media.imino.be/publication/thumbnail/3f1234f8-9c6e-3a1f-b529-84478f410946/a535bb4b-2ff2-4455-ba83-46bf4b7e1efa.jpg",
+    "https://www.wsb-immo.be/storage/wsbimmo_template_fw4_be/properties/7924866/7924866-0efda9ef8882cd5c7cd1472a4ce563b4.jpg",
+    "https://www.wsb-immo.be/storage/wsbimmo_template_fw4_be/properties/7924866/7924866-b261261f603e9d451241fac33f70a59c.jpg",
+    "https://www.wsb-immo.be/storage/wsbimmo_template_fw4_be/properties/7924866/7924866-fcfcfea5f17b03688782c9cd02c5074e.jpg",
+    "https://www.wsb-immo.be/storage/wsbimmo_template_fw4_be/properties/7924866/7924866-670d9abf47aedbf1491d068248709be0.jpg",
+    "https://www.wsb-immo.be/storage/wsbimmo_template_fw4_be/properties/7924866/7924866-055a3cfdd78e9dab64537a7ff7533650.jpg",
+    "https://www.wsb-immo.be/storage/wsbimmo_template_fw4_be/properties/7924866/7924866-56a0c2eb228191320b90b8fdd6a67fb6.jpg",
+    "https://www.wsb-immo.be/storage/wsbimmo_template_fw4_be/properties/7924866/7924866-0f1e171e9284569f89dfd9db8a313458.jpg",
+    "https://www.wsb-immo.be/storage/wsbimmo_template_fw4_be/properties/7924866/7924866-200e85390eca79ae7b40f68b11707126.jpg",
+    "https://www.wsb-immo.be/storage/wsbimmo_template_fw4_be/properties/7924866/7924866-4b55bbf196e53676e581913b4ccbf5c7.jpg",
+    "https://www.wsb-immo.be/storage/wsbimmo_template_fw4_be/properties/7924866/7924866-e475e4851e0a17b979f4ca04e82e705a.jpg",
+    "https://www.wsb-immo.be/storage/wsbimmo_template_fw4_be/properties/7924866/7924866-acbcd26adddee7d9cea281b06b2caf88.jpg"
+   ],
+   "lat": 50.8859,
+   "lng": 4.0788,
+   "adresse": "Guido Gezellestraat 58A, 9470 Denderleeuw",
+   "etage": 2,
+   "imm": {
+    "t": "petit",
+    "e": 3
+   },
+   "lift": true,
+   "terrasse": {
+    "ok": true,
+    "t": "terrasse de 7 m²"
+   },
+   "jardin": {
+    "ok": false,
+    "t": "pas de jardin privatif annoncé"
+   },
+   "parking": {
+    "ok": true,
+    "t": "garage"
+   },
+   "gare": 0.8,
+   "m2": "2 738 €/m² médiane 2 674 € sur 14 appartements semblables de la commune (+2,4 %)",
+   "score": 72,
+   "tier": "A",
+   "plus": "PEB B, gare à 850 m, terrasse de 7 m², garage, ascenseur, petit immeuble"
   },
   {
    "id": "4d1052e5-49f3-37df-9128-1c18227cfba2",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-23",
    "fiche": {
     "RC": "2045 € (non indexé, donnée Imino)",
@@ -5676,83 +5855,12 @@
     "t": "garage"
    },
    "rcx": 2045,
-   "m2": "3 632 €/m² médiane 4 322 € sur 105 appartements semblables de la commune (-16,0 %)"
-  },
-  {
-   "id": "1b9b401c-0f14-34cb-9e48-447d785ce4f8",
-   "type": "appart",
-   "vu": "2026-12-28",
-   "premier": "2026-12-24",
-   "fiche": {
-    "Précompte": "≈ RC × 1,31 par an à Bruxelles"
-   },
-   "ville": "Bruxelles",
-   "prix": 335000,
-   "peb": "C",
-   "surface": 100,
-   "chambres": 2,
-   "dispo": "AVAILABLE",
-   "kwh": 107,
-   "eq": {
-    "sdb": 1,
-    "cuisine": "très équipée"
-   },
-   "ins": "21004",
-   "source": "immo-anderlecht.be",
-   "enligne": "2026-12-11",
-   "pres": {
-    "BUS_STOP": 49,
-    "PARK": 86,
-    "SCHOOL": 122,
-    "SUPERMARKET": 147,
-    "TRAM_STOP": 321,
-    "PHARMACY": 500,
-    "CHILDCARE": 544,
-    "BAKERY": 591,
-    "METRO_STATION": 622,
-    "TRAIN_STATION": 673,
-    "HOSPITAL": 1349
-   },
-   "photos": [
-    "https://media.imino.be/publication/thumbnail/1b9b401c-0f14-34cb-9e48-447d785ce4f8/c3ad6cdb-5bcd-4ba6-9760-3ce6fc61b83e.jpg",
-    "https://media.imino.be/publication/thumbnail/1b9b401c-0f14-34cb-9e48-447d785ce4f8/d49fe3e6-31cc-4b4e-9e18-cbfed6a00afa.jpg",
-    "https://r2.storagewhise.eu/storage10504/Pictures/5939333/640/5a649e1f7af44df0bd5f4b5f1d5de30e.jpg",
-    "https://r2.storagewhise.eu/storage10504/Pictures/5939333/640/d9c2ef3389754762a79ee5f9980ee692.jpg",
-    "https://r2.storagewhise.eu/storage10504/Pictures/5939333/640/d6cf5230191a4d08998e24b73df5461b.jpg",
-    "https://r2.storagewhise.eu/storage10504/Pictures/5939333/640/51cf12e6317e429badc13fd228bb16e5.jpg",
-    "https://r2.storagewhise.eu/storage10504/Pictures/5939333/640/f9675dbc739e4f2c8f3886ae49329c63.jpg",
-    "https://r2.storagewhise.eu/storage10504/Pictures/5939333/640/da937f36f2a443fd9aaea1d32b6a564b.jpg",
-    "https://r2.storagewhise.eu/storage10504/Pictures/5939333/640/9861bb028d46484d9f829824275f92ff.jpg",
-    "https://r2.storagewhise.eu/storage10504/Pictures/5939333/640/f75fa4a7a6bf42c9ba29b461371ee8b9.jpg",
-    "https://r2.storagewhise.eu/storage10504/Pictures/5939333/640/ba66198b29c3410d82112d91d4416fa9.jpg",
-    "https://r2.storagewhise.eu/storage10504/Pictures/5939333/640/7730692489ea4098b925018a1b49e015.jpg"
-   ],
-   "lat": 50.8659,
-   "lng": 4.3584,
-   "adresse": "Chaussée d'Anvers 311, 1000 Bruxelles",
-   "gare": 0.7,
-   "score": 71,
-   "tier": "A",
-   "plus": "Gare à 650 m, terrasse, place de parking",
-   "lift": true,
-   "terrasse": {
-    "ok": true,
-    "t": "terrasse"
-   },
-   "jardin": {
-    "ok": false,
-    "t": "pas de jardin privatif annoncé"
-   },
-   "parking": {
-    "ok": true,
-    "t": "place de parking"
-   },
-   "m2": "3 350 €/m² médiane 3 560 € sur 168 appartements semblables de la commune (-5,9 %)"
+   "m2": "3 632 €/m² médiane 4 322 € sur 104 appartements semblables de la commune (-16,0 %)"
   },
   {
    "id": "357d0ae0-3692-374d-8b51-a2b2b6235633",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-23",
    "fiche": {
     "Précompte": "≈ RC × 1,43 par an à Molenbeek-Saint-Jean",
@@ -5841,12 +5949,12 @@
     "ok": true,
     "t": "garage"
    },
-   "m2": "1 923 €/m² médiane 2 812 € sur 137 appartements semblables de la commune (-31,6 %)"
+   "m2": "1 923 €/m² médiane 2 832 € sur 134 appartements semblables de la commune (-32,1 %)"
   },
   {
    "id": "330839a8-088b-3c44-b8a0-91d493c6f944",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-23",
    "fiche": {
     "Précompte": "≈ RC × 1,09 par an à Aalst",
@@ -5928,12 +6036,12 @@
     "ok": false,
     "t": "pas de parking annoncé"
    },
-   "m2": "1 879 €/m² médiane 2 612 € sur 118 appartements semblables de la commune (-28,1 %)"
+   "m2": "1 879 €/m² médiane 2 611 € sur 119 appartements semblables de la commune (-28,1 %)"
   },
   {
    "id": "b0979eba-0a79-3008-964f-e9bda743f6b2",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-26",
    "fiche": {},
    "ville": "Lede",
@@ -6007,7 +6115,7 @@
   {
    "id": "19eb2817-baa8-3f15-983b-d914e407926f",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-24",
    "fiche": {
     "RC": "1220 € (non indexé, donnée Imino)",
@@ -6071,7 +6179,7 @@
    "gare": 0.3,
    "score": 71,
    "tier": "A",
-   "plus": "28 % sous le prix médian au m² de la commune, PEB B, gare à 300 m, ascenseur",
+   "plus": "29 % sous le prix médian au m² de la commune, PEB B, gare à 300 m, ascenseur",
    "moins": "Ni terrasse ni balcon annoncé, pas de parking annoncé",
    "etage": 2,
    "lift": true,
@@ -6088,12 +6196,12 @@
     "t": "pas de parking annoncé"
    },
    "rcx": 1220,
-   "m2": "2 546 €/m² médiane 3 560 € sur 168 appartements semblables de la commune (-28,5 %)"
+   "m2": "2 546 €/m² médiane 3 585 € sur 166 appartements semblables de la commune (-29,0 %)"
   },
   {
    "id": "4e8bdbfa-2de7-3c17-a7cc-af092678a7c3",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-24",
    "fiche": {
     "Précompte": "≈ RC × 1,46 par an à Forest"
@@ -6179,9 +6287,116 @@
    "m2": "4 059 €/m² médiane 3 943 € sur 51 appartements semblables de la commune (+2,9 %)"
   },
   {
+   "tier": "A",
+   "score": 70,
+   "vu": "2026-12-29",
+   "fiche": {
+    "Chauffage": "Chauffage central au gaz (« Gas cv »)",
+    "Électricité": "Non conforme (date non publiée)",
+    "RC": "814 € (non indexé)",
+    "Précompte": "~886 €/an (RC 814 € × coeff 2,3 × 3,97 % × centimes Aalst 944 + prov. 148,47)",
+    "Vitrage": "Double vitrage",
+    "Toiture": "Toit à deux versants, « vernieuwd dak » (date non publiée)",
+    "Inondation": "P-score D / G-score D (fiche agence)",
+    "Urbanisme": "Woongebied, permis de bâtir oui, pas de droit de préemption, attestation amiante en cours",
+    "Disponibilité": "Louée (« Mits inachtneming huurders »)"
+   },
+   "id": "99866626-1e1e-3780-a17d-408f944e6407",
+   "agence": "https://www.immoteam.be/nl/huis-te-koop-in-aalst/7982115",
+   "ville": "Aalst",
+   "adresse": "Welvaartstraat 155, 9300 Aalst",
+   "prix": 309000,
+   "total": 315180,
+   "m2": "1 873 €/m², médiane 1 962 € sur 153 biens de la commune (-4,6 %)",
+   "plus": "Maison de 165 m² instapklaar avec garage, toit rénové et panneaux solaires, à 1 km de la gare, sous la médiane d'Aalst",
+   "moins": "Électricité non conforme, scores inondation P D / G D et bien loué : vérifier la fin du bail avant tout",
+   "peb": "C",
+   "surface": 165,
+   "chambres": 3,
+   "gare": 1.0,
+   "gareNom": "Aalst",
+   "terrain": "214 m²",
+   "jardin": {
+    "ok": true,
+    "t": "terrasse et jardin de ville à l'arrière"
+   },
+   "parking": {
+    "ok": true,
+    "t": "garage (1 place intérieure)"
+   },
+   "premier": "2026-12-29",
+   "dispo": "AVAILABLE",
+   "inond": {
+    "p": "D",
+    "g": "D"
+   },
+   "eq": {
+    "sdb": 2,
+    "facades": 2,
+    "cuisine": "équipée",
+    "cave": true,
+    "solaire": true,
+    "permis": true
+   },
+   "dits": [
+    "Toit rénové",
+    "Panneaux solaires",
+    "Buanderie",
+    "Bureau",
+    "Prête à habiter"
+   ],
+   "ins": "41002",
+   "source": "immoteam.be",
+   "enligne": "2026-12-28",
+   "pres": {
+    "SCHOOL": 142,
+    "BUS_STOP": 204,
+    "PHARMACY": 269,
+    "PARK": 283,
+    "BAKERY": 464,
+    "TRAIN_STATION": 536,
+    "SUPERMARKET": 629,
+    "CHILDCARE": 968,
+    "HOSPITAL": 1060
+   },
+   "photos": [
+    "https://media.imino.be/publication/thumbnail/99866626-1e1e-3780-a17d-408f944e6407/30dc12b9-1624-405f-85e9-40af4822d9ea.jpg",
+    "https://media.imino.be/publication/thumbnail/99866626-1e1e-3780-a17d-408f944e6407/c078249e-6784-4fe7-9544-22cdbe4fe218.jpg",
+    "https://www.immoteam.be/storage/immoteam_template_fw4_be/properties/7982115/7982115-19e0403f850e3ab3623d0025983bca73.jpg",
+    "https://www.immoteam.be/storage/immoteam_template_fw4_be/properties/7982115/7982115-9ff7b37c54d94916278674685978f996.jpg",
+    "https://www.immoteam.be/storage/immoteam_template_fw4_be/properties/7982115/7982115-2379bd3166e05f14c42334dda1016b86.jpg",
+    "https://www.immoteam.be/storage/immoteam_template_fw4_be/properties/7982115/7982115-aed41548be20ad05037303b51d3a5f17.jpg",
+    "https://www.immoteam.be/storage/immoteam_template_fw4_be/properties/7982115/7982115-da3b4b08e73fbe442f722e28e8c2efd9.jpg",
+    "https://www.immoteam.be/storage/immoteam_template_fw4_be/properties/7982115/7982115-6bbdcbb259690ac7579767e9f3dcce3c.jpg",
+    "https://www.immoteam.be/storage/immoteam_template_fw4_be/properties/7982115/7982115-5da23322c301dff1f550baf7d3867ea0.jpg",
+    "https://www.immoteam.be/storage/immoteam_template_fw4_be/properties/7982115/7982115-6fd9bfc6bc15b191e996be30f422a76b.jpg",
+    "https://www.immoteam.be/storage/immoteam_template_fw4_be/properties/7982115/7982115-f07b5905c7e914aefbd82f53e9cb37d7.jpg",
+    "https://www.immoteam.be/storage/immoteam_template_fw4_be/properties/7982115/7982115-7209b80cf12729199093f48609f2d59d.jpg",
+    "https://www.immoteam.be/storage/immoteam_template_fw4_be/properties/7982115/7982115-4d127cc60cbd58e6f01fc0e86f7f0861.jpg",
+    "https://www.immoteam.be/storage/immoteam_template_fw4_be/properties/7982115/7982115-50126383332b73237a44b68423d62069.jpg",
+    "https://www.immoteam.be/storage/immoteam_template_fw4_be/properties/7982115/7982115-79ff48bce356b5cd9ea46bc5020c8bfe.jpg",
+    "https://www.immoteam.be/storage/immoteam_template_fw4_be/properties/7982115/7982115-3b758fa9d73937186184a1dc7d92bfde.jpg",
+    "https://www.immoteam.be/storage/immoteam_template_fw4_be/properties/7982115/7982115-1b2bf8bfa606920aa64b6e6dede2180a.jpg",
+    "https://www.immoteam.be/storage/immoteam_template_fw4_be/properties/7982115/7982115-3081bbc5ba93e3ea85453af2047367b6.jpg",
+    "https://www.immoteam.be/storage/immoteam_template_fw4_be/properties/7982115/7982115-b0aef58f69d1d20822cd4a0439733317.jpg",
+    "https://www.immoteam.be/storage/immoteam_template_fw4_be/properties/7982115/7982115-2634770af6e32287b3d568cd0e22a827.jpg",
+    "https://www.immoteam.be/storage/immoteam_template_fw4_be/properties/7982115/7982115-a9d85a8827d1bf286623ad136b506d59.jpg",
+    "https://www.immoteam.be/storage/immoteam_template_fw4_be/properties/7982115/7982115-f5873939dac76b327d74e657de7237e5.jpg",
+    "https://www.immoteam.be/storage/immoteam_template_fw4_be/properties/7982115/7982115-0768fb2f65d482d6d899310ac1780ce6.jpg",
+    "https://www.immoteam.be/storage/immoteam_template_fw4_be/properties/7982115/7982115-eb51ae21482941af1d1d52d7b4fe8b7c.jpg"
+   ],
+   "lat": 50.9434,
+   "lng": 4.0251,
+   "photosVues": "2026-12-29",
+   "nettes": {
+    "30dc12b9-1624-405f-85e9-40af4822d9ea": "https://www.immoteam.be/storage/immoteam_template_fw4_be/properties/7982115/7982115-0d15e3011ffe5e79b7249d2a6003bf19.jpg",
+    "c078249e-6784-4fe7-9544-22cdbe4fe218": "https://www.immoteam.be/storage/immoteam_template_fw4_be/properties/7982115/7982115-559eedf8d141e501cb8ca5540e2a5d1c.jpg"
+   }
+  },
+  {
    "id": "219df897-f1b7-3b2f-b488-163f24bd39c2",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-24",
    "fiche": {
     "Précompte": "≈ RC × 1,31 par an à Bruxelles",
@@ -6259,12 +6474,12 @@
     "ok": false,
     "t": "pas de parking annoncé"
    },
-   "m2": "2 036 €/m² médiane 3 560 € sur 168 appartements semblables de la commune (-42,8 %)"
+   "m2": "2 036 €/m² médiane 3 585 € sur 166 appartements semblables de la commune (-43,2 %)"
   },
   {
    "id": "b5ea5480-b452-3095-b942-e74765b99107",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-23",
    "fiche": {
     "Précompte": "≈ RC × 1,42 par an à Anderlecht",
@@ -6348,12 +6563,12 @@
     "ok": true,
     "t": "garage"
    },
-   "m2": "2 350 €/m² médiane 3 245 € sur 136 appartements semblables de la commune (-27,6 %)"
+   "m2": "2 350 €/m² médiane 3 244 € sur 139 appartements semblables de la commune (-27,6 %)"
   },
   {
    "id": "0bc8b915-5659-37b0-8568-b94957069c33",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-23",
    "fiche": {
     "RC": "1420 € (non indexé, donnée Imino)",
@@ -6437,12 +6652,12 @@
     "eur": 30000
    },
    "rcx": 1420,
-   "m2": "2 857 €/m² médiane 3 520 € sur 68 appartements semblables de la commune (-18,8 %)"
+   "m2": "2 857 €/m² médiane 3 520 € sur 69 appartements semblables de la commune (-18,8 %)"
   },
   {
    "id": "c32b5c8f-cd6f-3911-9ba7-19fa99d77e66",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-24",
    "fiche": {
     "Précompte": "≈ RC × 1,46 par an à Evere",
@@ -6531,12 +6746,12 @@
     "ok": false,
     "t": "pas de parking annoncé"
    },
-   "m2": "2 908 €/m² médiane 3 520 € sur 68 appartements semblables de la commune (-17,4 %)"
+   "m2": "2 908 €/m² médiane 3 520 € sur 69 appartements semblables de la commune (-17,4 %)"
   },
   {
    "id": "d766d125-acbe-3ca1-bf05-2484d0d70ddb",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-23",
    "fiche": {
     "RC": "1113 € (non indexé, donnée Imino)",
@@ -6602,7 +6817,7 @@
    "gare": 2.5,
    "score": 69,
    "tier": "B",
-   "plus": "37 % sous le prix médian au m² de la commune, PEB B, terrasse de 5 m², ascenseur",
+   "plus": "38 % sous le prix médian au m² de la commune, PEB B, terrasse de 5 m², ascenseur",
    "moins": "Parking en supplément (20 000 €), grand immeuble de 18 étages, charges de 239 € par mois",
    "etage": 18,
    "charges": 239,
@@ -6625,12 +6840,12 @@
     "eur": 20000
    },
    "rcx": 1113,
-   "m2": "2 229 €/m² médiane 3 560 € sur 168 appartements semblables de la commune (-37,4 %)"
+   "m2": "2 229 €/m² médiane 3 585 € sur 166 appartements semblables de la commune (-37,8 %)"
   },
   {
    "id": "bf2d888b-b192-3f4a-a4b5-1335c1a83770",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-24",
    "fiche": {
     "RC": "1342 € (non indexé, donnée Imino)",
@@ -6712,12 +6927,186 @@
     "t": "parking à demander, l'annonce n'en parle pas"
    },
    "rcx": 1342,
-   "m2": "2 573 €/m² médiane 2 812 € sur 137 appartements semblables de la commune (-8,5 %)"
+   "m2": "2 573 €/m² médiane 2 832 € sur 134 appartements semblables de la commune (-9,2 %)"
+  },
+  {
+   "id": "3fae5250-3d8e-3095-98cc-8cb051757c2f",
+   "type": "appart",
+   "vu": "2026-12-29",
+   "premier": "2026-12-23",
+   "fiche": {
+    "Précompte": "≈ RC × 1,43 par an à Molenbeek-Saint-Jean",
+    "Chauffage": "Gaz",
+    "Électricité": "Non conforme selon l'annonce",
+    "Année": "1962",
+    "Vitrage": "Double vitrage"
+   },
+   "ville": "Molenbeek-Saint-Jean",
+   "prix": 207000,
+   "peb": "D",
+   "surface": 98,
+   "chambres": 2,
+   "dispo": "AVAILABLE",
+   "eq": {
+    "sdb": 1,
+    "wc": 1,
+    "etages": 25,
+    "annee": 1962,
+    "terrasse": 12,
+    "cave": true
+   },
+   "ins": "21012",
+   "source": "perception-immobiliere.be",
+   "enligne": "2026-09-17",
+   "pres": {
+    "BUS_STOP": 67,
+    "PHARMACY": 119,
+    "SCHOOL": 191,
+    "BAKERY": 324,
+    "PARK": 346,
+    "SUPERMARKET": 472,
+    "TRAM_STOP": 528,
+    "CHILDCARE": 910,
+    "METRO_STATION": 1132,
+    "TRAIN_STATION": 1162,
+    "HOSPITAL": 1282
+   },
+   "photos": [
+    "https://media.imino.be/publication/thumbnail/3fae5250-3d8e-3095-98cc-8cb051757c2f/ae3b64aa-0d9d-4558-b17d-9e1923bec0ec.jpg",
+    "https://media.imino.be/publication/thumbnail/3fae5250-3d8e-3095-98cc-8cb051757c2f/35272585-461b-4c42-99d6-c37fb1b0e897.jpg",
+    "https://r2.storagewhise.eu/perceptionimmobiliere/Pictures/7866245/640/0f004db02eb04400a46bf255f04c3493.jpg",
+    "https://r2.storagewhise.eu/perceptionimmobiliere/Pictures/7866245/640/c8e06f247201477e80ba762187de76aa.jpg",
+    "https://r2.storagewhise.eu/perceptionimmobiliere/Pictures/7866245/640/696abdbee39f419492a4c93aca38c24c.png",
+    "https://r2.storagewhise.eu/perceptionimmobiliere/Pictures/7866245/640/d60c0f4aa9964aa7b8b9b9dd71c60006.png",
+    "https://r2.storagewhise.eu/perceptionimmobiliere/Pictures/7866245/640/a4ff105caa274bb1acaab38147407bf9.png",
+    "https://r2.storagewhise.eu/perceptionimmobiliere/Pictures/7866245/640/aac2d681cd574aaabb15e9963877fdea.png",
+    "https://r2.storagewhise.eu/perceptionimmobiliere/Pictures/7866245/640/d17ed1535c734eefa54876db71a80af1.jpg",
+    "https://r2.storagewhise.eu/perceptionimmobiliere/Pictures/7866245/640/3d85075f53914b91b2c683530395c0b6.jpg",
+    "https://r2.storagewhise.eu/perceptionimmobiliere/Pictures/7866245/640/f1f50370d2424039abeb3277afbfc20e.jpg"
+   ],
+   "lat": 50.8549,
+   "lng": 4.307,
+   "adresse": "1080 Molenbeek-Saint-Jean",
+   "gare": 1.2,
+   "score": 69,
+   "tier": "B",
+   "plus": "25 % sous le prix médian au m² de la commune, terrasse de 12 m², place de parking, ascenseur",
+   "moins": "PEB D, grand immeuble de 25 étages, charges estimées à 290 € par mois",
+   "kwh": 208,
+   "etage": 16,
+   "imm": {
+    "t": "grand",
+    "e": 25
+   },
+   "lift": true,
+   "terrasse": {
+    "ok": true,
+    "t": "terrasse de 12 m²"
+   },
+   "jardin": {
+    "ok": false,
+    "t": "pas de jardin privatif annoncé"
+   },
+   "parking": {
+    "ok": true,
+    "t": "place de parking"
+   },
+   "m2": "2 112 €/m² médiane 2 832 € sur 134 appartements semblables de la commune (-25,4 %)"
+  },
+  {
+   "tier": "N",
+   "score": 68,
+   "vu": "2026-12-29",
+   "fiche": {
+    "RC": "847 € (non indexé, donnée Imino)"
+   },
+   "id": "a283afc8-7f3d-3b6c-aa77-0edd4fded2a1",
+   "agence": "https://immolierman.be/te-koop/7979238-ruime-gezinswoning-met-3-slpkr-garage-en-tuin-in-aalst/",
+   "ville": "Aalst",
+   "prix": 379000,
+   "peb": "D",
+   "chambres": 3,
+   "resume": "Lindenstraat 181 : 206 m², garage 30 m² + 2 places, jardin sud sur 310 m², P A / G A, 6 % sous la médiane au m², PEB D (356 kWh/m²), électricité non publiée",
+   "gare": 1.6,
+   "jardin": {
+    "ok": true,
+    "t": "confirmé"
+   },
+   "parking": {
+    "ok": true,
+    "t": "confirmé"
+   },
+   "premier": "2026-12-29",
+   "dispo": "AVAILABLE",
+   "inond": {
+    "p": "A",
+    "g": "A"
+   },
+   "kwh": 356,
+   "eq": {
+    "sdb": 1,
+    "wc": 1,
+    "etages": 3,
+    "cuisine": "équipée",
+    "permis": true
+   },
+   "dits": [
+    "Grenier aménageable",
+    "Bureau",
+    "Véranda",
+    "Entièrement rénovée"
+   ],
+   "ins": "41002",
+   "source": "immolierman.be",
+   "enligne": "2026-12-28",
+   "pres": {
+    "PARK": 499,
+    "BUS_STOP": 516,
+    "SUPERMARKET": 542,
+    "TRAIN_STATION": 595,
+    "SCHOOL": 654,
+    "PHARMACY": 685,
+    "BAKERY": 896,
+    "CHILDCARE": 1407,
+    "HOSPITAL": 1542
+   },
+   "photos": [
+    "https://media.imino.be/publication/thumbnail/a283afc8-7f3d-3b6c-aa77-0edd4fded2a1/5d358dad-661f-43f2-985b-0b6fb0ddc45f.jpg",
+    "https://media.imino.be/publication/thumbnail/a283afc8-7f3d-3b6c-aa77-0edd4fded2a1/107bef96-cb52-4e51-bd01-49134289a903.jpg",
+    "https://r2.storagewhise.eu/storage13350/Pictures/7979238/1920/68855a292dbf463ca9a004147eea9287.jpg",
+    "https://r2.storagewhise.eu/storage13350/Pictures/7979238/1920/5a20936e6a6e4e8da2a347b59acb5443.jpg",
+    "https://r2.storagewhise.eu/storage13350/Pictures/7979238/1920/08f22e21ed1744769ddef9f5eaa3058f.jpg",
+    "https://r2.storagewhise.eu/storage13350/Pictures/7979238/1920/9646e565ce144748bde190cc179aae6c.jpg",
+    "https://r2.storagewhise.eu/storage13350/Pictures/7979238/1920/d3b70962edd54834a3ae8d5f90004678.jpg",
+    "https://r2.storagewhise.eu/storage13350/Pictures/7979238/1920/899dd6e74b8142309c395806c7981e77.jpg",
+    "https://r2.storagewhise.eu/storage13350/Pictures/7979238/1920/1b236ce05cb4452cb557115f2d0d08ad.jpg",
+    "https://r2.storagewhise.eu/storage13350/Pictures/7979238/1920/69123999ff5d416c9345b3b09597de93.jpg",
+    "https://r2.storagewhise.eu/storage13350/Pictures/7979238/1920/3e89652f49e64fe48a04c42a8060070f.jpg",
+    "https://r2.storagewhise.eu/storage13350/Pictures/7979238/1920/b77c4d2e3ed04b1fa00ac0a1d7b37fee.jpg",
+    "https://r2.storagewhise.eu/storage13350/Pictures/7979238/1920/d19b3845c99749978850cc2b9942ba97.jpg",
+    "https://r2.storagewhise.eu/storage13350/Pictures/7979238/1920/8705048d4634472ab513ca5c29e1de82.jpg",
+    "https://r2.storagewhise.eu/storage13350/Pictures/7979238/1920/32890834481c42a18869e79d9ad9706a.jpg",
+    "https://r2.storagewhise.eu/storage13350/Pictures/7979238/1920/e7960a43027f413a82ece24c98588bbf.jpg",
+    "https://r2.storagewhise.eu/storage13350/Pictures/7979238/1920/b99dc5e8a3064c6a9a144280cdc19b41.jpg",
+    "https://r2.storagewhise.eu/storage13350/Pictures/7979238/1920/3a3c919fba80431489c5ed3206f6464e.png",
+    "https://r2.storagewhise.eu/storage13350/Pictures/7979238/1920/576d387f45a6471183bf422802e9048b.png",
+    "https://r2.storagewhise.eu/storage13350/Pictures/7979238/1920/f7c5b64e540d4fcab13513b382f6da3c.jpg",
+    "https://r2.storagewhise.eu/storage13350/Pictures/7979238/1920/2f62c2b611ea4badbdaa7fe41a14f560.jpg"
+   ],
+   "surface": 206,
+   "lat": 50.9487,
+   "lng": 4.0164,
+   "adresse": "Lindenstraat 181, 9300 Aalst",
+   "photosVues": "2026-12-29",
+   "nettes": {
+    "5d358dad-661f-43f2-985b-0b6fb0ddc45f": "https://r2.storagewhise.eu/storage13350/Pictures/7979238/1920/ab4f2e14e4da41b683a3be26dfa4c8dd.jpg",
+    "107bef96-cb52-4e51-bd01-49134289a903": "https://r2.storagewhise.eu/storage13350/Pictures/7979238/1920/51521c66ded4468dbd122f6899942b30.jpg"
+   }
   },
   {
    "id": "8788235b-405a-3b8b-8e30-6fc18601f387",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-23",
    "fiche": {
     "RC": "1013 € (non indexé, donnée Imino)",
@@ -6808,12 +7197,12 @@
     "t": "garage"
    },
    "rcx": 1013,
-   "m2": "2 328 €/m² médiane 2 612 € sur 118 appartements semblables de la commune (-10,8 %)"
+   "m2": "2 328 €/m² médiane 2 611 € sur 119 appartements semblables de la commune (-10,8 %)"
   },
   {
    "id": "3edf988c-0b19-3028-8239-51e07f23739e",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-23",
    "fiche": {
     "RC": "1074 € (non indexé, donnée Imino)",
@@ -6892,12 +7281,12 @@
     "t": "garage"
    },
    "rcx": 1074,
-   "m2": "2 029 €/m² médiane 2 612 € sur 118 appartements semblables de la commune (-22,3 %)"
+   "m2": "2 029 €/m² médiane 2 611 € sur 119 appartements semblables de la commune (-22,3 %)"
   },
   {
    "id": "0bf8e5aa-c32d-3247-bb07-bbf584cf26b4",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-23",
    "fiche": {
     "Précompte": "≈ RC × 1,09 par an à Aalst",
@@ -6975,12 +7364,12 @@
     "ok": false,
     "t": "parking à demander, l'annonce n'en parle pas"
    },
-   "m2": "2 008 €/m² médiane 2 612 € sur 118 appartements semblables de la commune (-23,1 %)"
+   "m2": "2 008 €/m² médiane 2 611 € sur 119 appartements semblables de la commune (-23,1 %)"
   },
   {
    "id": "0247c86e-3ca1-3f62-9cdf-c972e8f10f9a",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-23",
    "fiche": {
     "Précompte": "≈ RC × 1,09 par an à Aalst",
@@ -7064,187 +7453,12 @@
     "t": "en supplément, 20 000 €",
     "eur": 20000
    },
-   "m2": "1 699 €/m² médiane 2 612 € sur 118 appartements semblables de la commune (-35,0 %)"
-  },
-  {
-   "id": "3fae5250-3d8e-3095-98cc-8cb051757c2f",
-   "type": "appart",
-   "vu": "2026-12-28",
-   "premier": "2026-12-23",
-   "fiche": {
-    "Précompte": "≈ RC × 1,43 par an à Molenbeek-Saint-Jean",
-    "Chauffage": "Gaz",
-    "Électricité": "Non conforme selon l'annonce",
-    "Année": "1962",
-    "Vitrage": "Double vitrage"
-   },
-   "ville": "Molenbeek-Saint-Jean",
-   "prix": 207000,
-   "peb": "D",
-   "surface": 98,
-   "chambres": 2,
-   "dispo": "AVAILABLE",
-   "eq": {
-    "sdb": 1,
-    "wc": 1,
-    "etages": 25,
-    "annee": 1962,
-    "terrasse": 12,
-    "cave": true
-   },
-   "ins": "21012",
-   "source": "perception-immobiliere.be",
-   "enligne": "2026-09-17",
-   "pres": {
-    "BUS_STOP": 67,
-    "PHARMACY": 119,
-    "SCHOOL": 191,
-    "BAKERY": 324,
-    "PARK": 346,
-    "SUPERMARKET": 472,
-    "TRAM_STOP": 528,
-    "CHILDCARE": 910,
-    "METRO_STATION": 1132,
-    "TRAIN_STATION": 1162,
-    "HOSPITAL": 1282
-   },
-   "photos": [
-    "https://media.imino.be/publication/thumbnail/3fae5250-3d8e-3095-98cc-8cb051757c2f/ae3b64aa-0d9d-4558-b17d-9e1923bec0ec.jpg",
-    "https://media.imino.be/publication/thumbnail/3fae5250-3d8e-3095-98cc-8cb051757c2f/35272585-461b-4c42-99d6-c37fb1b0e897.jpg",
-    "https://r2.storagewhise.eu/perceptionimmobiliere/Pictures/7866245/640/0f004db02eb04400a46bf255f04c3493.jpg",
-    "https://r2.storagewhise.eu/perceptionimmobiliere/Pictures/7866245/640/c8e06f247201477e80ba762187de76aa.jpg",
-    "https://r2.storagewhise.eu/perceptionimmobiliere/Pictures/7866245/640/696abdbee39f419492a4c93aca38c24c.png",
-    "https://r2.storagewhise.eu/perceptionimmobiliere/Pictures/7866245/640/d60c0f4aa9964aa7b8b9b9dd71c60006.png",
-    "https://r2.storagewhise.eu/perceptionimmobiliere/Pictures/7866245/640/a4ff105caa274bb1acaab38147407bf9.png",
-    "https://r2.storagewhise.eu/perceptionimmobiliere/Pictures/7866245/640/aac2d681cd574aaabb15e9963877fdea.png",
-    "https://r2.storagewhise.eu/perceptionimmobiliere/Pictures/7866245/640/d17ed1535c734eefa54876db71a80af1.jpg",
-    "https://r2.storagewhise.eu/perceptionimmobiliere/Pictures/7866245/640/3d85075f53914b91b2c683530395c0b6.jpg",
-    "https://r2.storagewhise.eu/perceptionimmobiliere/Pictures/7866245/640/f1f50370d2424039abeb3277afbfc20e.jpg"
-   ],
-   "lat": 50.8549,
-   "lng": 4.307,
-   "adresse": "1080 Molenbeek-Saint-Jean",
-   "gare": 1.2,
-   "score": 68,
-   "tier": "B",
-   "plus": "25 % sous le prix médian au m² de la commune, terrasse de 12 m², place de parking, ascenseur",
-   "moins": "PEB D, grand immeuble de 25 étages, charges estimées à 290 € par mois",
-   "kwh": 208,
-   "etage": 16,
-   "imm": {
-    "t": "grand",
-    "e": 25
-   },
-   "lift": true,
-   "terrasse": {
-    "ok": true,
-    "t": "terrasse de 12 m²"
-   },
-   "jardin": {
-    "ok": false,
-    "t": "pas de jardin privatif annoncé"
-   },
-   "parking": {
-    "ok": true,
-    "t": "place de parking"
-   },
-   "m2": "2 112 €/m² médiane 2 812 € sur 137 appartements semblables de la commune (-24,9 %)"
-  },
-  {
-   "id": "70829959-0771-3a93-81d7-ff623c549bec",
-   "type": "appart",
-   "vu": "2026-12-28",
-   "premier": "2026-12-23",
-   "fiche": {
-    "RC": "681 € (non indexé, donnée Imino)",
-    "Chauffage": "Gaz",
-    "Année": "1958"
-   },
-   "ville": "Denderleeuw",
-   "prix": 249000,
-   "peb": "C",
-   "surface": 163,
-   "chambres": 2,
-   "dispo": "AVAILABLE",
-   "inond": {
-    "p": "A",
-    "g": "A"
-   },
-   "kwh": 248,
-   "eq": {
-    "sdb": 1,
-    "wc": 1,
-    "facades": 2,
-    "annee": 1958,
-    "cuisine": "équipée",
-    "permis": true
-   },
-   "ins": "41011",
-   "source": "immotijl.be",
-   "enligne": "2026-11-25",
-   "pres": {
-    "SCHOOL": 253,
-    "BAKERY": 321,
-    "TRAIN_STATION": 341,
-    "BUS_STOP": 359,
-    "PARK": 455,
-    "SUPERMARKET": 750,
-    "PHARMACY": 811,
-    "CHILDCARE": 2574,
-    "HOSPITAL": 5534
-   },
-   "photos": [
-    "https://media.imino.be/publication/thumbnail/70829959-0771-3a93-81d7-ff623c549bec/fd2157e0-e612-4faa-9092-ed6d5748d3bf.jpg",
-    "https://media.imino.be/publication/thumbnail/70829959-0771-3a93-81d7-ff623c549bec/c46d4fae-5462-4a6e-997e-bebdb7d7e9bc.jpg",
-    "https://www.immotijl.be/images/property/photo/full/appartement-te-koop-in-denderleeuw-6782.webp",
-    "https://www.immotijl.be/images/property/photo/full/appartement-te-koop-in-denderleeuw-6783.webp",
-    "https://www.immotijl.be/images/property/photo/full/appartement-te-koop-in-denderleeuw-6784.webp",
-    "https://www.immotijl.be/images/property/photo/full/appartement-te-koop-in-denderleeuw-6785.webp",
-    "https://www.immotijl.be/images/property/photo/full/appartement-te-koop-in-denderleeuw-6786.webp",
-    "https://www.immotijl.be/images/property/photo/full/appartement-te-koop-in-denderleeuw-6787.webp",
-    "https://www.immotijl.be/images/property/photo/full/appartement-te-koop-in-denderleeuw-6788.webp",
-    "https://www.immotijl.be/images/property/photo/full/appartement-te-koop-in-denderleeuw-6789.webp",
-    "https://www.immotijl.be/images/property/photo/full/appartement-te-koop-in-denderleeuw-6790.webp",
-    "https://www.immotijl.be/images/property/photo/full/appartement-te-koop-in-denderleeuw-6791.webp",
-    "https://www.immotijl.be/images/property/photo/full/appartement-te-koop-in-denderleeuw-6792.webp",
-    "https://www.immotijl.be/images/property/photo/full/appartement-te-koop-in-denderleeuw-6793.webp",
-    "https://www.immotijl.be/images/property/photo/full/appartement-te-koop-in-denderleeuw-6794.webp"
-   ],
-   "lat": 50.8949,
-   "lng": 4.0704,
-   "adresse": "A. Rodenbachstraat 43, 9470 Denderleeuw",
-   "gare": 0.3,
-   "score": 67,
-   "tier": "B",
-   "plus": "43 % sous le prix médian au m² de la commune, gare à 350 m, petit immeuble",
-   "nettes": {
-    "fd2157e0-e612-4faa-9092-ed6d5748d3bf": "https://www.immotijl.be/images/property/photo/full/appartement-te-koop-in-denderleeuw-6780.webp",
-    "c46d4fae-5462-4a6e-997e-bebdb7d7e9bc": "https://www.immotijl.be/images/property/photo/full/appartement-te-koop-in-denderleeuw-6781.webp"
-   },
-   "etage": 1,
-   "imm": {
-    "t": "petit",
-    "n": 2
-   },
-   "terrasse": {
-    "ok": false,
-    "t": "terrasse ou balcon à demander, l'annonce n'en parle pas"
-   },
-   "jardin": {
-    "ok": false,
-    "t": "pas de jardin privatif annoncé"
-   },
-   "parking": {
-    "ok": false,
-    "t": "parking à demander, l'annonce n'en parle pas"
-   },
-   "rcx": 681,
-   "m2": "1 528 €/m² médiane 2 677 € sur 15 appartements semblables de la commune (-42,9 %)"
+   "m2": "1 699 €/m² médiane 2 611 € sur 119 appartements semblables de la commune (-34,9 %)"
   },
   {
    "id": "57209d1d-638e-37d2-9419-de87cf5831bf",
    "type": "appart",
-   "vu": "2026-12-28",
+   "vu": "2026-12-29",
    "premier": "2026-12-24",
    "fiche": {
     "RC": "1370 € (non indexé, donnée Imino)",
@@ -7346,7 +7560,194 @@
     "t": "parking à demander, l'annonce n'en parle pas"
    },
    "rcx": 1370,
-   "m2": "1 843 €/m² médiane 3 245 € sur 136 appartements semblables de la commune (-43,2 %)"
+   "m2": "1 843 €/m² médiane 3 244 € sur 139 appartements semblables de la commune (-43,2 %)"
+  },
+  {
+   "tier": "A",
+   "score": 74,
+   "vu": "2026-12-28",
+   "fiche": {
+    "Chauffage": "Individuel, poêles au gaz (gaskachels)",
+    "Électricité": "Non conforme (contrôle du 03/12/2025)",
+    "RC": "282 € (non indexé)",
+    "Précompte": "~306 €/an (RC 282 € × coeff 2,3 × 3,97 % × centimes Ninove 940 + prov. 148,47)",
+    "Année": "1850",
+    "Vitrage": "Châssis PVC (type de vitrage non précisé)",
+    "Toiture": "Toit à deux pans (zadeldak), état non précisé",
+    "Inondation": "P A / G A (fiche agence : \"P-score A\", \"G-score A\")",
+    "Urbanisme": "Woongebied, permis de bâtir oui, pas de préemption, pas de citation, attestation amiante du 30/11/2025",
+    "Disponibilité": "À l'acte"
+   },
+   "id": "bef931b7-6414-39c4-b675-554142a83488",
+   "agence": "https://www.localsvastgoed.be/nl/huis-te-koop-in-ninove/7988223",
+   "ville": "Ninove",
+   "adresse": "Weggevoerdenstraat 62, 9400 Ninove",
+   "prix": 165000,
+   "total": 168300,
+   "m2": "1 988 €/m², médiane 2 035 € sur 50 biens de la commune (-2,3 %)",
+   "plus": "Très bas prix, gare à 300 m, aucun risque inondation modélisé, précompte faible",
+   "moins": "Maison de 1850 à rénover (salle de bains, électricité non conforme, poêles au gaz), pas de vrai jardin ni parking visible",
+   "peb": "C",
+   "surface": 83,
+   "chambres": 2,
+   "gare": 0.0,
+   "gareNom": "Ninove (bus De Lijn Ninove Abdijpoort à 70 m)",
+   "terrain": "50 m²",
+   "jardin": {
+    "ok": false,
+    "t": "pas de jardin cité, seulement une terrasse orientée ouest à l'étage"
+   },
+   "parking": {
+    "ok": false,
+    "t": "rien dans le texte, fiche agence \"garage 0\", centre-ville"
+   },
+   "premier": "2026-12-28",
+   "dispo": "AVAILABLE",
+   "inond": {
+    "p": "A",
+    "g": "A"
+   },
+   "kwh": 258,
+   "eq": {
+    "sdb": 1,
+    "wc": 1,
+    "etages": 2,
+    "facades": 2,
+    "annee": 1850,
+    "cuisine": "équipée",
+    "cave": true,
+    "permis": true
+   },
+   "dits": [
+    "Bureau",
+    "À rafraîchir ou rénover"
+   ],
+   "ins": "41048",
+   "source": "localsvastgoed.be",
+   "enligne": "2026-12-28",
+   "pres": {
+    "BUS_STOP": 64,
+    "BAKERY": 105,
+    "SCHOOL": 167,
+    "PHARMACY": 211,
+    "TRAIN_STATION": 278,
+    "SUPERMARKET": 468,
+    "CHILDCARE": 798,
+    "PARK": 931
+   },
+   "photos": [
+    "https://media.imino.be/publication/thumbnail/bef931b7-6414-39c4-b675-554142a83488/20d8671c-1352-49bd-a57f-e35236b5c56b.jpg",
+    "https://media.imino.be/publication/thumbnail/bef931b7-6414-39c4-b675-554142a83488/af757244-5c35-4148-a184-046c4cfe7a14.jpg",
+    "https://www.localsvastgoed.be/storage/localsvastgoed_template_fw4_be/properties/7988223/7988223-572eab1e9e9cdbfd0dbfda6fa79c2c4e.jpg",
+    "https://www.localsvastgoed.be/storage/localsvastgoed_template_fw4_be/properties/7988223/7988223-c79f9e68dcfbd6a3fcee29664cff9d8d.jpg",
+    "https://www.localsvastgoed.be/storage/localsvastgoed_template_fw4_be/properties/7988223/7988223-13ba1dcd8fb0ff55709bb9508bc8aa29.jpg",
+    "https://www.localsvastgoed.be/storage/localsvastgoed_template_fw4_be/properties/7988223/7988223-0ae19911873aaaedcd44a8d9786fa2b7.jpg",
+    "https://www.localsvastgoed.be/storage/localsvastgoed_template_fw4_be/properties/7988223/7988223-dfc8ae290fe383069df5fb8e88cf5770.jpg",
+    "https://www.localsvastgoed.be/storage/localsvastgoed_template_fw4_be/properties/7988223/7988223-a94918c00cbc2afdabbd2405301fb1f0.jpg",
+    "https://www.localsvastgoed.be/storage/localsvastgoed_template_fw4_be/properties/7988223/7988223-d57e73ad5d1c699e9f62635f2467989b.jpg",
+    "https://www.localsvastgoed.be/storage/localsvastgoed_template_fw4_be/properties/7988223/7988223-b249471c6778de014d63dbcf77c65571.jpg",
+    "https://www.localsvastgoed.be/storage/localsvastgoed_template_fw4_be/properties/7988223/7988223-ec73ab395c0b71ba83e7c14157a8c335.jpg",
+    "https://www.localsvastgoed.be/storage/localsvastgoed_template_fw4_be/properties/7988223/7988223-71211c5dc410306c2a56ad585c1d3e54.jpg",
+    "https://www.localsvastgoed.be/storage/localsvastgoed_template_fw4_be/properties/7988223/7988223-877845eb327ae1a1a1225d67b554e54d.jpg",
+    "https://www.localsvastgoed.be/storage/localsvastgoed_template_fw4_be/properties/7988223/7988223-fd42a4802f21ba7eb717c264bb958b37.jpg",
+    "https://www.localsvastgoed.be/storage/localsvastgoed_template_fw4_be/properties/7988223/7988223-08568ed9290ddf9c670760f69ae54f6f.jpg"
+   ],
+   "lat": 50.8395,
+   "lng": 4.0222,
+   "photosVues": "2026-12-28",
+   "nettes": {
+    "20d8671c-1352-49bd-a57f-e35236b5c56b": "https://www.localsvastgoed.be/storage/localsvastgoed_template_fw4_be/properties/7988223/7988223-2fb36a9c273dbf45789404706b994bcc.jpg",
+    "af757244-5c35-4148-a184-046c4cfe7a14": "https://www.localsvastgoed.be/storage/localsvastgoed_template_fw4_be/properties/7988223/7988223-7125e28a4c8e4c895f91f5501425e8b8.jpg"
+   }
+  },
+  {
+   "id": "d5028ccb-5285-3b84-b735-bebd631584cd",
+   "type": "appart",
+   "vu": "2026-12-28",
+   "premier": "2026-12-24",
+   "fiche": {
+    "Électricité": "Conforme selon l'annonce",
+    "Année": "2004",
+    "Vitrage": "Double vitrage"
+   },
+   "ville": "Denderleeuw",
+   "prix": 282000,
+   "peb": "B",
+   "surface": 103,
+   "chambres": 2,
+   "dispo": "RETIREE",
+   "inond": {
+    "p": "A",
+    "g": "A"
+   },
+   "eq": {
+    "sdb": 1,
+    "wc": 1,
+    "etages": 3,
+    "facades": 2,
+    "annee": 2004,
+    "cuisine": "équipée"
+   },
+   "dits": [
+    "Rue calme",
+    "Prête à habiter"
+   ],
+   "ins": "41011",
+   "source": "wsb-group.be",
+   "enligne": "2026-11-06",
+   "pres": {
+    "BUS_STOP": 104,
+    "SUPERMARKET": 313,
+    "SCHOOL": 320,
+    "BAKERY": 372,
+    "PARK": 569,
+    "TRAIN_STATION": 841,
+    "PHARMACY": 1443,
+    "CHILDCARE": 1448,
+    "HOSPITAL": 6639
+   },
+   "photos": [
+    "https://media.imino.be/publication/thumbnail/d5028ccb-5285-3b84-b735-bebd631584cd/7971b101-814f-4475-9304-746d092b83ca.jpg",
+    "https://media.imino.be/publication/thumbnail/d5028ccb-5285-3b84-b735-bebd631584cd/d5b69ed9-ac5f-414d-9240-1f292a58ac8e.jpg",
+    "https://www.wsb-group.be/storage/wsbimmo_template_fw4_be/properties/7924866/7924866-0efda9ef8882cd5c7cd1472a4ce563b4.jpg",
+    "https://www.wsb-group.be/storage/wsbimmo_template_fw4_be/properties/7924866/7924866-b261261f603e9d451241fac33f70a59c.jpg",
+    "https://www.wsb-group.be/storage/wsbimmo_template_fw4_be/properties/7924866/7924866-fcfcfea5f17b03688782c9cd02c5074e.jpg",
+    "https://www.wsb-group.be/storage/wsbimmo_template_fw4_be/properties/7924866/7924866-670d9abf47aedbf1491d068248709be0.jpg",
+    "https://www.wsb-group.be/storage/wsbimmo_template_fw4_be/properties/7924866/7924866-055a3cfdd78e9dab64537a7ff7533650.jpg",
+    "https://www.wsb-group.be/storage/wsbimmo_template_fw4_be/properties/7924866/7924866-56a0c2eb228191320b90b8fdd6a67fb6.jpg",
+    "https://www.wsb-group.be/storage/wsbimmo_template_fw4_be/properties/7924866/7924866-0f1e171e9284569f89dfd9db8a313458.jpg",
+    "https://www.wsb-group.be/storage/wsbimmo_template_fw4_be/properties/7924866/7924866-200e85390eca79ae7b40f68b11707126.jpg",
+    "https://www.wsb-group.be/storage/wsbimmo_template_fw4_be/properties/7924866/7924866-4b55bbf196e53676e581913b4ccbf5c7.jpg",
+    "https://www.wsb-group.be/storage/wsbimmo_template_fw4_be/properties/7924866/7924866-e475e4851e0a17b979f4ca04e82e705a.jpg",
+    "https://www.wsb-group.be/storage/wsbimmo_template_fw4_be/properties/7924866/7924866-acbcd26adddee7d9cea281b06b2caf88.jpg"
+   ],
+   "lat": 50.8859,
+   "lng": 4.0788,
+   "adresse": "Guido Gezellestraat 58A, 9470 Denderleeuw",
+   "gare": 0.8,
+   "score": 72,
+   "tier": "A",
+   "plus": "PEB B, gare à 850 m, terrasse, garage, ascenseur, petit immeuble",
+   "etage": 2,
+   "imm": {
+    "t": "petit",
+    "e": 3
+   },
+   "lift": true,
+   "terrasse": {
+    "ok": true,
+    "t": "terrasse"
+   },
+   "jardin": {
+    "ok": false,
+    "t": "pas de jardin privatif annoncé"
+   },
+   "parking": {
+    "ok": true,
+    "t": "garage"
+   },
+   "m2": "2 738 €/m² médiane 2 677 € sur 15 appartements semblables de la commune (+2,3 %)",
+   "fin": "2026-12-29"
   },
   {
    "id": "748203b8-112e-31ce-8a16-87ab7bc820a8",
@@ -7629,7 +8030,7 @@
     "t": "rien sur la fiche, maison sur la chaussée"
    },
    "premier": "2026-12-24",
-   "dispo": "AVAILABLE",
+   "dispo": "OPTION",
    "inond": {
     "p": "A",
     "g": "A"
@@ -11944,7 +12345,7 @@
    "plus": "Condensation gaz, gare à 600 m",
    "moins": "Seulement 82 m², parcelle 40 m², terrasse, pas de parking connu",
    "premier": "2026-12-10",
-   "dispo": "AVAILABLE",
+   "dispo": "RETIREE",
    "photos": [
     "https://media.imino.be/publication/thumbnail/711de2a3-faa8-3adf-8a37-9a7abfc62484/1392ad7a-e151-4a80-b777-0224b6701926.jpeg",
     "https://media.imino.be/publication/thumbnail/711de2a3-faa8-3adf-8a37-9a7abfc62484/58e5ae7a-0756-4405-b918-3fa2dc7a47d8.jpeg",
@@ -12004,7 +12405,8 @@
    "nettes": {
     "1392ad7a-e151-4a80-b777-0224b6701926": "https://www.era.be/sites/default/files/styles/media_carousel_large/public/eraforce/images/property/00PTs00000vbf0EMAQBolleweg%20-%2097%20-%20%20-%209300.jpeg?itok=-Kxbn59J",
     "58e5ae7a-0756-4405-b918-3fa2dc7a47d8": "https://www.era.be/sites/default/files/styles/media_carousel_large/public/eraforce/images/property/00PTs00000vbf0EMAQBolleweg%20-%2097%20-%20%20-%209300.jpeg?itok=-Kxbn59J"
-   }
+   },
+   "fin": "2026-12-29"
   },
   {
    "tier": "A",
@@ -12668,7 +13070,12 @@
     "p": "B",
     "g": "B"
    },
-   "kwh": 127
+   "kwh": 127,
+   "photosVues": "2026-12-29",
+   "nettes": {
+    "92a8f577-c6bc-4d3a-a917-8df515054f65": "https://www.era.be/sites/default/files/styles/media_carousel_large/public/eraforce/images/property/00PTs00000sx3pYMAQBerenhoek%20-%2032%20-%20%20-%209450.jpeg?itok=tqPP2QwN#video",
+    "4386a1b1-e8f5-4ad4-89ae-f5990bdaa497": "https://www.era.be/sites/default/files/styles/media_carousel_large/public/eraforce/images/property/00PTs00000sx3pYMAQBerenhoek%20-%2032%20-%20%20-%209450.jpeg?itok=tqPP2QwN#video"
+   }
   },
   {
    "tier": "S",
@@ -13378,7 +13785,7 @@
     "t": "rien sur la fiche"
    },
    "premier": "2026-12-09",
-   "dispo": "OPTION",
+   "dispo": "RETIREE",
    "photos": [
     "https://media.imino.be/publication/thumbnail/a492c1ff-cbf6-3da0-959a-c16559cfdc60/61258765-5758-4641-8f6e-c95af2221e22.jpg",
     "https://media.imino.be/publication/thumbnail/a492c1ff-cbf6-3da0-959a-c16559cfdc60/cf6745a4-d1e8-453e-b71b-2f643ef9b10f.jpg",
@@ -13437,7 +13844,8 @@
     "61258765-5758-4641-8f6e-c95af2221e22": "https://immohooge.be/images/properties/ab121e61-5502-448b-a2cd-af91f5ec2e08/3244d6bc-00a4-40cf-9e07-614695b19483.jpg?w=1280",
     "cf6745a4-d1e8-453e-b71b-2f643ef9b10f": "https://immohooge.be/images/properties/ab121e61-5502-448b-a2cd-af91f5ec2e08/f928feec-1927-4aef-962b-38a0feabc9d8.jpg?w=1280"
    },
-   "kwh": 225
+   "kwh": 225,
+   "fin": "2026-12-29"
   },
   {
    "tier": "C",
@@ -14096,6 +14504,11 @@
    "mail": "info@topo-immo.be",
    "vu": "2026-12-23"
   },
+  "valimmas.be": {
+   "tel": "02 452 59 25",
+   "mail": "info@valimmas.be",
+   "vu": "2026-12-29"
+  },
   "vastgoedspruyt.be": {
    "tel": "09 311 89 90",
    "vu": "2026-12-25"
@@ -14121,11 +14534,11 @@
    "vu": "2026-12-23"
   }
  },
- "app": "2026-12-28",
+ "app": "2026-12-29",
  "ref": {
-  "autre": 1.65,
   "moyen": 2.32,
-  "petit": 1.45,
-  "grand": 2.98
+  "petit": 1.47,
+  "autre": 1.64,
+  "grand": 2.99
  }
 }
