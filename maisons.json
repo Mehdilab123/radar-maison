@@ -89,7 +89,18 @@
     "t": "garage"
    },
    "rcx": 1173,
-   "m2": "2 222 €/m² médiane 3 142 € sur 32 appartements semblables de la commune (-29,3 %)"
+   "m2": "2 222 €/m² médiane 3 142 € sur 32 appartements semblables de la commune (-29,3 %)",
+   "det": {
+    "m2": 25,
+    "peb": 16,
+    "gare": 12,
+    "ext": 10,
+    "park": 10,
+    "taille": 10,
+    "acces": 4,
+    "charges": -4,
+    "est": 220
+   }
   },
   {
    "id": "7e9b6889-43af-364d-9c17-06fa5fbcfdee",
@@ -166,7 +177,18 @@
     "t": "garage"
    },
    "rcx": 1371,
-   "m2": "2 905 €/m² médiane 3 943 € sur 50 appartements semblables de la commune (-26,3 %)"
+   "m2": "2 905 €/m² médiane 3 943 € sur 50 appartements semblables de la commune (-26,3 %)",
+   "det": {
+    "m2": 23,
+    "peb": 12,
+    "gare": 13,
+    "ext": 10,
+    "park": 10,
+    "taille": 7,
+    "acces": 8,
+    "charges": 0,
+    "est": 160
+   }
   },
   {
    "id": "ed30dd8b-f98b-39b7-8240-55205baf2e61",
@@ -260,7 +282,18 @@
     "ok": true,
     "t": "place de parking"
    },
-   "m2": "2 481 €/m² médiane 3 142 € sur 32 appartements semblables de la commune (-21,0 %)"
+   "m2": "2 481 €/m² médiane 3 142 € sur 32 appartements semblables de la commune (-21,0 %)",
+   "det": {
+    "m2": 20,
+    "peb": 20,
+    "gare": 12,
+    "ext": 10,
+    "park": 10,
+    "taille": 8,
+    "acces": 4,
+    "charges": -2,
+    "est": 200
+   }
   },
   {
    "id": "2dfe4a42-020e-33c0-9f58-eacd258463b8",
@@ -356,7 +389,17 @@
     "ok": false,
     "t": "parking à demander, l'annonce n'en parle pas"
    },
-   "m2": "1 844 €/m² médiane 2 899 € sur 22 appartements semblables de la commune (-36,4 %)"
+   "m2": "1 844 €/m² médiane 2 899 € sur 22 appartements semblables de la commune (-36,4 %)",
+   "det": {
+    "m2": 25,
+    "peb": 12,
+    "gare": 15,
+    "ext": 10,
+    "park": 2,
+    "taille": 10,
+    "acces": 8,
+    "charges": 0
+   }
   },
   {
    "id": "9b0d020f-0351-31bc-bcc9-6f5f7061b698",
@@ -450,7 +493,18 @@
     "ok": true,
     "t": "place de parking"
    },
-   "m2": "2 493 €/m² médiane 3 142 € sur 32 appartements semblables de la commune (-20,7 %)"
+   "m2": "2 493 €/m² médiane 3 142 € sur 32 appartements semblables de la commune (-20,7 %)",
+   "det": {
+    "m2": 21,
+    "peb": 20,
+    "gare": 12,
+    "ext": 10,
+    "park": 10,
+    "taille": 8,
+    "acces": 4,
+    "charges": -3,
+    "est": 210
+   }
   },
   {
    "id": "377e1340-4094-3b9d-a26e-c033a75d1b7d",
@@ -550,7 +604,18 @@
     "ok": true,
     "t": "place de parking"
    },
-   "m2": "2 277 €/m² médiane 3 142 € sur 32 appartements semblables de la commune (-27,5 %)"
+   "m2": "2 277 €/m² médiane 3 142 € sur 32 appartements semblables de la commune (-27,5 %)",
+   "det": {
+    "m2": 24,
+    "peb": 16,
+    "gare": 12,
+    "ext": 10,
+    "park": 10,
+    "taille": 5,
+    "acces": 8,
+    "charges": -5,
+    "est": 250
+   }
   },
   {
    "id": "4d486b73-c928-31e3-8f76-dc559c919b98",
@@ -647,7 +712,17 @@
     "eur": 30000
    },
    "rcx": 1326,
-   "m2": "2 202 €/m² médiane 3 246 € sur 149 appartements semblables de la commune (-32,2 %)"
+   "m2": "2 202 €/m² médiane 3 246 € sur 149 appartements semblables de la commune (-32,2 %)",
+   "det": {
+    "m2": 25,
+    "peb": 12,
+    "gare": 13,
+    "ext": 10,
+    "park": 5,
+    "taille": 9,
+    "acces": 8,
+    "charges": -2
+   }
   },
   {
    "id": "840b0e68-6aa3-3b09-bcd1-6234cc27efe7",
@@ -741,7 +816,18 @@
     "ok": true,
     "t": "garage"
    },
-   "m2": "3 105 €/m² médiane 3 533 € sur 17 appartements semblables de la commune (-12,1 %)"
+   "m2": "3 105 €/m² médiane 3 533 € sur 17 appartements semblables de la commune (-12,1 %)",
+   "det": {
+    "m2": 16,
+    "peb": 16,
+    "gare": 15,
+    "ext": 10,
+    "park": 10,
+    "taille": 7,
+    "acces": 6,
+    "charges": 0,
+    "est": 160
+   }
   },
   {
    "id": "995307e9-ef74-3a9d-8a5b-ee895be15c6f",
@@ -843,7 +929,18 @@
     "ok": true,
     "t": "place de parking"
    },
-   "m2": "3 253 €/m² médiane 4 333 € sur 101 appartements semblables de la commune (-24,9 %)"
+   "m2": "3 253 €/m² médiane 4 333 € sur 101 appartements semblables de la commune (-24,9 %)",
+   "det": {
+    "m2": 23,
+    "peb": 12,
+    "gare": 15,
+    "ext": 10,
+    "park": 10,
+    "taille": 9,
+    "acces": 8,
+    "charges": -7,
+    "est": 290
+   }
   },
   {
    "id": "a6249912-1d73-3678-9210-b959fdd7848a",
@@ -930,7 +1027,18 @@
     "ok": false,
     "t": "pas de parking annoncé"
    },
-   "m2": "2 054 €/m² médiane 2 804 € sur 14 appartements semblables de la commune (-26,7 %)"
+   "m2": "2 054 €/m² médiane 2 804 € sur 14 appartements semblables de la commune (-26,7 %)",
+   "det": {
+    "m2": 23,
+    "peb": 20,
+    "gare": 12,
+    "ext": 12,
+    "park": 0,
+    "taille": 8,
+    "acces": 8,
+    "charges": -3,
+    "est": 210
+   }
   },
   {
    "id": "ea51aa63-15b5-3002-bf7e-dcfdb7c87984",
@@ -1019,7 +1127,19 @@
     "t": "garage"
    },
    "rcx": 1028,
-   "m2": "2 190 €/m² médiane 2 674 € sur 14 appartements semblables de la commune (-18,1 %)"
+   "m2": "2 190 €/m² médiane 2 674 € sur 14 appartements semblables de la commune (-18,1 %)",
+   "det": {
+    "m2": 19,
+    "peb": 20,
+    "gare": 12,
+    "ext": 10,
+    "park": 10,
+    "taille": 7,
+    "acces": 8,
+    "charges": -1,
+    "louee": -6,
+    "est": 160
+   }
   },
   {
    "id": "d9dd1edb-7f90-3382-8c98-e928ac0bed70",
@@ -1109,7 +1229,18 @@
     "t": "garage"
    },
    "rcx": 706,
-   "m2": "2 304 €/m² médiane 2 674 € sur 14 appartements semblables de la commune (-13,8 %)"
+   "m2": "2 304 €/m² médiane 2 674 € sur 14 appartements semblables de la commune (-13,8 %)",
+   "det": {
+    "m2": 17,
+    "peb": 12,
+    "gare": 15,
+    "ext": 10,
+    "park": 10,
+    "taille": 8,
+    "acces": 8,
+    "charges": -1,
+    "est": 170
+   }
   },
   {
    "id": "719a1964-f908-3ec9-82e9-d6e6364d9737",
@@ -1179,7 +1310,18 @@
     "ok": true,
     "t": "place de parking"
    },
-   "m2": "2 991 €/m² médiane 3 246 € sur 149 appartements semblables de la commune (-7,9 %)"
+   "m2": "2 991 €/m² médiane 3 246 € sur 149 appartements semblables de la commune (-7,9 %)",
+   "det": {
+    "m2": 14,
+    "peb": 16,
+    "gare": 15,
+    "ext": 10,
+    "park": 10,
+    "taille": 7,
+    "acces": 8,
+    "charges": -1,
+    "est": 180
+   }
   },
   {
    "id": "fb0867bb-5539-3723-bf0c-96e64ed2da82",
@@ -1273,7 +1415,19 @@
     "ok": true,
     "t": "garage"
    },
-   "m2": "2 770 €/m² médiane 3 254 € sur 43 appartements semblables de la commune (-14,9 %)"
+   "m2": "2 770 €/m² médiane 3 254 € sur 43 appartements semblables de la commune (-14,9 %)",
+   "det": {
+    "m2": 18,
+    "peb": 16,
+    "gare": 15,
+    "ext": 10,
+    "park": 10,
+    "taille": 10,
+    "acces": 8,
+    "charges": -3,
+    "inond": -5,
+    "est": 210
+   }
   },
   {
    "id": "b15df963-efd1-3e2f-80e8-8bf7df4bae20",
@@ -1356,7 +1510,18 @@
     "ok": true,
     "t": "place de parking"
    },
-   "m2": "2 294 €/m² médiane 3 246 € sur 149 appartements semblables de la commune (-29,3 %)"
+   "m2": "2 294 €/m² médiane 3 246 € sur 149 appartements semblables de la commune (-29,3 %)",
+   "det": {
+    "m2": 25,
+    "peb": 12,
+    "gare": 13,
+    "ext": 10,
+    "park": 10,
+    "taille": 5,
+    "acces": 8,
+    "charges": 0,
+    "renover": -5
+   }
   },
   {
    "id": "a62dcb4a-95d7-3d14-9c26-c2c435da5fb8",
@@ -1442,7 +1607,17 @@
     "t": "en supplément, 20 000 €",
     "eur": 20000
    },
-   "m2": "3 035 €/m² médiane 3 215 € sur 27 appartements semblables de la commune (-5,6 %)"
+   "m2": "3 035 €/m² médiane 3 215 € sur 27 appartements semblables de la commune (-5,6 %)",
+   "det": {
+    "m2": 13,
+    "peb": 20,
+    "gare": 12,
+    "ext": 10,
+    "park": 5,
+    "taille": 10,
+    "acces": 8,
+    "charges": 0
+   }
   },
   {
    "id": "5bcf3f4e-ed85-3b88-aa0a-22dd79190931",
@@ -1533,7 +1708,18 @@
     "ok": true,
     "t": "place de parking"
    },
-   "m2": "2 538 €/m² médiane 2 626 € sur 125 appartements semblables de la commune (-3,3 %)"
+   "m2": "2 538 €/m² médiane 2 626 € sur 125 appartements semblables de la commune (-3,3 %)",
+   "det": {
+    "m2": 12,
+    "peb": 20,
+    "gare": 15,
+    "ext": 10,
+    "park": 10,
+    "taille": 7,
+    "acces": 8,
+    "charges": 0,
+    "inond": -5
+   }
   },
   {
    "id": "f09a11c4-95ef-3f15-993d-03ebe917c5a8",
@@ -1634,7 +1820,19 @@
     "t": "en supplément, 25 000 €",
     "eur": 25000
    },
-   "m2": "2 349 €/m² médiane 3 520 € sur 69 appartements semblables de la commune (-33,3 %)"
+   "m2": "2 349 €/m² médiane 3 520 € sur 69 appartements semblables de la commune (-33,3 %)",
+   "det": {
+    "m2": 25,
+    "peb": 16,
+    "gare": 15,
+    "ext": 10,
+    "park": 5,
+    "taille": 9,
+    "acces": 8,
+    "charges": -6,
+    "renover": -5,
+    "est": 260
+   }
   },
   {
    "id": "5d64839e-224f-3b92-8d26-901a6d9017ce",
@@ -1737,7 +1935,18 @@
     "ok": false,
     "t": "en supplément, prix à demander"
    },
-   "m2": "2 550 €/m² médiane 3 520 € sur 69 appartements semblables de la commune (-27,5 %)"
+   "m2": "2 550 €/m² médiane 3 520 € sur 69 appartements semblables de la commune (-27,5 %)",
+   "det": {
+    "m2": 24,
+    "peb": 16,
+    "gare": 15,
+    "ext": 10,
+    "park": 5,
+    "taille": 7,
+    "acces": 8,
+    "charges": -8,
+    "est": 300
+   }
   },
   {
    "id": "15974b4b-40cd-321d-82dc-177e05694bab",
@@ -1828,7 +2037,18 @@
     "t": "place de parking"
    },
    "rcx": 1077,
-   "m2": "2 950 €/m² médiane 3 254 € sur 43 appartements semblables de la commune (-9,3 %)"
+   "m2": "2 950 €/m² médiane 3 254 € sur 43 appartements semblables de la commune (-9,3 %)",
+   "det": {
+    "m2": 15,
+    "peb": 16,
+    "gare": 12,
+    "ext": 10,
+    "park": 10,
+    "taille": 7,
+    "acces": 8,
+    "charges": -1,
+    "est": 160
+   }
   },
   {
    "id": "29954d07-6041-3d33-84c3-52e6731d3670",
@@ -1934,7 +2154,17 @@
     "t": "place de parking"
    },
    "rcx": 794,
-   "m2": "2 381 €/m² médiane 2 804 € sur 14 appartements semblables de la commune (-15,1 %)"
+   "m2": "2 381 €/m² médiane 2 804 € sur 14 appartements semblables de la commune (-15,1 %)",
+   "det": {
+    "m2": 18,
+    "peb": 16,
+    "gare": 8,
+    "ext": 10,
+    "park": 10,
+    "taille": 7,
+    "acces": 8,
+    "charges": 0
+   }
   },
   {
    "id": "2e848699-984f-3866-8221-58565bc908d7",
@@ -2029,7 +2259,17 @@
     "ok": false,
     "t": "parking à demander, l'annonce n'en parle pas"
    },
-   "m2": "3 561 €/m² médiane 4 805 € sur 34 appartements semblables de la commune (-25,9 %)"
+   "m2": "3 561 €/m² médiane 4 805 € sur 34 appartements semblables de la commune (-25,9 %)",
+   "det": {
+    "m2": 23,
+    "peb": 12,
+    "gare": 15,
+    "ext": 10,
+    "park": 2,
+    "taille": 7,
+    "acces": 8,
+    "charges": 0
+   }
   },
   {
    "id": "9e865697-023d-3dce-b0f3-d0233abfb104",
@@ -2151,7 +2391,18 @@
     "t": "garage"
    },
    "rcx": 1246,
-   "m2": "2 223 €/m² médiane 2 626 € sur 125 appartements semblables de la commune (-15,3 %)"
+   "m2": "2 223 €/m² médiane 2 626 € sur 125 appartements semblables de la commune (-15,3 %)",
+   "det": {
+    "m2": 18,
+    "peb": 16,
+    "gare": 12,
+    "ext": 10,
+    "park": 10,
+    "taille": 8,
+    "acces": 4,
+    "charges": -2,
+    "est": 180
+   }
   },
   {
    "id": "24c24d10-403a-32a1-ae26-58cc3f5288eb",
@@ -2248,7 +2499,18 @@
     "t": "garage"
    },
    "rcx": 1211,
-   "m2": "2 580 €/m² médiane 3 142 € sur 32 appartements semblables de la commune (-17,9 %)"
+   "m2": "2 580 €/m² médiane 3 142 € sur 32 appartements semblables de la commune (-17,9 %)",
+   "det": {
+    "m2": 19,
+    "peb": 16,
+    "gare": 15,
+    "ext": 10,
+    "park": 10,
+    "taille": 7,
+    "acces": 4,
+    "charges": 0,
+    "inond": -5
+   }
   },
   {
    "id": "b975ba2e-c0fa-3a35-b9c5-4b2d66bd9d5d",
@@ -2338,7 +2600,18 @@
     "eur": 12500,
     "oblige": true
    },
-   "m2": "2 347 €/m² médiane 2 940 € sur 28 appartements semblables de la commune (-20,2 %)"
+   "m2": "2 347 €/m² médiane 2 940 € sur 28 appartements semblables de la commune (-20,2 %)",
+   "det": {
+    "m2": 20,
+    "peb": 12,
+    "gare": 15,
+    "ext": 10,
+    "park": 5,
+    "taille": 7,
+    "acces": 8,
+    "charges": -1,
+    "est": 170
+   }
   },
   {
    "id": "f65fc1a2-e8e6-30c8-9562-c23203859c2e",
@@ -2427,7 +2700,18 @@
     "ok": true,
     "t": "place de parking"
    },
-   "m2": "1 654 €/m² médiane 3 254 € sur 43 appartements semblables de la commune (-49,2 %)"
+   "m2": "1 654 €/m² médiane 3 254 € sur 43 appartements semblables de la commune (-49,2 %)",
+   "det": {
+    "m2": 25,
+    "peb": 6,
+    "gare": 12,
+    "ext": 10,
+    "park": 10,
+    "taille": 8,
+    "acces": 8,
+    "charges": -3,
+    "est": 210
+   }
   },
   {
    "id": "d1625f61-d59f-37d7-af5e-f5b37da2bd70",
@@ -2536,7 +2820,18 @@
     "t": "en supplément, 20 000 €",
     "eur": 20000
    },
-   "m2": "2 100 €/m² médiane 2 833 € sur 133 appartements semblables de la commune (-25,9 %)"
+   "m2": "2 100 €/m² médiane 2 833 € sur 133 appartements semblables de la commune (-25,9 %)",
+   "det": {
+    "m2": 23,
+    "peb": 16,
+    "gare": 15,
+    "ext": 10,
+    "park": 5,
+    "taille": 5,
+    "acces": 8,
+    "charges": -6,
+    "est": 270
+   }
   },
   {
    "id": "3f583519-cfcb-3e51-979a-767d55f45cdd",
@@ -2633,6 +2928,16 @@
    "parking": {
     "ok": true,
     "t": "garage"
+   },
+   "det": {
+    "m2": 8,
+    "peb": 20,
+    "gare": 15,
+    "ext": 10,
+    "park": 10,
+    "taille": 5,
+    "acces": 8,
+    "charges": 0
    }
   },
   {
@@ -2735,7 +3040,18 @@
     "eur": 25000
    },
    "rcx": 1705,
-   "m2": "1 777 €/m² médiane 2 716 € sur 12 appartements semblables de la commune (-34,6 %)"
+   "m2": "1 777 €/m² médiane 2 716 € sur 12 appartements semblables de la commune (-34,6 %)",
+   "det": {
+    "m2": 25,
+    "peb": 16,
+    "gare": 8,
+    "ext": 10,
+    "park": 5,
+    "taille": 10,
+    "acces": 8,
+    "charges": -6,
+    "est": 270
+   }
   },
   {
    "id": "b5ea5480-b452-3095-b942-e74765b99107",
@@ -2824,7 +3140,18 @@
     "ok": true,
     "t": "garage"
    },
-   "m2": "2 350 €/m² médiane 3 246 € sur 149 appartements semblables de la commune (-27,6 %)"
+   "m2": "2 350 €/m² médiane 3 246 € sur 149 appartements semblables de la commune (-27,6 %)",
+   "det": {
+    "m2": 24,
+    "peb": 12,
+    "gare": 13,
+    "ext": 10,
+    "park": 10,
+    "taille": 7,
+    "acces": 8,
+    "charges": -8,
+    "est": 300
+   }
   },
   {
    "id": "416d4ea3-1b46-378f-97be-599d2538de14",
@@ -2914,7 +3241,17 @@
     "ok": true,
     "t": "garage"
    },
-   "m2": "3 869 €/m² médiane 3 520 € sur 69 appartements semblables de la commune (+9,9 %)"
+   "m2": "3 869 €/m² médiane 3 520 € sur 69 appartements semblables de la commune (+9,9 %)",
+   "det": {
+    "m2": 5,
+    "peb": 20,
+    "gare": 15,
+    "ext": 12,
+    "park": 10,
+    "taille": 5,
+    "acces": 8,
+    "charges": 0
+   }
   },
   {
    "id": "b99d4fa7-e61f-388a-8356-042f88e7d6e0",
@@ -2984,7 +3321,17 @@
     "ok": true,
     "t": "garage"
    },
-   "m2": "3 736 €/m² médiane 3 520 € sur 69 appartements semblables de la commune (+6,1 %)"
+   "m2": "3 736 €/m² médiane 3 520 € sur 69 appartements semblables de la commune (+6,1 %)",
+   "det": {
+    "m2": 7,
+    "peb": 20,
+    "gare": 15,
+    "ext": 10,
+    "park": 10,
+    "taille": 5,
+    "acces": 8,
+    "charges": 0
+   }
   },
   {
    "id": "2072ca5c-b929-3c44-a717-4d9ebdd5259e",
@@ -3073,7 +3420,17 @@
     "ok": true,
     "t": "garage"
    },
-   "m2": "3 875 €/m² médiane 3 520 € sur 69 appartements semblables de la commune (+10,1 %)"
+   "m2": "3 875 €/m² médiane 3 520 € sur 69 appartements semblables de la commune (+10,1 %)",
+   "det": {
+    "m2": 5,
+    "peb": 20,
+    "gare": 15,
+    "ext": 12,
+    "park": 10,
+    "taille": 5,
+    "acces": 8,
+    "charges": 0
+   }
   },
   {
    "id": "1565d828-1b8e-3450-849f-cb2d61ede6b7",
@@ -3167,7 +3524,17 @@
     "t": "en supplément, 30 000 €",
     "eur": 30000
    },
-   "m2": "2 333 €/m² médiane 2 674 € sur 14 appartements semblables de la commune (-12,7 %)"
+   "m2": "2 333 €/m² médiane 2 674 € sur 14 appartements semblables de la commune (-12,7 %)",
+   "det": {
+    "m2": 16,
+    "peb": 16,
+    "gare": 15,
+    "ext": 10,
+    "park": 5,
+    "taille": 5,
+    "acces": 8,
+    "charges": 0
+   }
   },
   {
    "id": "05f3abdf-3410-362c-a34a-f389b0b257d5",
@@ -3264,7 +3631,18 @@
     "t": "en supplément, 25 000 €",
     "eur": 25000
    },
-   "m2": "2 947 €/m² médiane 3 943 € sur 50 appartements semblables de la commune (-25,3 %)"
+   "m2": "2 947 €/m² médiane 3 943 € sur 50 appartements semblables de la commune (-25,3 %)",
+   "det": {
+    "m2": 23,
+    "peb": 12,
+    "gare": 15,
+    "ext": 10,
+    "park": 5,
+    "taille": 9,
+    "acces": 8,
+    "charges": -7,
+    "est": 290
+   }
   },
   {
    "id": "7dc707c7-bd16-3e7e-96af-782a68881db4",
@@ -3350,7 +3728,18 @@
     "eur": 12500,
     "oblige": true
    },
-   "m2": "2 417 €/m² médiane 2 940 € sur 28 appartements semblables de la commune (-17,8 %)"
+   "m2": "2 417 €/m² médiane 2 940 € sur 28 appartements semblables de la commune (-17,8 %)",
+   "det": {
+    "m2": 19,
+    "peb": 12,
+    "gare": 15,
+    "ext": 10,
+    "park": 5,
+    "taille": 7,
+    "acces": 8,
+    "charges": -1,
+    "est": 170
+   }
   },
   {
    "id": "e46f56d2-ed51-3fd3-a48d-97415d618e42",
@@ -3434,7 +3823,18 @@
     "ok": false,
     "t": "parking à demander, l'annonce n'en parle pas"
    },
-   "m2": "3 067 €/m² médiane 3 943 € sur 50 appartements semblables de la commune (-22,2 %)"
+   "m2": "3 067 €/m² médiane 3 943 € sur 50 appartements semblables de la commune (-22,2 %)",
+   "det": {
+    "m2": 21,
+    "peb": 12,
+    "gare": 15,
+    "ext": 10,
+    "park": 2,
+    "taille": 7,
+    "acces": 8,
+    "charges": -1,
+    "est": 170
+   }
   },
   {
    "id": "7feaf7c8-e682-3cd6-a2e3-2f574a5da9b1",
@@ -3524,7 +3924,17 @@
     "ok": true,
     "t": "garage"
    },
-   "m2": "2 798 €/m² médiane 3 943 € sur 50 appartements semblables de la commune (-29,0 %)"
+   "m2": "2 798 €/m² médiane 3 943 € sur 50 appartements semblables de la commune (-29,0 %)",
+   "det": {
+    "m2": 25,
+    "peb": 12,
+    "gare": 15,
+    "ext": 10,
+    "park": 10,
+    "taille": 5,
+    "acces": 8,
+    "charges": -11
+   }
   },
   {
    "id": "0a0072b8-404f-3580-8514-f9d60bbaf6d8",
@@ -3593,7 +4003,18 @@
     "ok": true,
     "t": "place de parking"
    },
-   "m2": "1 665 €/m² médiane 3 142 € sur 32 appartements semblables de la commune (-47,0 %)"
+   "m2": "1 665 €/m² médiane 3 142 € sur 32 appartements semblables de la commune (-47,0 %)",
+   "det": {
+    "m2": 25,
+    "peb": 12,
+    "gare": 15,
+    "ext": 3,
+    "park": 10,
+    "taille": 10,
+    "acces": 4,
+    "charges": -5,
+    "est": 250
+   }
   },
   {
    "id": "3ff5ee90-ca6e-3022-b3c7-2f76770e0a68",
@@ -3696,7 +4117,17 @@
     "t": "en supplément, 30 000 €",
     "eur": 30000
    },
-   "m2": "3 250 €/m² médiane 4 333 € sur 101 appartements semblables de la commune (-25,0 %)"
+   "m2": "3 250 €/m² médiane 4 333 € sur 101 appartements semblables de la commune (-25,0 %)",
+   "det": {
+    "m2": 23,
+    "peb": 6,
+    "gare": 15,
+    "ext": 10,
+    "park": 5,
+    "taille": 7,
+    "acces": 8,
+    "charges": 0
+   }
   },
   {
    "id": "75fad00f-c90a-319f-8e1e-801b2a56a6d8",
@@ -3788,7 +4219,18 @@
     "t": "parking à demander, l'annonce n'en parle pas"
    },
    "rcx": 1017,
-   "m2": "2 320 €/m² médiane 2 626 € sur 125 appartements semblables de la commune (-11,7 %)"
+   "m2": "2 320 €/m² médiane 2 626 € sur 125 appartements semblables de la commune (-11,7 %)",
+   "det": {
+    "m2": 16,
+    "peb": 16,
+    "gare": 15,
+    "ext": 10,
+    "park": 2,
+    "taille": 7,
+    "acces": 8,
+    "charges": -1,
+    "est": 160
+   }
   },
   {
    "id": "3fa8e218-b471-3399-b717-7f7ca9a0970b",
@@ -3886,7 +4328,18 @@
     "t": "parking à demander, l'annonce n'en parle pas"
    },
    "rcx": 1008,
-   "m2": "2 306 €/m² médiane 2 626 € sur 125 appartements semblables de la commune (-12,2 %)"
+   "m2": "2 306 €/m² médiane 2 626 € sur 125 appartements semblables de la commune (-12,2 %)",
+   "det": {
+    "m2": 16,
+    "peb": 16,
+    "gare": 15,
+    "ext": 10,
+    "park": 2,
+    "taille": 7,
+    "acces": 8,
+    "charges": -1,
+    "est": 180
+   }
   },
   {
    "id": "38b8b2c2-4433-3202-876d-f2206d7c5d6f",
@@ -3974,7 +4427,18 @@
     "ok": true,
     "t": "garage"
    },
-   "rcx": 924
+   "rcx": 924,
+   "det": {
+    "m2": 8,
+    "peb": 16,
+    "gare": 15,
+    "ext": 10,
+    "park": 10,
+    "taille": 7,
+    "acces": 8,
+    "charges": -1,
+    "est": 160
+   }
   },
   {
    "id": "a3feea6a-c310-3d38-93dc-22ef27c26331",
@@ -4065,7 +4529,17 @@
     "ok": false,
     "t": "parking à demander, l'annonce n'en parle pas"
    },
-   "m2": "1 600 €/m² médiane 2 833 € sur 133 appartements semblables de la commune (-43,5 %)"
+   "m2": "1 600 €/m² médiane 2 833 € sur 133 appartements semblables de la commune (-43,5 %)",
+   "det": {
+    "m2": 25,
+    "peb": 6,
+    "gare": 12,
+    "ext": 10,
+    "park": 2,
+    "taille": 10,
+    "acces": 8,
+    "charges": 0
+   }
   },
   {
    "id": "964f8c1f-cda7-39ee-980f-c9bbbf6d3a88",
@@ -4169,7 +4643,17 @@
     "ok": true,
     "t": "garage"
    },
-   "rcx": 955
+   "rcx": 955,
+   "det": {
+    "m2": 8,
+    "peb": 16,
+    "gare": 15,
+    "ext": 10,
+    "park": 10,
+    "taille": 10,
+    "acces": 4,
+    "charges": 0
+   }
   },
   {
    "id": "952320b8-27d6-390e-b47f-1c3c95cd9a9d",
@@ -4253,7 +4737,18 @@
     "ok": false,
     "t": "pas de parking annoncé"
    },
-   "m2": "2 318 €/m² médiane 3 560 € sur 166 appartements semblables de la commune (-34,9 %)"
+   "m2": "2 318 €/m² médiane 3 560 € sur 166 appartements semblables de la commune (-34,9 %)",
+   "det": {
+    "m2": 25,
+    "peb": 12,
+    "gare": 15,
+    "ext": 10,
+    "park": 0,
+    "taille": 10,
+    "acces": 4,
+    "charges": -3,
+    "est": 210
+   }
   },
   {
    "id": "6a89321b-40b8-3590-9833-f07e360c8b39",
@@ -4333,7 +4828,17 @@
     "ok": false,
     "t": "pas de parking annoncé"
    },
-   "m2": "2 330 €/m² médiane 2 833 € sur 133 appartements semblables de la commune (-17,8 %)"
+   "m2": "2 330 €/m² médiane 2 833 € sur 133 appartements semblables de la commune (-17,8 %)",
+   "det": {
+    "m2": 19,
+    "peb": 16,
+    "gare": 15,
+    "ext": 10,
+    "park": 0,
+    "taille": 5,
+    "acces": 8,
+    "charges": 0
+   }
   },
   {
    "id": "b38131e6-11c6-3607-a577-93a9f89bc377",
@@ -4428,7 +4933,18 @@
     "eur": 30000
    },
    "rcx": 1541,
-   "m2": "2 276 €/m² médiane 2 833 € sur 133 appartements semblables de la commune (-19,7 %)"
+   "m2": "2 276 €/m² médiane 2 833 € sur 133 appartements semblables de la commune (-19,7 %)",
+   "det": {
+    "m2": 20,
+    "peb": 12,
+    "gare": 12,
+    "ext": 10,
+    "park": 5,
+    "taille": 7,
+    "acces": 8,
+    "charges": -1,
+    "est": 170
+   }
   },
   {
    "id": "24ab3ef9-f294-38b2-9832-4e7603152bfa",
@@ -4513,7 +5029,18 @@
     "ok": false,
     "t": "parking à demander, l'annonce n'en parle pas"
    },
-   "m2": "2 173 €/m² médiane 2 626 € sur 125 appartements semblables de la commune (-17,2 %)"
+   "m2": "2 173 €/m² médiane 2 626 € sur 125 appartements semblables de la commune (-17,2 %)",
+   "det": {
+    "m2": 19,
+    "peb": 16,
+    "gare": 15,
+    "ext": 10,
+    "park": 2,
+    "taille": 8,
+    "acces": 4,
+    "charges": -2,
+    "est": 180
+   }
   },
   {
    "id": "365da53d-7654-330c-b1ca-db5b86513edc",
@@ -4609,7 +5136,18 @@
     "t": "en supplément, 20 000 €",
     "eur": 20000
    },
-   "m2": "2 016 €/m² médiane 2 626 € sur 125 appartements semblables de la commune (-23,2 %)"
+   "m2": "2 016 €/m² médiane 2 626 € sur 125 appartements semblables de la commune (-23,2 %)",
+   "det": {
+    "m2": 22,
+    "peb": 12,
+    "gare": 8,
+    "ext": 10,
+    "park": 5,
+    "taille": 10,
+    "acces": 8,
+    "charges": -3,
+    "est": 200
+   }
   },
   {
    "id": "c19bee4e-8447-3930-a104-657b1bca2be1",
@@ -4697,7 +5235,17 @@
     "ok": true,
     "t": "garage"
    },
-   "m2": "4 054 €/m² médiane 3 520 € sur 69 appartements semblables de la commune (+15,2 %)"
+   "m2": "4 054 €/m² médiane 3 520 € sur 69 appartements semblables de la commune (+15,2 %)",
+   "det": {
+    "m2": 2,
+    "peb": 20,
+    "gare": 15,
+    "ext": 12,
+    "park": 10,
+    "taille": 5,
+    "acces": 8,
+    "charges": 0
+   }
   },
   {
    "id": "0ba2c963-65ee-300d-9bf1-bb947d445fd2",
@@ -4786,7 +5334,17 @@
     "t": "en supplément, 20 000 €",
     "eur": 20000
    },
-   "m2": "3 000 €/m² médiane 3 520 € sur 69 appartements semblables de la commune (-14,8 %)"
+   "m2": "3 000 €/m² médiane 3 520 € sur 69 appartements semblables de la commune (-14,8 %)",
+   "det": {
+    "m2": 17,
+    "peb": 12,
+    "gare": 15,
+    "ext": 10,
+    "park": 5,
+    "taille": 5,
+    "acces": 8,
+    "charges": 0
+   }
   },
   {
    "id": "37453843-7551-3571-bcee-ef0e4d213bdc",
@@ -4867,7 +5425,18 @@
     "ok": false,
     "t": "pas de parking annoncé"
    },
-   "m2": "2 670 €/m² médiane 3 520 € sur 69 appartements semblables de la commune (-24,1 %)"
+   "m2": "2 670 €/m² médiane 3 520 € sur 69 appartements semblables de la commune (-24,1 %)",
+   "det": {
+    "m2": 22,
+    "peb": 12,
+    "gare": 12,
+    "ext": 10,
+    "park": 0,
+    "taille": 10,
+    "acces": 8,
+    "charges": -2,
+    "est": 180
+   }
   },
   {
    "id": "3880dba3-3ff4-3524-bd72-6fd1a1ec6e30",
@@ -4958,7 +5527,18 @@
     "t": "place de parking"
    },
    "rcx": 914,
-   "m2": "2 670 €/m² médiane 2 674 € sur 14 appartements semblables de la commune (-0,1 %)"
+   "m2": "2 670 €/m² médiane 2 674 € sur 14 appartements semblables de la commune (-0,1 %)",
+   "det": {
+    "m2": 10,
+    "peb": 20,
+    "gare": 15,
+    "ext": 10,
+    "park": 10,
+    "taille": 5,
+    "acces": 8,
+    "charges": 0,
+    "louee": -6
+   }
   },
   {
    "id": "de52db1c-fe41-361f-a834-6b3c4915fd2d",
@@ -5056,7 +5636,17 @@
     "eur": 30000,
     "oblige": true
    },
-   "rcx": 957
+   "rcx": 957,
+   "det": {
+    "m2": 8,
+    "peb": 20,
+    "gare": 12,
+    "ext": 10,
+    "park": 5,
+    "taille": 9,
+    "acces": 8,
+    "charges": 0
+   }
   },
   {
    "id": "fa1d8116-2556-34de-98b6-82f17d67ec71",
@@ -5147,7 +5737,18 @@
     "ok": false,
     "t": "en supplément, prix à demander"
    },
-   "m2": "2 123 €/m² médiane 3 106 € sur 46 appartements semblables de la commune (-31,7 %)"
+   "m2": "2 123 €/m² médiane 3 106 € sur 46 appartements semblables de la commune (-31,7 %)",
+   "det": {
+    "m2": 25,
+    "peb": 16,
+    "gare": 10,
+    "ext": 3,
+    "park": 5,
+    "taille": 8,
+    "acces": 8,
+    "charges": -3,
+    "est": 200
+   }
   },
   {
    "id": "38620f8b-72b3-3201-ac61-8a72a62bff5e",
@@ -5232,7 +5833,17 @@
     "ok": false,
     "t": "en supplément, prix à demander"
    },
-   "m2": "3 069 €/m² médiane 3 246 € sur 149 appartements semblables de la commune (-5,4 %)"
+   "m2": "3 069 €/m² médiane 3 246 € sur 149 appartements semblables de la commune (-5,4 %)",
+   "det": {
+    "m2": 13,
+    "peb": 16,
+    "gare": 15,
+    "ext": 10,
+    "park": 5,
+    "taille": 7,
+    "acces": 8,
+    "charges": -2
+   }
   },
   {
    "id": "a447bdee-b433-30c5-890d-0db90fc3925a",
@@ -5314,7 +5925,18 @@
     "ok": false,
     "t": "parking à demander, l'annonce n'en parle pas"
    },
-   "m2": "3 632 €/m² médiane 3 943 € sur 50 appartements semblables de la commune (-7,9 %)"
+   "m2": "3 632 €/m² médiane 3 943 € sur 50 appartements semblables de la commune (-7,9 %)",
+   "det": {
+    "m2": 14,
+    "peb": 16,
+    "gare": 15,
+    "ext": 10,
+    "park": 2,
+    "taille": 7,
+    "acces": 8,
+    "charges": 0,
+    "est": 160
+   }
   },
   {
    "id": "3f1234f8-9c6e-3a1f-b529-84478f410946",
@@ -5405,7 +6027,18 @@
     "ok": true,
     "t": "garage"
    },
-   "m2": "2 738 €/m² médiane 2 674 € sur 14 appartements semblables de la commune (+2,4 %)"
+   "m2": "2 738 €/m² médiane 2 674 € sur 14 appartements semblables de la commune (+2,4 %)",
+   "det": {
+    "m2": 9,
+    "peb": 16,
+    "gare": 12,
+    "ext": 10,
+    "park": 10,
+    "taille": 7,
+    "acces": 8,
+    "charges": 0,
+    "est": 150
+   }
   },
   {
    "id": "11185b18-3971-3d05-b035-290cf9cf6f81",
@@ -5497,7 +6130,17 @@
     "t": "parking à demander, l'annonce n'en parle pas"
    },
    "rcx": 1122,
-   "m2": "2 394 €/m² médiane 2 833 € sur 133 appartements semblables de la commune (-15,5 %)"
+   "m2": "2 394 €/m² médiane 2 833 € sur 133 appartements semblables de la commune (-15,5 %)",
+   "det": {
+    "m2": 18,
+    "peb": 12,
+    "gare": 15,
+    "ext": 10,
+    "park": 2,
+    "taille": 7,
+    "acces": 8,
+    "charges": 0
+   }
   },
   {
    "id": "143fa503-32b1-386d-b960-b880838ee80a",
@@ -5583,7 +6226,18 @@
     "ok": true,
     "t": "garage"
    },
-   "m2": "3 210 €/m² médiane 3 506 € sur 68 appartements semblables de la commune (-8,5 %)"
+   "m2": "3 210 €/m² médiane 3 506 € sur 68 appartements semblables de la commune (-8,5 %)",
+   "det": {
+    "m2": 15,
+    "peb": 12,
+    "gare": 15,
+    "ext": 10,
+    "park": 10,
+    "taille": 5,
+    "acces": 8,
+    "charges": -3,
+    "est": 200
+   }
   },
   {
    "id": "330839a8-088b-3c44-b8a0-91d493c6f944",
@@ -5670,7 +6324,18 @@
     "ok": false,
     "t": "pas de parking annoncé"
    },
-   "m2": "1 879 €/m² médiane 2 626 € sur 125 appartements semblables de la commune (-28,4 %)"
+   "m2": "1 879 €/m² médiane 2 626 € sur 125 appartements semblables de la commune (-28,4 %)",
+   "det": {
+    "m2": 24,
+    "peb": 16,
+    "gare": 12,
+    "ext": 10,
+    "park": 0,
+    "taille": 10,
+    "acces": 4,
+    "charges": -5,
+    "est": 250
+   }
   },
   {
    "id": "33e45382-fffb-34dd-a2ac-cbea1e51fe6e",
@@ -5765,7 +6430,18 @@
     "t": "parking à demander, l'annonce n'en parle pas"
    },
    "rcx": 1246,
-   "m2": "2 045 €/m² médiane 2 626 € sur 125 appartements semblables de la commune (-22,1 %)"
+   "m2": "2 045 €/m² médiane 2 626 € sur 125 appartements semblables de la commune (-22,1 %)",
+   "det": {
+    "m2": 21,
+    "peb": 16,
+    "gare": 12,
+    "ext": 10,
+    "park": 2,
+    "taille": 8,
+    "acces": 4,
+    "charges": -2,
+    "est": 180
+   }
   },
   {
    "id": "0938a851-bc16-3a0f-9e17-804dd1532711",
@@ -5853,7 +6529,19 @@
     "t": "en supplément, 10 000 €",
     "eur": 10000
    },
-   "m2": "1 984 €/m² médiane 2 626 € sur 125 appartements semblables de la commune (-24,4 %)"
+   "m2": "1 984 €/m² médiane 2 626 € sur 125 appartements semblables de la commune (-24,4 %)",
+   "det": {
+    "m2": 22,
+    "peb": 20,
+    "gare": 8,
+    "ext": 10,
+    "park": 5,
+    "taille": 10,
+    "acces": 4,
+    "charges": -3,
+    "inond": -5,
+    "est": 210
+   }
   },
   {
    "id": "5203e56d-6945-30ca-a8bf-74ce83917b0f",
@@ -5953,7 +6641,18 @@
     "t": "garage"
    },
    "rcx": 1871,
-   "m2": "2 650 €/m² médiane 3 560 € sur 166 appartements semblables de la commune (-25,6 %)"
+   "m2": "2 650 €/m² médiane 3 560 € sur 166 appartements semblables de la commune (-25,6 %)",
+   "det": {
+    "m2": 23,
+    "peb": 6,
+    "gare": 10,
+    "ext": 10,
+    "park": 10,
+    "taille": 9,
+    "acces": 8,
+    "charges": -5,
+    "est": 250
+   }
   },
   {
    "id": "1b9b401c-0f14-34cb-9e48-447d785ce4f8",
@@ -6024,7 +6723,18 @@
     "ok": true,
     "t": "place de parking"
    },
-   "m2": "3 350 €/m² médiane 3 560 € sur 166 appartements semblables de la commune (-5,9 %)"
+   "m2": "3 350 €/m² médiane 3 560 € sur 166 appartements semblables de la commune (-5,9 %)",
+   "det": {
+    "m2": 13,
+    "peb": 12,
+    "gare": 12,
+    "ext": 10,
+    "park": 10,
+    "taille": 7,
+    "acces": 8,
+    "charges": -1,
+    "est": 160
+   }
   },
   {
    "id": "4d1052e5-49f3-37df-9128-1c18227cfba2",
@@ -6110,7 +6820,18 @@
     "t": "garage"
    },
    "rcx": 2045,
-   "m2": "3 632 €/m² médiane 4 333 € sur 101 appartements semblables de la commune (-16,2 %)"
+   "m2": "3 632 €/m² médiane 4 333 € sur 101 appartements semblables de la commune (-16,2 %)",
+   "det": {
+    "m2": 18,
+    "peb": 12,
+    "gare": 10,
+    "ext": 10,
+    "park": 10,
+    "taille": 7,
+    "acces": 8,
+    "charges": -4,
+    "est": 230
+   }
   },
   {
    "id": "357d0ae0-3692-374d-8b51-a2b2b6235633",
@@ -6204,7 +6925,18 @@
     "ok": true,
     "t": "garage"
    },
-   "m2": "1 923 €/m² médiane 2 833 € sur 133 appartements semblables de la commune (-32,1 %)"
+   "m2": "1 923 €/m² médiane 2 833 € sur 133 appartements semblables de la commune (-32,1 %)",
+   "det": {
+    "m2": 25,
+    "peb": 12,
+    "gare": 8,
+    "ext": 10,
+    "park": 10,
+    "taille": 10,
+    "acces": 8,
+    "charges": -12,
+    "est": 430
+   }
   },
   {
    "id": "b0979eba-0a79-3008-964f-e9bda743f6b2",
@@ -6278,6 +7010,17 @@
     "ok": false,
     "t": "en supplément, 9 000 €",
     "eur": 9000
+   },
+   "det": {
+    "m2": 8,
+    "peb": 20,
+    "gare": 15,
+    "ext": 10,
+    "park": 5,
+    "taille": 7,
+    "acces": 6,
+    "charges": 0,
+    "est": 160
    }
   },
   {
@@ -6364,7 +7107,18 @@
     "t": "pas de parking annoncé"
    },
    "rcx": 1220,
-   "m2": "2 546 €/m² médiane 3 560 € sur 166 appartements semblables de la commune (-28,5 %)"
+   "m2": "2 546 €/m² médiane 3 560 € sur 166 appartements semblables de la commune (-28,5 %)",
+   "det": {
+    "m2": 24,
+    "peb": 16,
+    "gare": 15,
+    "ext": 0,
+    "park": 0,
+    "taille": 9,
+    "acces": 8,
+    "charges": -1,
+    "est": 180
+   }
   },
   {
    "id": "4e8bdbfa-2de7-3c17-a7cc-af092678a7c3",
@@ -6452,7 +7206,17 @@
     "ok": true,
     "t": "garage"
    },
-   "m2": "4 059 €/m² médiane 3 943 € sur 50 appartements semblables de la commune (+2,9 %)"
+   "m2": "4 059 €/m² médiane 3 943 € sur 50 appartements semblables de la commune (+2,9 %)",
+   "det": {
+    "m2": 9,
+    "peb": 16,
+    "gare": 15,
+    "ext": 10,
+    "park": 10,
+    "taille": 5,
+    "acces": 6,
+    "charges": 0
+   }
   },
   {
    "tier": "B",
@@ -6646,7 +7410,18 @@
     "t": "garage"
    },
    "rcx": 1013,
-   "m2": "2 328 €/m² médiane 2 626 € sur 125 appartements semblables de la commune (-11,3 %)"
+   "m2": "2 328 €/m² médiane 2 626 € sur 125 appartements semblables de la commune (-11,3 %)",
+   "det": {
+    "m2": 16,
+    "peb": 16,
+    "gare": 8,
+    "ext": 10,
+    "park": 10,
+    "taille": 10,
+    "acces": 4,
+    "charges": 0,
+    "inond": -5
+   }
   },
   {
    "id": "0bc8b915-5659-37b0-8568-b94957069c33",
@@ -6735,7 +7510,18 @@
     "eur": 30000
    },
    "rcx": 1420,
-   "m2": "2 857 €/m² médiane 3 520 € sur 69 appartements semblables de la commune (-18,8 %)"
+   "m2": "2 857 €/m² médiane 3 520 € sur 69 appartements semblables de la commune (-18,8 %)",
+   "det": {
+    "m2": 19,
+    "peb": 12,
+    "gare": 15,
+    "ext": 10,
+    "park": 5,
+    "taille": 7,
+    "acces": 8,
+    "charges": -7,
+    "est": 300
+   }
   },
   {
    "id": "c32b5c8f-cd6f-3911-9ba7-19fa99d77e66",
@@ -6829,7 +7615,18 @@
     "ok": false,
     "t": "pas de parking annoncé"
    },
-   "m2": "2 908 €/m² médiane 3 520 € sur 69 appartements semblables de la commune (-17,4 %)"
+   "m2": "2 908 €/m² médiane 3 520 € sur 69 appartements semblables de la commune (-17,4 %)",
+   "det": {
+    "m2": 18,
+    "peb": 16,
+    "gare": 15,
+    "ext": 10,
+    "park": 0,
+    "taille": 10,
+    "acces": 1,
+    "charges": -1,
+    "est": 180
+   }
   },
   {
    "id": "d766d125-acbe-3ca1-bf05-2484d0d70ddb",
@@ -6923,7 +7720,17 @@
     "eur": 20000
    },
    "rcx": 1113,
-   "m2": "2 229 €/m² médiane 3 560 € sur 166 appartements semblables de la commune (-37,4 %)"
+   "m2": "2 229 €/m² médiane 3 560 € sur 166 appartements semblables de la commune (-37,4 %)",
+   "det": {
+    "m2": 25,
+    "peb": 16,
+    "gare": 4,
+    "ext": 10,
+    "park": 5,
+    "taille": 5,
+    "acces": 8,
+    "charges": -4
+   }
   },
   {
    "id": "bf2d888b-b192-3f4a-a4b5-1335c1a83770",
@@ -7010,7 +7817,17 @@
     "t": "parking à demander, l'annonce n'en parle pas"
    },
    "rcx": 1342,
-   "m2": "2 573 €/m² médiane 2 833 € sur 133 appartements semblables de la commune (-9,2 %)"
+   "m2": "2 573 €/m² médiane 2 833 € sur 133 appartements semblables de la commune (-9,2 %)",
+   "det": {
+    "m2": 14,
+    "peb": 16,
+    "gare": 15,
+    "ext": 10,
+    "park": 2,
+    "taille": 7,
+    "acces": 8,
+    "charges": -3
+   }
   },
   {
    "id": "3fae5250-3d8e-3095-98cc-8cb051757c2f",
@@ -7094,7 +7911,18 @@
     "ok": true,
     "t": "place de parking"
    },
-   "m2": "2 112 €/m² médiane 2 833 € sur 133 appartements semblables de la commune (-25,5 %)"
+   "m2": "2 112 €/m² médiane 2 833 € sur 133 appartements semblables de la commune (-25,5 %)",
+   "det": {
+    "m2": 22,
+    "peb": 6,
+    "gare": 12,
+    "ext": 10,
+    "park": 10,
+    "taille": 7,
+    "acces": 8,
+    "charges": -7,
+    "est": 300
+   }
   },
   {
    "id": "3edf988c-0b19-3028-8239-51e07f23739e",
@@ -7178,7 +8006,19 @@
     "t": "garage"
    },
    "rcx": 1074,
-   "m2": "2 029 €/m² médiane 2 626 € sur 125 appartements semblables de la commune (-22,7 %)"
+   "m2": "2 029 €/m² médiane 2 626 € sur 125 appartements semblables de la commune (-22,7 %)",
+   "det": {
+    "m2": 21,
+    "peb": 12,
+    "gare": 15,
+    "ext": 3,
+    "park": 10,
+    "taille": 10,
+    "acces": 6,
+    "charges": -4,
+    "inond": -5,
+    "est": 230
+   }
   },
   {
    "id": "0bf8e5aa-c32d-3247-bb07-bbf584cf26b4",
@@ -7261,7 +8101,19 @@
     "ok": false,
     "t": "parking à demander, l'annonce n'en parle pas"
    },
-   "m2": "2 008 €/m² médiane 2 626 € sur 125 appartements semblables de la commune (-23,5 %)"
+   "m2": "2 008 €/m² médiane 2 626 € sur 125 appartements semblables de la commune (-23,5 %)",
+   "det": {
+    "m2": 22,
+    "peb": 16,
+    "gare": 15,
+    "ext": 10,
+    "park": 2,
+    "taille": 10,
+    "acces": 6,
+    "charges": -3,
+    "inond": -10,
+    "est": 200
+   }
   },
   {
    "id": "0247c86e-3ca1-3f62-9cdf-c972e8f10f9a",
@@ -7350,7 +8202,18 @@
     "t": "en supplément, 20 000 €",
     "eur": 20000
    },
-   "m2": "1 699 €/m² médiane 2 626 € sur 125 appartements semblables de la commune (-35,3 %)"
+   "m2": "1 699 €/m² médiane 2 626 € sur 125 appartements semblables de la commune (-35,3 %)",
+   "det": {
+    "m2": 25,
+    "peb": 20,
+    "gare": 8,
+    "ext": 3,
+    "park": 5,
+    "taille": 8,
+    "acces": 4,
+    "charges": -5,
+    "est": 260
+   }
   },
   {
    "id": "a4236dac-019e-36c5-bf9e-729c06375115",
@@ -7447,7 +8310,18 @@
    },
    "rcx": 677,
    "m2": "1 901 €/m² médiane 2 685 € sur 127 appartements semblables de la commune (-29,2 %)",
-   "fin": "2027-01-02"
+   "fin": "2027-01-02",
+   "det": {
+    "m2": 24,
+    "peb": 16,
+    "gare": 15,
+    "ext": 12,
+    "park": 5,
+    "taille": 8,
+    "acces": 8,
+    "charges": -3,
+    "est": 220
+   }
   },
   {
    "tier": "N",
@@ -7678,7 +8552,17 @@
     "eur": 19000
    },
    "m2": "2 321 €/m² médiane 2 832 € sur 135 appartements semblables de la commune (-18,0 %)",
-   "fin": "2027-01-01"
+   "fin": "2027-01-01",
+   "det": {
+    "m2": 19,
+    "peb": 12,
+    "gare": 15,
+    "ext": 10,
+    "park": 5,
+    "taille": 10,
+    "acces": 8,
+    "charges": 0
+   }
   },
   {
    "id": "609efcd8-0fab-3fff-bde2-b4cad607f649",
@@ -7774,7 +8658,18 @@
    },
    "rcx": 743,
    "m2": "2 908 €/m² médiane 3 660 € sur 8 appartements semblables de la commune (-20,5 %)",
-   "fin": "2027-01-01"
+   "fin": "2027-01-01",
+   "det": {
+    "m2": 20,
+    "peb": 16,
+    "gare": 8,
+    "ext": 10,
+    "park": 10,
+    "taille": 8,
+    "acces": 8,
+    "charges": -2,
+    "est": 200
+   }
   },
   {
    "tier": "A",
@@ -8381,7 +9276,18 @@
     "t": "pas de parking annoncé"
    },
    "m2": "2 036 €/m² médiane 3 585 € sur 166 appartements semblables de la commune (-43,2 %)",
-   "fin": "2026-12-30"
+   "fin": "2026-12-30",
+   "det": {
+    "m2": 25,
+    "peb": 12,
+    "gare": 15,
+    "ext": 10,
+    "park": 0,
+    "taille": 10,
+    "acces": 1,
+    "charges": -3,
+    "est": 210
+   }
   },
   {
    "tier": "N",
@@ -8658,7 +9564,18 @@
     "t": "garage"
    },
    "m2": "2 738 €/m² médiane 2 677 € sur 15 appartements semblables de la commune (+2,3 %)",
-   "fin": "2026-12-29"
+   "fin": "2026-12-29",
+   "det": {
+    "m2": 9,
+    "peb": 16,
+    "gare": 12,
+    "ext": 10,
+    "park": 10,
+    "taille": 7,
+    "acces": 8,
+    "charges": 0,
+    "est": 150
+   }
   },
   {
    "id": "748203b8-112e-31ce-8a16-87ab7bc820a8",
@@ -8727,7 +9644,17 @@
    "score": 72,
    "tier": "A",
    "plus": "21 % sous le prix médian au m² de la commune, PEB B, terrasse",
-   "fin": "2026-12-28"
+   "fin": "2026-12-28",
+   "det": {
+    "m2": 21,
+    "peb": 16,
+    "gare": 12,
+    "ext": 10,
+    "park": 2,
+    "taille": 5,
+    "acces": 6,
+    "charges": 0
+   }
   },
   {
    "id": "dd590f46-cd9d-3ac8-b88b-bc9ebfbd63b3",
@@ -8816,7 +9743,18 @@
    },
    "rcx": 1071,
    "m2": "2 230 €/m² médiane 2 690 € sur 20 appartements semblables de la commune (-17,1 %)",
-   "fin": "2026-12-27"
+   "fin": "2026-12-27",
+   "det": {
+    "m2": 19,
+    "peb": 20,
+    "gare": 15,
+    "ext": 10,
+    "park": 2,
+    "taille": 10,
+    "acces": 4,
+    "charges": -4,
+    "est": 220
+   }
   },
   {
    "id": "52c2c23e-2fa0-3bff-bf5c-33cf5dff00c5",
@@ -8899,7 +9837,18 @@
     "ok": false,
     "t": "en supplément, prix à demander"
    },
-   "m2": "3 043 €/m² médiane 3 561 € sur 169 appartements semblables de la commune (-14,5 %)"
+   "m2": "3 043 €/m² médiane 3 561 € sur 169 appartements semblables de la commune (-14,5 %)",
+   "det": {
+    "m2": 17,
+    "peb": 16,
+    "gare": 12,
+    "ext": 10,
+    "park": 5,
+    "taille": 8,
+    "acces": 4,
+    "charges": -2,
+    "est": 190
+   }
   },
   {
    "tier": "A",
@@ -9096,7 +10045,18 @@
    "score": 72,
    "tier": "A",
    "plus": "15 % sous le prix médian au m² de la commune, terrasse, garage",
-   "fin": "2026-12-25"
+   "fin": "2026-12-25",
+   "det": {
+    "m2": 18,
+    "peb": 12,
+    "gare": 8,
+    "ext": 10,
+    "park": 10,
+    "taille": 7,
+    "acces": 8,
+    "charges": -1,
+    "est": 160
+   }
   },
   {
    "id": "d7d9600f-b402-3468-90fa-e1352574523d",
@@ -9199,7 +10159,17 @@
    "tier": "A",
    "plus": "PEB A, gare à 450 m, terrasse de 20 m²",
    "moins": "Parking en supplément (prix à demander), grand immeuble de 8 étages",
-   "fin": "2026-12-25"
+   "fin": "2026-12-25",
+   "det": {
+    "m2": 8,
+    "peb": 20,
+    "gare": 15,
+    "ext": 10,
+    "park": 5,
+    "taille": 5,
+    "acces": 8,
+    "charges": 0
+   }
   },
   {
    "tier": "B",
@@ -9377,7 +10347,17 @@
     "t": "garage"
    },
    "rcx": 1591,
-   "m2": "2 252 €/m² médiane 2 749 € sur 136 appartements semblables de la commune (-18,1 %)"
+   "m2": "2 252 €/m² médiane 2 749 € sur 136 appartements semblables de la commune (-18,1 %)",
+   "det": {
+    "m2": 20,
+    "peb": 6,
+    "gare": 10,
+    "ext": 10,
+    "park": 10,
+    "taille": 10,
+    "acces": 8,
+    "charges": -8
+   }
   },
   {
    "tier": "A",
@@ -9657,7 +10637,19 @@
     "eur": 25000,
     "oblige": true
    },
-   "m2": "2 786 €/m² médiane 3 523 € sur 12 appartements semblables de la commune (-20,9 %)"
+   "m2": "2 786 €/m² médiane 3 523 € sur 12 appartements semblables de la commune (-20,9 %)",
+   "det": {
+    "m2": 21,
+    "peb": 20,
+    "gare": 10,
+    "ext": 10,
+    "park": 5,
+    "taille": 7,
+    "acces": 8,
+    "charges": -1,
+    "louee": -6,
+    "est": 160
+   }
   },
   {
    "tier": "A",

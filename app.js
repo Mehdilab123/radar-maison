@@ -403,7 +403,8 @@ const POIDS0={prix:3,m2:2,mois:3,route:3,peb:2,surf:2,jardin:2,park:1,sec:3,gare
 const VAL={prix:m=>-m.prix,m2:m=>m.surface?-m.prix/m.surface:null,mois:m=>-mois(m).t,route:m=>auto(m)?-auto(m).s:null,peb:m=>PEB.includes(m.peb)?-PEB.indexOf(m.peb):null,surf:m=>m.surface||null,jardin:m=>m.jardin?.ok?1:m.terrasse?.ok?(m.terrasse.t==='balcon'?.5:.7):m.jardin?(flat(m)?.1:.3):null,park:m=>m.parking?(m.parking.ok?1:/supplément/.test(m.parking.t)?.6:.2):null,sec:m=>({A:1,B:.8,C:.3,D:0})[inond(m)]??null,gare:m=>m.gare!=null?-m.gare:null};
 let bornes={};
 function etalonne(){const l=D.maisons.filter(libre);for(const [k] of CRIT){const v=l.map(VAL[k]).filter(x=>x!=null).sort((a,b)=>a-b);bornes[k]=/jardin|park|sec/.test(k)?[0,1]:[v[Math.floor(v.length*.05)],v[Math.ceil(v.length*.95)-1]]}}
-function maNote(m){const p=P||POIDS0;let s=0,t=0;for(const [k] of CRIT){const v=VAL[k](m),[a,b]=bornes[k]||[];if(!p[k]||v==null||a==null||a===b)continue;s+=p[k]*Math.max(0,Math.min(1,(v-a)/(b-a)));t+=p[k]}return t?Math.round(s/t*100):0}
+function partsNote(m){const p=P||POIDS0;let t=0;const l=CRIT.map(([k,nom])=>{const v=VAL[k](m),[a,b]=bornes[k]||[],o={k,nom,v,a,b};if(!+p[k])o.non='zero';else if(v==null||a==null)o.non='info';else if(a===b)o.non='egal';else{o.f=Math.max(0,Math.min(1,(v-a)/(b-a)));t+=+p[k]}return o});for(const o of l)if(!o.non){o.max=p[o.k]/t*100;o.pt=o.max*o.f}return l}
+function maNote(m){return Math.round(partsNote(m).reduce((s,o)=>s+(o.pt||0),0))}
 
 /* Visite : 1 bon, 2 moyen, 3 souci */
 const VIS=[['Dehors',[['toit','Toit et gouttières'],['facade','Façade, fissures'],['chassis','Châssis et vitrage'],['abords','Jardin, terrasse, abords']]],['Dedans',[['humide','Humidité, moisissures, odeurs'],['murs','Murs, sols, plafonds'],['lumiere','Lumière'],['bruit','Bruit, fenêtres fermées puis ouvertes'],['eau','Pression de l’eau et évacuations']]],['Technique',[['tableau','Tableau et compteur électriques'],['chauffe','Chaudière : âge et entretien'],['isole','Isolation du toit et des murs'],['cave','Cave ou vide sanitaire']]],['Quartier',[['place','Se garer'],['voisins','Voisins et rue'],['reseau','Réseau mobile dans la maison']]]];
@@ -776,6 +777,47 @@ function changements(){
   if(ajout)ecrit('repere',R0);
   $('nouv').innerHTML=o.length?`<h2>${o.every(x=>x[3])?'À ne pas oublier':'Du nouveau dans ton suivi'}</h2><ul>${o.map(([id,t,l])=>`<li>${l?`<a href="#${esc(id)}">${t}</a>`:t}</li>`).join('')}</ul>${o.every(x=>x[3])?'':'<button type="button" class="b" data-vu>C’est vu</button>'}`:'';
 }
+/* Explication d'une note, ouverte en appuyant dessus.
+   La note des maisons vient du mail : on dit ce que vaut chaque critère, sans les points, car leur détail ferait deviner un trajet privé. */
+const PTS={m2:['Prix au m²',25],peb:['PEB',20],gare:['Gare ou métro',15],ext:['Jardin, terrasse ou balcon',12],park:['Parking',10],taille:['Surface et chambres',10],acces:['Étage et ascenseur',8]},
+  PERTES={charges:'Charges élevées',inond:'Risque d’inondation',renover:'À rafraîchir ou rénover',cop:'Travaux de copropriété cités',louee:'Loué actuellement'},NIVN={bien:'Bien',moyen:'Moyen',faible:'Faible',info:'Pas connu',neutre:'Compté',retire:'Points retirés'};
+const kmT=x=>String(x).replace('.',',')+' km',pcT=x=>x.p>=0?`${nb(x.p)} % au-dessus de la médiane de la commune`:`${nb(-x.p)} % sous la médiane de la commune`;
+function faitNote(m,k){const x=m2(m),t=v=>v==null?'':String(v);
+  return{prix:eur(m.prix),m2:m.surface?eur(m.prix/m.surface)+'/m²'+(x?', '+pcT(x):''):'',mois:'≈ '+eur(mois(m).t)+' par mois',route:enVoiture(m),peb:m.peb?'PEB '+m.peb:'',surf:m.surface?m.surface+' m²':'',jardin:m.jardin?.ok?t(m.jardin.t):m.terrasse?.ok?t(m.terrasse.t):t(m.jardin?.t),park:t(m.parking?.t),sec:inond(m)&&'Score '+inond(m),gare:m.gare!=null?`À ${kmT(m.gare)}${m.gareNom?', '+m.gareNom:''}`:'',
+    taille:[m.surface&&m.surface+' m²',m.chambres&&m.chambres+(m.chambres>1?' chambres':' chambre')].filter(Boolean).join(', '),ext:[m.jardin,m.terrasse].filter(v=>v?.ok).map(v=>v.t).join(', ')||t(m.terrasse?.t||m.jardin?.t),acces:[m.etage==null?'Étage non publié':m.etage?m.etage+(m.etage>1?'e':'er')+' étage':'Rez',m.lift?'avec ascenseur':m.lift===false?'sans ascenseur':''].filter(Boolean).join(', ')}[k]||''}
+/* Du plus lourd au plus léger dans la note du mail */
+function critMail(m){
+  const l=[],p=(nom,niv,t)=>l.push([nom,niv,t]),x=m2(m),a=auto(m),s=m.surface||0,c=m.chambres||0,g=(m.jardin?.ok&&parseInt(String(m.terrain||'').replace(/\D*([\d\s.]*).*/,'$1').replace(/\D/g,''))>=200)?2:0,tl=(c>3?5:c===3?4:2)+(s>=120?3:s>=100?2:1)+g,sc=scores(m),i=inond(m);
+  p('Trajet en voiture',a?(mn(a.s)<=20?'bien':mn(a.s)<=30?'moyen':'faible'):'neutre',a?enVoiture(m)+' vers ton lieu de travail':'Ajoute ton lieu de travail dans les réglages pour voir le temps ici');
+  p('Gare proche',m.gare==null?'info':m.gare<=1.5?'bien':m.gare<=3?'moyen':'faible',faitNote(m,'gare')||'Distance absente de la fiche');
+  p('PEB',!m.peb?'info':/^[AB]/.test(m.peb)?'bien':m.peb==='C'?'moyen':'faible',faitNote(m,'peb')||'Non publié');
+  p('Parking',!m.parking?'info':m.parking.ok?'bien':'moyen',faitNote(m,'park')||(m.parking?'À vérifier':'Non décrit sur la fiche'));
+  p('Surface, chambres et jardin',!s?'info':tl>=8?'bien':tl>=6?'moyen':'faible',[faitNote(m,'taille'),m.jardin?.ok?'jardin confirmé':'jardin à vérifier'].filter(Boolean).join(', '));
+  p('Prix total',m.total?'neutre':'info',m.total?eur(m.total)+' droits compris. Plus il est bas, plus la note monte':'Non calculé');
+  p('Prix au m²',!x?'info':x.p<=-5?'bien':x.p<=5?'moyen':'faible',x?pcT(x).replace(/^./,z=>z.toUpperCase()):'Pas assez de biens comparables');
+  p('Inondation',!sc||sc.src==='carte'?'info':i==='A'?'bien':'retire',!sc?'Aucun score publié, donc aucun point retiré. À vérifier':sc.src==='carte'?`Absent de l’annonce, donc pas compté. La carte officielle donne ${i}`:i==='A'?'Score A, aucun point retiré':`Score ${i}, ${INO[i]}`);
+  return l;
+}
+const ligneN=(nom,val,det,cl,jg)=>`<li><p class="no"><b>${esc(nom)}</b><strong${cl?` class="${cl}"`:''}>${esc(val)}</strong></p>${jg==null?'':`<div class="jg" aria-hidden="true"><i style="width:${Math.round(jg*100)}%"></i></div>`}${det?`<p class="det">${esc(det)}</p>`:''}</li>`;
+/* Points entiers dont la somme donne la note affichée */
+function entiers(l,total){const o=l.map(x=>Math.floor(x));let r=total-o.reduce((a,b)=>a+b,0);for(const i of l.map((x,i)=>i).sort((a,b)=>l[b]-o[b]-l[a]+o[a])){if(r<1)break;o[i]++;r--}return o}
+function expliqueNote(m,q){
+  const moiN=q==='moi',n=moiN?maNote(m):+m.score,tete=`<div class="fh"><h2>${moiN?'Ma note':flat(m)?'Note calculée':'Note du radar'} : ${n} / 100</h2><button type="button" class="rond" data-ferme aria-label="Fermer">${IC.croix}</button></div>`;let h;
+  if(moiN){
+    const l=partsNote(m),c=l.filter(o=>!o.non).sort((a,b)=>b.pt-a.pt),e=entiers(c.map(o=>o.pt),n),non=l.filter(o=>o.non),
+      dit={prix:v=>eur(-v),m2:v=>eur(-v)+'/m²',mois:v=>eur(-v)+' par mois',route:v=>duree(mn(-v)),peb:v=>'PEB '+PEB[-v],surf:v=>v+' m²',gare:v=>kmT(-v)};
+    h=`<p class="sous">Chaque critère compare ce bien aux autres biens disponibles ici, maisons et appartements. Tes réglages décident de son poids.</p><ul class="nl">${c.map((o,i)=>ligneN(o.nom,`${e[i]} sur ${Math.round(o.max)}`,[faitNote(m,o.k),dit[o.k]?`tous les points à ${dit[o.k](o.b)}, aucun à ${dit[o.k](o.a)}`:''].filter(Boolean).join(' : '),'',o.f)).join('')}</ul>
+      ${non.length?`<p class="det">Pas comptés : ${non.map(o=>`${o.nom.toLowerCase().replace('peb','PEB')} (${o.k==='route'&&!W?'lieu de travail à ajouter':{zero:'mis à 0 dans tes réglages',info:'info absente',egal:'pareil partout'}[o.non]})`).join(', ')}.</p>`:''}
+      ${m.perso?'':`<p class="det">${flat(m)?'La note calculée':'La note du radar'} est de ${+m.score} : elle suit les mêmes règles pour tous, sans tes réglages.</p>`}
+      <div class="fa">${m.perso?'':`<button type="button" class="b" data-note="radar">Voir l’autre note</button>`}<button type="button" class="b plein" data-poids>Changer mes priorités</button></div>`;
+  }else{
+    const t=m.det,pert=t?Object.keys(PERTES).filter(k=>t[k]<0):[];
+    h=(flat(m)?t?`<p class="sous">Elle additionne sept critères, pour un total de 100, puis retire des points pour les soucis.</p><ul class="nl">${Object.entries(PTS).sort((a,b)=>t[b[0]]/b[1][1]-t[a[0]]/a[1][1]).map(([k,[nom,mx]])=>ligneN(nom,`${t[k]} sur ${mx}`,faitNote(m,k),'',Math.max(0,Math.min(1,t[k]/mx)))).join('')}${pert.map(k=>ligneN(PERTES[k],'− '+-t[k],k==='charges'?(t.est?`Non publiées, estimées à ${eur(t.est)} par mois`:eur(m.charges)+' par mois'):k==='inond'?'Score '+PIRE(m.inond?.p,m.inond?.g):'','ko')).join('')}</ul>`:'<p class="sous">Le détail arrive à la prochaine mise à jour des annonces.</p>'
+      :`<p class="sous">Calculée dans le mail du ${jour(m.vu)}. Les critères sont rangés du plus important au moins important.</p><ul class="nl">${critMail(m).map(([a,b,c])=>ligneN(a,NIVN[b],c,{bien:'ok',moyen:'moy',faible:'ko',retire:'ko'}[b]||'')).join('')}</ul>${critMail(m).some(c=>c[1]==='info')?'<p class="det">Une info absente ne donne pas zéro : le radar met quelques points par défaut. C’est une bonne question pour l’agence.</p>':''}<p class="det">Le trajet compte à partir d’un repère privé. C’est pour ça que les points exacts ne sont pas affichés.</p>`)
+      +`<p class="det">${P?`Ma note est de ${maNote(m)} : elle compare ce bien aux autres et suit tes priorités.`:'Tu peux aussi créer ta propre note, avec ce qui compte pour toi.'}</p><div class="fa">${P?'<button type="button" class="b plein" data-note="moi">Voir ma note en détail</button>':'<button type="button" class="b plein" data-poids>Créer ma note</button>'}</div>`;
+  }
+  $('d-pourquoi').innerHTML=tete+h;
+}
 function poids(){
   const p=P||POIDS0;$('d-note').innerHTML=`<div class="fh"><h2>Ma note</h2><button type="button" class="rond" data-ferme aria-label="Fermer">${IC.croix}</button></div><p class="sous">Donne plus de poids à ce qui compte pour toi. À 0, le critère est ignoré.</p>${CRIT.filter(([k])=>k!=='route'||W).map(([k,t])=>`<label class="cur"><span>${t}<b id="w-${k}">${+p[k]}</b></span><input type="range" min="0" max="5" step="1" value="${+p[k]}" data-w="${k}"></label>`).join('')}${W?'':'<p class="det">Ajoute ton lieu de travail dans les réglages pour compter aussi le trajet.</p>'}<div class="fa"><button type="button" class="b" id="w-raz">Par défaut</button><button type="button" class="b plein" data-ferme>Voir le classement</button></div>`;
   if(!P){P={...POIDS0};ecrit('poids',P)}
@@ -1097,18 +1139,18 @@ function sommaire(){
 const ligneEtape=m=>{const e=etape(m);return e?`<p>Prochaine étape : ${esc(e[0])}.</p><button type="button" class="b plein ag" data-etape="${e[2]}">${esc(e[1])}</button>`:''};
 function fiche(m){
   if(!VU[m.id]){VU[m.id]=new Date().toISOString().slice(0,10);for(const i in VU)if(!D.maisons.some(x=>x.id===i))delete VU[i];ecrit('vus',VU)}
-  const ph=photos(m),s=moi(m.id),x=m2(m),f=(k,v)=>v?`<div><b>${esc(v)}</b><span>${k}</span></div>`:'',av=(k,v)=>v?`<div><dt>${k}</dt><dd class="maj">${esc(v.t)}</dd></div>`:'',q=questions(m);
+  const ph=photos(m),s=moi(m.id),x=m2(m),f=(k,v)=>v?`<div><b>${esc(v)}</b><span>${k}</span></div>`:'',fn=(q,k,v)=>`<button type="button" data-note="${q}"><b>${+v} / 100</b><span>${k}</span><u>Pourquoi ?</u></button>`,av=(k,v)=>v?`<div><dt>${k}</dt><dd class="maj">${esc(v.t)}</dd></div>`:'',q=questions(m);
   const carteG='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((m.adresse||m.ville)+', Belgique'),im=m.perso?'':'https://imino.be/fr/publication/'+esc(m.id);
   etalonne();$('p-fiche').innerHTML=`<div class="car" role="group" aria-label="Photos"><div class="defile" id="piste" tabindex="0">${ph.map((u,i)=>`<button type="button" data-gal="${i}">${img(u,`Photo ${i+1} sur ${ph.length}`,i>1)}</button>`).join('')||'<div class="vide">Pas de photo pour ce bien</div>'}</div>
   <button type="button" class="sur" id="f-ret" aria-label="Retour">${IC.gauche}</button><button type="button" class="sur" id="f-part" aria-label="Partager">${IC.part}</button>${bCoeur(m)}
   ${ph.length>1?`<button type="button" class="sur fl" id="av" aria-label="Photo précédente">${IC.gauche}</button><button type="button" class="sur fl" id="ap" aria-label="Photo suivante">${IC.droite}</button><button type="button" id="n" data-gal="-1" aria-label="Voir toutes les photos">1 / ${ph.length}</button>`:''}</div>
   ${ph.length>1?`<div id="mini" role="group" aria-label="Miniatures">${ph.map((u,i)=>`<button type="button" aria-label="Aller à la photo ${i+1}">${mini(u)}</button>`).join('')}</div>`:''}
-  <div class="tete"><div><h1>${esc(m.ville)}</h1><p>${esc(m.adresse||'Adresse non publiée')}</p></div>${plaque(m)}</div>
+  <div class="tete"><div><h1>${esc(m.ville)}</h1><p>${esc(m.adresse||'Adresse non publiée')}</p></div>${m.perso?plaque(m):`<button type="button" class="plb" data-note="radar" aria-label="Note ${+m.score} sur 100, voir pourquoi">${plaque(m)}</button>`}</div>
   <div class="prix"><b>${eur(m.prix)}</b><span>${m.parking?.oblige&&m.parking.eur?`+ ${eur(m.parking.eur)} de parking obligatoire, `:''}${eur(budget(m).t)} tous frais compris</span></div>${m.enligne?`<p class="vente">${enVente(m)}</p>`:''}${histo(m)?`<p class="vente">Prix : ${histo(m).map(([d,p],i)=>`${eur(p)} ${i?'depuis':''} le ${jour(d)}`.replace(/  /,' ')).join(', puis ')}</p>`:''}<div id="f-et">${libre(m)&&m.dispo?'<span class="et ok">À vendre</span>':''}${etiq(m)}</div>
   <div id="f-ess" class="ess">${essentiel(m)}</div>
   <p class="act" style="margin-top:12px"><a class="b" href="#dossier=${esc(m.id)}">Dossier PDF</a><button type="button" class="b" data-va="s-trav">Budget travaux</button>${m.perso?'<button type="button" class="b" id="f-modif">'+IC.crayon+'Modifier</button><button type="button" class="b" id="f-supp">Supprimer</button>':''}</p>
   ${x?`<div class="jauge"><b>${String(Math.abs(x.p)).replace('.',',')} % ${x.p<0?'sous':'au-dessus de'} la médiane</b> de la commune, au m²<div class="rail"><i style="left:${Math.max(3,Math.min(97,50+x.p))}%"></i></div><small><span>${nb(x.m)} €/m² ici</span><span>médiane ${nb(x.med)} €/m²</span></small></div>`:''}
-  <div class="faits">${f('surface',m.surface&&m.surface+' m²')}${f(m.chambres>1?'chambres':'chambre',m.chambres)}${f('PEB',m.peb)}${flat(m)?f(m.etage?'étage'+(m.lift?', avec ascenseur':m.lift===false?', sans ascenseur':''):'étage',m.etage==null?'':m.etage?m.etage+(m.etage>1?'e':'er'):'Rez')+f('charges par mois',m.charges!=null&&eur(m.charges)):f('terrain',m.terrain)}${f(m.gareNom?'gare de '+esc(m.gareNom):'gare',m.gare!=null&&String(m.gare).replace('.',',')+' km')}${m.perso?'':f(flat(m)?'note calculée':'note du radar',m.score+' / 100')}${P?f('ma note',maNote(m)+' / 100'):''}</div>
+  <div class="faits">${f('surface',m.surface&&m.surface+' m²')}${f(m.chambres>1?'chambres':'chambre',m.chambres)}${f('PEB',m.peb)}${flat(m)?f(m.etage?'étage'+(m.lift?', avec ascenseur':m.lift===false?', sans ascenseur':''):'étage',m.etage==null?'':m.etage?m.etage+(m.etage>1?'e':'er'):'Rez')+f('charges par mois',m.charges!=null&&eur(m.charges)):f('terrain',m.terrain)}${f(m.gareNom?'gare de '+esc(m.gareNom):'gare',m.gare!=null&&String(m.gare).replace('.',',')+' km')}${m.perso?'':fn('radar',flat(m)?'note calculée':'note du radar',m.score)}${P?fn('moi','ma note',maNote(m)):''}</div>
   <nav id="f-nav" aria-label="Sommaire de la fiche"></nav>
   <section class="bloc" id="s-ctrl" style="margin-top:18px"><h2>Contrôle rapide</h2><div id="f-ctrl">${blocControle(m)}</div></section>
   ${blocProfil(m)}
@@ -1453,7 +1495,8 @@ document.addEventListener('click',e=>{
   const af=e.target.closest('[data-af]');if(af){const m=D.maisons.find(x=>x.id===af.dataset.id);if(!m)return;const k=af.dataset.af;if(k==='vu'){R0[m.id]=repere(m);ecrit('repere',R0);return suivi()}if(k==='visite'){visite(m);return ouvre($('d-visite'))}if(k==='offre'){offreF(m);return ouvre($('d-offre'))}message(m,k==='docs'?'docs':'');return ouvre($('d-agence'))}
   if(e.target.closest('[data-profil]')){const o=document.querySelector('dialog[open]'),d=$('d-profil');profil();if(!o)return ouvre(d);o.close();d.showModal();d.scrollTop=0;return}
   if(e.target.closest('[data-assur]')){profil();ouvre($('d-profil'));$('u-as').scrollIntoView();return}
-  if(e.target.closest('[data-poids]')){poids();return ouvre($('d-note'))}
+  if(e.target.closest('[data-poids]')){const o=document.querySelector('dialog[open]'),d=$('d-note');poids();if(!o)return ouvre(d);o.close();d.showModal();d.scrollTop=0;return}
+  const nt=e.target.closest('[data-note]');if(nt){const m=D.maisons.find(x=>x.id===location.hash.slice(1)),d=$('d-pourquoi');if(!m)return;expliqueNote(m,nt.dataset.note);if(d.open){d.scrollTop=0;return}return ouvre(d)}
   if(e.target.closest('[data-vu]')){for(const [id,s] of Object.entries(S)){const m=D.maisons.find(x=>x.id===id);if(actif(s))R0[id]=m?repere(m):{...R0[id],x:1}}ecrit('repere',R0);changements();return}
   const o=e.target.closest('[data-ote]');if(o){for(const c of o.dataset.ote.split(' '))for(const k of FIL[c].k)delete F[k];ecrit('filtres',F);liste();return}
   const y=e.target.closest('[data-rech]');if(y){const f=E[y.dataset.rech].f;F=memeF(F,f)?{tri:F.tri,type:F.type}:{...f};ecrit('filtres',F);liste();return}

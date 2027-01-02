@@ -532,33 +532,39 @@ def multiplicateurs(maisons):
 
 
 def note_app(m, ecart, ref):
-    """Note sur 100 : prix au m² 25, PEB 20, transports 15, extérieur 12, parking 10, taille 10, accès 8, moins les charges au-delà de 150 € par mois et les soucis."""
-    n, plus, moins = 0, [], []
+    """Note sur 100 : prix au m² 25, PEB 20, transports 15, extérieur 12, parking 10, taille 10, accès 8, moins les charges au-delà de 150 € par mois et les soucis.
+    Le dernier résultat donne les points de chaque critère, que le site affiche quand on appuie sur la note."""
+    n, plus, moins, det = 0, [], [], {}
+
+    def pt(k, v):
+        det[k] = det.get(k, 0) + v
+        return v
+
     pts = 8 if ecart is None else max(0, min(25, 10 - ecart * 50))
-    n += pts
+    n += pt("m2", pts)
     if ecart is not None and ecart <= -.1: plus.append(f"{round(-ecart * 100)} % sous le prix médian au m² de la commune")
     if ecart is not None and ecart >= .1: moins.append(f"{round(ecart * 100)} % au-dessus du prix médian au m² de la commune")
-    n += {"A": 20, "B": 16, "C": 12, "D": 6}.get(m["peb"][:1], 0)
+    n += pt("peb", {"A": 20, "B": 16, "C": 12, "D": 6}.get(m["peb"][:1], 0))
     if m["peb"][:1] in "AB": plus.append("PEB " + m["peb"])
     if m["peb"][:1] == "D": moins.append("PEB D")
     pr = m.get("pres", {})
     tr, me = pr.get("TRAIN_STATION", 99999), min(pr.get("METRO_STATION", 99999), pr.get("TRAM_STOP", 99999) + 300)
-    n += max(15 if tr <= 600 else 12 if tr <= 1200 else 8 if tr <= 2000 else 4 if tr <= 3500 else 0, 13 if me <= 400 else 10 if me <= 800 else 0)
+    n += pt("gare", max(15 if tr <= 600 else 12 if tr <= 1200 else 8 if tr <= 2000 else 4 if tr <= 3500 else 0, 13 if me <= 400 else 10 if me <= 800 else 0))
     if tr <= 1000: plus.append(f"gare à {max(50, round(tr / 50) * 50)} m")
     elif pr.get("METRO_STATION", 9999) <= 600: plus.append(f"métro à {max(50, round(pr['METRO_STATION'] / 50) * 50)} m")
     j, x, g = m["jardin"], m["terrasse"], m["parking"]
-    n += 12 if j["ok"] else 10 if x["ok"] and x["t"] != "balcon" else 7 if x["ok"] else 0 if x["t"].startswith("pas de") else 3
+    n += pt("ext", 12 if j["ok"] else 10 if x["ok"] and x["t"] != "balcon" else 7 if x["ok"] else 0 if x["t"].startswith("pas de") else 3)
     if j["ok"]: plus.append(j["t"])
     if x["ok"]: plus.append(x["t"])
     if not j["ok"] and x["t"].startswith("pas de"): moins.append("ni terrasse ni balcon annoncé")
-    n += 10 if g["ok"] else 5 if "supplément" in g["t"] else 0 if g["t"].startswith("pas de") else 2
+    n += pt("park", 10 if g["ok"] else 5 if "supplément" in g["t"] else 0 if g["t"].startswith("pas de") else 2)
     if g["ok"]: plus.append(g["t"])
     elif "supplément" in g["t"]: moins.append("parking " + g["t"].replace(", ", " (", 1) + ")")
     elif g["t"].startswith("pas de"): moins.append(g["t"])
     s, c = m.get("surface") or 0, m.get("chambres") or 0
-    n += (5 if s >= 110 else 4 if s >= 95 else 2) + (5 if c >= 3 else 3)
+    n += pt("taille", (5 if s >= 110 else 4 if s >= 95 else 2) + (5 if c >= 3 else 3))
     et, li = m.get("etage"), m.get("lift")
-    n += 8 if li or et == 0 else 6 if et == 1 else 4 if et == 2 or et is None else 1
+    n += pt("acces", 8 if li or et == 0 else 6 if et == 1 else 4 if et == 2 or et is None else 1)
     if li and (et or 0) > 1: plus.append("ascenseur")
     if li is False and (et or 0) > 2: moins.append(f"{et}e étage sans ascenseur")
     ch = m.get("charges")
@@ -566,7 +572,7 @@ def note_app(m, ecart, ref):
     # Sans charges publiées, on prend la médiane au m² des immeubles de même taille.
     t = (m.get("imm") or {}).get("t")
     est = ch if ch is not None else (ref.get(t or "autre") or 0) * (s or 100)
-    n -= max(0, min(12, (est - 150) / 20))
+    n += pt("charges", -max(0, min(12, (est - 150) / 20)))
     if t == "grand":
         g = m["imm"]
         moins.append("grand immeuble" + (f" de {g['e']} étages" if g.get("e") else f" de {g['n']} logements" if g.get("n") else "") + ("" if ch is not None else f", charges estimées à {round(est / 10) * 10} € par mois"))
@@ -574,12 +580,17 @@ def note_app(m, ecart, ref):
     if ch and ch >= 200: moins.append(f"charges de {ch} € par mois")
     if m.get("rcx", 0) >= 1500: moins.append(f"RC élevé ({m['rcx']} €)")
     d = m.get("dits", [])
-    if "Louée actuellement" in d: n -= 6; moins.append("loué actuellement")
-    if "À rafraîchir ou rénover" in d: n -= 5; moins.append("à rafraîchir ou rénover")
-    if m.get("cop"): n -= 6; moins.append("travaux de copropriété cités dans l'annonce, montant à vérifier")
+    if "Louée actuellement" in d: n += pt("louee", -6); moins.append("loué actuellement")
+    if "À rafraîchir ou rénover" in d: n += pt("renover", -5); moins.append("à rafraîchir ou rénover")
+    if m.get("cop"): n += pt("cop", -6); moins.append("travaux de copropriété cités dans l'annonce, montant à vérifier")
     i = max(m.get("inond", {}).values(), default="A")
-    if i in "CD": n -= 10 if i == "D" else 5; moins.append(f"score d'inondation {i}")
-    return max(0, min(100, round(n))), plus, moins
+    if i in "CD": n += pt("inond", -10 if i == "D" else -5); moins.append(f"score d'inondation {i}")
+    note = max(0, min(100, round(n)))
+    # Points arrondis, avec le prix au m² ajusté pour que la somme donne exactement la note.
+    det = {k: round(v) for k, v in det.items()}
+    det["m2"] += note - sum(det.values())
+    if ch is None and est > 150: det["est"] = round(est / 10) * 10
+    return note, plus, moins, det
 
 
 def apparts(fichier, prixmax):
@@ -642,7 +653,7 @@ def apparts(fichier, prixmax):
         m.pop("m2", None)
         if med:
             m["m2"] = f"{fr(eu)} €/m² médiane {fr(med)} € sur {len(l)} appartements semblables de la commune ({ecart * 100:+.1f} %)".replace(".", ",")
-        m["score"], plus, moins = note_app(m, ecart, ref)
+        m["score"], plus, moins, m["det"] = note_app(m, ecart, ref)
         m["tier"] = "S" if m["score"] >= 80 else "A" if m["score"] >= 70 else "B" if m["score"] >= 60 else "C" if m["score"] >= 50 else "D"
         m["plus"], m["moins"] = maj1(", ".join(plus)), maj1(", ".join(moins))
         cand.append({k: x for k, x in m.items() if x not in (None, "")})
