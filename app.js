@@ -578,7 +578,7 @@ const TRI={score:'Meilleure note',moi:'Ma note',cout:'Coût par mois',vu:'Plus r
 function trie(l){const t=F.tri||'score',mt={},totM=m=>mt[m.id]??=totT(m);return l.sort((a,b)=>(t==='prix'?a.prix-b.prix:t==='moi'?maNote(b)-maNote(a):t==='cout'?mois(a).t-mois(b).t:t==='trav'?totM(a)-totM(b):t==='m2'?(a.surface?a.prix/a.surface:1e9)-(b.surface?b.prix/b.surface:1e9):t==='route'?(auto(a)?.s??1e9)-(auto(b)?.s??1e9):t==='vu'?(b.enligne||b.premier).localeCompare(a.enligne||a.premier):(a.tier==='N')-(b.tier==='N'))||b.score-a.score)}
 function carteM(m,une){
   const p=photos(m).slice(0,5),tr=W&&m.lat?`<p>${esc(enVoiture(m))} en voiture, ${esc(enVoiture(m,POINTE))} en pointe</p>`:'';
-  const im=`<div class="im"><div class="defile">${p.map((u,i)=>`<div>${une?img(u,'',i>0):mini(u)}</div>`).join('')||'<div class="vide">Pas de photo</div>'}</div>${plaque(m,F.tri==='moi')}${neuve(m)&&!une?`<span class="neuf">${flat(m)?'Nouveau':'Nouvelle'}</span>`:''}${p.length>1?`<div class="points">${p.map((_,i)=>`<i${i?'':' class="ici"'}></i>`).join('')}</div>`:''}${une?`<div class="dit"><p>${flat(m)?'Le mieux noté des nouveaux':'La meilleure du dernier passage'}</p><h2>${esc(m.ville)}</h2><span class="eu">${eur(m.prix)}</span><p>${esc(bref(m))}</p></div>`:''}</div>`;
+  const im=`<div class="im"><div class="defile">${p.map((u,i)=>`<div>${une?img(u,'',i>0):mini(u)}</div>`).join('')||'<div class="vide">Pas de photo</div>'}</div>${plaque(m,F.tri==='moi')}${neuve(m)&&!une?`<span class="neuf">${flat(m)?'Nouveau':'Nouvelle'}</span>`:''}${p.length>1?`<div class="points">${p.map((_,i)=>`<i${i?'':' class="ici"'}></i>`).join('')}</div>`:''}${une?`<div class="dit"><p>${flat(m)?'Le mieux noté des nouveaux':'La maison du jour'}</p><h2>${esc(m.ville)}</h2><span class="eu">${eur(m.prix)}</span><p>${esc(bref(m))}</p></div>`:''}</div>`;
   return `<div class="c${libre(m)?'':' off'}"><a href="#${esc(m.id)}">${im}${une?'':`<div class="l1"><h2>${esc(m.ville)}</h2><span class="eu">${eur(m.prix)}</span></div><p>${esc(bref(m))}</p>${tr}<p>${F.tri==='trav'?`≈ ${eur(totT(m))} avec frais et travaux`:`≈ ${eur(mois(m).t)} par mois, estimé`}</p>${m.enligne?`<p>${enVente(m)}</p>`:''}${signes(m)}${etiq(m)}`}</a>${p.length>1?`<button type="button" class="gl g" data-gl="-1" aria-label="Photo précédente">${IC.gauche}</button><button type="button" class="gl" data-gl="1" aria-label="Photo suivante">${IC.droite}</button>`:''}${bComp(m)}${bCoeur(m)}</div>`;
 }
 const signes=m=>(U?.net&&libre(m)&&prixT(m)<=possible(region(m)).p?'<span class="et ok">Dans ton budget</span>':'')+(VU[m.id]?'<span class="et dv">Déjà vue</span>'.replace('vue<',flat(m)?'vu<':'vue<'):'');
@@ -750,10 +750,14 @@ let Q='';const FR={alost:'aalst',hal:'halle',termonde:'dendermonde',grammont:'ge
 const plat=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const trouve=m=>{const t=plat(m.ville+' '+(m.adresse||''));return Q.split(/\s+/).every(w=>t.includes(w)||(FR[w]&&t.includes(FR[w])))};
 /* Par paquets : la page reste courte et rapide. Le nombre affiché survit au retour d'une fiche, pas à un nouveau tri. */
-let montre=24,sigL='';
+let montre=24,sigL='',sig0='';
+/* La maison du widget : la mieux notée du dernier mail, « À négocier » après les autres. Celles que tu as écartées passent leur tour. */
+function maisonDuJour(){const l=(D.radar||D.maisons).filter(m=>!flat(m)&&m.vu===D.mail&&libre(m)&&moi(m.id).st!=='ecartee');return l.sort((a,b)=>(a.tier==='N')-(b.tier==='N')||b.score-a.score)[0]}
 function liste(){
   etalonne();barre();changements();const l=trie(D.maisons.filter(m=>passe(m)&&(!Q||trouve(m)))),nu=!DENSE&&!autres().length&&!Q&&(F.tri||'score')==='score',sg=JSON.stringify([F,Q]);if(sg!==sigL){sigL=sg;montre=24}
-  const une=nu&&l.filter(m=>(F.type==='appart'?neuve(m):!flat(m)&&m.vu===D.mail)&&m.tier!=='N'&&photos(m).length)[0];
+  /* Toujours en tête à l'ouverture, même avec des filtres ou un tri gardés d'une autre fois. Elle se retire quand on change les filtres ou qu'on cherche. */
+  const sj=JSON.stringify([fOk(F),F.tri||'score',DENSE]);sig0||=sj;
+  const une=!Q&&(nu&&F.type==='appart'&&sj!==sig0?l.filter(m=>neuve(m)&&m.tier!=='N'&&photos(m).length)[0]:(nu||sj===sig0)&&maisonDuJour());
   $('une').innerHTML=une?carteM(une,true):'';
   const reste=l.filter(m=>m!==une);$('grille').className='grille'+(DENSE?' dense':'');$('grille').dataset.n=reste.length;$('grille').innerHTML=reste.slice(0,montre).map(m=>DENSE?ligneM(m):carteM(m)).join('')+(reste.length>montre?`<div class="encore"><button type="button" class="b" id="l-plus">Voir ${Math.min(24,reste.length-montre)} biens de plus</button><small>${montre} affichés sur ${reste.length}</small></div>`:'');
   if(!l.length)$('grille').innerHTML=vide();resultat(l.length);
@@ -1472,9 +1476,9 @@ addEventListener('hashchange',()=>{pas++;route()});
 let vuV=Date.now();const maV=document.querySelector('script[src^="app.js"]')?.src.split('?v=')[1];
 document.addEventListener('visibilitychange',async()=>{
   if(document.hidden||!maV||Date.now()-vuV<6e5)return;vuV=Date.now();
-  try{const v=(await (await fetch('index.html',{cache:'no-store'})).text()).match(/app\.js\?v=(\d+)/)?.[1];if(!v||+v<=+maV)return;
+  try{const v=(await (await fetch('index.html',{cache:'no-store'})).text()).match(/app\.js\?v=(\d+)/)?.[1];let neuf=+v>+maV;if(!neuf&&D)neuf=(await (await fetch('maisons.json',{cache:'no-cache'})).json()).maj!==D.maj;if(!neuf)return;
     if(document.querySelector('dialog[open]')||/TEXTAREA|INPUT/.test(document.activeElement?.tagName)){vuV=0;return}
-    await Promise.race([nuage?.pousse(),new Promise(r=>setTimeout(r,3000))]);location.reload()}catch{}
+    await Promise.race([nuage?.pousse(),new Promise(r=>setTimeout(r,3000))]);if(page==='liste')scrollTo(0,0);location.reload()}catch{}
 });
 pas=1;nav();
 fetch('maisons.json?t='+Math.floor(Date.now()/6e5)).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;D.radar=d.maisons;mesBiens();d=D;choix=choix.filter(id=>d.maisons.some(m=>m.id===id));if(F.tri==='route'&&!W)F.tri='score';
