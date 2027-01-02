@@ -579,7 +579,7 @@ const TRI={score:'Meilleure note',moi:'Ma note',cout:'Coût par mois',vu:'Plus r
 function trie(l){const t=F.tri||'score',mt={},totM=m=>mt[m.id]??=totT(m);return l.sort((a,b)=>(t==='prix'?a.prix-b.prix:t==='moi'?maNote(b)-maNote(a):t==='cout'?mois(a).t-mois(b).t:t==='trav'?totM(a)-totM(b):t==='m2'?(a.surface?a.prix/a.surface:1e9)-(b.surface?b.prix/b.surface:1e9):t==='route'?(auto(a)?.s??1e9)-(auto(b)?.s??1e9):t==='vu'?(b.enligne||b.premier).localeCompare(a.enligne||a.premier):(a.tier==='N')-(b.tier==='N'))||b.score-a.score)}
 function carteM(m,une){
   const p=photos(m).slice(0,5),tr=W&&m.lat?`<p>${esc(enVoiture(m))} en voiture, ${esc(enVoiture(m,POINTE))} en pointe</p>`:'';
-  const im=`<div class="im"><div class="defile">${p.map((u,i)=>`<div>${une?img(u,'',i>0):mini(u)}</div>`).join('')||'<div class="vide">Pas de photo</div>'}</div>${plaque(m,F.tri==='moi')}${neuve(m)&&!une?`<span class="neuf">${flat(m)?'Nouveau':'Nouvelle'}</span>`:''}${p.length>1?`<div class="points">${p.map((_,i)=>`<i${i?'':' class="ici"'}></i>`).join('')}</div>`:''}${une?`<div class="dit"><p>${flat(m)?'Le mieux noté des nouveaux':'La maison du jour'+(passe(m)?'':', hors de tes filtres')}</p><h2>${esc(m.ville)}</h2><span class="eu">${eur(m.prix)}</span><p>${esc(bref(m))}</p></div>`:''}</div>`;
+  const im=`<div class="im"><div class="defile">${p.map((u,i)=>`<div>${une?img(u,'',i>0):mini(u)}</div>`).join('')||'<div class="vide">Pas de photo</div>'}</div>${plaque(m,F.tri==='moi')}${neuve(m)&&!une?`<span class="neuf">${flat(m)?'Nouveau':'Nouvelle'}</span>`:''}${p.length>1?`<div class="points">${p.map((_,i)=>`<i${i?'':' class="ici"'}></i>`).join('')}</div>`:''}${une?`<div class="dit"><p>${(flat(m)?'L’appartement du jour'+(neuve(m)?', nouveau':''):'La maison du jour')+(passe(m)?'':', hors de tes filtres')}</p><h2>${esc(m.ville)}</h2><span class="eu">${eur(m.prix)}</span><p>${esc(bref(m))}</p></div>`:''}</div>`;
   return `<div class="c${libre(m)?'':' off'}"><a href="#${esc(m.id)}">${im}${une?'':`<div class="l1"><h2>${esc(m.ville)}</h2><span class="eu">${eur(m.prix)}</span></div><p>${esc(bref(m))}</p>${tr}<p>${F.tri==='trav'?`≈ ${eur(totT(m))} avec frais et travaux`:`≈ ${eur(mois(m).t)} par mois, estimé`}</p>${m.enligne?`<p>${enVente(m)}</p>`:''}${signes(m)}${etiq(m)}`}</a>${p.length>1?`<button type="button" class="gl g" data-gl="-1" aria-label="Photo précédente">${IC.gauche}</button><button type="button" class="gl" data-gl="1" aria-label="Photo suivante">${IC.droite}</button>`:''}${bComp(m)}${bCoeur(m)}</div>`;
 }
 const signes=m=>(U?.net&&libre(m)&&prixT(m)<=possible(region(m)).p?'<span class="et ok">Dans ton budget</span>':'')+(VU[m.id]?'<span class="et dv">Déjà vue</span>'.replace('vue<',flat(m)?'vu<':'vue<'):'');
@@ -756,12 +756,17 @@ let montre=24,sigL='';
 function surTout(){if(F.type!=='appart'||U?.type==='appart')return false;delete F.type;ecrit('filtres',F);return true}
 /* La maison du widget : la mieux notée du dernier mail, « À négocier » après les autres. Celles que tu as écartées passent leur tour. */
 function maisonDuJour(){const l=(D.radar||D.maisons).filter(m=>!flat(m)&&m.vu===D.mail&&libre(m)&&moi(m.id).st!=='ecartee');return l.sort((a,b)=>(a.tier==='N')-(b.tier==='N')||b.score-a.score)[0]}
+/* L'appartement du jour : le mieux noté des nouveaux du jour. Il n'en arrive pas tous les jours : sinon, un autre chaque jour parmi les 14 mieux notés. */
+function appartDuJour(){
+  const l=(D.radar||D.maisons).filter(m=>flat(m)&&libre(m)&&photos(m).length).sort((a,b)=>b.score-a.score||a.prix-b.prix||(a.id<b.id?-1:1)),ok=m=>moi(m.id).st!=='ecartee',n=l.find(m=>neuve(m)&&ok(m));if(n)return n;
+  const t=l.slice(0,14),j=Math.round(Date.parse(D.app||D.mail)/864e5)||0;for(let i=0;i<t.length;i++){const m=t[(j+i)%t.length];if(ok(m))return m}
+}
 function liste(){
-  etalonne();barre();changements();const l=trie(D.maisons.filter(m=>passe(m)&&(!Q||trouve(m)))),nu=!DENSE&&!autres().length&&!Q&&(F.tri||'score')==='score',sg=JSON.stringify([F,Q]);if(sg!==sigL){sigL=sg;montre=24}
-  /* Dans Tout et Maisons, toujours en tête, quels que soient les filtres, le tri ou l'affichage. Seule une recherche la retire. Les appartements ont leur propre mise en avant. */
-  const une=Q?null:F.type==='appart'?nu&&l.filter(m=>neuve(m)&&m.tier!=='N'&&photos(m).length)[0]:maisonDuJour();
-  $('une').innerHTML=une?carteM(une,true):'';
-  const reste=l.filter(m=>m!==une);$('grille').className='grille'+(DENSE?' dense':'');$('grille').dataset.n=reste.length;$('grille').innerHTML=reste.slice(0,montre).map(m=>DENSE?ligneM(m):carteM(m)).join('')+(reste.length>montre?`<div class="encore"><button type="button" class="b" id="l-plus">Voir ${Math.min(24,reste.length-montre)} biens de plus</button><small>${montre} affichés sur ${reste.length}</small></div>`:'');
+  etalonne();barre();changements();const l=trie(D.maisons.filter(m=>passe(m)&&(!Q||trouve(m)))),sg=JSON.stringify([F,Q]);if(sg!==sigL){sigL=sg;montre=24}
+  /* Toujours en tête, quels que soient les filtres, le tri ou l'affichage : la maison dans Maisons, l'appartement dans Appartements, les deux dans Tout. Seule une recherche les retire. */
+  const unes=Q?[]:[F.type!=='appart'&&maisonDuJour(),F.type!=='maison'&&appartDuJour()].filter(Boolean);
+  $('une').className=unes.length>1?'tetes':'';$('une').innerHTML=unes.map(m=>carteM(m,true)).join('');
+  const reste=l.filter(m=>!unes.includes(m));$('grille').className='grille'+(DENSE?' dense':'');$('grille').dataset.n=reste.length;$('grille').innerHTML=reste.slice(0,montre).map(m=>DENSE?ligneM(m):carteM(m)).join('')+(reste.length>montre?`<div class="encore"><button type="button" class="b" id="l-plus">Voir ${Math.min(24,reste.length-montre)} biens de plus</button><small>${montre} affichés sur ${reste.length}</small></div>`:'');
   if(!l.length)$('grille').innerHTML=vide();resultat(l.length);
 }
 /* Ce qui a changé sur les maisons suivies, par rapport au repère gardé dans ce navigateur */

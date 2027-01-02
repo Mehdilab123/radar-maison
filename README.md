@@ -46,7 +46,7 @@ Comparateur : seules les lignes qui diffèrent sont montrées. « Plus » regrou
 
 `demarches.js` contient les documents attendus selon la région et le type de bien, le brouillon d'offre en français et en néerlandais, et l'ordre d'une tournée (six visites au plus, rendez-vous fixés respectés). Durées : OSRM, avec 25 % et 3 minutes de marge. Règles vérifiées le 25 décembre 2026, à revoir avec les primes. Le brouillon d'offre n'est pas un avis juridique. `papier.js` en fait un vrai fichier PDF, sans bibliothèque et sans marque du site.
 
-« La maison du jour », en tête de Tout et de Maisons (jamais d'Appartements), est celle du widget : la mieux notée du dernier mail. Elle reste là avec des filtres, et se retire pendant une recherche. L'app s'ouvre sur Tout, sauf si le profil ne cherche que des appartements. Une page rouverte après 10 minutes reprend les annonces si elles ont changé.
+« La maison du jour », en tête de Tout et de Maisons (jamais d'Appartements), est celle du widget : la mieux notée du dernier mail. « L'appartement du jour », en tête de Tout et d'Appartements, est le mieux noté des nouveaux du jour, ou à défaut un autre chaque jour parmi les 14 mieux notés. Les deux restent là avec des filtres, et se retirent pendant une recherche. L'app s'ouvre sur Tout, sauf si le profil ne cherche que des appartements. Une page rouverte après 10 minutes reprend les annonces si elles ont changé.
 
 « À faire », en tête du suivi, réunit visites, relances, offres, documents et changements de prix.
 
